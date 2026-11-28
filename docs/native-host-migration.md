@@ -757,3 +757,17 @@ retry. Module-loading failure uses bounded backoff while unknown/hung Workers
 retain their strict bootstrap budget. This is a development adoption contract;
 complete native and long-duration qualification and formal publication are
 pending in #119/#118.
+
+
+### Writer conflict and retained microphone intent (SDK 0.38 development)
+
+Render the requested switch separately from effective delivery and conflict.
+A denied new writer does not acquire a device. If a previously authorized source
+is still valid and its owner remains requested, contention can disable its track
+and delivery while retaining that source. The SDK automatically retries current
+writer authorization; a later release resumes a fresh delivery fence without a
+host enable loop. Explicit off, release, permission loss or owner retirement
+still stops the source. Independent browser profiles are separate coordination
+scopes and the server permits one writer per remote domain. Do not turn requested
+intent off merely because `actualMic` is temporarily false. See the
+[actual independent-profile proof](../tests/native-audio/results-writer-contention-20261128.json).

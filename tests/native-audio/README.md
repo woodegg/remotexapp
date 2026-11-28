@@ -529,3 +529,16 @@ Two earlier attempts remain unqualified: observer heartbeat expiry and an overly
 strict retained-source assertion before readback. Observer-only ping is disabled
 for the successful pause experiment; product heartbeat is unchanged. Short
 resource observations do not replace repeated-resource/natural/stress gates.
+
+
+[Independent profile writer contention](results-writer-contention-20261128.json)
+passes eight scoped cases on the current Worker10 artifact. A new denied writer
+opens no device and cannot silently take over; the original request automatically
+acquires the writer after release. Explicit takeover fences the other profile's
+track/delivery while retaining its still-valid requested source. Once ownership
+is released, that profile resumes with the same source/processor and a fresh
+delivery fence, without another device request. Both speakers/connections survive;
+all off closes both audio scopes while the Viewers remain ready. Both profiles
+retire to audio0/Worker1/port1/Document2 and are cleaned. Earlier tests incorrectly
+required destruction of a still-requested disabled source; their failed attempts
+remain separate, and no SDK change was made to satisfy that criterion.

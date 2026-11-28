@@ -1330,3 +1330,11 @@ diagnostic getters once before type validation. Keep synchronous capture/port
 fences, retry budgets and the successful ACK path. Verify invalid-contract and
 quota errors retained by a live page with actual native snapshots, including
 the default bundled SDK, before qualification.
+
+The same boundary applies to public `setSpeaker`, `setMicrophone` and `release`
+rejections, including graph initialization and intent-journal failures. Retaining
+their public Promise/Error must not retain a retired Context, Worklet proxy or
+graph document. Verify an actual failed Worklet HTTP request and native resource
+counts in the same live page while the original public failure remains held;
+clearing caller references or a scalar-only counterfactual is not a fixed-product
+pass. Permission and synchronous off/capture fencing remain unchanged.

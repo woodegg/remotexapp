@@ -11,6 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Normalize failures returned by public audio speaker, microphone and release
+  operations through the same scalar-only boundary as initialization failures.
+  A caller retaining a failed operation must not retain its retired native audio
+  graph through an Error cause, arbitrary property or raw VM call frame.
+
 - Detach retained audio initialization, RPC-reply and timeout failures from the
   native callback frames that own logical MessagePorts. Cache only safe scalar
   diagnostics, preserving message, name, code, status and original stack text;

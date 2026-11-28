@@ -29,11 +29,11 @@ function rejectWorkerFailure(details) {
     reject(failure);
   }));
 }
-// Cached ready failures may outlive the controller. Preserve diagnostic text,
+// Public failures may outlive the controller. Preserve diagnostic text,
 // including its original stack string, without caching native raw call frames
 // or arbitrary error properties that can retain an initialization port/realm.
 // The queued factory's scope receives only parent-owned scalar diagnostics.
-function detachedWorkerFailure(error) {
+function detachedAudioFailure(error) {
   const name=error?.name,message=error?.message,code=error?.code,status=error?.status,stack=error?.stack;
   const details={name:typeof name==='string'?name:'Error',
     message:typeof message==='string'?message:String(error)};
@@ -150,7 +150,7 @@ export class RemoteXAppAudio extends EventTarget {
       for (const interest of this.interests.values()) await this._replayInterest(interest);
       currentPort();
       return {protocol:contract.protocol};
-    }).catch(detachedWorkerFailure);
+    }).catch(detachedAudioFailure);
     this.ready.catch(error=>{ if (this.port === port) this._fail(error.code || 'audio-worker-init-failed'); });
     return worker;
   }
@@ -273,8 +273,8 @@ export class RemoteXAppAudio extends EventTarget {
     const interest = {runtime:instance.id,generation:instance.sessionGeneration,ref,released:false,[boundPort]:this.port,
       [resumeSpeaker]:!!same?.[resumeSpeaker],[resumeMicrophone]:!!same?.[resumeMicrophone],
       stamps:{...same?.stamps},applied:{},operations:{},pending:{},
-      setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled),
-      setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover),
+      setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled).catch(detachedAudioFailure),
+      setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover).catch(detachedAudioFailure),
       release:()=>{
         if (interest.released) return Promise.resolve();
         const bound = this.port && this.port === interest[boundPort];
@@ -282,7 +282,7 @@ export class RemoteXAppAudio extends EventTarget {
         const last = ![...this.interests.values()].some(i=>i.runtime===interest.runtime && i.generation===interest.generation);
         const leaving = last ? this.journal.leave(interest.runtime,interest.generation) : Promise.resolve();
         if (![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-owner-disabled');
-        return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{});
+        return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{}).catch(detachedAudioFailure);
       }
     };
     return interest;

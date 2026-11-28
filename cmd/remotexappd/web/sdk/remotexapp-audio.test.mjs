@@ -35,6 +35,36 @@ function fixture() {
   return f;
 }
 
+test('public speaker and microphone failures detach graph-owned errors while retaining scalar diagnostics',async()=>{
+ for(const kind of ['speaker','microphone']){
+  const f=fixture();const interest=await f.audio.acquire({id:'graph-failure',sessionGeneration:1});
+  const raw=vm.runInNewContext('Object.assign(new TypeError("audio-context-module-failed"),{code:"audio-context-module-failed",status:503,unsafeOwner:{context:{}},cause:{realm:{}}})');
+  const stack=raw.stack;
+  if(kind==='speaker')f.audio._preparePlayback=()=>Promise.reject(raw);
+  else f.audio._context=()=>Promise.reject(raw);
+  try{
+   const failure=await (kind==='speaker'?interest.setSpeaker(true):interest.setMicrophone(true)).then(()=>assert.fail('failed graph accepted'),error=>error);
+   assert.notEqual(failure,raw,'retained public intent errors must not own the retired graph through raw frames or causes');
+   assert.equal(Object.getPrototypeOf(failure),TypeError.prototype);
+   for(const field of ['name','message','code','status'])assert.equal(failure[field],raw[field]);
+   assert.equal(failure.stack,stack);assert.equal(failure.cause,undefined);assert.equal(failure.unsafeOwner,undefined);
+   assert.equal(f.stops,0);
+  }finally{await f.audio.dispose();}
+ }
+});
+
+test('a retained failed public release does not expose the ownership-bearing journal error',async()=>{
+ const f=fixture();const interest=await f.audio.acquire({id:'release-failure',sessionGeneration:1});
+ const raw=vm.runInNewContext('Object.assign(new RangeError("intent state unavailable"),{code:"intent-state-unavailable",unsafeOwner:{port:{}}})');
+ const stack=raw.stack;f.audio.journal.leave=()=>Promise.reject(raw);
+ try{
+  const failure=await interest.release().then(()=>assert.fail('failed journal release accepted'),error=>error);
+  assert.equal(interest.released,true);assert.equal(f.audio.interests.size,0);
+  assert.notEqual(failure,raw);assert.equal(Object.getPrototypeOf(failure),RangeError.prototype);
+  assert.equal(failure.code,raw.code);assert.equal(failure.message,raw.message);assert.equal(failure.stack,stack);assert.equal(failure.unsafeOwner,undefined);
+ }finally{await f.audio.dispose();}
+});
+
 test('cached initialization failures preserve scalar diagnostics without retaining the original owner-bearing error',async()=>{
  for(const name of ['Error','TypeError','RangeError','ReferenceError','SyntaxError','EvalError','URIError','__proto__']){
   const f=fixture();

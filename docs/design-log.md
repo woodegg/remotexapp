@@ -6292,3 +6292,20 @@ frames and arbitrary ownership references. Read getters once before validation.
 Do not manufacture success or erase diagnostics by clearing public promises.
 This extends the earlier native-error callback decision for AUD-005/006; new
 immutable native, fault/resource and long-duration qualification remain required.
+
+## 2026-11-28 — Extend scalar audio failures to public graph operations
+
+A real HTTP 503 for the bundled SDK's Worklet module reproduces another lifetime
+boundary: after disposal, the original rejected public `setSpeaker` Promise/Error
+retains one native Context, Worklet proxy and extra graph document. Replacing
+only that error with identical scalar diagnostics releases those objects. The
+earlier initialization/RPC boundary therefore does not cover every public graph
+operation and is superseded in that respect.
+
+Normalize public speaker, microphone and release rejections with the existing
+queued scalar factory. Preserve diagnostic type, name, message, code, status and
+primitive stack string; never publish raw causes or arbitrary ownership fields.
+Do not move capture fencing into an asynchronous callback or require host cleanup
+workarounds. Focused foreign-realm errors cover all three public methods; real
+unchanged-caller failure retention, native snapshots and full qualification are
+separate gates and remain required before a release claim.

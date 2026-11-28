@@ -68,8 +68,13 @@ export function connectAudioWorker(env, url, name, {probeOf} = {}) {
   const expected = probeOf && clientHubs.get(probeOf);
   if (probeOf && !expected) throw TypeError('Invalid audio bootstrap probe');
   if (hub && (!hub.worker || hub.failed || hub.superseded || (probeOf && expected===hub))) {
-    if (hub.lineage.probes>=1) throw failure('audio-worker-probe-exhausted');
-    hub.lineage.probes++;
+    // A native error acknowledges this bootstrap's failure. Replace its owned
+    // client in the same reserved name without spending an unknown/hung probe.
+    // It does not confirm a new incarnation or reset an already spent budget.
+    if (!hub.failed) {
+      if (hub.lineage.probes>=1) throw failure('audio-worker-probe-exhausted');
+      hub.lineage.probes++;
+    }
     const old=hub;
     old.superseded=true;
     // Do this before constructing a same-name probe if no logical peer remains.

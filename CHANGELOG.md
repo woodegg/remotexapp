@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Recover acknowledged audio Worker module-loading failures with a single owned
+  retry flight and bounded backoff, without consuming or resetting the separate
+  unknown/hung incarnation budget. A second interruption during replay stays in
+  that flight. Host audio acquisition no longer awaits an obsolete bootstrap
+  attempt; optional cancellation aborts pending registration and cleans an
+  uncertain remote ref on its exact port. Explicit off/release/retirement still
+  cancels replay, and obsolete enable completions cannot cancel a newer gesture.
+  Complete native fault/resource and long-duration qualification remain pending.
+
 - Copy scalar playback diagnostics into the SDK's parent realm before retaining
   or publishing them. A foreign statistics object's prototype retained a retired
   graph document through released handles and host observations even after all

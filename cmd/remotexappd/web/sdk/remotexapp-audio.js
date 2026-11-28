@@ -8,6 +8,16 @@ const resumeSpeaker = Symbol();
 const resumeMicrophone = Symbol();
 // DOMException.code is a legacy number, not an SDK diagnostic string.
 const contextCode = error => typeof error?.code==='string' && error.code.startsWith('audio-context-') ? error.code : null;
+const workerFailure = code => Object.assign(Error(code),{code});
+function abortable(promise,signal) {
+  if(!signal)return promise;
+  if(signal.aborted)return Promise.reject(signal.reason);
+  return new Promise((resolve,reject)=>{
+    const abort=()=>reject(signal.reason);
+    signal.addEventListener('abort',abort,{once:true});
+    Promise.resolve(promise).then(resolve,reject).finally(()=>signal.removeEventListener('abort',abort));
+  });
+}
 
 /** Independent audio interests: no Viewer attachment, App start or keepalive. */
 export class RemoteXAppAudio extends EventTarget {
@@ -17,7 +27,7 @@ export class RemoteXAppAudio extends EventTarget {
     const base = new URL(baseURL || './',environment.location.href); base.search = ''; base.hash = ''; base.pathname = base.pathname.replace(/\/$/,'');
     if (base.origin !== environment.location.origin) throw Error('Audio requires a same-origin Manager');
     if (!environment.isSecureContext || !environment.SharedWorker || !environment.MessageChannel || !environment.AudioContext || !environment.AudioWorkletNode) throw Error('Secure context, SharedWorker, MessageChannel and AudioWorklet are required');
-    this.base = base.href.replace(/\/$/,''); this.requests = new Map(); this.interests = new Map(); this.next = 0; this.captureEpoch = 0; this.activating = 0; this.closed = false;
+    this.base = base.href.replace(/\/$/,''); this.requests = new Map(); this.interests = new Map(); this.next = 0; this.captureEpoch = 0; this.activating = 0; this.acquisitions = new Set(); this.closed = false;
     this.workerKey = "remotexapp-audio-v10:"+this.base;
     this.stats = {connection:'idle',speakerOwner:false,micOwner:false,routes:[]};
     this.retirements = new Set(); this.retirementErrors = [];
@@ -41,7 +51,7 @@ export class RemoteXAppAudio extends EventTarget {
       this._journalChanged();
       this._observeGraph();
       this._recoverGraph();
-      if (!this.port && this.interests.size && now >= (this.workerRetryAfter || 0) && !this.workerExhausted) this._recoverWorker();
+      if (!this.port && this._workerWanted() && now >= (this.workerRetryAfter || 0) && !this.workerExhausted) this._recoverWorker();
     },1000);
     this._pagehide = event => { if (event.persisted) this._suspend(); else void this.dispose().catch(()=>{}); };
     this._suspend = () => { this._pauseCapture(); this._post({op:'suspend'}); };
@@ -50,7 +60,7 @@ export class RemoteXAppAudio extends EventTarget {
       this._recoverGraph();
       if(this.port && this.workerGeneration!==this._workerGeneration())this._fail('audio-worker-superseded');
       if (this.port) { this._post({op:'wake'}); this._post({op:'capture-eligible'}); this._journalChanged(); }
-      else if (this.interests.size) this._recoverWorker();
+      else if (this._workerWanted()) this._recoverWorker();
     };
     environment.addEventListener('pagehide',this._pagehide);
     environment.addEventListener('pageshow',this._wake);
@@ -115,10 +125,31 @@ export class RemoteXAppAudio extends EventTarget {
     if (this.closed) throw Error('Audio controller disposed');
     if (this.workerExhausted) throw Error('audio-worker-capacity');
     if (this.rebind) return this.rebind;
-    if (this.port) return this.ready;
+    if (this.port) {
+      try {return await this.ready;}
+      catch(error){
+        if(this.closed || this.workerExhausted || !this._workerWanted())throw error;
+        if(this.rebind)return this.rebind;
+      }
+    }
     const generation = this._workerGeneration();
     const next = this.rebind = this._replaceWorker(generation);
-    try { return await next; } finally { if (this.rebind === next) this.rebind = null; }
+    try { const result=await next;this.workerBackoff=this.workerRetryAfter=0;return result; }
+    finally { if (this.rebind === next) this.rebind = null; }
+  }
+  get acquiring() {return this.acquisitions.size;}
+  _workerWanted() {return !this.closed && !this.revoking && ([...this.acquisitions].some(a=>!a.signal.aborted) || [...this.interests.values()].some(i=>!i.released));}
+  async _waitWorkerRetry(error) {
+    if(!this._workerWanted())throw error;
+    this.workerBackoff=Math.min(30000,Math.max(1000,(this.workerBackoff || 500)*2));
+    this.workerRetryAfter=Date.now()+this.workerBackoff;
+    this.stats={...this.stats,connection:'recovering',reason:error.code || error.message};this._emit();
+    await new Promise(resolve=>{
+      const done=()=>{this.env.clearTimeout(timer);if(this.workerWait===done)this.workerWait=null;resolve();};
+      const timer=this.env.setTimeout(done,this.workerBackoff);this.workerWait=done;
+      if(!this._workerWanted())done();
+    });
+    if(!this._workerWanted())throw workerFailure('audio-worker-not-requested');
   }
   async _replaceWorker(generation) {
     for(let slot=generation;slot<=1;){
@@ -126,6 +157,9 @@ export class RemoteXAppAudio extends EventTarget {
       try {attempt=this._openWorker(slot);return await this.ready;}catch(e){error=e;}
       if(error.code==='audio-worker-init-timeout' && !this.closed) {
         try {this._openWorker(slot,{probeOf:attempt});return await this.ready;}catch(e){error=e;}
+      }
+      if(['audio-worker-ended','audio-worker-unresponsive','audio-worker-superseded'].includes(error.code) && !this.closed && !this.workerExhausted) {
+        await this._waitWorkerRetry(error);slot=this._workerGeneration();continue;
       }
       if(!['audio-worker-init-timeout','audio-worker-probe-exhausted'].includes(error.code) || this.closed)throw error;
       const selected=await this.env.navigator.locks.request(this.workerKey,()=>{
@@ -142,7 +176,7 @@ export class RemoteXAppAudio extends EventTarget {
   _recoverWorker() {
     if (this.closed || this.rebind || this.workerExhausted) return;
     void this._ensureWorker().then(()=>{this.workerBackoff = 0;}).catch(error=>{
-      if (this.closed) return;
+      if (this.closed || !this._workerWanted()) return;
       this.workerBackoff = Math.min(30000,Math.max(1000,(this.workerBackoff || 500)*2));
       this.workerRetryAfter = Date.now()+this.workerBackoff;
       this.stats = {...this.stats,connection:this.workerExhausted?'blocked':'recovering',reason:error.message}; this._emit();
@@ -162,31 +196,56 @@ export class RemoteXAppAudio extends EventTarget {
       this.requests.set(request,{resolve,reject,timeout}); this._post({op,request,...values});
     });
   }
-  async acquire(instance) {
+  async acquire(instance,{signal} = {}) {
     if (this.revoking) throw Error('Audio controller logging out');
     if (!instance?.id || !Number.isSafeInteger(instance.sessionGeneration) || instance.sessionGeneration < 1) throw TypeError('An active runtime generation is required');
-    await this._ensureWorker();
-    if (this.closed || this.revoking) throw Error('Audio controller disposed');
-    const ref = this.env.crypto.randomUUID();
-    await this._request('acquire',{ref,runtime:instance.id,generation:instance.sessionGeneration});
-    if (this.closed || this.revoking) throw Error('Audio controller disposed');
-    const same = [...this.interests.values()].find(i=>i.runtime===instance.id && i.generation===instance.sessionGeneration);
-    const interest = {runtime:instance.id,generation:instance.sessionGeneration,ref,released:false,[boundPort]:this.port,
-      [resumeSpeaker]:!!same?.[resumeSpeaker],[resumeMicrophone]:!!same?.[resumeMicrophone],
-      stamps:{...same?.stamps},applied:{},operations:{},pending:{},
-      setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled),
-      setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover),
-      release:()=>{
-        if (interest.released) return Promise.resolve();
-        const bound = this.port && this.port === interest[boundPort];
-        this._forgetInterest(interest); this.interests.delete(ref);
-        const last = ![...this.interests.values()].some(i=>i.runtime===interest.runtime && i.generation===interest.generation);
-        const leaving = last ? this.journal.leave(interest.runtime,interest.generation) : Promise.resolve();
-        if (![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-owner-disabled');
-        return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{});
+    const controller=new AbortController(),record={runtime:instance.id,generation:instance.sessionGeneration,controller,
+      signal:signal?AbortSignal.any([signal,controller.signal]):controller.signal};
+    record.signal.throwIfAborted();this.acquisitions.add(record);
+    try {
+      for(;;) {
+        record.signal.throwIfAborted();
+        await abortable(this._ensureWorker(),record.signal);
+        if (this.closed || this.revoking) throw Error('Audio controller disposed');
+        const ref=this.env.crypto.randomUUID(),port=this.port;
+        const undo=()=>{if(this.port===port)try{port.postMessage({op:'release',ref});}catch{}};
+        try {
+          await abortable(this._request('acquire',{ref,runtime:instance.id,generation:instance.sessionGeneration}),record.signal);
+          record.signal.throwIfAborted();
+          if(this.closed || this.revoking)throw Error('Audio controller disposed');
+          if(this.port!==port)continue;
+        } catch(error) {
+          // Registration may have completed remotely before local cancellation.
+          // FIFO on the exact port orders cleanup after the uncertain acquire.
+          undo();
+          if(!record.signal.aborted && !this.closed && !this.revoking && !this.workerExhausted && this.port!==port)continue;
+          throw error;
+        }
+        const same = [...this.interests.values()].find(i=>i.runtime===instance.id && i.generation===instance.sessionGeneration);
+        const interest = {runtime:instance.id,generation:instance.sessionGeneration,ref,released:false,[boundPort]:this.port,
+          [resumeSpeaker]:!!same?.[resumeSpeaker],[resumeMicrophone]:!!same?.[resumeMicrophone],
+          stamps:{...same?.stamps},applied:{},operations:{},pending:{},
+          setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled),
+          setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover),
+          release:()=>{
+            if (interest.released) return Promise.resolve();
+            const bound = this.port && this.port === interest[boundPort];
+            this._forgetInterest(interest); this.interests.delete(ref);
+            const last = ![...this.interests.values()].some(i=>i.runtime===interest.runtime && i.generation===interest.generation);
+            const leaving = last ? this.journal.leave(interest.runtime,interest.generation) : Promise.resolve();
+            if (![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-owner-disabled');
+            return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{});
+          }
+        };
+        this.interests.set(ref,interest);
+        try {await abortable(this._replayInterest(interest),record.signal);record.signal.throwIfAborted();}
+        catch(error){void interest.release().catch(()=>{});throw error;}
+        return interest;
       }
-    };
-    this.interests.set(ref,interest);await this._replayInterest(interest);return interest;
+    } finally {
+      this.acquisitions.delete(record);
+      if(!this._workerWanted())this.workerWait?.();
+    }
   }
   _locals(interest) { return [...this.interests.values()].filter(i=>i.runtime===interest.runtime && i.generation===interest.generation && !i.released); }
   _wanted(interest,kind) { return !!interest[kind==='speaker'?resumeSpeaker:resumeMicrophone]; }
@@ -215,6 +274,7 @@ export class RemoteXAppAudio extends EventTarget {
         return this._inactive(interest);
       }
       for (const i of this._locals(interest)) i.stamps[kind]=state;
+      if(!this.port)this._emit();
       // Off is already fenced locally and committed for the other owners. A
       // dead/rebinding Worker must not turn that cancellation into a failure or
       // require another Worker merely to cancel an integration.
@@ -231,7 +291,7 @@ export class RemoteXAppAudio extends EventTarget {
       interest.applied[kind]={port,epoch:current.epoch,enabled};return value;
     } finally {
       for (const i of this._locals(interest)) if (i.operations[kind]===revision) i.pending[kind]=false;
-      if (kind==='microphone') interest.promptCapture=false;
+      if (kind==='microphone' && interest.operations[kind]===revision) interest.promptCapture=false;
       this.activating--;
     }
   }
@@ -742,14 +802,17 @@ export class RemoteXAppAudio extends EventTarget {
     interest[resumeSpeaker]=interest[resumeMicrophone]=false;
     interest.applied={};interest.stamps={};interest.pending={};interest.operations={};
     interest.promptCapture=false;
+    if(!this._workerWanted())this.workerWait?.();
   }
   _retireInterests() {
+    for(const record of this.acquisitions)record.controller.abort(workerFailure('audio-authority-retired'));
     for (const interest of this.interests.values()) this._forgetInterest(interest);
     this.interests.clear();
     this._pauseCapture();
     this.playback?.port.postMessage({op:'reset'});
   }
   _retireRuntime(runtime,generation) {
+    for(const record of this.acquisitions)if(record.runtime===runtime && record.generation===generation)record.controller.abort(workerFailure('audio-runtime-retired'));
     const interests=[...this.interests.values()].filter(i=>i.runtime===runtime && i.generation===generation);
     if(!interests.length)return;
     // Fence local replay synchronously, including pending intent/acquisition.
@@ -765,6 +828,13 @@ export class RemoteXAppAudio extends EventTarget {
     if(![...this.interests.values()].some(i=>i[resumeMicrophone]))this._captureFailed('microphone-intent-retired');
   }
   _emit() {
+    if(!this.port && !this.closed)this.stats={...this.stats,routes:this.stats.routes.map(route=>{
+      const speaker=this.journal.read(route.runtime,route.generation,'speaker'),microphone=this.journal.read(route.runtime,route.generation,'microphone');
+      const requested={...(route.requested || {speaker:!!route.speaker,microphone:!!route.mic}),
+        ...(speaker.available?{speaker:speaker.enabled}:{}),...(microphone.available?{microphone:microphone.enabled}:{})};
+      return {...route,requested,...(!requested.speaker?{speaker:false,actualSpeaker:false}:{}),
+        ...(!requested.microphone?{mic:false,actualMic:false,microphoneActionRequired:false,microphonePending:false}:{})};
+    })};
     this.stats={...this.stats,contextState:this.context?.state || 'none',contextReason:this.graphReason || ''};
     this.dispatchEvent(new CustomEvent('statechange',{detail:{...this.stats,playback:this.playbackStats,microphone:this.captureStats}}));
   }
@@ -788,7 +858,7 @@ export class RemoteXAppAudio extends EventTarget {
     if (this.port) { this.port.onmessage = null; this.port.close(); }
     if (this.worker) this.worker.release();
     this.worker = this.port = null;
-    for (const pending of this.requests.values()) { this.env.clearTimeout(pending.timeout); pending.reject(Error(reason)); }
+    for (const pending of this.requests.values()) { this.env.clearTimeout(pending.timeout); pending.reject(workerFailure(reason)); }
     this.requests.clear();
   }
   logout() {
@@ -811,6 +881,8 @@ export class RemoteXAppAudio extends EventTarget {
     // Unload callers cannot await. Explicit callers still receive the rejection.
     this.disposal.catch(()=>{});
     this.closed = true;
+    for(const record of this.acquisitions)record.controller.abort(workerFailure('audio-controller-disposed'));
+    this.workerWait?.();
     this.journalRetirement ||= this.journal.dispose();
     this.permission?.removeEventListener?.('change',this.permissionChanged);
     this.env.navigator?.mediaDevices?.removeEventListener?.('devicechange',this._wake);

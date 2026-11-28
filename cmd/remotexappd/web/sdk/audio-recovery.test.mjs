@@ -37,6 +37,11 @@ function fixture(t){
   env.SharedWorker=class {
    constructor(_url,{name}){
     doc.bootstraps++;
+    if(f.workerModuleFailures>0){
+     f.workerModuleFailures--;
+     this.port={start(){},close(){},postMessage({port}){port.close();}};
+     queueMicrotask(()=>this.onerror?.());return;
+    }
     let core=f.cores.get(name);if(!core){core={coordinator:coordinator(),clients:[]};f.cores.set(name,core);}core.clients.push(this);
     this.port={start(){},close(){},postMessage:({port})=>{
      doc.lastAttachKnownDead=!!(core.terminated || f.hangWorkers);
@@ -207,7 +212,10 @@ test('off during a silent-exit rebind prevents microphone replay and releases th
 
 test('two participating documents rebind a silently dead Worker without retaining an unused source',async t=>{
  const f=fixture(t),a=f.makeDoc(),b=f.makeDoc();
- for(const doc of [a,b])doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
+ // Repeated cuts can overlap the preceding replay and its exponential retry.
+ // Accelerate only known-dead init and retry timers, keeping a healthy init's
+ // real deadline and every data/ownership/bounded-bootstrap assertion.
+ for(const doc of [a,b])doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:[1000,2000,4000,8000,16000,30000].includes(ms)?2:ms);
  const first=await a.audio.acquire({id:'app',sessionGeneration:1}),second=await b.audio.acquire({id:'app',sessionGeneration:1});
  await first.setMicrophone(true);await second.setMicrophone(true);await until(()=>f.route(a)?.actualMic&&f.route(b)?.actualMic);
  assert.equal(f.gum,1);
@@ -662,4 +670,96 @@ test('accelerated dead-bootstrap controls preserve the real deadline for a delay
  try {await until(()=>a.audio.port&&b.audio.port&&f.route(a)?.actualMic&&f.route(b)?.actualMic&&f.sockets.length===2&&f.cores.size===1);}
  catch(error){throw new Error(JSON.stringify({sockets:f.sockets.length,cores:f.cores.size,reasons:[a,b].map(d=>d.audio.stats.reason),exhausted:[a,b].map(d=>!!d.audio.workerExhausted)}),{cause:error});}
  assert.equal([...a.streams,...b.streams].filter(s=>s.getAudioTracks()[0].readyState==='live').length,1);
+});
+
+
+function fastWorkerBackoff(doc){
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,[1000,2000,4000,8000,16000,30000].includes(ms)?2:ms);
+}
+
+test('a first acknowledged Worker module failure does not reject acquisition or require a caller retry',async t=>{
+ const f=fixture(t);f.workerModuleFailures=1;const doc=f.makeDoc();fastWorkerBackoff(doc);
+ const interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ assert.equal(interest.released,false);assert.equal(doc.bootstraps,2);assert.equal(f.cores.size,1);
+ assert.equal(f.gum,0);assert.equal(f.sockets.length,0,'acquisition alone must not connect audio');
+ await interest.setSpeaker(true);await until(()=>f.route(doc)?.actualSpeaker);assert.equal(f.gum,0);
+});
+
+test('acknowledged module failures beyond the unknown probe quota recover current source and intent',async t=>{
+ const real=Date.now;let now=real();t.mock.method(Date,'now',()=>now);
+ const f=fixture(t),doc=f.makeDoc();fastWorkerBackoff(doc);const interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const source=doc.audio.stream,node=doc.audio.capture;f.workerModuleFailures=8;f.killWorker();
+ for(let n=0;n<100 && (!f.route(doc)?.actualMic || f.workerModuleFailures>0);n++){
+  now+=1000;await f.tick();await new Promise(resolve=>setTimeout(resolve,3));
+ }
+ assert.equal(f.workerModuleFailures,0,'known errors must not exhaust unknown/hung probes');
+ await until(()=>f.route(doc)?.actualMic&&f.route(doc)?.actualSpeaker);
+ assert.equal(doc.audio.workerExhausted,undefined);assert.equal(doc.audio.workerGeneration,0);
+ assert.equal(f.gum,1);assert.equal(doc.audio.stream,source);assert.equal(doc.audio.capture,node);
+ assert.equal(interest.released,false);assert.equal(doc.workerFrames.filter(frame=>frame.isConnected).length,1);
+});
+
+test('abort cancels the final pending acquisition without new bootstraps, capture or audio sockets',async t=>{
+ const f=fixture(t);f.workerModuleFailures=Infinity;const doc=f.makeDoc();fastWorkerBackoff(doc);
+ const abort=new AbortController(),pending=doc.audio.acquire({id:'app',sessionGeneration:1},{signal:abort.signal}).then(value=>({value}),error=>({error}));
+ await new Promise(resolve=>setTimeout(resolve,25));abort.abort(new DOMException('owned cancellation','AbortError'));
+ const result=await pending;assert.equal(result.error?.name,'AbortError');const count=doc.bootstraps;
+ for(let n=0;n<8;n++){await f.tick();await new Promise(resolve=>setTimeout(resolve,3));}
+ assert.equal(doc.bootstraps,count);assert.equal(f.gum,0);assert.equal(f.sockets.length,0);assert.equal(doc.audio.acquiring,0);
+});
+
+test('off during module repair remains visible and cannot recreate capture or the media socket',async t=>{
+ const f=fixture(t),doc=f.makeDoc();fastWorkerBackoff(doc);const interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ f.workerModuleFailures=Infinity;f.killWorker();await new Promise(resolve=>setTimeout(resolve,20));
+ await interest.setMicrophone(false);await interest.setSpeaker(false);
+ const state=f.route(doc);assert.deepEqual(state.requested,{speaker:false,microphone:false});
+ assert.equal(state.actualMic,false);assert.equal(state.actualSpeaker,false);assert.equal(doc.audio.stream,null);assert.equal(f.gum,1);
+ f.workerModuleFailures=0;
+ for(let n=0;n<20;n++){await f.tick();await new Promise(resolve=>setTimeout(resolve,3));}
+ assert.equal(f.gum,1);assert.equal(f.sockets.length,1);assert(f.sockets.every(s=>s.readyState===3));
+});
+
+
+test('a second disruption before replay settles remains owned by the pending recovery flight',async t=>{
+ const f=fixture(t),doc=f.makeDoc();fastWorkerBackoff(doc);
+ const interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const source=doc.audio.stream,node=doc.audio.capture,original=doc.audio._replayInterest.bind(doc.audio);
+ let resume,held=false;const gate=new Promise(resolve=>{resume=resolve;});
+ doc.audio._replayInterest=async value=>{await original(value);if(!held){held=true;await gate;}};
+ f.killWorker();await until(()=>held&&f.route(doc)?.actualMic&&f.sockets.length===2);
+ assert(doc.audio.rebind,'the first recovery has not finished its replay');
+ f.killWorker();resume();
+ await until(()=>!doc.audio.rebind&&doc.audio.port&&f.route(doc)?.actualMic&&f.route(doc)?.actualSpeaker&&f.sockets.length===3);
+ assert.equal(doc.audio.stream,source);assert.equal(doc.audio.capture,node);assert.equal(f.gum,1);
+ assert.equal(doc.audio.workerExhausted,undefined);assert.equal(interest.released,false);
+});
+
+
+test('cancellation after remote registration releases the uncertain ref in FIFO order',async t=>{
+ const f=fixture(t),doc=f.makeDoc();await doc.audio.ready;
+ const original=doc.audio._request.bind(doc.audio);let resume,registered=false;
+ const gate=new Promise(resolve=>{resume=resolve;});
+ doc.audio._request=async(op,...args)=>{const value=await original(op,...args);if(op==='acquire'){registered=true;await gate;}return value;};
+ const abort=new AbortController(),pending=doc.audio.acquire({id:'app',sessionGeneration:1},{signal:abort.signal});
+ const rejected=assert.rejects(pending,{name:'AbortError'});await until(()=>registered);
+ const core=[...f.cores.values()][0].coordinator;assert.equal(core.routes.size,1);
+ abort.abort(new DOMException('cancel registered acquisition','AbortError'));await rejected;
+ await until(()=>core.routes.size===0&&[...core.ports.values()].every(peer=>peer.refs.size===0));
+ resume();await turn();assert.equal(doc.audio.interests.size,0);assert.equal(doc.audio.acquiring,0);assert.equal(f.gum,0);assert.equal(f.sockets.length,0);
+});
+
+
+test('an obsolete enable cannot cancel the newer user gesture while permission is prompt',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});doc.permission.state='prompt';
+ const publish=doc.audio.journal.publish.bind(doc.audio.journal),set=doc.audio._set.bind(doc.audio);
+ let resumeOld,resumeSet,held=false,first=true;
+ const oldGate=new Promise(resolve=>{resumeOld=resolve;}),setGate=new Promise(resolve=>{resumeSet=resolve;});
+ doc.audio.journal.publish=async(...args)=>{const value=await publish(...args);if(first){first=false;await oldGate;}return value;};
+ doc.audio._set=async(...args)=>{held=true;await setGate;return set(...args);};
+ const old=interest.setMicrophone(true);await turn();const current=interest.setMicrophone(true);
+ await until(()=>held);resumeOld();await old;resumeSet();await current;
+ await until(()=>f.route(doc)?.actualMic);assert.equal(f.gum,1);assert.equal(interest.released,false);
 });

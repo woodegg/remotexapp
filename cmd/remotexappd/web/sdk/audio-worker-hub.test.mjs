@@ -114,7 +114,10 @@ test('concurrent stale probes reuse the newer bootstrap and native errors do not
  const concurrent=connectAudioWorker(env,url,'v8:0',{probeOf:first});concurrent.confirm(id);
  assert.equal(workers.length,2);
  workers[1].onerror();
- assert.throws(()=>connectAudioWorker(env,url,'v8:0'),/probe-exhausted/);
+ const replacement=connectAudioWorker(env,url,'v8:0');replacement.confirm(id);
+ assert.equal(env[Symbol.for('remotexapp.audio-worker-hubs.v9')].get(url+'\n'+'v8:0').lineage.probes,1);
+ assert.throws(()=>connectAudioWorker(env,url,'v8:0',{probeOf:replacement}),/probe-exhausted/);
+ replacement.port.close();replacement.release();
  for(const c of [first,probe,concurrent]){c.port.close();c.release();}
 });
 
@@ -164,13 +167,15 @@ test('one hundred confirmed replacements retire every superseded owner realm aft
  current.port.close();current.release();assert.equal(frames.filter(f=>f.isConnected).length,1);
 });
 
-test('failed idle and exhausted unknown native realms are destroyed without granting a third bootstrap',t=>{
+test('failed native realms retire while a reusable retry retains the strict unknown probe bound',t=>{
  const {env,workers,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
  const first=connectAudioWorker(env,url,'v10:0');workers[0].onerror();
  assert.equal(frames[0].isConnected,true);first.port.close();first.release();assert.equal(frames[0].isConnected,false);
  const retry=connectAudioWorker(env,url,'v10:0');retry.port.close();retry.release();
+ assert.equal(frames.filter(f=>f.isConnected).length,1,'an acknowledged error does not consume the unknown probe');
+ const probe=connectAudioWorker(env,url,'v10:0',{probeOf:retry});probe.port.close();probe.release();
  assert.equal(frames.filter(f=>f.isConnected).length,0);
- assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/probe-exhausted/);assert.equal(workers.length,2);
+ assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/probe-exhausted/);assert.equal(workers.length,3);
 });
 
 test('a failed native constructor removes its SDK realm and does not consume a metadata slot',t=>{
@@ -180,4 +185,20 @@ test('a failed native constructor removes its SDK realm and does not consume a m
  assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/controlled constructor denial/);
  assert.equal(frames.length,1);assert.equal(frames[0].isConnected,false);
  assert.equal(env[Symbol.for('remotexapp.audio-worker-hubs.v9')].size,0);
+});
+
+
+test('acknowledged failed handles can be replaced without resetting a spent unknown incarnation budget',t=>{
+ const {env,workers,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js',name='v10:0',id=randomUUID();
+ const first=connectAudioWorker(env,url,name);first.confirm(id);
+ let current=connectAudioWorker(env,url,name,{probeOf:first});current.confirm(id);first.port.close();first.release();
+ for(let n=0;n<12;n++){
+  workers.at(-1).onerror();current.port.close();current.release();
+  current=connectAudioWorker(env,url,name);current.confirm(id);
+  const hub=env[Symbol.for('remotexapp.audio-worker-hubs.v9')].get(url+'\n'+name);
+  assert.equal(hub.lineage.probes,1,'known replacement is not a new-incarnation acknowledgement');
+  assert.equal(frames.filter(frame=>frame.isConnected).length,1);
+  assert.throws(()=>connectAudioWorker(env,url,name,{probeOf:current}),/probe-exhausted/);
+ }
+ current.port.close();current.release();assert.equal(env[Symbol.for('remotexapp.audio-worker-hubs.v9')].size,1);
 });

@@ -121,9 +121,10 @@ there is no fallback that silently duplicates playback or channels.
 ```js
 import {RemoteXAppAudio} from '/sdk/index.js';
 const audio = new RemoteXAppAudio({baseURL: location.origin});
-await audio.ready;
 // instance comes from the host's prepared, running App; acquire does not start it.
-const interest = await audio.acquire(instance);
+// Acquisition owns bootstrap recovery; do not await a separate startup attempt.
+const controller = new AbortController();
+const interest = await audio.acquire(instance, {signal:controller.signal});
 speakerButton.onclick = () => interest.setSpeaker(true);
 micButton.onclick = () => interest.setMicrophone(true);
 // Explicit release when this host no longer retains the session audio.
@@ -131,6 +132,14 @@ releaseButton.onclick = () => interest.release();
 // The SDK also disposes on page unload.
 closeAudioButton.onclick = () => audio.dispose();
 ```
+
+In the SDK 0.38 development contract, `acquire` owns automatic bootstrap recovery
+while its request remains live. Abort its optional signal when the host cancels
+a pending acquisition; the Host Session API supplies its own lifetime signal.
+The low-level `ready` property observes the current individual bootstrap attempt
+and can reject; it is not a prerequisite or a host-managed recovery loop.
+Release a returned interest explicitly. An aborted uncertain registration is
+released on its original logical port and cannot create a later interest.
 
 Observe `statechange` (`CustomEvent<RemoteXAudioSnapshot>`) for actual route,
 owner, conflict and playback-blocked status. A requested switch is distinct from

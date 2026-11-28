@@ -155,3 +155,19 @@ test('mount uses one window handle and logout disposes its view without stopping
   await host.logout();assert.equal(view.getState().state,'closed');assert.equal(host.views.size,0);assert.equal(host.diagnostics().localHandles,0);
   assert(!calls.some(c=>c[0]==='stop'));
 });
+
+
+test('Host delegates initialization recovery to acquisition instead of awaiting an obsolete ready attempt',async t=>{
+ const {host}=fixture(t);const old=Promise.reject(Error('old bootstrap attempt failed'));old.catch(()=>{});let calls=0,signal;
+ host._audioService=()=>host._audio ||= {ready:old,async acquire(_instance,options){calls++;signal=options?.signal;return {released:false,async release(){this.released=true;}};},async dispose(){}};
+ const session=await host.open({instanceId:'app-123'}),interest=await session.audio();
+ assert.equal(calls,1);assert.equal(interest.released,false);assert(signal instanceof AbortSignal);
+ await session.release();assert.equal(signal.aborted,true);
+});
+
+test('releasing a Session aborts only its pending audio acquisition',async t=>{
+ const {host}=fixture(t);let signal;
+ host._audioService=()=>host._audio ||= {ready:Promise.resolve(),acquire(_instance,options){signal=options?.signal;return new Promise((_resolve,reject)=>{signal?.addEventListener('abort',()=>reject(signal.reason),{once:true});});},async dispose(){}};
+ const session=await host.open({instanceId:'app-123'}),pending=session.audio().then(value=>({value}),error=>({error}));
+ await tick();assert(signal instanceof AbortSignal);await session.release();const result=await pending;assert.equal(result.error?.code,'runtime-invalidated');
+});

@@ -621,3 +621,30 @@ passes four actual owner retirements and two Worker exits with released handles
 and public playback receipts retained. HTMLDocuments return to two and all
 retained receipts have parent prototypes; nine audio classes are zero and one
 Worker/port remains. Full repeated resources and duration gates remain open.
+
+
+## Acknowledged module failures and interrupted replay (SDK 0.38 development)
+
+A native bootstrap error is different from a silent, unknown Worker. Replace
+its failed owned client under the same reserved name, with one owned retry flight
+and exponential one-to-thirty-second backoff. This does not reset the lineage's
+spent unknown probe. A successful, different confirmed Worker ID is still the
+only event that resets that budget. Nonresponsive names remain bounded to two
+names and four unknown native bootstraps; a runtime exception that leaves the
+Worker healthy is not itself evidence of termination.
+
+A pending acquisition is live cancellable demand. The public optional
+`acquire(instance, {signal})` aborts that acquisition, not another owner's audio.
+Clean a remotely registered but locally cancelled ref in FIFO order on its exact
+logical port; do not return a late interest. Host Session release supplies this
+cancellation automatically. Host acquisition does not await the low-level
+individual `ready` attempt, which may already have failed. A second interruption
+before the first recovery's replay settles must remain owned by the same flight.
+Explicit off, release, dispose and runtime/authority retirement prevent replay,
+new permission prompts and capture after cancellation. All-off interests may
+observe control state but cannot open a media WSS or device.
+
+Actual old-product first-load and active-outage controls reproduce the defects;
+new implementation/model passage must be followed by the exact new served
+artifact's native fault/resource controls. Full fault inventory, long-duration
+and final immutable-candidate gates remain required.

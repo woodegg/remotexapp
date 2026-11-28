@@ -743,3 +743,17 @@ pass for their exact development artifact. They do not qualify repeated resource
 bounds, all fault classes, long-duration/stress behavior or a formal adoption
 release. The host's integration acceptance and physical-device checks remain
 separate; the final immutable tuple and one complete UAT are still pending.
+
+
+### Pending audio acquisition recovery (SDK 0.38 development)
+
+Use the Host Session's audio acquisition directly. The SDK maintains bootstrap
+recovery and cancels pending work when that Session is released; the host does
+not await a separate `ready` attempt or add a retry loop. Low-level integrations
+can pass an AbortSignal to `audio.acquire(instance, {signal})` and must release
+the returned interest. A cancelled registration cannot return a late handle or
+open capture. Requested off and runtime/authority retirement still win during
+retry. Module-loading failure uses bounded backoff while unknown/hung Workers
+retain their strict bootstrap budget. This is a development adoption contract;
+complete native and long-duration qualification and formal publication are
+pending in #119/#118.

@@ -6176,3 +6176,24 @@ observation. Do not clear only a disposed controller's field, require hosts to
 forget released handles, or treat zero audio counters as proof of document or
 whole-process retirement. Preserve scalar values, intent and protocol semantics;
 new product, repeated resources and the original long-duration gates remain.
+
+
+## 2026-11-28 — Separate acknowledged bootstrap failure from unknown liveness
+
+A real first Worker-script HTTP 503 leaves Host acquisition rejected even after
+the script returns HTTP 200: the Host awaited the obsolete low-level ready
+Promise before entering acquisition. A separate actual Worker exit and fifty
+seconds of module HTTP 503 spends both names' unknown probe budgets; restored
+assets remain blocked rather than recovering. Preserve these failed controls.
+
+Refine AUD-006: acknowledged native handle failure permits its same reserved name
+to be replaced with bounded backoff. Do not spend or reset the unknown-incarnation
+budget; this is not a new Worker-ID acknowledgement. A live or unknown hung pair
+retains its strict two-name/four-bootstrap bound. Acquisition owns the retry and
+cancellable demand, including cleanup of uncertain remote registration. Host
+Sessions delegate to acquisition with their lifetime signal. A second disruption
+while replay is pending remains in the same recovery flight; model tracing and
+a deterministic red regression exposed that overlap. Off and terminal authority
+fences still win over any late completion. This supersedes treating every native
+error replacement as an unknown-liveness probe; it does not change wire protocol
+10, capture permission or the original complete qualification gates.

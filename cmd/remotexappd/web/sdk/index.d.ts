@@ -393,10 +393,11 @@ export interface RemoteXAudioInterest {
 export class RemoteXAppAudio extends EventTarget {
   constructor(options?:{baseURL?:string;environment?:typeof globalThis;
     microphoneProcessing?:{echoCancellation:boolean;noiseSuppression:boolean;autoGainControl:boolean}});
+  /** Current bootstrap attempt only; acquire owns cancellable automatic recovery. */
   readonly ready:Promise<{protocol:'pcm-s16le-48k-v1'}>;
   readonly stats:RemoteXAudioSnapshot;
   /** Requires an already-prepared audio-capable runtime generation. */
-  acquire(instance:Pick<RemoteXAppInstance,'id'|'sessionGeneration'>):Promise<RemoteXAudioInterest>;
+  acquire(instance:Pick<RemoteXAppInstance,'id'|'sessionGeneration'>,options?:{signal?:AbortSignal}):Promise<RemoteXAudioInterest>;
   /** Fences local interests immediately, revokes the audio epoch and joins retirement. */
   logout():Promise<void>;
   /** Stops capture synchronously; resolves after processor retirement and Context close. */

@@ -1263,3 +1263,19 @@ Native audio counters at zero do not prove graph-document retirement. Verify
 released-handle and retained-observation roots, post-GC Document/DOM endpoints,
 and proportional process resources separately, without GC inside natural or
 stress intervals.
+
+
+AUD-006 Worker loading/recovery refinement (2026-11-28): an acknowledged native
+bootstrap error permits a same-name replacement under one live retry flight,
+with exponential backoff from one to thirty seconds. It neither spends nor
+resets the unknown/hung incarnation probe budget; only a different confirmed
+Worker ID resets that budget. A second disruption before replay completes stays
+owned by the flight. Pending acquisition counts as live demand and supports
+AbortSignal cancellation. Off/release/dispose/authority or runtime retirement
+must prevent late registration, replay or capture; uncertain registration is
+released FIFO on its exact port. The Host must not await an obsolete low-level
+ready attempt before acquisition. No caller retry loop, new permission prompt,
+new media WSS for all-off interests, or new authority is introduced. Validate
+initial script failure, prolonged failure/restoration, replay overlap, cancellation
+and strict unknown-worker bounds in models and the actual served native pair;
+this refinement is development, not complete fault or long-duration acceptance.

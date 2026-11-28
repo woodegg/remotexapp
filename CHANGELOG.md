@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Detach retained audio initialization, RPC-reply and timeout failures from the
+  native callback frames that own logical MessagePorts. Cache only safe scalar
+  diagnostics, preserving message, name, code, status and original stack text;
+  discard arbitrary ownership-bearing properties. Synchronous port/capture
+  fences and healthy control/media behavior remain unchanged.
+
 - Retain the server-subscription cleanup obligation when microphone source loss
   invalidates cached route configuration. Turning off one target must unsubscribe
   it even while another target automatically recovers capture on the same mux;

@@ -35,6 +35,75 @@ function fixture() {
   return f;
 }
 
+test('cached initialization failures preserve scalar diagnostics without retaining the original owner-bearing error',async()=>{
+ for(const name of ['Error','TypeError','RangeError','ReferenceError','SyntaxError','EvalError','URIError','__proto__']){
+  const f=fixture();
+  const raw=vm.runInNewContext('Object.assign(new TypeError("Worker confirmation rejected"),{code:"audio-worker-contract",status:409,unsafeOwner:{port:{}}})');
+  raw.name=name;const stack=raw.stack;
+  f.audio.worker.confirm=()=>{throw raw;};
+  try{
+   const failure=await f.audio.ready.then(()=>assert.fail('invalid confirmation accepted'),error=>error);
+   assert.notEqual(failure,raw,'the public cached ready Promise must not retain an error created in its ownership scope');
+   assert.equal(failure.name,name);assert.equal(failure.message,raw.message);
+   assert.equal(failure.code,raw.code);assert.equal(failure.status,raw.status);assert.equal(failure.stack,stack);
+   assert.equal(failure.unsafeOwner,undefined);
+   const ErrorType={Error,TypeError,RangeError,ReferenceError,SyntaxError,EvalError,URIError};
+   assert.equal(Object.getPrototypeOf(failure),Object.hasOwn(ErrorType,name)?ErrorType[name].prototype:Error.prototype);
+   await turn();assert.equal(f.audio.workerExhausted,true);assert.equal(f.audio.stats.connection,'blocked');
+   assert.equal(f.workerNames.length,1);assert.equal(f.stops,0);
+  }finally{await f.audio.dispose();}
+ }
+});
+
+test('failure diagnostics sample getters once before crossing the cached error boundary',async()=>{
+ const f=fixture();let reads=0;const unsafe={port:f.audio.port};
+ const raw=Object.assign(Error('Worker confirmation rejected'),{code:'audio-worker-contract'});
+ Object.defineProperty(raw,'stack',{get(){reads++;return reads===1?'Scalar call-site text':unsafe;}});
+ f.audio.worker.confirm=()=>{throw raw;};
+ try{
+  const failure=await f.audio.ready.catch(error=>error);
+  assert.equal(reads,1);assert.equal(failure.stack,'Scalar call-site text');
+  assert.notEqual(failure,raw);assert.equal(failure.code,'audio-worker-contract');
+ }finally{await f.audio.dispose();}
+});
+
+// Model V8 raw call-site receiver retention with an explicit owner marker on
+// errors created during the native callback. Deferred factories must not keep
+// that receiver; the real browser controls verify the actual native port count.
+function withReceiverMarkedErrors(owner,callback) {
+ const OriginalError=globalThis.Error;
+ globalThis.Error=function(message){return Object.assign(new OriginalError(message),{nativeReceiverOwner:owner});};
+ try{return callback();}finally{globalThis.Error=OriginalError;}
+}
+
+test('retained RPC rejection diagnostics do not retain the native reply callback receiver',async()=>{
+ const f=fixture();try{
+  await f.audio.ready;
+  const pending=f.audio._request('acquire',{ref:'denied',runtime:'app',generation:1});
+  const request=f.messages.at(-1).request;
+  withReceiverMarkedErrors(f.audio.port,()=>f.audio._message({reply:request,error:'Controlled RPC rejection'}));
+  const failure=await pending.catch(error=>error);
+  assert.equal(failure.message,'Controlled RPC rejection');assert.equal(failure.code,undefined);
+  assert.equal(failure.nativeReceiverOwner,undefined);
+  assert.equal(f.audio.requests.size,0);
+ }finally{await f.audio.dispose();}
+});
+
+test('retained timeout diagnostics preserve init codes without retaining their timer receiver',async()=>{
+ for(const op of ['init','acquire']){
+  const f=fixture();try{
+   await f.audio.ready;let timeout;
+   f.env.setTimeout=callback=>{timeout=callback;return 1;};f.env.clearTimeout=()=>{};
+   const pending=f.audio._request(op,{ref:'timeout',runtime:'app',generation:1});
+   withReceiverMarkedErrors(f.audio.port,()=>timeout());
+   const failure=await pending.catch(error=>error);
+   assert.equal(failure.message,'Audio operation timed out');
+   assert.equal(failure.code,op==='init'?'audio-worker-init-timeout':undefined);
+   assert.equal(failure.nativeReceiverOwner,undefined);assert.equal(f.audio.requests.size,0);
+  }finally{await f.audio.dispose();}
+ }
+});
+
 test('a silently terminated worker stops capture and a click rebinds the same interest',async()=>{
   const original=Date.now;let now=1000;Date.now=()=>now;const f=fixture();
   try{await f.audio.ready;const interest=await f.audio.acquire({id:'app',sessionGeneration:1});f.attachCapture();for(let i=0;i<11;i++){now+=1000;f.tick();}

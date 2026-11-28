@@ -6264,3 +6264,31 @@ the bit. Preserve the existing serial control flow, source permission, per-targe
 intent and healthy mux. No new host API, manual resume or extra network channel
 is introduced. This refines AUD-006; real browser, exact-artifact and complete
 fault/resource/long qualification remain separate from model passage.
+
+
+## 2026-11-28 — Separate cached failure diagnostics from native ownership
+
+The incompatible-Worker HTTP200 control fails after disposal with one permitted
+bootstrap Worker but two MessagePorts. The extra strong path is public
+`audio.ready` → rejected Error → VM ErrorStackData → initialization callback
+closure → logical port. Independent controls without the constructor observer
+reproduce it for both direct modules and the default minified SDK. Replacing
+only the cached error with equivalent scalar diagnostics changes ports 2→1,
+with the same blocked state, message, code, name and stack string.
+
+A separate nine-real-App quota control retains the rejected public acquisition
+Promise/error after disposal and reproduces ports 2→1 under the same scalar-only
+counterfactual. RPC reply errors are still created on the native reply stack;
+timer errors have the same ownership risk. These controls establish mechanism,
+not a repaired-product pass. A failed profile removal in one counterfactual is
+kept in its raw result; independent ownership/process audit completes only its
+own profile cleanup.
+
+Use one queued error factory that receives parent-owned scalar diagnostics.
+Map initialization failures before caching ready; generate reply/timeout errors
+after the event callback returns. Preserve common error types and diagnostic
+text, including the original stack as a primitive string, while discarding raw
+frames and arbitrary ownership references. Read getters once before validation.
+Do not manufacture success or erase diagnostics by clearing public promises.
+This extends the earlier native-error callback decision for AUD-005/006; new
+immutable native, fault/resource and long-duration qualification remain required.

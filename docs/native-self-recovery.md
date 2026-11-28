@@ -711,3 +711,23 @@ further actual Worker replacement. Real remote writers remain A=0/B=1, A stays
 silent and B produces fresh mic/speaker data without re-enabling. Clipboard and
 owned cleanup pass. This supplements the generic resolver fixture; current
 native heap/resource, remaining faults and long qualification are still open.
+
+
+## Retained failure diagnostics (SDK 0.38 development)
+
+An incompatible Worker can fail correctly yet retain a closed logical port
+through the cached rejection's VM stack frames. The current development
+implementation rebuilds initialization failures from scalar diagnostics in a
+separate queued scope. It preserves the original stack text without retaining
+its native call-site objects. Reply and timeout failures use that factory too.
+Common error types, names, messages, codes and statuses remain available; raw
+causes and arbitrary properties are outside the diagnostic cache contract.
+Synchronous capture/port fencing and healthy ACK/media paths are unchanged.
+
+The old artifact reproduces the extra port for direct and default bundled SDK
+initialization, and for a retained public quota-rejection Promise with nine
+real prepared Apps. Scalar-only counterfactuals release the extra port with
+identical diagnostic text; they do not qualify a product repair. Model tests
+cover copied error diagnostics, single getter reads and reply/timer receiver
+retention. Actual repaired-artifact snapshots and the complete original
+fault/resource/long-duration gates remain required.

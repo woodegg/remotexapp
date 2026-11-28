@@ -1317,3 +1317,16 @@ retirement. A healthy target's automatic microphone recovery must never deliver
 PCM to a target whose intent is off. Verify actual selected/unselected Pulse
 readback, server writer lifetime, shared-channel continuity and retry after a
 failed unsubscribe, in addition to requested/effective UI flags.
+
+
+AUD-005/006 failure-cache refinement (2026-11-28): a retained rejected ready or
+public operation Promise must not retain a closed logical port through VM raw
+call-site frames. Create RPC/timeout failures after their native callbacks
+unwind, in a factory receiving only scalar diagnostics. Rebuild cached ready
+failures in that separate scope, preserving common built-in error type, name,
+message, code, status and the original primitive stack string. Do not copy
+arbitrary properties or raw causes/frames across this lifetime boundary. Sample
+diagnostic getters once before type validation. Keep synchronous capture/port
+fences, retry budgets and the successful ACK path. Verify invalid-contract and
+quota errors retained by a live page with actual native snapshots, including
+the default bundled SDK, before qualification.

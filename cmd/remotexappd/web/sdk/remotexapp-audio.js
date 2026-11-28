@@ -12,8 +12,35 @@ const workerFailure = code => Object.assign(Error(code),{code});
 // Rejection stacks must not retain the native callback receiver. A cached
 // failed ready Promise can outlive its retired Worker realm. Keep this callback
 // outside that handler's lexical scope and create the Error after it unwinds.
-function rejectWorkerRequest(pending,reason) {
-  queueMicrotask(()=>pending.reject(workerFailure(reason)));
+function rejectWorkerRequest(pending,reason,code=reason) {
+  const details={name:'Error',message:reason};
+  if(code!==null)details.code=code;
+  void rejectWorkerFailure(details).catch(pending.reject);
+}
+const workerErrorTypes = new Map(Object.entries({Error,TypeError,RangeError,ReferenceError,SyntaxError,EvalError,URIError}));
+function rejectWorkerFailure(details) {
+  return new Promise((_resolve,reject)=>queueMicrotask(()=>{
+    const ErrorType=workerErrorTypes.get(details.name) || Error;
+    const failure=new ErrorType(details.message);
+    failure.name=details.name;
+    if(details.code!==undefined)failure.code=details.code;
+    if(details.status!==undefined)failure.status=details.status;
+    if(details.stack!==undefined)failure.stack=details.stack;
+    reject(failure);
+  }));
+}
+// Cached ready failures may outlive the controller. Preserve diagnostic text,
+// including its original stack string, without caching native raw call frames
+// or arbitrary error properties that can retain an initialization port/realm.
+// The queued factory's scope receives only parent-owned scalar diagnostics.
+function detachedWorkerFailure(error) {
+  const name=error?.name,message=error?.message,code=error?.code,status=error?.status,stack=error?.stack;
+  const details={name:typeof name==='string'?name:'Error',
+    message:typeof message==='string'?message:String(error)};
+  if(['string','number'].includes(typeof code))details.code=code;
+  if(typeof status==='number')details.status=status;
+  if(typeof stack==='string')details.stack=stack;
+  return rejectWorkerFailure(details);
 }
 function abortable(promise,signal) {
   if(!signal)return promise;
@@ -123,7 +150,7 @@ export class RemoteXAppAudio extends EventTarget {
       for (const interest of this.interests.values()) await this._replayInterest(interest);
       currentPort();
       return {protocol:contract.protocol};
-    });
+    }).catch(detachedWorkerFailure);
     this.ready.catch(error=>{ if (this.port === port) this._fail(error.code || 'audio-worker-init-failed'); });
     return worker;
   }
@@ -198,9 +225,7 @@ export class RemoteXAppAudio extends EventTarget {
     return new Promise((resolve,reject) => {
       const timeout = this.env.setTimeout(()=>{
         this.requests.delete(request);
-        const error = Error('Audio operation timed out');
-        if (op==='init') error.code = 'audio-worker-init-timeout';
-        reject(error);
+        rejectWorkerRequest({reject},'Audio operation timed out',op==='init'?'audio-worker-init-timeout':null);
       },op==='init'?7000:20000);
       this.requests.set(request,{resolve,reject,timeout}); this._post({op,request,...values});
     });
@@ -765,7 +790,7 @@ export class RemoteXAppAudio extends EventTarget {
     this.lastWorkerMessage = Date.now();
     if(message.type==='playback-media-failed'){this._playbackMediaFailed(message.binding);return;}
     if(message.type==='capture-media-failed'){this._captureMediaFailed(message.binding,message.token);return;}
-    if (message.reply) { const pending = this.requests.get(message.reply); if (!pending) return; this.requests.delete(message.reply); this.env.clearTimeout(pending.timeout); message.error ? pending.reject(Error(message.error)) : pending.resolve(message.value); return; }
+    if (message.reply) { const pending = this.requests.get(message.reply); if (!pending) return; this.requests.delete(message.reply); this.env.clearTimeout(pending.timeout); message.error ? rejectWorkerRequest(pending,String(message.error),null) : pending.resolve(message.value); return; }
     if (message.type === 'ping') { this._post({op:'pong'}); return; }
     if (message.type === 'capture') { void this._startCapture(message.token,message); return; }
     if (message.type === 'stop-capture') { if (!message.token || message.token===this.captureToken || message.token===this.pendingCaptureToken) this._stopCapture(); return; }

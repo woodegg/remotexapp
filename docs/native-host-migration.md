@@ -789,3 +789,16 @@ unsubscribe followed by recovery. No new host API, public port or login header
 is needed. This remains part of the unqualified development train; use the
 eventual exact published tuple rather than an earlier release with the same
 feature name.
+
+
+### Failure diagnostics and lifecycle ownership (SDK 0.38 development)
+
+The SDK owns rejection cleanup as well as successful handle cleanup. A host may
+keep a failed-operation Promise or error for its UI; it must not need to clear
+those references or trigger GC to release SDK ports. The development repair
+preserves diagnostic name/message/code/status and primitive stack text while
+detaching native callback frames and arbitrary internal references. Use the
+documented diagnostic fields rather than error object identity or undocumented
+properties. No additional host recovery/cleanup loop or permission call is
+required. This behavior still awaits exact repaired-artifact and final release
+qualification under #119.

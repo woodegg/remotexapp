@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-actual-clipboard-input-and-cancellation",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "c516302fc1293a139bd6b63c116d96756e56670b",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "coreSHA256": "140dc386592102c1cf516ca251cdb135e6cb6797242660af762663a788e6478a",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "scope": "Owned real headed Chrome/default bundled SDK/Kasm/X11/Mousepad document readback; actual Ctrl+V through browser and GTK menu paste; scoped cancellation only, no full24/long qualification.",
+  "method": {
+    "headed": true,
+    "sandboxEnabled": true,
+    "defaultBundledSDK": true,
+    "actualKasmAndX11": true,
+    "syntheticDataOnly": true,
+    "actualBrowserKeystrokes": "Native OS key events sent only to the owned Chrome X server and focused real Viewer; no direct RFB key injection.",
+    "gtkMenuPaste": "Native keys in the owned remote X display activate Edit/Paste; actual document save/readback verifies contents.",
+    "applicationCopy": "GTK document select/copy changes actual X11 owner; wait for new destination revision and matching synchronization baseline before next copy.",
+    "cancellationFault": "Temporarily delay browser clipboard read before native admission, explicitly turn off, then release the read. Verify unchanged remote clipboard and off intent.",
+    "periodicGC": false,
+    "naturalOrStress": false
+  },
+  "checks": [
+    {
+      "name": "real-file-App-and-default-SDK-automatic-clipboard-ready",
+      "status": "passed",
+      "provider": "kasm"
+    },
+    {
+      "name": "actual-browser-Ctrl-V-pastes-new-clipboard-and-saves-exact-document",
+      "status": "passed",
+      "bytes": 46
+    },
+    {
+      "name": "actual-GTK-copy-through-browser-keys-syncs-back-to-local",
+      "status": "passed",
+      "exactReadback": true
+    },
+    {
+      "name": "actual-GTK-menu-paste-saves-current-local-value",
+      "status": "passed",
+      "exactDocumentReadback": true
+    },
+    {
+      "name": "actual-GTK-A-B-A-copy-updates-local-each-time",
+      "status": "passed",
+      "sequence": [
+        "A",
+        "B",
+        "A"
+      ],
+      "finalReadback": "GTK remote A"
+    },
+    {
+      "name": "explicit-off-during-browser-read-fences-late-native-upload",
+      "status": "passed",
+      "remoteDestinationPreserved": true,
+      "requestedOff": true
+    },
+    {
+      "name": "fresh-explicit-enable-after-cancellation-restores-real-paste",
+      "status": "passed",
+      "exactDocumentReadback": true
+    },
+    {
+      "name": "all-owners-retired-without-script-errors-or-sockets",
+      "status": "passed"
+    }
+  ],
+  "cleanup": {
+    "allOwnedAppsStopped": true,
+    "sockets": 0,
+    "profileRemoved": false,
+    "profileAbsentAfterIndependentOwnershipAudit": true,
+    "rawProfileRemovalFlagPreserved": true
+  },
+  "privateEvidenceSHA256": {
+    "driver": "fe1fe7960485de9a1741511b64e3e0f3ba8dd3ae1f6573fd9a3fc11e21ffaf13",
+    "results": "8597e5905954b4484f35f9df35f5796e1dbeef03d149e8dd4a6ec8a2393354a2",
+    "cleanupAudit": "8a36091283ee6fe2130e1ea0061703eb3f558a24281e1a7666a4c94144b9c84e"
+  },
+  "priorAttempts": [
+    {
+      "attempt": 1,
+      "status": "failed-before-App-creation",
+      "reason": "Fixture document outside configured allowed root; server correctly rejects it. Raw profile-removal failure has separate ownership/cleanup audit."
+    },
+    {
+      "attempt": 2,
+      "status": "failed-after-one-check",
+      "reason": "Harness did not wait through initial no-selection xclip result."
+    },
+    {
+      "attempt": 3,
+      "status": "failed-after-three-checks",
+      "reason": "Existing equal local bytes did not prove asynchronous GTK copy settled; next write overlapped its pending owner revision. Updated harness waits actual revision/baseline; no product changes or assertion relaxation."
+    }
+  ],
+  "limits": [
+    "This eight-check attempt is independent of earlier eighteen native ordering/format/size cases; do not concatenate attempts or infer complete24 acceptance.",
+    "This does not establish browser behavior on other operating systems, physical IME/hardware, completed slow outbound/nonreader behavior, old-pair fallback or long resource stability.",
+    "Cancellation before native admission is verified here; an already-started OS clipboard write cannot be undone and must report uncertainty where applicable."
+  ]
+}

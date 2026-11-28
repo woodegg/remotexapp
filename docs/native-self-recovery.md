@@ -445,6 +445,13 @@ adds actual scoped concurrency, rich-format/size, slow-payload, existing native
 permission switches and real background-return proof. It does not close the
 shared-document/audio/whole-fault/natural/stress/resource/candidate gates.
 
+The [separate eight-case application-input control](../tests/kasm-native/results-native-clipboard-input-20261128.json)
+verifies actual browser Ctrl+V, GTK menu paste and application-originated A-B-A
+copy, with exact saved-document/local readback. Explicit off during a delayed
+browser read prevents late native admission; a later explicit enable restores
+real paste. This adds application and cancellation evidence without replacing
+the remaining receiver, compatibility, combined or long qualification gates.
+
 ## Completion gates
 
 1. Mandatory unit regressions, with no A-B-A TODOs; deterministic delayed callback,

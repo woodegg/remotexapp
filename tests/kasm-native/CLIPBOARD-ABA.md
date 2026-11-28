@@ -37,3 +37,28 @@ pair while changing the served SDK; it is not exact-release qualification.
 Final immutable-candidate browser/format/normalization/size/multi-owner and
 combined-fault qualification remains part of #119. Do not weaken assertions to
 expect stale B or infer that the distinct concurrent-upload race is fixed.
+
+## Actual application input and cancellation
+
+The [eight-case immutable-product control](results-native-clipboard-input-20261128.json)
+uses real headed sandboxed Chrome, the default bundled SDK, Kasm/X11 and an
+owned Mousepad document. Browser Ctrl+V and remote GTK Edit/Paste each save the
+expected document bytes. Actual GTK select/copy operations export A, B and A
+again; the test waits for a new native destination revision and the corresponding
+synchronization baseline before the next operation. Equal local text alone
+does not prove that asynchronous application copy has completed.
+
+The same attempt delays a browser clipboard read before native admission,
+explicitly disables synchronization, then releases the result. The remote
+destination remains unchanged and both requested directions remain off. A fresh
+explicit enable subsequently restores real paste. This verifies cancellation
+before admission; an already-started OS clipboard write cannot be undone and
+must report uncertainty when its completion is unknown.
+
+Earlier fixture failures remain separate: an out-of-root document was correctly
+rejected, an initial empty selection was not awaited, and a later attempt did
+not await GTK owner/baseline completion. No product or assertion was weakened
+to pass them. The final functional attempt passes eight checks; its raw profile
+removal flag is false, followed by a separate ownership-qualified cleanup audit.
+These cases do not replace the remaining slow-receiver, compatibility,
+multi-integration, long-duration, resource or final-candidate gates.

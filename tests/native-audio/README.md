@@ -542,3 +542,26 @@ all off closes both audio scopes while the Viewers remain ready. Both profiles
 retire to audio0/Worker1/port1/Document2 and are cleaned. Earlier tests incorrectly
 required destruction of a still-requested disabled source; their failed attempts
 remain separate, and no SDK change was made to satisfy that criterion.
+
+## Final fifty-owner retirement control (development)
+
+[Current fifty-owner result](results-final-retirement-20261128.json) records one
+complete attempt on product `fa6fec9d0807`, SDK 0.38 / Worker 10 / registry 9. All
+fifty explicit owner lifetimes produce fresh microphone and speaker markers;
+twenty-five actual Worker exits create distinct replacement targets while
+preserving the valid source and processor. The page deliberately retains all
+fifty released public interests and actual public playback receipts. After the
+cycles and sixty seconds of natural idle, diagnostic GC finds all nine native
+audio classes at zero, one reusable Worker/port and two HTMLDocuments. All
+receipts have parent-realm prototypes; the old fifty-document retention defect
+is absent in this attempt. The actual App and browser profile are retired.
+
+The complete-family resource windows are observations, not a long-term pass:
+retired cycles 10–20 versus 40–50 have median anonymous PSS 243,557 versus 247,049
+KiB, PSS 559,009 versus 565,272 KiB, and zero SwapPss. One of 114 process samples
+is incomplete and is excluded from the windows, not silently repaired. The
+retained public objects also retain their EventTargets/listeners; post-GC
+documents/nodes/listeners are 2/92/173 and JavaScript used heap is 3,330,140 bytes.
+This proves the stated native/document retirement gate. It does not establish
+normal-use long-term heap/listener/PSS bounds, all 24 fault classes, a natural
+eight-hour soak, mixed stress, physical-device quality or final UAT acceptance.

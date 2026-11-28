@@ -167,3 +167,23 @@ classes are zero and one Worker/port remains. Every retained receipt has a
 parent-owned prototype. This repairs the demonstrated ownership boundary; it
 does not qualify complete fifty-cycle resources, all fault classes or final
 natural/stress intervals. Earlier failed controls remain separate.
+
+## Retained failure diagnostics (2026-11-28)
+
+The [retained-error controls](../../native-audio/results-retained-worker-errors-20261128.json)
+find another ownership path: a cached rejected Promise retains a native callback
+through the Error's raw VM call-site frames. Independent direct-module,
+default-bundle and actual nine-App quota counterfactuals reduce ports from two
+to one by replacing only the error with equivalent scalar diagnostics.
+
+The corrected immutable product queues error construction outside the native
+callback and copies only safe diagnostic values. Eleven actual contract/no-ACK
+checks pass with both direct and default bundled SDK paths. A separate five-case
+real nine-App quota control keeps twelve rejected public Promises and twelve
+Errors reachable through disposal: healthy audio continues, freeing one slot
+admits the same ninth App, and final native counts are one bootstrap/one port,
+two Documents and zero of the nine sampled audio classes. The caller's failures
+are retained, not cleared to manufacture retirement. Diagnostic GC occurs only
+at the retirement endpoint. These controls qualify the demonstrated lifetime
+boundary; full-class, natural/stress, whole-process and final-candidate gates
+remain separate. Earlier failed controls and the minimal baseline stay intact.

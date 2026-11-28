@@ -9,7 +9,7 @@
     "tests/native-audio/browser-worker-hub-retirement.py": "6b2c0617441b3ca57b3719a50f89ea8ed527b956459aa6c1cd7b9af679fe47bf",
     "tests/native-audio/worker-hub-retirement.html": "e3223d4139d5b50b2d0eefd89f1b8ed8dcd57693628444706aea51729ca88cc7"
   },
-  "resultSHA256": "28c65a8cbf61529387b9f8004f29ea8e60e62d2c25be2ce48d26dcb9231607d6",
+  "resultSHA256": "6fded5ceb9116a695d58d8c7864dd299240a371dee90bd7e5e1b7beb8c2ca81b",
   "initialMechanismSourceSHA256": {
     "cmd/remotexappd/web/sdk/audio-worker-hub.js": "4e27b8cd4afc6d40dc0bf1cba428f25f72c795c39d54d2ce1098572071ffad06",
     "cmd/remotexappd/web/sdk/audio-worker.js": "cfdfbb1b992609e6b9bea2dce9f558bd2d56144fc0b92e17f1bd096859be22ce",
@@ -36,5 +36,6 @@
   "duplexBootstrapRetirementFollowupEvidenceSHA256": "3af492e12bfe88a05208a65775db8ba18a65591f61d4ba70263af2b3e42db412",
   "ownedBootstrapRealmFollowupEvidenceSHA256": "52b0288dc305c14f6e4c9ed4c7a679a2aea82fa6a97d3de923571948315d950f",
   "retainedStatisticsRealmFollowupEvidenceSHA256": "9e4f4654a0d11ab67bea77a910b82a17ab40946be35539444404385a2d263bbe",
-  "parentStatisticsNativeFollowupEvidenceSHA256": "cc6a0f61a32ffb287579336d4a4527a2877d5cd308066332a8e2f32040dcc2ce"
+  "parentStatisticsNativeFollowupEvidenceSHA256": "cc6a0f61a32ffb287579336d4a4527a2877d5cd308066332a8e2f32040dcc2ce",
+  "retainedFailureNativeFollowupEvidenceSHA256": "21424a7d31b1d8ba26f9472dc235bd9c0ab575d3d93a0e9db1e34c1d45b2f133"
 }

@@ -310,5 +310,20 @@
     "postGCNativeDocuments": 2,
     "publicReceiptsParentOwned": true,
     "wholeResourceLongDurationQualified": false
+  },
+  "retainedFailureFollowup": {
+    "evidence": "../../native-audio/results-retained-worker-errors-20261128.json",
+    "status": "passed-scoped",
+    "contractChecks": 11,
+    "quotaChecks": 5,
+    "badContractPorts": {
+      "baseline": 2,
+      "correctedDirectModule": 1,
+      "correctedDefaultBundle": 1
+    },
+    "retainedQuotaFailurePromises": 12,
+    "retainedQuotaErrors": 12,
+    "quotaFinalPorts": 1,
+    "naturalOrStressAccepted": false
   }
 }

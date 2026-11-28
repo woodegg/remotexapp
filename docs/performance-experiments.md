@@ -1201,3 +1201,12 @@ and late-result fences. The repaired live-page native endpoint follows one actua
 returns to one client/one port with nine audio classes zero; whole-process,
 repeated-exit and natural qualification remain pending. The accepted minimal
 no-audio baseline is unchanged. See the linked P20 follow-up evidence and scope.
+
+The later P20 retained-failure controls prove that raw Error call-site frames
+can independently retain a logical port through a public rejected Promise.
+The corrected immutable SDK passes eleven direct/bundled contract checks and
+five real nine-App quota/audio checks, retaining twelve public failed Promises
+and Errors through final native retirement (one bootstrap/port, two Documents,
+nine audio classes zero). These independent attempts qualify the demonstrated
+ownership repair; long-duration/process-resource and final-candidate gates
+remain open. See P20's additive result and manifest; earlier failures remain.

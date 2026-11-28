@@ -418,6 +418,13 @@ the existing push fence worked but a later old-target acquire was misclassified.
 Temporary domain/service failure remains recoverable and does not become terminal
 merely because its audio endpoint is currently unavailable.
 
+The [retained failure native controls](../tests/native-audio/results-retained-worker-errors-20261128.json)
+verify the scalar-error boundary on the new immutable product: eleven actual
+direct/bundled contract checks and five actual nine-App quota/audio checks.
+Retained public failed Promises/Errors no longer retain an extra logical port
+after disposal. These scoped diagnostic endpoints do not qualify long resource
+trends or replace the complete fault, natural/stress and candidate gates below.
+
 ## Clipboard
 
 Remove permanent payload-based echo suppression. A remote A after B is a new

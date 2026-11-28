@@ -129,3 +129,11 @@ repeated-exit passes. All observed PCM windows are retained. Warmed anonymous-PS
 endpoint decreases in these short samples do not qualify long-term allocation;
 common blank-browser allocation is not attributed to a particular subsystem.
 Natural/stress, steady-PCM attribution and final acceptance remain open.
+
+The [Worker 10 native follow-up](../../native-audio/results-duplex-native-bootstrap-20261128.json)
+passes seven scoped audio recovery cases but fails a two-name native bootstrap
+retirement endpoint (2workers/2ports). All nine audio classes are zero. Native
+port close and JS reference removal do not retire the old browser client; a
+separate owner-realm mechanism control does. Implementation/requalification is
+pending. Keep this failed full-audio case separate from the accepted minimal
+no-audio constructor/incarnation controls above.

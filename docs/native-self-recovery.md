@@ -556,3 +556,22 @@ message, independent of a pending network/control operation. Ordinary hidden
 responsive tabs retain their source. Actual suspension/handoff and repeated
 native endpoint retirement remain separate qualification gates, alongside the
 24-class, rich clipboard, resource, natural and stress requirements.
+
+## Native bootstrap owner retirement (implementation required)
+
+The [Worker 10 native follow-up](../tests/native-audio/results-duplex-native-bootstrap-20261128.json)
+passes seven scoped recovery cases but fails final bootstrap retirement. Nine
+native audio classes reach zero; two native SharedWorker clients/ports remain
+through separate recovery-name registry entries. Closing the unused port and
+dropping its JS handle leaves the native browser client alive. Do not relax the
+one-current-bootstrap endpoint to call that attempt passed.
+
+A separate actual browser mechanism control creates one parent-owned and one
+same-origin child-owned SharedWorker. Destroying the child realm retires that
+candidate and returns to the parent control alone. Use this ownership boundary
+for the next repair: keep one reusable healthy bootstrap realm, retire exhausted
+or superseded native realms only after their logical owners release, and retain
+bounded incarnation/probe metadata without native handles. Never retire a realm
+with healthy participating clients or reset the unknown/hung-worker probe budget
+merely because its frame was removed. Implementation, composed state models and
+new immutable native/repeated-retirement proof are still required.

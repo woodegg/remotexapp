@@ -6129,3 +6129,19 @@ not renew the document heartbeat, and an unresponsive owner cannot keep sending.
 Publish pending mic during rebind rather than retaining a stale effective flag.
 Source and graph policy, P17 bounds and the original full qualification gates
 are retained; model passage does not accept a native artifact or long soak.
+
+## 2026-11-28 — Select an owned realm for native bootstrap retirement
+
+An exact Worker 10 artifact passes seven actual recovery cases, then retains two
+native bootstrap clients/ports after owner disposal. Heap paths reach two
+registry recovery-name entries; closing/dropping the idle unconfirmed handle
+alone leaves native clients alive. A separate parent-vs-child native control
+shows that destroying the candidate's child owner realm does retire that client.
+
+Prospectively refine AUD-005/006 with SDK-owned bootstrap realms, analogous to
+the accepted graph-owner boundary. Keep one reusable healthy bootstrap and
+retire only exhausted/superseded idle native owners; active clients remain
+usable. Preserve incarnation/probe budget tombstones without native handles so
+retirement cannot turn timeouts into an unlimited namespace. This is the next
+implementation target. The original failed native attempt, counterfactual and
+mechanism proof stay separate; no new artifact is qualified by the mechanism.

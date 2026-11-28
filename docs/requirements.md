@@ -175,6 +175,14 @@ eight credits/frames per stream and the 64-credit playback aggregate cap. Module
 controls do not qualify the new native artifact, full fault/resource or duration
 gates. See [self-recovery](native-self-recovery.md).
 
+AUD-005/006 native qualification additionally requires SDK-owned bootstrap realms
+so an exhausted or superseded native SharedWorker client can be retired despite
+browser-level retention after port close. Keep healthy logical clients and one
+reusable current bootstrap; preserve the two-name/four-client unknown-worker
+budget and incarnation metadata when retiring an idle realm. This is selected
+by [native mechanism evidence](../tests/native-audio/results-duplex-native-bootstrap-20261128.json),
+not yet implemented or qualified.
+
 AUD-006 also distinguishes refreshed native cookies from authenticated-principal
 changes. The context supplies an opaque Manager-scoped principal correlation,
 stable across service/cookie epochs; it does not authorize requests or identify

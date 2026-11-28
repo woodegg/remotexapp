@@ -407,3 +407,23 @@ failed run. The complete fault/resource/natural/stress gates remain open.
 [Worker 10 model results](results-duplex-media-models-20261128.json) bind the115
 audio cases, red controls, preserved failed run and repeated full/coverage gates.
 New immutable browser/Pulse and native endpoint proof remains pending.
+
+## Actual Worker 10 duplex and bootstrap retirement follow-up
+
+[Actual native results](results-duplex-native-bootstrap-20261128.json) retain the
+failed whole attempt: seven functional cases pass, then native retirement leaves
+2SharedWorker/2MessagePort instead of1/1, although all nine native audio classes
+are zero. Real silent endpoint close restores playback and mic; current-source
+capture rebind keeps its processor/token and refreshes delivery, explicit off
+prevents recapture, and an actual Worker exit preserves the original source.
+These checks establish fresh recovery and continuity of ownership/connection,
+not uninterrupted acoustic quality; one during-stall speaker window still fails
+the unchanged spectral threshold and remains recorded.
+
+Both retained bootstrap records are rooted by the document registry. Removing
+an exhausted idle record's native port/reference alone does not fix the browser
+client count. A separate raw native control shows that removing an SDK-owned
+same-origin child realm does retire its candidate client, returning to the one
+parent-owned control. This is mechanism evidence, not an implemented repair.
+Keep probe/incarnation budgets and healthy peers intact when adding that owner
+realm. New product/native, repeated-resource and complete duration gates remain.

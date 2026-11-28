@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "native-functional-seven-pass-final-bootstrap-retirement-failed",
+  "releaseQualified": false,
+  "productCommit": "ee91d7e95c9cedb968a5351f9b29dfe3af9ac862",
+  "coreSHA256": "7fb878bc22db9bc52a429403a984e13015c2ffb8b86ff40d18bc0ca22d40eb11",
+  "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+  "workerProtocol": 10,
+  "nativeAttempt": {
+    "status": "failed",
+    "passedChecks": [
+      {
+        "name": "baseline-real-duplex-bindings-and-fresh-data",
+        "status": "passed",
+        "mic": [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6364.46648655316,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.9999999378787071
+          }
+        ],
+        "speaker": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 9001,
+              "rms": 6364.664771415695,
+              "expectedHz": 990,
+              "markerEnergyFraction": 0.9999999738745623
+            }
+          ],
+          "duringStall": null,
+          "actualStall": null
+        },
+        "sourceRequests": 1
+      },
+      {
+        "name": "actual-UIstall-240-preserves-duplex-ownership-and-fresh-playback",
+        "status": "passed",
+        "output": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 9000,
+              "rms": 6364.072182936409,
+              "expectedHz": 1210,
+              "markerEnergyFraction": 0.9999999690822189
+            }
+          ],
+          "duringStall": {
+            "frames": 96000,
+            "peak": 9000,
+            "rms": 6364.072175676416,
+            "expectedHz": 1210,
+            "markerEnergyFraction": 0.9999999690760851,
+            "remoteMic": {
+              "frames": 96000,
+              "peak": 9002,
+              "rms": 6364.466657749427,
+              "expectedHz": 813,
+              "markerEnergyFraction": 0.9999999378871898
+            }
+          },
+          "actualStall": {
+            "start": 42381.39999997616,
+            "end": 42621.89999997616
+          }
+        },
+        "postMic": [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6235.86655205861,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.5566563703714728
+          },
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6235.483044513606,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.49368773292495954
+          },
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6364.465525605822,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.9999999382066501
+          }
+        ],
+        "unchangedBindings": true
+      },
+      {
+        "name": "actual-UIstall-1500-preserves-duplex-ownership-and-fresh-playback",
+        "status": "passed",
+        "output": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 9515,
+              "rms": 6288.654675687135,
+              "expectedHz": 1430,
+              "markerEnergyFraction": 0.9766309369050221
+            }
+          ],
+          "duringStall": {
+            "frames": 96000,
+            "peak": 9813,
+            "rms": 6363.300548159605,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.25800272383173584,
+            "remoteMic": {
+              "frames": 96000,
+              "peak": 9034,
+              "rms": 6364.132554538724,
+              "expectedHz": 813,
+              "markerEnergyFraction": 0.8773682670460531
+            }
+          },
+          "actualStall": {
+            "start": 56625.799999952316,
+            "end": 58127.299999952316
+          }
+        },
+        "postMic": [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6364.462428896359,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.9999999390452188
+          }
+        ],
+        "unchangedBindings": true
+      },
+      {
+        "name": "actual-silent-playback-port-close-automatically-recovers",
+        "status": "passed",
+        "speaker": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 8999,
+              "rms": 6363.008627999808,
+              "expectedHz": 1650,
+              "markerEnergyFraction": 0.9999999679183029
+            }
+          ],
+          "duringStall": null,
+          "actualStall": null
+        },
+        "mic": [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6364.46235070502,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.9999999390455797
+          }
+        ],
+        "sourceRequests": 1
+      },
+      {
+        "name": "actual-silent-capture-port-close-rebinds-current-source-and-fresh-delivery",
+        "status": "passed",
+        "mic": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.608896242236,
+            "expectedHz": 1117,
+            "markerEnergyFraction": 0.9999999367639271
+          }
+        ],
+        "sameToken": true,
+        "freshDelivery": true,
+        "sourceRequests": 1
+      },
+      {
+        "name": "explicit-off-before-starvation-prevents-recapture",
+        "status": "passed",
+        "sourceRequests": 1,
+        "speaker": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 9000,
+              "rms": 6362.574468948608,
+              "expectedHz": 1870,
+              "markerEnergyFraction": 0.9999999733262848
+            }
+          ],
+          "duringStall": null,
+          "actualStall": null
+        }
+      },
+      {
+        "name": "actual-Worker-exit-rebinds-both-media-with-original-source-and-processor",
+        "status": "passed",
+        "mic": [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.824944547691,
+            "expectedHz": 1421,
+            "markerEnergyFraction": 0.9999999575345574
+          }
+        ],
+        "speaker": {
+          "freshWindows": [
+            {
+              "frames": 24000,
+              "peak": 9117,
+              "rms": 6345.3943377493615,
+              "expectedHz": 2090,
+              "markerEnergyFraction": 0.5930711236198406
+            },
+            {
+              "frames": 24000,
+              "peak": 8999,
+              "rms": 6362.26492150856,
+              "expectedHz": 2090,
+              "markerEnergyFraction": 0.9999999778170536
+            }
+          ],
+          "duringStall": null,
+          "actualStall": null
+        },
+        "sourceRequests": 2
+      }
+    ],
+    "nativeAfterRetire": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 2,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0
+    },
+    "profileRemoved": true,
+    "error": "Final native bootstrap bound fails: two SharedWorkers/two ports remain; nine audio classes are zero."
+  },
+  "failedEarlierSelectorAttempt": {
+    "status": "failed-before-first-port-fault",
+    "passedFunctionalChecks": 3,
+    "scope": "Runtime.queryObjects on dynamically imported prototype returnedzero. Actual module closure selector subsequently validated exact runtime/generation/onepeer. Earlierattemptnotconcatenated."
+  },
+  "retainerFinding": {
+    "strongWindowPath": "document hub registry -> two recovery-name records -> native SharedWorker -> MessagePort",
+    "nativePersistentRoot": "SharedWorkerClient",
+    "oldRecord": "unconfirmed exhausted bootstrap, no logical clients",
+    "currentRecord": "confirmed alternate bootstrap",
+    "whyDynamicPrototypeQueryReturnedZero": "unproven-not-a-product-root-cause"
+  },
+  "referenceOnlyCounterfactual": {
+    "status": "diagnostic-completed-awaiting-retainer-review",
+    "before": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 2,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0
+    },
+    "after": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 2,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0
+    },
+    "retiredRecords": 1,
+    "sourceModified": false,
+    "conclusion": "Closing old port and dropping the JS worker reference does not retire the browser native client."
+  },
+  "ownedRealmMechanism": {
+    "status": "diagnostic-mechanism-completed",
+    "browser": "Chrome/158.0.8127.88",
+    "before": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 2,
+      "MessagePort": 6
+    },
+    "afterChildRetired": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1
+    },
+    "afterParentReferenceDropped": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1
+    },
+    "pageErrors": [],
+    "profileRemoved": true,
+    "scope": "Two independent raw native SharedWorker clients; parent-owned control vs same-origin hidden-child-owned candidate. No product implementation, App, mic or full qualification. Diagnostic GC only.",
+    "conclusion": "Removing the candidate owner realm returns to the single parent control client; parent-reference cleanup alone leaves that control client alive."
+  },
+  "privateEvidenceSHA256": {
+    "duplex-native-r1/driver.py": "24ff644881c8886d828acacaeee50a0b62924db01c4a145d08cf4d61069df56e",
+    "duplex-native-r1/attempt-r1/results.json": "10d62a775f98de798875b3166e21ab08dde48c5a2d3ba6594b4b0d2225688049",
+    "duplex-native-r2/driver.py": "38dc86227ac1a040194593d61e8bb6db47253b49543719c961d00105b0c7657c",
+    "duplex-native-r2/attempt-r1/results.json": "20e6d735e59398e06a2a4bbcdd765a24fc03dc91c9fe35221cf97ba2345cd535",
+    "duplex-native-r2/attempt-r1/retired.heapsnapshot": "6ec921632bf50d5b7c4cd72b1321eb0a01c211bfff3373b861525a049bf155ec",
+    "duplex-native-r2/worker-retainers.json": "16b157427cd59104a3eb56099e0855c948db6826fa019f6e6d8789bc5d1b015c",
+    "duplex-native-r2/port-retainers.json": "cfe5ef868f28971bf77384bd15103e073e221f4e7ab3b83e742bebf176ec4852",
+    "duplex-selector-control/driver.py": "b0d49a95a829b5bf1629d7a7ab881e301fda3550e7d3c2f86b537e27a5d3213e",
+    "duplex-selector-control/attempt-r1/results.json": "30055eb3660c159f4e415b868077a0fe330235d9b531345f6943ec36f1d3be77",
+    "duplex-hub-retirement-control/driver.py": "09082b4b9f756964143cdcd2f4923e5c73f4cd824e2f5f9482f4efa3721aecef",
+    "duplex-hub-retirement-control/attempt-r1/results.json": "9d6d27b55204ab81fc0bb6d60db13af57d30719e1afbd343629d8debdc947db2",
+    "duplex-hub-retirement-control/attempt-r1/before-counterfactual.heapsnapshot": "f1c0db69f57b6d35a82c2e54d8d24641838749da00d84340fcbb16a8328ddc5e",
+    "duplex-hub-retirement-control/attempt-r1/after-counterfactual.heapsnapshot": "e13cd20d1fe8baadef90a9a2d1a39ea0289f3f1b3e7ed36cd866f59d516b28d3",
+    "worker-realm-mechanism-r1/run.py": "e16c8b6943025796d3f9a2ff81897273c60b1e1542c3df474b6777bb57610f46",
+    "worker-realm-mechanism-r1/results.json": "bd17b7194a31a7bd07fae6e1d19c373e5c5fbf8f5f4b03cfcd5899d5975dbb3c",
+    "worker-realm-mechanism-r1/before.heapsnapshot": "9e0af96a79e154884a1ef2d9505f5baea0d64d1bbf68b1535fb8e0b4f4732a04",
+    "worker-realm-mechanism-r1/after-child.heapsnapshot": "e218207a179c0f3adb18aa982ffce0d16470963dccaa0307b4d4db7a4f5a06de",
+    "worker-realm-mechanism-r1/after-parent.heapsnapshot": "8398b006eae544ac48490fce16c233b42a36750623af7549d4c2cce74f8f79fd",
+    "capture-media-gates-r2/build.log": "e3e495a1386398f2bb48f62460d82a40e4d564b29421dd0782d211c754a01fdd",
+    "capture-media-gates-r2/core-build-info.txt": "a0ed992d360a834d96d61ab9910b9977309093dbcee7f454023692aa66cb9348",
+    "capture-media-gates-r2/stage-core.py": "82520ea348083cb63d590ed479d69cd767d04350bc367ea156ceb2749554cfb7",
+    "duplex-native-current/build-pins.json": "ec0b125685346bd770f86964d7478a1c40a299ccd9b13c660d6d9a68cc29ce3a",
+    "duplex-native-r2/attempt-r1/ui-240-output.pcm": "70888e5f3112ea1f71105e06c2208f512c4c62c02ae7c2fb5ad9980399d1d306",
+    "duplex-native-r2/attempt-r1/ui-240-remoteMic.pcm": "20b1f8eb265e8891340435beb398c184a12ad082fb364f0e8806bc30badbd90b",
+    "duplex-native-r2/attempt-r1/ui-1500-output.pcm": "29c67ce262300024caa1ca09a23927810808b8be0a1eeca4749053d64d7c81a9",
+    "duplex-native-r2/attempt-r1/ui-1500-remoteMic.pcm": "2ead968fba2553a85ddda1902d9ca9c4f660c827f40880d0fe2f8476771c92ce"
+  },
+  "remaining": [
+    "Implement owned native bootstrap realms with current healthy reuse and safe retirement of exhausted/superseded idle slots; preserve incarnation/probe budgets, late cancellation and healthy logical peers.",
+    "New immutable repaired artifact/native repeated-exit and retirement proof, actual multi-document/freeze/hang scope, full24class/clipboard boundaries, process resources, natural8h,90min1000stress and final artifact/adoption/workbench/ONEhumanUAT.",
+    "During1500msUIstall one whole-window speaker marker energy is0.258 despite subsequent fresh readback passing. Keep the raw failed window and independent virtual-device investigations; no gap-free output claim."
+  ]
+}

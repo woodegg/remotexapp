@@ -264,5 +264,10 @@
       "nineAudioClasses": 0
     },
     "remainingFailedLane": "No-exit idle lane completed20micchecks/nativeendpoint butfailedfinalbrowser-speaker readback. Wholeattempt isfailed; no longresource acceptance."
+  },
+  "duplexBootstrapRetirementFollowup": {
+    "evidence": "tests/native-audio/results-duplex-native-bootstrap-20261128.json",
+    "evidenceSHA256": "3af492e12bfe88a05208a65775db8ba18a65591f61d4ba70263af2b3e42db412",
+    "scope": "Worker10 actual seven functional cases then native2/2failure; owned realm mechanism only, implementation pending. Prior minimalnoaudioP20 baseline unchanged."
   }
 }

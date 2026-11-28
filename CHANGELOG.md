@@ -11,6 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Publish committed audio off requests while a replacement port exists but its
+  initialization/replay is still pending. The recovering document and its peers
+  observe current shared intent rather than stale pre-failure requested flags;
+  cancelled effects stay inactive without reopening capture or media channels.
+
 - Stop unknown-Worker probing when the last acquisition/interest is cancelled.
   Create pending-request rejection errors outside the native callback stack so
   a retained failed startup Promise cannot retain a retired Worker receiver,

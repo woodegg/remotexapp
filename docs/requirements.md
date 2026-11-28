@@ -1296,3 +1296,13 @@ receivers alive through raw Error stack frames. Request fences/port closure
 remain synchronous; rejection creation runs outside that native stack, retaining
 diagnostic codes without foreign receiver roots. Actual retained-Promise native
 and cancelled-owner cleanup are required beyond functional cancellation alone.
+
+
+AUD-006 requested/effective state refinement (2026-11-28): a newly created logical
+port is not proof that replacement initialization or replay has completed.
+During rebind, committed explicit off and another participating document's off
+must update requested/effective snapshots immediately, even when that port is
+non-null. Observe current journal cancellation without restoring effects,
+starting capture or inventing remote readiness. Healthy acknowledged operation
+semantics remain unchanged. Verify pending-init and cross-document red/green
+regressions plus an exact served browser control.

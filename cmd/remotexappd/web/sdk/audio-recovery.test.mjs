@@ -789,3 +789,25 @@ test('cancellation while fallback waits for the document lock cannot publish or 
  await until(()=>!doc.audio.rebind);await f.tick();assert.equal(doc.bootstraps,count);
  assert.equal(doc.audio._workerGeneration(),0);assert.equal(doc.audio.workerExhausted,undefined);assert.equal(f.gum,1);assert.equal(doc.audio.stream,null);
 });
+
+
+test('explicit off publishes current requested state while replacement init has a live pending port',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ f.attachDelay=150;f.killWorker();assert(doc.audio.port&&doc.audio.rebind);
+ await interest.setMicrophone(false);await interest.setSpeaker(false);
+ assert.deepEqual(f.route(doc).requested,{speaker:false,microphone:false});
+ assert.equal(f.route(doc).actualMic,false);assert.equal(f.route(doc).actualSpeaker,false);assert.equal(doc.audio.stream,null);
+ await until(()=>!doc.audio.rebind);assert.equal(f.gum,1);assert.equal(f.sockets.length,1);
+});
+
+
+test('another document off updates the recovering snapshot before its pending init settles',async t=>{
+ const f=fixture(t),a=f.makeDoc(),b=f.makeDoc();
+ const first=await a.audio.acquire({id:'app',sessionGeneration:1}),second=await b.audio.acquire({id:'app',sessionGeneration:1});
+ await first.setMicrophone(true);await second.setMicrophone(true);await until(()=>f.route(a)?.actualMic&&f.route(b)?.actualMic);
+ f.attachDelay=150;f.killWorker();assert(b.audio.port&&b.audio.rebind);
+ await first.setMicrophone(false);await turn();
+ assert.equal(f.route(b).requested.microphone,false);assert.equal(f.route(b).actualMic,false);
+ assert.equal(!!b.audio.stream,false);await until(()=>!a.audio.rebind&&!b.audio.rebind);assert.equal(f.gum,1);
+});

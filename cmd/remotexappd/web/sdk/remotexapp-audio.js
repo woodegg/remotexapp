@@ -289,7 +289,7 @@ export class RemoteXAppAudio extends EventTarget {
         return this._inactive(interest);
       }
       for (const i of this._locals(interest)) i.stamps[kind]=state;
-      if(!this.port)this._emit();
+      if(!this.port || this.rebind)this._emit();
       // Off is already fenced locally and committed for the other owners. A
       // dead/rebinding Worker must not turn that cancellation into a failure or
       // require another Worker merely to cancel an integration.
@@ -325,6 +325,7 @@ export class RemoteXAppAudio extends EventTarget {
   }
   _journalChanged() {
     if (this.closed || this.revoking) return;
+    let cancelled=false;
     for (const interest of this.interests.values()) for (const kind of ['speaker','microphone']) {
       if (!this._wanted(interest,kind) || interest.pending[kind]) continue;
       const state=this.journal.read(interest.runtime,interest.generation,kind), stamp=interest.stamps[kind];
@@ -341,10 +342,12 @@ export class RemoteXAppAudio extends EventTarget {
       if(interest.intentBlocked){interest.intentBlocked=false;this._post({op:'capture-eligible'});}
       if (!state.participating || (stamp && state.epoch!==stamp.epoch)) {
         interest[kind==='speaker'?resumeSpeaker:resumeMicrophone]=false;
+        cancelled=true;
         this._post({op:'forget-intent',ref:interest.ref,kind,intent:state});
       }
     }
     if (this.stream && ![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-intent-retired');
+    if(cancelled && (!this.port || this.rebind))this._emit();
     if(this.port && !this.intentReplay && Date.now()>=(this.intentRetryAfter || 0) &&
        [...this.interests.values()].some(i=>['speaker','microphone'].some(kind=>this._wanted(i,kind) && !i.pending[kind] &&
          (i.applied[kind]?.port!==this.port || i.applied[kind]?.epoch!==i.stamps[kind]?.epoch)))) {
@@ -843,7 +846,7 @@ export class RemoteXAppAudio extends EventTarget {
     if(![...this.interests.values()].some(i=>i[resumeMicrophone]))this._captureFailed('microphone-intent-retired');
   }
   _emit() {
-    if(!this.port && !this.closed)this.stats={...this.stats,routes:this.stats.routes.map(route=>{
+    if((!this.port || this.rebind) && !this.closed)this.stats={...this.stats,routes:this.stats.routes.map(route=>{
       const speaker=this.journal.read(route.runtime,route.generation,'speaker'),microphone=this.journal.read(route.runtime,route.generation,'microphone');
       const requested={...(route.requested || {speaker:!!route.speaker,microphone:!!route.mic}),
         ...(speaker.available?{speaker:speaker.enabled}:{}),...(microphone.available?{microphone:microphone.enabled}:{})};

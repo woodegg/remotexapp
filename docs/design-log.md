@@ -6231,3 +6231,15 @@ red lock-contention model reproduces a late name allocation after cancellation.
 Retained failure evidence and safe terminal cleanup are part of
 AUD-005/006; neither functional cancellation nor realm removal alone proves
 native retirement. New exact-product and full long-duration gates remain.
+
+
+## 2026-11-28 — Publish cancellation throughout replacement initialization
+
+An actual off-during-module-repair control fails its returned snapshot check:
+a replacement logical port exists while init is pending, so the no-port-only
+snapshot reconciliation is skipped. Deterministic single/dual-document models
+reproduce old requested-on flags after off returns. Treat pending rebind like
+a disconnected port for cancellation snapshots; publish after local journal
+commit and peer cancellation. Do not infer readiness from port existence or
+change healthy remote acknowledgement semantics. This refines AUD-006 status
+honesty while retaining the current media, permission and retry contracts.

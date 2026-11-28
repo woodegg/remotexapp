@@ -597,3 +597,15 @@ No sound or silence threshold was relaxed. This test-only runtime resolver and
 synthetic headless browser qualification is separate from the next immutable
 Core/App/native-resource, platform, natural/stress and final UAT gates. The prior
 fifty-owner result binds its earlier product and does not qualify this repair.
+
+[The subsequent native control](results-subscription-native-20261128.json) binds
+the actual immutable `a1e7b3c04bed` Core and unchanged native component. Ten checks
+pass with two real documents, three Viewers and Mousepad/KWrite: isolated mux
+cut, exact Pulse pause/crash and changed domain epoch, owner freeze/handoff,
+partial off, another actual Worker replacement, bidirectional clipboard and
+final cleanup. After the source owner's A off, B automatically recaptures while
+actual remote mic writers are A=0/B=1 and three fresh A windows remain silent.
+Another Worker exit preserves that off state, B's valid source and fresh mic plus
+speaker data without a host enable call. All owned Apps, sockets and profile are
+retired. This is a full-App fault control, still separate from native heap and
+long-duration resource, remaining fault/clipboard, platform and final UAT gates.

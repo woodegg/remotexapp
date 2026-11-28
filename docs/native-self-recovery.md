@@ -703,3 +703,11 @@ passes forty real Pulse/synthetic Chrome checks, including silent A and fresh B,
 permission/domain recovery and actual Worker replacement. It deliberately uses
 a test-only runtime resolver. New immutable Core/full-App/native-resource and
 complete fault/long qualification remain required.
+
+The later [exact current full-App control](../tests/native-audio/results-subscription-native-20261128.json)
+passes ten checks on immutable product `a1e7b3c04bed`: two real documents/three
+Viewers, transport/domain/freeze recovery, the source-owner off ordering and a
+further actual Worker replacement. Real remote writers remain A=0/B=1, A stays
+silent and B produces fresh mic/speaker data without re-enabling. Clipboard and
+owned cleanup pass. This supplements the generic resolver fixture; current
+native heap/resource, remaining faults and long qualification are still open.

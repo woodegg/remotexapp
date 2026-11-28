@@ -458,3 +458,12 @@ blocks. Whole-window coherent tone fractions can fall sharply after a phase
 jump even when local tone energy persists. The original failed thresholds stay
 failed; this does not establish the source of the discontinuities or acoustic
 quality, and it does not qualify a long-duration run.
+
+
+The [first repeated native attempt](results-bootstrap-repeat-interrupted-20261128.json)
+is interrupted and unqualified. It completes 45 of 50 owner retirements and 22
+verified Worker exits before SIGTERM, with the sender unknown. The driver no
+longer exists although the last raw progress still says running. Final idle,
+native endpoint and resource acceptance are missing. Its raw records remain
+unchanged and owned remnants are cleaned; the next attempt starts all 50 cycles
+in a fresh profile under independent service supervision. No concatenation.

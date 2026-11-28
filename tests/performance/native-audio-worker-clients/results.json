@@ -300,5 +300,15 @@
     "postGCNativeDocuments": 52,
     "wholeResourceAccepted": false,
     "scope": "Fullaudio/native1/1 passes; child-owned statistics retain50retiredgraphDocuments. Separate4owner parent-copy mechanism reduces6to2. BaselineP20minimalnoaudio remains unchanged."
+  },
+  "parentStatisticsNativeFollowup": {
+    "evidence": "tests/native-audio/results-parent-statistics-native-20261128.json",
+    "evidenceSHA256": "cc6a0f61a32ffb287579336d4a4527a2877d5cd308066332a8e2f32040dcc2ce",
+    "productCommit": "9d51e577a21546e859d1641b16becd7c124ade84",
+    "actualOwnerRetirements": 4,
+    "actualWorkerExits": 2,
+    "postGCNativeDocuments": 2,
+    "publicReceiptsParentOwned": true,
+    "wholeResourceLongDurationQualified": false
   }
 }

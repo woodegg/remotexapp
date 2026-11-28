@@ -478,3 +478,12 @@ control drops Documents from six to two by copying only retained statistics
 into parent-owned objects. The product copies at receipt before both retention
 and public observation;129 focused/fullcheck/coverage pass. New immutable native
 and final long/resource qualification remain required.
+
+
+The [new immutable parent-statistics control](results-parent-statistics-native-20261128.json) passes four
+owner retirements and two actual Worker exits while retaining released handles
+and public playback receipts. Final HTMLDocuments return to two, all nine audio
+classes are zero and one Worker/port remains. Every retained receipt has a
+parent-owned prototype. This repairs the demonstrated ownership boundary; it
+does not qualify complete fifty-cycle resources, all fault classes or final
+natural/stress intervals. Earlier failed controls remain separate.

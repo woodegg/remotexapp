@@ -614,3 +614,10 @@ realm, either. The capture-statistics path already creates a parent-owned scalar
 object while removing private binding fields. Keep the existing diagnostic
 values and wire/intent APIs. Model/counterfactual proof is separate from the new
 immutable product's native, repeated-resource and full-duration acceptance.
+
+
+The [new immutable product control](../tests/native-audio/results-parent-statistics-native-20261128.json)
+passes four actual owner retirements and two Worker exits with released handles
+and public playback receipts retained. HTMLDocuments return to two and all
+retained receipts have parent prototypes; nine audio classes are zero and one
+Worker/port remains. Full repeated resources and duration gates remain open.

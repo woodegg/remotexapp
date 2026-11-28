@@ -158,3 +158,12 @@ reduces Documents from six to two. This is an independent full-audio resource
 result, not acceptance of whole-process growth or a rewrite of the minimal
 constructor baseline. The targeted repair still needs new artifact/duration
 qualification, including retained public observer snapshots.
+
+
+The [new immutable parent-statistics control](../../native-audio/results-parent-statistics-native-20261128.json) passes four
+owner retirements and two actual Worker exits while retaining released handles
+and public playback receipts. Final HTMLDocuments return to two, all nine audio
+classes are zero and one Worker/port remains. Every retained receipt has a
+parent-owned prototype. This repairs the demonstrated ownership boundary; it
+does not qualify complete fifty-cycle resources, all fault classes or final
+natural/stress intervals. Earlier failed controls remain separate.

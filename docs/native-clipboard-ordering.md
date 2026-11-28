@@ -201,3 +201,13 @@ still single-document/manual-mode freeze qualification, with no audio allocation
 full fault-class, natural/stress or final-candidate acceptance. Owned runtimes,
 services, browser/profile and dedicated test container are retired; existing UAT
 is preserved. See [reproduction and limits](../tests/kasm-native/NATIVE-CLIPBOARD-ORDERING.md).
+
+
+The [current native boundary control](../tests/kasm-native/results-native-clipboard-expiry-20261128.json)
+adds same-X11-window payload A-B-A and the actual absolute unfinished-body
+expiry. An independent Viewer/X11 remains responsive, the native connection
+closes near 50 seconds and the SDK reconnects. The destination survives, an
+old closed-socket tail cannot replay, and fresh admission/readback succeeds.
+RTT requests are rate limited; elapsed probe scheduling is not network latency.
+These scoped controls do not qualify pending input replay/cancellation, large
+completed outbound queues, old-pair fallback or final long-duration acceptance.

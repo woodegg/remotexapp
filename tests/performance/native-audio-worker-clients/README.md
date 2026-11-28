@@ -137,3 +137,14 @@ port close and JS reference removal do not retire the old browser client; a
 separate owner-realm mechanism control does. Implementation/requalification is
 pending. Keep this failed full-audio case separate from the accepted minimal
 no-audio constructor/incarnation controls above.
+
+
+The [owned bootstrap realm follow-up](../../native-audio/results-bootstrap-realm-recovery-20261128.json) qualifies the new immutable
+Worker 10 / registry 9 single-exit native endpoint: all nine audio classes zero,
+one SharedWorker and one MessagePort after same-page owner disposal. Seven
+scoped fresh-data/ownership recovery cases precede that endpoint. This implements
+the selected realm mechanism while preserving other logical owners and bounded
+probe metadata. It does not overwrite the earlier failed attempt. The actual
+1500ms UI-stall window still has poor signal quality despite later fresh
+recovery; repeated retirement, layered output/resource review, all fault classes
+and natural/stress gates remain open.

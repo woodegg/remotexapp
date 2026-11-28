@@ -586,3 +586,11 @@ budgets remain consumed, including after failed native construction or realm
 retirement. Parent permission, capture source, graph and logical channels retain
 their original ownership. Focused models cover these orderings; qualification
 requires a new immutable artifact and actual native endpoint measurements.
+
+
+The [new immutable native control](../tests/native-audio/results-bootstrap-realm-recovery-20261128.json)
+passes seven scoped recovery cases and the repaired single-exit retirement
+endpoint: nine audio classes zero, one SharedWorker and one MessagePort. This
+proves this exact artifact releases the obsolete native bootstrap, not repeated
+retirement or whole-process stability. Long UI-stall signal loss remains
+recorded; all original multi-document, resource and duration gates remain.

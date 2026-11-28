@@ -427,3 +427,24 @@ same-origin child realm does retire its candidate client, returning to the one
 parent-owned control. This is mechanism evidence, not an implemented repair.
 Keep probe/incarnation budgets and healthy peers intact when adding that owner
 realm. New product/native, repeated-resource and complete duration gates remain.
+
+
+The [owned bootstrap realm follow-up](results-bootstrap-realm-recovery-20261128.json) qualifies the new immutable
+Worker 10 / registry 9 single-exit native endpoint: all nine audio classes zero,
+one SharedWorker and one MessagePort after same-page owner disposal. Seven
+scoped fresh-data/ownership recovery cases precede that endpoint. This implements
+the selected realm mechanism while preserving other logical owners and bounded
+probe metadata. It does not overwrite the earlier failed attempt. The actual
+1500ms UI-stall window still has poor signal quality despite later fresh
+recovery; repeated retirement, layered output/resource review, all fault classes
+and natural/stress gates remain open.
+
+
+A separate [current two-document control](results-bootstrap-multidoc-recovery-20261128.json)
+passes eight scoped cases with three Viewers/two Apps: one mux, selected mic
+routes, isolated audio-WSS loss, healthy-peer domain pause, actual Pulse crash
+and new domain epoch, actual owner freeze/resume with one Chrome capture,
+fresh speaker/mic data and post-fault bidirectional clipboard. The original
+frozen document continues direct Worklet playback for both Apps; this control
+does not justify changing player ownership solely from a code lead. Transient
+bad output windows, repeated native bounds and long-duration gates remain.

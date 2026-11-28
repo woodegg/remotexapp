@@ -269,5 +269,25 @@
     "evidence": "tests/native-audio/results-duplex-native-bootstrap-20261128.json",
     "evidenceSHA256": "3af492e12bfe88a05208a65775db8ba18a65591f61d4ba70263af2b3e42db412",
     "scope": "Worker10 actual seven functional cases then native2/2failure; owned realm mechanism only, implementation pending. Prior minimalnoaudioP20 baseline unchanged."
+  },
+  "ownedBootstrapRealmFollowup": {
+    "evidence": "tests/native-audio/results-bootstrap-realm-recovery-20261128.json",
+    "evidenceSHA256": "52b0288dc305c14f6e4c9ed4c7a679a2aea82fa6a97d3de923571948315d950f",
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "actualScopedRecoveryCases": 7,
+    "nativeEndpoint": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0
+    },
+    "scope": "New owned bootstrap realms pass exact fullaudio single-exit endpoint. Prior failedWorker10case/minimalbaseline unchanged; repeated/resources/natural/stress notqualified."
   }
 }

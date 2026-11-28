@@ -501,3 +501,17 @@ port retained by an acquisition closure is repaired by separating returned
 handle construction from transaction scope. These controls do not qualify the
 remaining cancellation/fault inventory, fifty-retirement resource gate or final
 natural/stress intervals. All failed attempts remain separate and unchanged.
+
+
+[Actual cancelled-acquisition and pending-init snapshot controls](results-cancelled-audio-recovery-20261128.json)
+separately prove the follow-up fixes. Product908 repeats first/50s module recovery
+with fresh audio and native endpoints, then two actual503s plus Session release
+retire retained view/release-reason/ready roots to Worker0/port0/Document1, with
+no capture or late interest. Another native counterexample deliberately holds
+the script response: on908 a live pending port leaves requested speaker/mic on
+after off returns, although the source has stopped. Productfa6 under the same
+hold publishes both requested flags off immediately and never restarts media
+after restoration. Its final endpoint is audio0/Worker1/port1/Document2. The
+single/dual-document snapshot models also pass;189 focused/fullcheck/coverage
+are scoped source gates. Remaining full fault, repeated-resource and long-duration
+qualification are not replaced by these independent controls.

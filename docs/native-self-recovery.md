@@ -658,3 +658,14 @@ second ownership boundary: returned handle closures cannot share the uncertain
 registration transaction's lexical context. The fix preserves cancellation and
 source/intent semantics. These are scoped controls, not the complete24-class,
 fifty-retirement resource or natural/stress qualification.
+
+
+The [cancelled-acquisition follow-up](../tests/native-audio/results-cancelled-audio-recovery-20261128.json)
+now measures zero Worker/ports and one main Document after retaining the released
+Session/view and failed startup path. A separate held-script response verifies
+explicit off while a replacement logical port exists but initialization has not
+settled. Publish current journal cancellation in that state, including peer
+cancellation; port existence is not readiness. Preserve healthy acknowledgement
+semantics and never infer new capture authority from a snapshot. These exact
+controls remain separate from final repeated-resource, full fault and natural/
+stress acceptance.

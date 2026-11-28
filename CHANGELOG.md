@@ -11,6 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Construct returned audio-interest closures outside the pending-registration
+  transaction scope. A retained released handle must not keep that transaction's
+  closed MessagePort alive; clearing the handle's explicit bound-port field is
+  insufficient when a lexical context still reaches the old port.
+
 - Recover acknowledged audio Worker module-loading failures with a single owned
   retry flight and bounded backoff, without consuming or resetting the separate
   unknown/hung incarnation budget. A second interruption during replay stays in

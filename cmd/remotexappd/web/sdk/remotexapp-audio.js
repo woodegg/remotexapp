@@ -221,22 +221,7 @@ export class RemoteXAppAudio extends EventTarget {
           if(!record.signal.aborted && !this.closed && !this.revoking && !this.workerExhausted && this.port!==port)continue;
           throw error;
         }
-        const same = [...this.interests.values()].find(i=>i.runtime===instance.id && i.generation===instance.sessionGeneration);
-        const interest = {runtime:instance.id,generation:instance.sessionGeneration,ref,released:false,[boundPort]:this.port,
-          [resumeSpeaker]:!!same?.[resumeSpeaker],[resumeMicrophone]:!!same?.[resumeMicrophone],
-          stamps:{...same?.stamps},applied:{},operations:{},pending:{},
-          setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled),
-          setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover),
-          release:()=>{
-            if (interest.released) return Promise.resolve();
-            const bound = this.port && this.port === interest[boundPort];
-            this._forgetInterest(interest); this.interests.delete(ref);
-            const last = ![...this.interests.values()].some(i=>i.runtime===interest.runtime && i.generation===interest.generation);
-            const leaving = last ? this.journal.leave(interest.runtime,interest.generation) : Promise.resolve();
-            if (![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-owner-disabled');
-            return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{});
-          }
-        };
+        const interest = this._createInterest(instance,ref);
         this.interests.set(ref,interest);
         try {await abortable(this._replayInterest(interest),record.signal);record.signal.throwIfAborted();}
         catch(error){void interest.release().catch(()=>{});throw error;}
@@ -246,6 +231,27 @@ export class RemoteXAppAudio extends EventTarget {
       this.acquisitions.delete(record);
       if(!this._workerWanted())this.workerWait?.();
     }
+  }
+  // Returned handles may outlive the controller. Do not create their closures
+  // in acquire's transaction scope, which owns the uncertain registration port.
+  _createInterest(instance,ref) {
+    const same = [...this.interests.values()].find(i=>i.runtime===instance.id && i.generation===instance.sessionGeneration);
+    const interest = {runtime:instance.id,generation:instance.sessionGeneration,ref,released:false,[boundPort]:this.port,
+      [resumeSpeaker]:!!same?.[resumeSpeaker],[resumeMicrophone]:!!same?.[resumeMicrophone],
+      stamps:{...same?.stamps},applied:{},operations:{},pending:{},
+      setSpeaker: enabled=>this._changeIntent(interest,'speaker',enabled),
+      setMicrophone:(enabled,{takeover=false}={})=>this._changeIntent(interest,'microphone',enabled,takeover),
+      release:()=>{
+        if (interest.released) return Promise.resolve();
+        const bound = this.port && this.port === interest[boundPort];
+        this._forgetInterest(interest); this.interests.delete(ref);
+        const last = ![...this.interests.values()].some(i=>i.runtime===interest.runtime && i.generation===interest.generation);
+        const leaving = last ? this.journal.leave(interest.runtime,interest.generation) : Promise.resolve();
+        if (![...this.interests.values()].some(i=>i[resumeMicrophone])) this._captureFailed('microphone-owner-disabled');
+        return Promise.all([leaving,bound ? this._request('release',{ref}) : Promise.resolve()]).then(()=>{});
+      }
+    };
+    return interest;
   }
   _locals(interest) { return [...this.interests.values()].filter(i=>i.runtime===interest.runtime && i.generation===interest.generation && !i.released); }
   _wanted(interest,kind) { return !!interest[kind==='speaker'?resumeSpeaker:resumeMicrophone]; }

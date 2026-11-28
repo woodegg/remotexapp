@@ -6197,3 +6197,16 @@ a deterministic red regression exposed that overlap. Off and terminal authority
 fences still win over any late completion. This supersedes treating every native
 error replacement as an unknown-liveness probe; it does not change wire protocol
 10, capture permission or the original complete qualification gates.
+
+
+## 2026-11-28 — Separate retained handles from acquisition transaction scope
+
+The new cancellable-acquisition native control recovers a first module failure
+and fresh audio, but fails retirement with two MessagePorts rather than one.
+The actual strong path is host-held interest → setSpeaker closure → acquisition
+context → uncertain-registration port. Clearing the interest's bound-port field
+cannot clear another variable in the same context. Create returned interest
+closures in a separate scope; keep exact-port uncertain-registration cleanup
+local to the pending transaction. This refines AUD-005 without changing the
+public intent, cancellation or Worker protocol contract. Preserve the failed
+native attempt and require a new exact-artifact retirement proof.

@@ -1279,3 +1279,10 @@ new media WSS for all-off interests, or new authority is introduced. Validate
 initial script failure, prolonged failure/restoration, replay overlap, cancellation
 and strict unknown-worker bounds in models and the actual served native pair;
 this refinement is development, not complete fault or long-duration acceptance.
+
+
+AUD-005 closure ownership refinement (2026-11-28): returned terminal handles must
+not retain a registration transaction's MessagePort through shared lexical
+contexts. Keep returned handle creation separate from pending registration and
+its uncertain-result cleanup. Verify the actual retained-handle heap path and
+one reusable bootstrap/port endpoint; zero explicit fields is insufficient.

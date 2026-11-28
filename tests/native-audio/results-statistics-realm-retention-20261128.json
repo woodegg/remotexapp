@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "audio-functional-and-native-passed-document-retention-failed",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "coreBinarySHA256": "53d57171ad2267373312cb84f8b52df23e87adc47da38495525ed7ff95f00f97",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "completeRepeatedAttempt": {
+    "ownerRetirements": 50,
+    "actualWorkerExits": 25,
+    "allFreshSpeakerMicAndCaptureCountChecksPassed": true,
+    "oneCaptureRequestPerExplicitNewOwner": true,
+    "sourceProcessorPreservedAcrossEachWorkerExit": true,
+    "retainedReleasedPublicHandles": 50,
+    "nativeAfterRetire": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0
+    },
+    "postGCDOM": {
+      "documents": 52,
+      "nodes": 292,
+      "jsEventListeners": 123
+    },
+    "postGCHeap": {
+      "usedSize": 13023588,
+      "totalSize": 14417920,
+      "embedderHeapUsedSize": 2058920,
+      "backingStorageSize": 834905
+    },
+    "nativeHTMLDocuments": 52,
+    "driverScopePassed": true,
+    "wholeResourceAccepted": false,
+    "forcedGCDuringCyclesOrNaturalIdle": false,
+    "naturalIdleSeconds": 63.017444133758545,
+    "oneIncompleteProcessFamilySample": true,
+    "observations": [
+      {
+        "phase": "before-cycles",
+        "cycle": 0,
+        "completeStableFamily": false,
+        "memoryKiB": {
+          "Rss": 1814716,
+          "Pss": 548197,
+          "Pss_Anon": 243117,
+          "Pss_File": 260320,
+          "Pss_Shmem": 44749,
+          "Private_Clean": 100632,
+          "Private_Dirty": 223492,
+          "Shared_Clean": 1232164,
+          "Shared_Dirty": 258428,
+          "Anonymous": 399372,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 243117
+        },
+        "fds": 707,
+        "threads": 194,
+        "heap": {
+          "usedSize": 2888576,
+          "totalSize": 3670016,
+          "embedderHeapUsedSize": 2082040,
+          "backingStorageSize": 16977842
+        },
+        "dom": {
+          "documents": 6,
+          "nodes": 136,
+          "jsEventListeners": 120
+        }
+      },
+      {
+        "phase": "owner-retired",
+        "cycle": 1,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1746792,
+          "Pss": 559606,
+          "Pss_Anon": 244274,
+          "Pss_File": 276090,
+          "Pss_Shmem": 39229,
+          "Private_Clean": 102380,
+          "Private_Dirty": 223108,
+          "Shared_Clean": 1175808,
+          "Shared_Dirty": 245496,
+          "Anonymous": 397948,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 244274
+        },
+        "fds": 666,
+        "threads": 188,
+        "heap": {
+          "usedSize": 3511260,
+          "totalSize": 4718592,
+          "embedderHeapUsedSize": 2650864,
+          "backingStorageSize": 23647574
+        },
+        "dom": {
+          "documents": 8,
+          "nodes": 173,
+          "jsEventListeners": 370
+        }
+      },
+      {
+        "phase": "owner-retired",
+        "cycle": 10,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1493160,
+          "Pss": 560873,
+          "Pss_Anon": 244832,
+          "Pss_File": 284068,
+          "Pss_Shmem": 31965,
+          "Private_Clean": 107720,
+          "Private_Dirty": 222472,
+          "Shared_Clean": 977508,
+          "Shared_Dirty": 185460,
+          "Anonymous": 352536,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 244832
+        },
+        "fds": 554,
+        "threads": 153,
+        "heap": {
+          "usedSize": 5716992,
+          "totalSize": 6553600,
+          "embedderHeapUsedSize": 1564480,
+          "backingStorageSize": 6668073
+        },
+        "dom": {
+          "documents": 14,
+          "nodes": 158,
+          "jsEventListeners": 213
+        }
+      },
+      {
+        "phase": "owner-retired",
+        "cycle": 25,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1504684,
+          "Pss": 572133,
+          "Pss_Anon": 253968,
+          "Pss_File": 285824,
+          "Pss_Shmem": 32333,
+          "Private_Clean": 108796,
+          "Private_Dirty": 232332,
+          "Shared_Clean": 978280,
+          "Shared_Dirty": 185276,
+          "Anonymous": 361600,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 253968
+        },
+        "fds": 554,
+        "threads": 153,
+        "heap": {
+          "usedSize": 8763828,
+          "totalSize": 10223616,
+          "embedderHeapUsedSize": 1858112,
+          "backingStorageSize": 12756751
+        },
+        "dom": {
+          "documents": 28,
+          "nodes": 219,
+          "jsEventListeners": 248
+        }
+      },
+      {
+        "phase": "owner-retired",
+        "cycle": 50,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1510416,
+          "Pss": 576505,
+          "Pss_Anon": 259496,
+          "Pss_File": 284895,
+          "Pss_Shmem": 32105,
+          "Private_Clean": 108092,
+          "Private_Dirty": 237384,
+          "Shared_Clean": 979192,
+          "Shared_Dirty": 185748,
+          "Anonymous": 367128,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 259496
+        },
+        "fds": 552,
+        "threads": 153,
+        "heap": {
+          "usedSize": 13776032,
+          "totalSize": 15466496,
+          "embedderHeapUsedSize": 2666952,
+          "backingStorageSize": 6673182
+        },
+        "dom": {
+          "documents": 54,
+          "nodes": 318,
+          "jsEventListeners": 292
+        }
+      },
+      {
+        "phase": "final-natural-idle",
+        "cycle": 50,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1503136,
+          "Pss": 571097,
+          "Pss_Anon": 257660,
+          "Pss_File": 284901,
+          "Pss_Shmem": 28529,
+          "Private_Clean": 108416,
+          "Private_Dirty": 233652,
+          "Shared_Clean": 979320,
+          "Shared_Dirty": 181748,
+          "Anonymous": 365292,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 257660
+        },
+        "fds": 549,
+        "threads": 151,
+        "heap": {
+          "usedSize": 13846428,
+          "totalSize": 15466496,
+          "embedderHeapUsedSize": 2679560,
+          "backingStorageSize": 6673182
+        },
+        "dom": {
+          "documents": 54,
+          "nodes": 319,
+          "jsEventListeners": 292
+        }
+      },
+      {
+        "phase": "after-final-diagnostic-GC",
+        "cycle": 50,
+        "completeStableFamily": true,
+        "memoryKiB": {
+          "Rss": 1509692,
+          "Pss": 581866,
+          "Pss_Anon": 275416,
+          "Pss_File": 285442,
+          "Pss_Shmem": 21001,
+          "Private_Clean": 108684,
+          "Private_Dirty": 248896,
+          "Shared_Clean": 980396,
+          "Shared_Dirty": 171716,
+          "Anonymous": 383048,
+          "AnonHugePages": 0,
+          "LazyFree": 0,
+          "Swap": 0,
+          "SwapPss": 0,
+          "PssAnonPlusSwapPss": 275416
+        },
+        "fds": 547,
+        "threads": 151,
+        "heap": {
+          "usedSize": 13023588,
+          "totalSize": 14417920,
+          "embedderHeapUsedSize": 2058920,
+          "backingStorageSize": 834905
+        },
+        "dom": {
+          "documents": 52,
+          "nodes": 292,
+          "jsEventListeners": 123
+        }
+      }
+    ]
+  },
+  "root": {
+    "strongPath": [
+      "main Window.retainedReleasedInterests",
+      "released interest.setSpeaker closure",
+      "AudioController.playbackStats",
+      "child-owned object shape/native context",
+      "retired graph Window/HTMLDocument"
+    ],
+    "explanation": "Worklet node port belongs to the child graph realm, so an otherwise flat deserialized statistics object can retain its child prototype/native context. Audio object counts do not prove document retirement."
+  },
+  "separateCounterfactual": {
+    "scope": "Actual immutable oldartifact, four owned controller retirements; keep released handles/controllers, then copy only their retained playback scalar stats into parent objects. No SDK asset change. Not a repaired-product qualification.",
+    "ownerRetirements": 4,
+    "beforeCopyDOM": {
+      "documents": 6,
+      "nodes": 108,
+      "jsEventListeners": 31
+    },
+    "afterCopyDOM": {
+      "documents": 2,
+      "nodes": 92,
+      "jsEventListeners": 31
+    },
+    "originalForeignPrototypes": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "audioNativeCountsUnchanged": true,
+    "privateBrowserProfileRemoved": true
+  },
+  "repairModel": {
+    "behavior": "Copy scalar playback statistics at receipt before controller retention and public events; keep values and API. Capture scalar path already copies into parent.",
+    "focusedTestsPassed": 129,
+    "fullCheckPassed": true,
+    "coverage": {
+      "lines": 92.42,
+      "branches": 86.04,
+      "functions": 88.12
+    },
+    "sourceSHA256": "8ed2ed48f3ddee05790e120a55b0d214c4d414eac6f546a762abc31a8ff4a192",
+    "testSHA256": "38080eac1ca366623dfc771763eb9e8062292f4d8189c3e99c569ead1d24fcd8",
+    "originalRedFixtureSetupErrorExcluded": true,
+    "validRed": "Foreign-object alias/prototype assertion fails on old source; passes with parent copy.",
+    "newImmutableNativeProofPending": true
+  },
+  "privateEvidenceSHA256": {
+    "completeDriver": "7803058b89fc0adb44d77bc3a1185f7bdfcf0515a8c925d21ec37020743d3c22",
+    "completeResults": "7b3cd389ab65acbe267eeb4c3ab61a07c0fb1ef7e2b81755ac7c21d0dd8697a4",
+    "completeSamples": "ddcc473aadba0622d5a17dd5305a3e5806f3398a26c4e759bb37a133da00f908",
+    "finalHeap": "77d4548e9a3dc7ca08f0a9bca24a651c52c7e2cd3971e7e2ce613b4b9dd7cda4",
+    "resourceReview": "2031f4c92e7ebb3273eb3398381793cb893f906507fc1fe94cc1b434f1cf3ba3",
+    "retainerPaths": "8c1cba05a2ef35eb7926ad31864ad7532bd9a4b5594f45f570a10b7224195ddb",
+    "mechanismDriver": "2482755f2254b69fdd58ca7d2d8490f265d271e87f36ce432861f07a646a63a2",
+    "mechanismResults": "eb61939fb2ff41fd39f79db6cf53b3fea82e2e5fbbc07b146ee77338635f27e8",
+    "modelValidRed": "2ddcb0b6a102a306b61cd43ae084638a16591a3fa2780677d8c85a47e024b2b4",
+    "modelGreen": "3a6f8fd0f59147ea67dc7464e9e42d8501db64bbedc95cb3ed8589a9b2625259"
+  },
+  "limits": [
+    "Do not turn the raw scoped-functional passed status into whole resource acceptance:52nativeHTMLDocuments remain. The earlier interrupted45cycle attempt is separate and is not concatenated.",
+    "Post-snapshot/GC process allocation is a diagnostic phase distinct from natural idle; no long-term slope or attribution of all PSS growth. The one incomplete process-family sample is explicit.",
+    "Clearing controller stats only at dispose would not fix a host that already retained a foreign receipt; copy before publication.",
+    "Counterfactual/model repair is not new immutable native/complete24class/8h/90min1000mixedstress/platform/release acceptance."
+  ]
+}

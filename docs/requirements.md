@@ -1251,3 +1251,15 @@ late confirmation to select a superseded owner. This implements the mechanism
 selected after the failed Worker 10 native-retirement control; new native and
 repeated-retirement qualification, the full fault inventory and long-duration
 resource acceptance remain required.
+
+
+AUD-005/006 diagnostic ownership refinement (2026-11-28): statistics retained by
+an audio controller or published to host observers must use parent-owned scalar
+objects. A graph-realm MessagePort can deserialize an otherwise flat statistics
+object with a child-owned prototype, retaining that entire retired Window and
+Document. Copy before both retention and publication; clearing the controller's
+field only at disposal does not repair a host's already-retained receipt.
+Native audio counters at zero do not prove graph-document retirement. Verify
+released-handle and retained-observation roots, post-GC Document/DOM endpoints,
+and proportional process resources separately, without GC inside natural or
+stress intervals.

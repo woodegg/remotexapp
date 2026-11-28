@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
+import vm from 'node:vm';
 import {RemoteXAppAudio} from './remotexapp-audio.js';
 import {AudioIntentJournal} from './audio-intent-journal.js';
 const turn=()=>new Promise(resolve=>setImmediate(resolve));
@@ -364,4 +365,25 @@ test('document freeze stops its actual capture before handing off while retainin
     assert.equal(f.messages.findLast(m=>m.op==='capture-failed').reason,'microphone-owner-suspended');
     assert.equal(f.messages.at(-1).op,'suspend');
   }finally{await f.audio.dispose();}
+});
+
+
+test('foreign-realm playback diagnostics are copied before controller retention and public observation',async()=>{
+  const f=graphFixture();await f.audio.ready;
+  f.audio.graphRealm={node:()=>Object.assign(f.node(),{connect(){}}),retire(){this.retired=true;}};
+  f.audio._context=async()=>f.audio.context;
+  const interest=await f.audio.acquire({id:'app',sessionGeneration:1});
+  let observed;f.audio.addEventListener('statechange',e=>{observed=e.detail;});
+  try {
+    await interest.setSpeaker(true);
+    const foreign=vm.runInNewContext("({type:'stats',underrunBlocks:2,droppedFrames:3,peak:0.4,queuedFrames:1})");
+    assert.notEqual(Object.getPrototypeOf(foreign),Object.prototype);
+    f.audio.playback.port.onmessage({data:foreign});
+    assert.notEqual(f.audio.playbackStats,foreign,'a retained diagnostic must not retain the child realm through its object shape');
+    assert.equal(Object.getPrototypeOf(f.audio.playbackStats),Object.prototype);
+    assert.equal(observed.playback,f.audio.playbackStats);
+    assert.deepEqual(observed.playback,{...foreign});
+    const receipt=observed.playback,disposed=f.audio.dispose();f.nodes.forEach(node=>node.ack());await disposed;
+    assert.equal(Object.getPrototypeOf(receipt),Object.prototype,'a retained public receipt must also be parent-owned');
+  } finally {const disposed=f.audio.dispose();f.nodes.forEach(node=>node.ack());await disposed;}
 });

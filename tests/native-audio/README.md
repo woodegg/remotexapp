@@ -467,3 +467,14 @@ longer exists although the last raw progress still says running. Final idle,
 native endpoint and resource acceptance are missing. Its raw records remain
 unchanged and owned remnants are cleaned; the next attempt starts all 50 cycles
 in a fresh profile under independent service supervision. No concatenation.
+
+
+The [complete repeated-resource follow-up](results-statistics-realm-retention-20261128.json)
+finishes all 50 owner retirements and 25 actual Worker exits with fresh data and
+the audio-native endpoint, but fails whole-resource review: 52 HTMLDocuments
+remain after GC. Retained released handles reach child-owned `playbackStats`
+object shapes and retired graph Windows. A separate four-owner native mechanism
+control drops Documents from six to two by copying only retained statistics
+into parent-owned objects. The product copies at receipt before both retention
+and public observation;129 focused/fullcheck/coverage pass. New immutable native
+and final long/resource qualification remain required.

@@ -469,7 +469,10 @@ export class RemoteXAppAudio extends EventTarget {
       node.onprocessorerror=()=>this._processorError('playback',node,context);
       this.playback.port.onmessage = ({data}) => {
         if (data.type === 'credit') this._post({op:'playback-credit'});
-        if (data.type === 'stats') { this.playbackStats = data; this._emit(); }
+        // The node's MessagePort belongs to the child graph realm. Even a flat
+        // diagnostic object can retain that Window through its prototype/map.
+        // Copy these scalar statistics before retaining or publishing them.
+        if (data.type === 'stats') { this.playbackStats = {...data}; this._emit(); }
         if (data.type === 'media-error' && this.playback===node) this._playbackMediaFailed(data.binding);
       };
       this.playback.connect(this.output);

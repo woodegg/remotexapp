@@ -148,3 +148,13 @@ probe metadata. It does not overwrite the earlier failed attempt. The actual
 1500ms UI-stall window still has poor signal quality despite later fresh
 recovery; repeated retirement, layered output/resource review, all fault classes
 and natural/stress gates remain open.
+
+
+The [complete fifty-retirement/twenty-five-exit follow-up](../../native-audio/results-statistics-realm-retention-20261128.json)
+passes fresh audio and the one-Worker/one-port endpoint, then fails Document
+retirement: 52 HTMLDocuments remain. Released public handles retain child-owned
+statistics object shapes. A separate four-owner parent-copy counterfactual
+reduces Documents from six to two. This is an independent full-audio resource
+result, not acceptance of whole-process growth or a rewrite of the minimal
+constructor baseline. The targeted repair still needs new artifact/duration
+qualification, including retained public observer snapshots.

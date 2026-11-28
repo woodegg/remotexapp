@@ -289,5 +289,16 @@
       "AudioDestinationNode": 0
     },
     "scope": "New owned bootstrap realms pass exact fullaudio single-exit endpoint. Prior failedWorker10case/minimalbaseline unchanged; repeated/resources/natural/stress notqualified."
+  },
+  "retainedStatisticsRealmFollowup": {
+    "evidence": "tests/native-audio/results-statistics-realm-retention-20261128.json",
+    "evidenceSHA256": "9e4f4654a0d11ab67bea77a910b82a17ab40946be35539444404385a2d263bbe",
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "completeRetirements": 50,
+    "actualWorkerExits": 25,
+    "audioEndpointPassed": true,
+    "postGCNativeDocuments": 52,
+    "wholeResourceAccepted": false,
+    "scope": "Fullaudio/native1/1 passes; child-owned statistics retain50retiredgraphDocuments. Separate4owner parent-copy mechanism reduces6to2. BaselineP20minimalnoaudio remains unchanged."
   }
 }

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Copy scalar playback diagnostics into the SDK's parent realm before retaining
+  or publishing them. A foreign statistics object's prototype retained a retired
+  graph document through released handles and host observations even after all
+  native audio objects were gone. Preserve diagnostic values and the existing
+  wire/intent APIs; native Document and full resource qualification stay separate
+  from audio-object counts.
+
 - Own native audio Worker bootstraps in SDK-created same-origin hidden realms.
   Retire failed, exhausted or superseded native owners after their logical
   clients release, keeping one reusable healthy bootstrap. Preserve incarnation

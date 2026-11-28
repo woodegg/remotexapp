@@ -6160,3 +6160,19 @@ superseded confirmations cannot resurrect a selection. This changes browser
 resource ownership, not media wire protocol 10 or caller intent semantics.
 Regression models cannot replace the new native/repeated-resource and complete
 long-duration gates; the preceding failed experiment remains a failure.
+
+
+## 2026-11-28 — Own diagnostic snapshots as well as native audio endpoints
+
+Refine AUD-005/006 after the complete registry-9 fifty-retirement/twenty-five-exit
+control. Native audio objects retire but 52 Documents remain after diagnostic
+GC. Strong paths from retained released interests reach `playbackStats`, its
+foreign object shape/native context and the retired graph Window. A separate
+four-owner diagnostic control drops Documents from six to two by changing only
+those scalar statistics to parent-owned objects; native media APIs are unchanged.
+
+Copy statistics at the ownership boundary before controller retention and public
+observation. Do not clear only a disposed controller's field, require hosts to
+forget released handles, or treat zero audio counters as proof of document or
+whole-process retirement. Preserve scalar values, intent and protocol semantics;
+new product, repeated resources and the original long-duration gates remain.

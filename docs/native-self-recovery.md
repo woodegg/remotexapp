@@ -594,3 +594,23 @@ endpoint: nine audio classes zero, one SharedWorker and one MessagePort. This
 proves this exact artifact releases the obsolete native bootstrap, not repeated
 retirement or whole-process stability. Long UI-stall signal loss remains
 recorded; all original multi-document, resource and duration gates remain.
+
+
+## Diagnostics must not retain a retired graph realm
+
+The immutable registry-9 control completes fifty owner retirements, twenty-five
+actual Worker exits and the audio endpoint (nine audio classes zero, one Worker
+and one port), but post-GC Document count reaches 52. A retained released
+interest reaches the controller's `playbackStats`, whose child-owned object
+shape/prototype reaches the retired graph Window and Document. Audio-only native
+counts therefore do not qualify resource retirement.
+
+A separate four-owner native counterfactual retains six Documents, then replaces
+only the controllers' scalar statistics with parent-owned copies. The same page
+returns to two Documents; all four original objects have foreign prototypes.
+The product now copies playback statistics at receipt, before retention and
+public state events. Retained observer snapshots must not preserve a child
+realm, either. The capture-statistics path already creates a parent-owned scalar
+object while removing private binding fields. Keep the existing diagnostic
+values and wire/intent APIs. Model/counterfactual proof is separate from the new
+immutable product's native, repeated-resource and full-duration acceptance.

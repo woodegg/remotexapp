@@ -448,3 +448,13 @@ fresh speaker/mic data and post-fault bidirectional clipboard. The original
 frozen document continues direct Worklet playback for both Apps; this control
 does not justify changing player ownership solely from a code lead. Transient
 bad output windows, repeated native bounds and long-duration gates remain.
+
+
+[Read-only waveform forensics](results-ui-stall-waveform-20261128.json) distinguish
+phase discontinuities from sustained silence in the retained 1500ms-stall
+windows. The current output/mic contain one 10ms silent block each and up to
+20/10ms consecutive low energy; the earlier samples contain no 10ms silent
+blocks. Whole-window coherent tone fractions can fall sharply after a phase
+jump even when local tone energy persists. The original failed thresholds stay
+failed; this does not establish the source of the discontinuities or acoustic
+quality, and it does not qualify a long-duration run.

@@ -515,3 +515,17 @@ after restoration. Its final endpoint is audio0/Worker1/port1/Document2. The
 single/dual-document snapshot models also pass;189 focused/fullcheck/coverage
 are scoped source gates. Remaining full fault, repeated-resource and long-duration
 qualification are not replaced by these independent controls.
+
+
+The [actual browser suspension control](results-browser-suspension-20261128.json)
+passes a real hidden-tab interval and twelve identity-qualified Chrome processes
+actually stopped for thirty seconds, then resumed. Fresh mic/speaker data returns
+without caller enable replay. Owner lease expiry stops the old track before a
+new granted-permission source is automatically acquired; capture count two is
+therefore distinct from retaining a valid source during transport-only loss.
+Actual stop reason/ended-old-track ordering is required, not inferred from the
+new source alone. Final audio objects are zero, Worker/port one and Documents two.
+Two earlier attempts remain unqualified: observer heartbeat expiry and an overly
+strict retained-source assertion before readback. Observer-only ping is disabled
+for the successful pause experiment; product heartbeat is unchanged. Short
+resource observations do not replace repeated-resource/natural/stress gates.

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-real-background-and-whole-browser-suspension",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "fa6fec9d080774c9c9500af0f0fee96e684e96d8",
+    "coreSHA256": "947dc8a4416b57c0385d03529dc472023b5ead083bf71ec3f95117a87a04049c",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "registry": 9,
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "scope": "Actual hidden tab20s and12 identity-qualified Chrome processes SIGSTOP30s/resumed in a private headed browser. Real fresh remote microphone and browser speaker readback. Not host OS sleep/hardware/long-duration or complete fault-class acceptance.",
+  "checks": [
+    {
+      "name": "independent-suspend-baseline",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.460548241696,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999385325516
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.641367253146,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.9999999744518034
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "capture": {
+        "requests": 1,
+        "sameSource": true,
+        "sameProcessor": true
+      }
+    },
+    {
+      "name": "actual-hidden-page-keeps-both-audio-directions",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6363.904452888965,
+          "expectedHz": 1013,
+          "markerEnergyFraction": 0.9999999353116218
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6364.041203904952,
+            "expectedHz": 1230,
+            "markerEnergyFraction": 0.9999999699765622
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "visibility": "hidden",
+      "capture": {
+        "requests": 1,
+        "sameSource": true,
+        "sameProcessor": true
+      }
+    },
+    {
+      "name": "actual-whole-chrome-process-suspension-recovers-without-caller-retry",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6213.754006818262,
+          "expectedHz": 1117,
+          "markerEnergyFraction": 0.952209565786139
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9517,
+            "rms": 6337.326558905445,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.7747629459961748
+          },
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.520388675071,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.9999999682612929
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "secondsSuspended": 30.631325006484985,
+      "capture": {
+        "requests": 2,
+        "sameSource": false,
+        "sameProcessor": false
+      }
+    },
+    {
+      "name": "post-suspension-native-retirement",
+      "status": "passed",
+      "counts": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    }
+  ],
+  "actualStoppedProcessCount": 12,
+  "allStoppedStatesObserved": true,
+  "allSignalTargetsResumedBeforeCleanup": true,
+  "sourceLifetime": {
+    "requestsAfterResume": 2,
+    "sameSource": false,
+    "sameProcessor": false,
+    "trace": [
+      {
+        "at": 68310.60000002384,
+        "type": "stop-capture",
+        "reason": "microphone-owner-suspended",
+        "oldTrackState": "ended",
+        "currentSource": false,
+        "requests": 1
+      },
+      {
+        "at": 70035.39999997616,
+        "type": "capture",
+        "reason": "",
+        "oldTrackState": "ended",
+        "currentSource": false,
+        "requests": 2
+      },
+      {
+        "at": 70090.19999992847,
+        "type": "capture-delivery",
+        "reason": "",
+        "oldTrackState": "ended",
+        "currentSource": true,
+        "requests": 2
+      }
+    ],
+    "policy": "Owner heartbeat expiry is an ownership boundary. Old track ended on microphone-owner-suspended before the automatically authorized replacement. A transport-only interruption may retain a valid source; this does not require retaining an expired owner. No enable retry or permission prompt.",
+    "oneCurrentLiveTrackAsserted": true
+  },
+  "resourceObservations": {
+    "beforeSuspensionResources": {
+      "completeStableFamily": true,
+      "totalsKiB": {
+        "Pss": 564366,
+        "Pss_Anon": 239497,
+        "Rss": 1479300,
+        "SwapPss": 0
+      },
+      "totalFDs": 567,
+      "totalThreads": 154
+    },
+    "afterResumeResources": {
+      "completeStableFamily": true,
+      "totalsKiB": {
+        "Pss": 531485,
+        "Pss_Anon": 218084,
+        "Rss": 1449604,
+        "SwapPss": 0
+      },
+      "totalFDs": 577,
+      "totalThreads": 156
+    }
+  },
+  "nativeAfterDispose": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "profileRemoved": true,
+  "observer": "Only Python DevTools observer ping is disabled to tolerate deliberate full-process suspension. SDK/Manager heartbeat and traffic unchanged.",
+  "preservedAttempts": [
+    {
+      "attempt": "first",
+      "outcome": "failed-observer-keepalive;12 actual stopped states independently verified; no postresume recovery qualification"
+    },
+    {
+      "attempt": "second",
+      "outcome": "connected state automatically restored but unconditional same-source/GUM1 assertion stopped before fresh audio/native checks; not accepted. Third control instead requires actual owner-suspended/ended-old-track proof before allowing automatic replacement, plus fresh duplex/native gates."
+    }
+  ],
+  "limits": [
+    "Short proportional-memory/FD/threads observations are not a leak-free claim or long-term slope. Natural8h/independent90min1000stress and full current repeated-resource gates remain.",
+    "No actual host sleep, physical audio hardware, unsupported browser, Cloudflare or direct/TURN qualification is inferred.",
+    "This independent successful run is not concatenated with the two incomplete/failed attempts.",
+    "Complete24class/clipboardboundaries/finalartifact/platform/adoption/workbench and ONEhumanUAT remain pending."
+  ],
+  "privateEvidenceSHA256": {
+    "driver": "645996f74b308fb5bb62bc880c6308385d03aec6794a67b72774e93d448b2f8a",
+    "results": "f7fcd419e5893cc2ba0ca445009199d9943af1f59efb437445ffdbd984b5b6de",
+    "retiredHeap": "fe353157bd78aa3344ad594e70d8f63a663a1929e263c10d524c6a6381aca69a"
+  }
+}

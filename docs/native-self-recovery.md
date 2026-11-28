@@ -669,3 +669,14 @@ cancellation; port existence is not readiness. Preserve healthy acknowledgement
 semantics and never infer new capture authority from a snapshot. These exact
 controls remain separate from final repeated-resource, full fault and natural/
 stress acceptance.
+
+
+The [actual background/process-suspension proof](../tests/native-audio/results-browser-suspension-20261128.json)
+checks the source-lifetime boundary separately from transport recovery. A still
+valid owner may retain its source across transport loss. A suspended owner lease
+can instead end that source; automatic replacement remains conditional on valid
+intent, current granted permission and fresh authorization. Actual stop reason
+and ended old track must precede replacement; a changed source alone does not
+prove either a defect or correct recovery. Fresh duplex audio and retirement are
+measured after resume. This is not actual host OS sleep or final long-duration
+qualification.

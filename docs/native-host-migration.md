@@ -710,3 +710,36 @@ is not retried as another copy. Blur/freeze/off cancel pending paste keys and
 resume establishes a fresh focused baseline. The existing browser-local receipt, permission, focus and normalization rules
 remain. This implementation and its full native/long-duration/candidate gates
 are still in development; do not treat it as a published adoption tuple.
+
+## Development audio ownership follow-up (SDK 0.38)
+
+The current development SDK keeps duplex PCM, delivery acknowledgements and
+consumed credits on direct Worker/Worklet MessageChannels. The host still owns
+its UI and declares speaker/microphone intent through the existing interest.
+Do not add a reconnect loop, resend enabled switches from Viewer events, or
+implement media-port and Worker-generation management in the host. Show requested
+intent separately from effective delivery and required action; a connected mux
+alone is not proof of sound or microphone delivery.
+
+Native bootstrap construction now uses an SDK-owned same-origin hidden child
+realm, in addition to the graph execution realm. The parent retains permission,
+capture source, logical audio channels and cancellation authority. Retiring an
+obsolete native client does not terminate another document's SharedWorker or
+remove another live logical owner. One healthy inert bootstrap remains reusable
+until document retirement; exhausted metadata retains retry limits rather than
+creating unlimited replacement names.
+
+Use SDK, Worker and Worklet from the same immutable archive and refresh the
+embedding document when adopting it. Replacing scripts in a live document does
+not retire an older SDK's permitted inert native client. Allow the SDK's existing
+same-origin child execution and Worker policy; no new origin, public port or
+login header is introduced. The host must not remove the SDK-owned processing
+and connection frames as part of its window UI cleanup; release its SDK handles
+and await Host disposal instead.
+
+[Single-document native retirement](../tests/native-audio/results-bootstrap-realm-recovery-20261128.json)
+and [two-document recovery](../tests/native-audio/results-bootstrap-multidoc-recovery-20261128.json)
+pass for their exact development artifact. They do not qualify repeated resource
+bounds, all fault classes, long-duration/stress behavior or a formal adoption
+release. The host's integration acceptance and physical-device checks remain
+separate; the final immutable tuple and one complete UAT are still pending.

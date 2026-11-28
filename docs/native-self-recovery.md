@@ -680,3 +680,26 @@ and ended old track must precede replacement; a changed source alone does not
 prove either a defect or correct recovery. Fresh duplex audio and retirement are
 measured after resume. This is not actual host OS sleep or final long-duration
 qualification.
+
+
+## Server subscription survives local cache invalidation (development)
+
+The generic real Pulse/SDK regression reproduces a shared-microphone off defect:
+A is off in requested/effective state, but its writer receives B's new PCM after
+B automatically recovers capture. Control tracing observes no unsubscribe for
+A, and service/Pulse observations show its surviving writer. Per-window samples
+stay nonzero seconds after off; this is not just the first buffered output.
+
+A local capture stop invalidates the applied-configuration cache to force fresh
+route grants. That cache does not own the server subscription. Record a possible
+subscription before sending subscribe, preserve it through source loss, domain unavailability and
+failed unsubscribe, and retire it on acknowledged off or connection retirement.
+Other requested targets recover normally on the same mux. The host continues
+to express intent once; it needs no new retry or cleanup API. Red owner-off and
+device-loss/off regressions plus unavailable-domain and unsubscribe-failure
+recovery cover this repair.
+The [served-SDK control](../tests/native-audio/results-subscription-cleanup-20261128.json)
+passes forty real Pulse/synthetic Chrome checks, including silent A and fresh B,
+permission/domain recovery and actual Worker replacement. It deliberately uses
+a test-only runtime resolver. New immutable Core/full-App/native-resource and
+complete fault/long qualification remain required.

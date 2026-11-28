@@ -771,3 +771,21 @@ still stops the source. Independent browser profiles are separate coordination
 scopes and the server permits one writer per remote domain. Do not turn requested
 intent off merely because `actualMic` is temporarily false. See the
 [actual independent-profile proof](../tests/native-audio/results-writer-contention-20261128.json).
+
+### Partial off during capture recovery (SDK 0.38 development)
+
+Keep using the same explicit boolean intent APIs. Subscription retirement is an
+SDK/server responsibility; the host does not add a cleanup loop or turn off
+healthy targets to repair a failed one. The SDK must unsubscribe an off or
+unavailable target even when source retirement has invalidated its route cache.
+It retains that obligation until acknowledgement or connection retirement.
+An off switch and `actualMic:false` alone cannot prove the remote writer is gone.
+
+Include this functional sequence in adoption testing: enable microphones for A
+and B, close A's microphone while B remains requested, wait for B's automatic
+capture recovery, and verify fresh remote B audio while A stays silent. Also
+cover device loss followed by off, unavailable A with healthy B, and a failed
+unsubscribe followed by recovery. No new host API, public port or login header
+is needed. This remains part of the unqualified development train; use the
+eventual exact published tuple rather than an earlier release with the same
+feature name.

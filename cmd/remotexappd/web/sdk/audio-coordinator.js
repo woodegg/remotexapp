@@ -304,7 +304,7 @@ export class AudioCoordinator {
       if (!route) {
         const used = new Set([...this.routes.values()].map(r=>r.slot)); let slot = 1; while (used.has(slot)) slot++;
         if (slot > 8) throw Error('Audio session capacity reached');
-        route = {key,runtime:data.runtime,generation:data.generation,slot,refs:new Set(),speaker:false,mic:false,micRequested:false,actualSpeaker:false,actualMic:false,applied:'',reason:''}; this.routes.set(key,route);
+        route = {key,runtime:data.runtime,generation:data.generation,slot,refs:new Set(),speaker:false,mic:false,micRequested:false,actualSpeaker:false,actualMic:false,subscribed:false,applied:'',reason:''}; this.routes.set(key,route);
       }
       const ref = {peer,id:data.ref,route,micIntent:false,speakerIntent:false,captureBlocked:false}; peer.refs.set(data.ref,ref); route.refs.add(ref); this._broadcast(); return;
     }
@@ -471,7 +471,7 @@ export class AudioCoordinator {
     ++this.epoch; const socket = this.socket; this.socket = null; this.connection = null;
     if (socket) { socket.onmessage = socket.onclose = socket.onerror = null; socket.close(); }
     for (const pending of this.pending.values()) { this.env.clearTimeout(pending.timeout); pending.reject(Error(reason)); } this.pending.clear();
-    for (const route of this.routes.values()) { route.applied = ''; route.actualSpeaker = route.actualMic = false; }
+    for (const route of this.routes.values()) { route.subscribed = false; route.applied = ''; route.actualSpeaker = route.actualMic = false; }
     for (const peer of this.ports.values()) this._send(peer,{type:'reset-playback'});
   }
   _control(message) {
@@ -511,11 +511,14 @@ export class AudioCoordinator {
     }
   }
   async _syncRoute(route) {
-    if (!this.connection) { route.applied = ''; return; }
+    if (!this.connection) { route.subscribed = false; route.applied = ''; return; }
     if (!route.speaker && !route.mic) {
-      if (route.applied && route.actualMic) this._captureDelivery(false);
-      if (route.applied) await this._control({op:'unsubscribe',slot:route.slot});
-      route.applied = ''; route.actualSpeaker = route.actualMic = false; return;
+      if (route.actualMic) this._captureDelivery(false);
+      // Capture loss invalidates the grant cache, not the server subscription.
+      // Retire even a possibly applied subscription before forgetting it. An
+      // unsubscribe failure keeps this obligation for the next reconciliation.
+      if (route.subscribed || route.applied) await this._control({op:'unsubscribe',slot:route.slot});
+      route.subscribed = false; route.applied = ''; route.actualSpeaker = route.actualMic = false; return;
     }
     const key = this.connection+':'+route.speaker+':'+route.mic;
     if (route.applied === key) return;
@@ -532,10 +535,11 @@ export class AudioCoordinator {
       // shared-transport failures still propagate to the connection fence.
       route.mic = false; route.actualSpeaker = route.actualMic = false; route.reason = 'session-audio-unavailable';
       route.micRetryAfter = Date.now()+5000;
-      if (route.applied) await this._control({op:'unsubscribe',slot:route.slot});
-      route.applied = ''; this._releaseCaptureIfUnused(); return;
+      if (route.subscribed || route.applied) await this._control({op:'unsubscribe',slot:route.slot});
+      route.subscribed = false; route.applied = ''; this._releaseCaptureIfUnused(); return;
     }
     if (!route.speaker && !route.mic) return this._syncRoute(route);
+    route.subscribed = true;
     const state = await this._control({op:'subscribe',slot:route.slot,token:grant.token,speaker:route.speaker,mic:route.mic,takeover:!!route.takeover});
     route.takeover = false; route.domain = grant.domain;
     if (route.reason==='session-audio-unavailable') route.reason = '';

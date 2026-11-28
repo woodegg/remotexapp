@@ -1306,3 +1306,14 @@ non-null. Observe current journal cancellation without restoring effects,
 starting capture or inventing remote readiness. Healthy acknowledged operation
 semantics remain unchanged. Verify pending-init and cross-document red/green
 regressions plus an exact served browser control.
+
+
+AUD-006 subscription cleanup refinement (2026-11-28): invalidating a cached
+route configuration after source/owner loss must not erase the obligation to
+retire the server subscription. Track a possibly applied subscription before
+sending subscribe. Keep it through capture loss, explicit off, domain unavailability and failed
+unsubscribe; clear it only after acknowledged unsubscribe or connection
+retirement. A healthy target's automatic microphone recovery must never deliver
+PCM to a target whose intent is off. Verify actual selected/unselected Pulse
+readback, server writer lifetime, shared-channel continuity and retry after a
+failed unsubscribe, in addition to requested/effective UI flags.

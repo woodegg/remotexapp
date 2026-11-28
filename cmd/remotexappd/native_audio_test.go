@@ -433,6 +433,7 @@ func TestAudioBrowserFixture(t *testing.T) {
 			data, _ := cmd.Output()
 			peak := 0.0
 			rms := 0.0
+			windows := []map[string]float64{}
 			const window = 4800
 			for offset := 0; offset+window*2 <= len(data); offset += window * 2 {
 				re, im, power := 0.0, 0.0, 0.0
@@ -443,6 +444,7 @@ func TestAudioBrowserFixture(t *testing.T) {
 					power += v * v
 				}
 				amp := 2 * math.Hypot(re, im) / window
+				windows = append(windows, map[string]float64{"offsetSeconds": float64(offset) / 2 / 48000, "amplitude": amp, "rms": math.Sqrt(power / window)})
 				if amp > peak {
 					peak = amp
 				}
@@ -450,7 +452,7 @@ func TestAudioBrowserFixture(t *testing.T) {
 					rms = v
 				}
 			}
-			writeJSON(w, 200, map[string]any{"samples": len(data) / 2, "frequency": req.Frequency, "amplitude": peak, "peakWindowRMS": rms})
+			writeJSON(w, 200, map[string]any{"samples": len(data) / 2, "frequency": req.Frequency, "amplitude": peak, "peakWindowRMS": rms, "windows": windows})
 			return
 		}
 		if r.URL.Path == "/fixture/restart-domain" {

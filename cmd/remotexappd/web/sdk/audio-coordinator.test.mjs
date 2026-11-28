@@ -36,6 +36,82 @@ function fixture(){
 async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:10});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
 
+test('capture owner off retires its server subscription while another target recovers',async()=>{
+ const f=fixture();try{
+  const a=f.peer(),b=f.peer();await ready(a);await ready(b);
+  await acquire(a,'a','app-a');await acquire(b,'b','app-b');
+  await a.request('microphone',{ref:'a',enabled:true});
+  await b.request('speaker',{ref:'b',enabled:true});await b.request('microphone',{ref:'b',enabled:true});
+  const connection=f.coordinator.connection;
+  a.send('forget-intent',{ref:'a',kind:'microphone'});
+  await a.request('microphone',{ref:'a',enabled:false});
+  f.coordinator._tick();await f.coordinator.serial;
+  const routes=a.state().routes;
+  assert.equal(routes.find(r=>r.runtime==='app-a').requested.microphone,false);
+  assert.equal(routes.find(r=>r.runtime==='app-a').actualMic,false);
+  assert.equal(routes.find(r=>r.runtime==='app-b').actualMic,true);
+  assert.equal(f.coordinator.connection,connection);
+  const commands=f.sockets[0].sent.filter(x=>typeof x==='string').map(x=>JSON.parse(x));
+  assert.equal(commands.filter(x=>x.slot===1).at(-1).op,'unsubscribe');
+  assert.equal(commands.filter(x=>x.slot===2).at(-1).mic,true);
+  assert.equal(f.coordinator.capture.peer.port,b.port);
+ }finally{f.cleanup();}
+});
+
+test('device loss followed by off removes an invalidated route without closing another speaker',async()=>{
+ const f=fixture();try{
+  const a=f.peer(),b=f.peer();await ready(a);await ready(b);
+  await acquire(a,'a','app-a');await acquire(b,'b','app-b');
+  await a.request('microphone',{ref:'a',enabled:true});await b.request('speaker',{ref:'b',enabled:true});
+  a.send('capture-failed',{token:f.coordinator.capture.token,reason:'microphone-device-ended'});
+  await a.request('microphone',{ref:'a',enabled:false});
+  await f.coordinator.serial;
+  const commands=f.sockets[0].sent.filter(x=>typeof x==='string').map(x=>JSON.parse(x));
+  assert.equal(commands.filter(x=>x.slot===1).at(-1).op,'unsubscribe');
+  assert.equal(f.sockets.length,1);assert.equal(f.sockets[0].readyState,1);
+  assert.equal(f.coordinator.capture,null);
+  assert.equal(a.state().routes.find(r=>r.runtime==='app-b').speaker,true);
+ }finally{f.cleanup();}
+});
+
+test('failed unsubscribe retains its cleanup obligation after the capture cache is invalidated',async()=>{
+ const f=fixture();try{
+  const a=f.peer(),b=f.peer();await ready(a);await ready(b);
+  await acquire(a,'a','app-a');await acquire(b,'b','app-b');
+  await a.request('microphone',{ref:'a',enabled:true});await b.request('speaker',{ref:'b',enabled:true});
+  const control=f.coordinator._control.bind(f.coordinator);let failures=0;
+  f.coordinator._control=command=>command.op==='unsubscribe'?(failures++,Promise.reject(Error('held unsubscribe failure'))):control(command);
+  a.send('forget-intent',{ref:'a',kind:'microphone'});
+  await a.request('microphone',{ref:'a',enabled:false});
+  assert.ok(failures>0);
+  const route=[...f.coordinator.routes.values()].find(r=>r.runtime==='app-a');
+  assert.equal(route.applied,'');assert.equal(route.subscribed,true);
+  f.coordinator._control=control;f.coordinator._tick();await f.coordinator.serial;
+  assert.equal(route.subscribed,false);
+  const commands=f.sockets[0].sent.filter(x=>typeof x==='string').map(x=>JSON.parse(x));
+  assert.equal(commands.filter(x=>x.slot===1).at(-1).op,'unsubscribe');
+  assert.equal(f.sockets.length,1);assert.equal(f.coordinator.capture,null);
+ }finally{f.cleanup();}
+});
+
+test('an unavailable domain retires its invalidated server subscription before peer capture recovery',async()=>{
+ const f=fixture();try{
+  const a=f.peer(),b=f.peer();await ready(a);await ready(b);
+  await acquire(a,'a','app-a');await acquire(b,'b','app-b');
+  await a.request('speaker',{ref:'a',enabled:true});await a.request('microphone',{ref:'a',enabled:true});
+  await b.request('speaker',{ref:'b',enabled:true});await b.request('microphone',{ref:'b',enabled:true});
+  f.unavailableRuntime='app-a';
+  a.send('capture-failed',{token:f.coordinator.capture.token,reason:'microphone-device-ended'});
+  await f.coordinator.serial;f.coordinator._tick();await f.coordinator.serial;
+  const route=[...f.coordinator.routes.values()].find(r=>r.runtime==='app-a');
+  const commands=f.sockets[0].sent.filter(x=>typeof x==='string').map(x=>JSON.parse(x));
+  assert.equal(commands.filter(x=>x.slot===1).at(-1).op,'unsubscribe');
+  assert.equal(route.subscribed,false);
+  assert.equal(a.state().routes.find(r=>r.runtime==='app-b').actualMic,true);
+  assert.equal(f.sockets.length,1);
+ }finally{f.cleanup();}
+});
+
 test('a server speaker route ACK is not effective playback until an eligible graph is ready',async()=>{
  const f=fixture();try{
   const a=f.peer();await ready(a);await acquire(a,'a');

@@ -6243,3 +6243,24 @@ a disconnected port for cancellation snapshots; publish after local journal
 commit and peer cancellation. Do not infer readiness from port existence or
 change healthy remote acknowledgement semantics. This refines AUD-006 status
 honesty while retaining the current media, permission and retry contracts.
+
+
+## 2026-11-28 — Separate route configuration cache from subscription cleanup
+
+The current served-SDK routing regression reproduces an off target receiving
+fresh PCM after another target automatically resumes microphone capture. The
+controlled trace shows no unsubscribe for the off slot; its real Pulse writer
+survives while the SDK reports requested/actual microphone false. Two model
+regressions reproduce the omitted unsubscribe for owner-off and device-loss/off.
+This is not explained by an initial drain window or by the host UI.
+
+`_stopCapture` invalidates `applied` to force fresh grant reconciliation. Treating
+an empty cache as proof that the server has no subscription loses the cleanup
+obligation. The unavailable-domain branch has the same cleanup requirement after
+cache invalidation. Keep a separate possible-subscription bit, set before subscribe,
+which survives source invalidation and failed control acknowledgements. Off
+unsubscribes that slot; only acknowledgement or connection retirement clears
+the bit. Preserve the existing serial control flow, source permission, per-target
+intent and healthy mux. No new host API, manual resume or extra network channel
+is introduced. This refines AUD-006; real browser, exact-artifact and complete
+fault/resource/long qualification remain separate from model passage.

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Retain the server-subscription cleanup obligation when microphone source loss
+  invalidates cached route configuration. Turning off one target must unsubscribe
+  it even while another target automatically recovers capture on the same mux;
+  otherwise the old writer could receive the other target's new microphone PCM
+  despite requested/actual flags showing off. Retry failed unsubscribe and clear
+  the obligation only after acknowledgement or connection retirement.
+
 - Publish committed audio off requests while a replacement port exists but its
   initialization/replay is still pending. The recovering document and its peers
   observe current shared intent rather than stale pre-failure requested flags;

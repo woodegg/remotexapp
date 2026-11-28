@@ -79,12 +79,20 @@ The browser cases cover two sessions, three tabs, one shared channel, actual
 multiple targets, profile conflicts and explicit takeover, permission denial,
 late permission cancellation, active permission revocation, domain replacement,
 playback-owner handoff, last-reference cleanup, and silent SharedWorker exit.
-Worker failure closes the capture track and resets playback. An explicit
-speaker action on the original audio interest rebinds the worker and restores
-real playback. A separate explicit microphone action restores real readback.
+The SDK 0.38 harness requires automatic recovery on the same interests, including
+still-requested microphone activity under granted permission. After silent Worker
+exit, wait for a new connection ID and a distinct native Worker target before
+checking fresh data; old connected flags can remain visible until failure is
+detected. Do not mistake that old state for a completed recovery. The original
+standalone qualification above retains its SDK's historical manual-resume scope.
 Server retirement of the final enabled App must also close the shared channel.
 Holding one domain unavailable must preserve the other domain’s real speaker,
-microphone readback and connection; recovery never re-enables the failed mic target. Synthetic readback disables browser echo cancellation,
+microphone readback and connection, then restore the affected eligible request
+without another enable. Source-owner off must unsubscribe that target before a
+healthy peer's new capture resumes; UI flags alone cannot prove remote silence.
+The test-only readback includes every 100 ms amplitude/RMS window for diagnosis;
+actual disabled-target silence and active-peer tone remain required. Synthetic
+readback disables browser echo cancellation,
 noise suppression and gain control explicitly; normal SDK defaults enable them.
 This avoids mistaking suppression of a sustained test tone for routing loss.
 
@@ -565,3 +573,27 @@ documents/nodes/listeners are 2/92/173 and JavaScript used heap is 3,330,140 byt
 This proves the stated native/document retirement gate. It does not establish
 normal-use long-term heap/listener/PSS bounds, all 24 fault classes, a natural
 eight-hour soak, mixed stress, physical-device quality or final UAT acceptance.
+
+## Source loss and remote subscription cleanup (development)
+
+[The subscription control](results-subscription-cleanup-20261128.json) reproduces
+A's disabled microphone receiving B's fresh PCM after B automatically recovers
+capture. Requested/effective A flags are false, but control tracing shows no A
+unsubscribe and real Pulse/service observations show its writer survives. A
+cache invalidation had been mistaken for proof of remote subscription retirement.
+
+The repair preserves the remote cleanup obligation separately from the applied
+configuration cache, including unavailable-domain and failed-unsubscribe paths.
+Four new regressions and all 38 coordinator models pass. One final complete
+served-SDK browser attempt passes 40 checks: A's nineteen 100 ms readback windows
+are silent while B receives the synthetic mic, with takeover, permission/domain
+recovery, native Worker replacement, fresh playback/mic and all-off cleanup.
+There is no additional host API or manual re-enable requirement.
+
+Earlier negative/setup and premature post-exit measurement attempts remain
+separate. Recovery observation now requires a new connection and distinct actual
+Worker target before measuring data, rather than accepting old ready flags.
+No sound or silence threshold was relaxed. This test-only runtime resolver and
+synthetic headless browser qualification is separate from the next immutable
+Core/App/native-resource, platform, natural/stress and final UAT gates. The prior
+fifty-owner result binds its earlier product and does not qualify this repair.

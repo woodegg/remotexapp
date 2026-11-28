@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Stop unknown-Worker probing when the last acquisition/interest is cancelled.
+  Create pending-request rejection errors outside the native callback stack so
+  a retained failed startup Promise cannot retain a retired Worker receiver,
+  its logical port or its document through raw stack frames. Capture/port fences
+  stay synchronous; error codes and cancellable intent semantics are preserved.
+
 - Construct returned audio-interest closures outside the pending-registration
   transaction scope. A retained released handle must not keep that transaction's
   closed MessagePort alive; clearing the handle's explicit bound-port field is

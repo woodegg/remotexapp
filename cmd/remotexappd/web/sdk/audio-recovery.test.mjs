@@ -763,3 +763,29 @@ test('an obsolete enable cannot cancel the newer user gesture while permission i
  await until(()=>held);resumeOld();await old;resumeSet();await current;
  await until(()=>f.route(doc)?.actualMic);assert.equal(f.gum,1);assert.equal(interest.released,false);
 });
+
+
+test('releasing the final interest during unknown initialization cannot create later probe clients',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
+ await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ f.killWorker({silent:true});f.hangWorkers=true;doc.audio._fail('audio-worker-unresponsive');
+ const count=doc.bootstraps;assert(doc.audio.rebind);await interest.release();
+ await until(()=>!doc.audio.rebind);await f.tick();
+ assert.equal(doc.bootstraps,count,'no new probe is justified after its last owner releases');
+ assert.equal(doc.audio.workerExhausted,undefined);assert.equal(doc.audio.interests.size,0);assert.equal(doc.audio.stream,null);assert.equal(f.gum,1);
+});
+
+
+test('cancellation while fallback waits for the document lock cannot publish or open another name',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
+ await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const request=doc.env.navigator.locks.request;let resume,waiting=false;
+ const gate=new Promise(resolve=>{resume=resolve;});
+ doc.env.navigator.locks.request=(key,...args)=>key===doc.audio.workerKey?(waiting=true,gate.then(()=>request(key,...args))):request(key,...args);
+ f.killWorker({silent:true});f.hangWorkers=true;doc.audio._fail('audio-worker-unresponsive');
+ await until(()=>waiting);const count=doc.bootstraps;await interest.release();resume();
+ await until(()=>!doc.audio.rebind);await f.tick();assert.equal(doc.bootstraps,count);
+ assert.equal(doc.audio._workerGeneration(),0);assert.equal(doc.audio.workerExhausted,undefined);assert.equal(f.gum,1);assert.equal(doc.audio.stream,null);
+});

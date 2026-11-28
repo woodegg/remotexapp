@@ -648,3 +648,13 @@ Actual old-product first-load and active-outage controls reproduce the defects;
 new implementation/model passage must be followed by the exact new served
 artifact's native fault/resource controls. Full fault inventory, long-duration
 and final immutable-candidate gates remain required.
+
+
+The [new immutable native module-loading proof](../tests/native-audio/results-worker-module-recovery-20261128.json)
+now passes initial failure and fifty-second active outage recovery with fresh
+speaker/mic data and native endpoints. It retains the original permanent-failure
+reproduction and interim closed-port retention failure. The latter exposed a
+second ownership boundary: returned handle closures cannot share the uncertain
+registration transaction's lexical context. The fix preserves cancellation and
+source/intent semantics. These are scoped controls, not the complete24-class,
+fifty-retirement resource or natural/stress qualification.

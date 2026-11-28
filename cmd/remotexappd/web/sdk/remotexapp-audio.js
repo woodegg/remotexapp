@@ -9,6 +9,12 @@ const resumeMicrophone = Symbol();
 // DOMException.code is a legacy number, not an SDK diagnostic string.
 const contextCode = error => typeof error?.code==='string' && error.code.startsWith('audio-context-') ? error.code : null;
 const workerFailure = code => Object.assign(Error(code),{code});
+// Rejection stacks must not retain the native callback receiver. A cached
+// failed ready Promise can outlive its retired Worker realm. Keep this callback
+// outside that handler's lexical scope and create the Error after it unwinds.
+function rejectWorkerRequest(pending,reason) {
+  queueMicrotask(()=>pending.reject(workerFailure(reason)));
+}
 function abortable(promise,signal) {
   if(!signal)return promise;
   if(signal.aborted)return Promise.reject(signal.reason);
@@ -155,20 +161,23 @@ export class RemoteXAppAudio extends EventTarget {
     for(let slot=generation;slot<=1;){
       let attempt,error;
       try {attempt=this._openWorker(slot);return await this.ready;}catch(e){error=e;}
+      if(!this._workerWanted())throw error;
       if(error.code==='audio-worker-init-timeout' && !this.closed) {
         try {this._openWorker(slot,{probeOf:attempt});return await this.ready;}catch(e){error=e;}
       }
+      if(!this._workerWanted())throw error;
       if(['audio-worker-ended','audio-worker-unresponsive','audio-worker-superseded'].includes(error.code) && !this.closed && !this.workerExhausted) {
         await this._waitWorkerRetry(error);slot=this._workerGeneration();continue;
       }
       if(!['audio-worker-init-timeout','audio-worker-probe-exhausted'].includes(error.code) || this.closed)throw error;
       const selected=await this.env.navigator.locks.request(this.workerKey,()=>{
+        if(!this._workerWanted())throw workerFailure('audio-worker-not-requested');
         const current=this._workerGeneration();
         if(current!==slot)return current;
         if(slot>=1){this.workerExhausted=true;throw Error('audio-worker-capacity');}
         this.env.localStorage.setItem(this.workerKey,'1');return 1;
       });
-      if(this.closed)throw Error('Audio controller disposed');
+      if(!this._workerWanted())throw workerFailure('audio-worker-not-requested');
       slot=selected;
     }
     this.workerExhausted=true;throw Error('audio-worker-capacity');
@@ -864,7 +873,7 @@ export class RemoteXAppAudio extends EventTarget {
     if (this.port) { this.port.onmessage = null; this.port.close(); }
     if (this.worker) this.worker.release();
     this.worker = this.port = null;
-    for (const pending of this.requests.values()) { this.env.clearTimeout(pending.timeout); pending.reject(workerFailure(reason)); }
+    for (const pending of this.requests.values()) { this.env.clearTimeout(pending.timeout); rejectWorkerRequest(pending,reason); }
     this.requests.clear();
   }
   logout() {

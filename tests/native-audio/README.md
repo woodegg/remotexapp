@@ -487,3 +487,17 @@ classes are zero and one Worker/port remains. Every retained receipt has a
 parent-owned prototype. This repairs the demonstrated ownership boundary; it
 does not qualify complete fifty-cycle resources, all fault classes or final
 natural/stress intervals. Earlier failed controls remain separate.
+
+
+The [native module-loading control](results-worker-module-recovery-20261128.json)
+preserves the original first-script failure and fifty-second outage failures,
+plus an interim retained-port regression. The new immutable product recovers a
+single initial HTTP 503 without a caller retry, and six actual script failures
+during a 50-second outage recover automatically about 29 seconds after assets
+return. Existing capture source/processor and one device request are preserved;
+fresh remote mic and browser speaker readbacks pass. Both independent profiles
+retire to audio objects zero / Worker one / port one / Documents two. The closed
+port retained by an acquisition closure is repaired by separating returned
+handle construction from transaction scope. These controls do not qualify the
+remaining cancellation/fault inventory, fifty-retirement resource gate or final
+natural/stress intervals. All failed attempts remain separate and unchanged.

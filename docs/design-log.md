@@ -6210,3 +6210,24 @@ closures in a separate scope; keep exact-port uncertain-registration cleanup
 local to the pending transaction. This refines AUD-005 without changing the
 public intent, cancellation or Worker protocol contract. Preserve the failed
 native attempt and require a new exact-artifact retirement proof.
+
+
+## 2026-11-28 — Own cached failure stacks and cancel abandoned probes
+
+Real pending Session release cancels script retries with no capture or media WSS,
+but its cached rejected ready Promise still roots a native Worker and two ports.
+The heap path reaches ErrorStackData raw call-site frames, including the original
+Worker error callback receiver. A no-SDK mechanism control reproduces native
+Worker1/port1/Documents2 for synchronous rejection creation; a separate queued
+rejection factory produces Worker0/port0/Documents1 after the callback returns.
+This is mechanism evidence, not new product qualification.
+
+Create request-rejection errors outside the native callback stack in a dedicated
+scope; preserve synchronous fences, diagnostic codes and Promise rejection.
+A second red model shows final-owner release during unknown initialization still
+creates three abandoned probe clients. Recheck demand before probing and again
+before fallback, including inside and after a queued document lock. A separate
+red lock-contention model reproduces a late name allocation after cancellation.
+Retained failure evidence and safe terminal cleanup are part of
+AUD-005/006; neither functional cancellation nor realm removal alone proves
+native retirement. New exact-product and full long-duration gates remain.

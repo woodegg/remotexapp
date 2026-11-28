@@ -1286,3 +1286,13 @@ not retain a registration transaction's MessagePort through shared lexical
 contexts. Keep returned handle creation separate from pending registration and
 its uncertain-result cleanup. Verify the actual retained-handle heap path and
 one reusable bootstrap/port endpoint; zero explicit fields is insufficient.
+
+
+AUD-005/006 cancellation and failure ownership refinement (2026-11-28): recheck
+live demand before an unknown bootstrap probe, before fallback after its
+result, inside a queued cross-document lock and again after that lock returns. Last-owner release cannot create later probe clients. Cached failed
+startup Promises and retained terminal handles must not keep native callback
+receivers alive through raw Error stack frames. Request fences/port closure
+remain synchronous; rejection creation runs outside that native stack, retaining
+diagnostic codes without foreign receiver roots. Actual retained-Promise native
+and cancelled-owner cleanup are required beyond functional cancellation alone.

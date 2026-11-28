@@ -70,22 +70,46 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
 class RemoteXAppCapture extends AudioWorkletProcessor {
   constructor() {
     super(); this.disposed = false; this.acknowledged = false; this.frame = new Int16Array(960); this.offset = 0; this.credits = 8; this.frames = 0; this.dropped = 0; this.energy = 0;
-    this.delivery = null;
+    this.delivery = null;this.starvedFrames=0;
     this.port.onmessage = ({data}) => {
-      if (this.disposed) return;
-      if (data.op === 'dispose') { this.disposed = true; this.delivery = this.frame = null; this.offset = this.energy = this.credits = 0; return; }
-      if (data.op === 'credit') this.credits = Math.min(8,this.credits+1);
-      if (data.op === 'rebind') {
-        this.delivery = null; this.offset = this.energy = this.frames = 0;
-        this.credits = 8; this.frame.fill(0);
+      if (this.disposed || !data || typeof data.op!=='string') return;
+      if (data.op === 'dispose') { this.disposed = true; this._closeMedia();this.delivery = this.frame = null; this.offset = this.energy = this.credits = 0; return; }
+      if (data.op === 'media-unbind') {if(this.media?.binding===data.binding){this._closeMedia();this._reset();}return;}
+      if (data.op === 'media-bind') {
+        if(['binding','token'].some(key=>typeof data[key]!=='string' || !data[key] || data[key].length>64) ||
+          ['postMessage','close','start'].some(key=>typeof data.port?.[key]!=='function')){if(typeof data.port?.close==='function')data.port.close();return;}
+        this._closeMedia();this._reset();
+        const media=this.media={binding:data.binding,token:data.token,port:data.port};
+        media.port.onmessage=({data})=>{
+          if(this.disposed || this.media!==media || data?.type!=='credit' || data.binding!==media.binding || data.token!==media.token || data.delivery!==this.delivery)return;
+          this.credits=Math.min(8,this.credits+1);
+        };
+        media.port.onmessageerror=()=>{
+          if(this.media!==media || this.disposed)return;
+          this._closeMedia();this._reset();this.port.postMessage({type:'media-error',binding:media.binding,token:media.token});
+        };
+        media.port.start();return;
       }
+      if (data.op === 'credit' && !this.media) this.credits = Math.min(8,this.credits+1);
+      if (data.op === 'rebind') this._reset();
       if (data.op === 'delivery') {
+        if(data.delivery!==null && (typeof data.delivery!=='string' || !data.delivery || data.delivery.length>64))return;
+        if(this.media && data.delivery!==null && (data.binding!==this.media.binding || data.token!==this.media.token))return;
         this.delivery = data.delivery;
-        this.offset = this.energy = this.frames = 0;
+        this.offset = this.energy = this.frames = this.starvedFrames = 0;this.credits=8;
         this.frame.fill(0);
-        this.port.postMessage({type:'delivery-ready',delivery:this.delivery});
+        this._send({type:'delivery-ready',delivery:this.delivery});
       }
     };
+  }
+  _reset() {this.delivery=null;this.offset=this.energy=this.frames=this.starvedFrames=0;this.credits=8;this.frame.fill(0);}
+  _closeMedia() {
+    const media=this.media;this.media=null;
+    if(media){media.port.onmessage=media.port.onmessageerror=null;media.port.close();}
+  }
+  _send(message,transfer) {
+    if(this.media)this.media.port.postMessage({...message,binding:this.media.binding,token:this.media.token},transfer || []);
+    else this.port.postMessage(message,transfer || []);
   }
   process(inputs, outputs) {
     // The graph runs against a silent output. Captured microphone samples are
@@ -101,10 +125,10 @@ class RemoteXAppCapture extends AudioWorkletProcessor {
       value = Math.max(-1,Math.min(1,value/channels.length)); this.energy += value*value;
       this.frame[this.offset++] = Math.round(value*(value < 0 ? 32768 : 32767));
       if (this.offset === 960) {
-        if (this.credits > 0) { const pcm = this.frame.buffer; this.credits--; this.port.postMessage({type:'pcm',delivery:this.delivery,pcm},[pcm]); }
-        else this.dropped++;
+        if (this.credits > 0) { const pcm = this.frame.buffer; this.credits--;this.starvedFrames=0; this._send({type:'pcm',delivery:this.delivery,pcm},[pcm]); }
+        else {this.dropped++;this.starvedFrames++;}
         this.frame = new Int16Array(960); this.offset = 0;
-        if (++this.frames % 50 === 0) { this.port.postMessage({type:'stats',level:Math.sqrt(this.energy/48000),droppedFrames:this.dropped}); this.energy = 0; }
+        if (++this.frames % 50 === 0) { this.port.postMessage({type:'stats',level:Math.sqrt(this.energy/48000),droppedFrames:this.dropped,starvedFrames:this.starvedFrames,binding:this.media?.binding,token:this.media?.token,delivery:this.delivery}); this.energy = 0; }
       }
     }
     return true;

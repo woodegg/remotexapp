@@ -43,3 +43,8 @@ playback media/credits to a separate port with binding/reset fences and unchange
 eight-frame/per-speaker and64 aggregate bounds. Module evidence is separate from
 new immutable native/resource/long-duration acceptance; microphone media remains
 in progress. Preserve the original deterministic measurement and result.
+
+[Worker 10 duplex model follow-up](../../native-audio/results-duplex-media-models-20261128.json)
+adds capture data/credits and passive current-binding progress without increasing
+the queue bounds or adding network heartbeat messages.115audio models and repeated
+full/coverage checks pass; immutable native, resource and duration proof is pending.

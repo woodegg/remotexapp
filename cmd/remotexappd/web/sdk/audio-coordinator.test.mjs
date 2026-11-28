@@ -33,7 +33,7 @@ function fixture(){
  f.cleanup=()=>f.coordinator._retire('test-finished');
  return f;
 }
-async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:9});}
+async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:10});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
 
 test('a server speaker route ACK is not effective playback until an eligible graph is ready',async()=>{
@@ -535,5 +535,27 @@ test('replaced playback ports and old reset credits cannot change the current bu
   next.onmessage({data:{type:'credit',binding:'next',epoch:oldEpoch}});assert.equal(peer.credits,0);
   const epoch=next.sent.findLast(m=>m.op==='reset').epoch;next.onmessage({data:{type:'credit',binding:'next',epoch}});assert.equal(peer.credits,1);
   a.send('dispose');await f.coordinator.serial;assert.equal(next.closed,true);
+ }finally{f.cleanup();}
+});
+
+test('capture media requires current owner/token/delivery ACK and does not refresh owner heartbeat',async()=>{
+ const f=fixture();try{
+  const a=f.peer(),b=f.peer();await ready(a);await ready(b);await acquire(a,'a');await a.request('microphone',{ref:'a',enabled:true});
+  const capture=f.coordinator.capture,make=()=>({messages:[],start(){},close(){this.closed=true;},postMessage(m){this.messages.push(m);}});
+  const wrongOwner=make();b.send('capture-media',{binding:'wrong-owner',token:capture.token,port:wrongOwner});assert.equal(wrongOwner.closed,true);
+  const wrongToken=make();a.send('capture-media',{binding:'wrong-token',token:'old',port:wrongToken});assert.equal(wrongToken.closed,true);
+  const media=make();a.send('capture-media',{binding:'capture-a',token:capture.token,port:media});await turn();
+  assert.equal(capture.delivering,false);assert.equal(a.state().routes[0].actualMic,false);
+  a.send('capture-delivery-ready',{token:capture.token,delivery:capture.delivery});assert.equal(capture.delivering,false);
+  const seen=capture.peer.seen,delivery=capture.delivery;
+  media.onmessage({data:{type:'delivery-ready',binding:'capture-a',token:capture.token,delivery:'old'}});assert.equal(capture.delivering,false);
+  media.onmessage({data:{type:'delivery-ready',binding:'capture-a',token:capture.token,delivery}});assert.equal(capture.delivering,true);assert.equal(capture.peer.seen,seen);
+  const before=f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length;
+  media.onmessage({data:{type:'pcm',binding:'capture-a',token:capture.token,delivery:'old',pcm:new Int16Array(960).fill(8192).buffer}});
+  assert.equal(f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length,before);
+  media.onmessage({data:{type:'pcm',binding:'capture-a',token:capture.token,delivery,pcm:new Int16Array(960).fill(8192).buffer}});
+  assert.equal(f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length,before+1);assert.equal(capture.peer.seen,seen);
+  const late=media.onmessage;await a.request('microphone',{ref:'a',enabled:false});assert.equal(media.closed,true);
+  late({data:{type:'delivery-ready',binding:'capture-a',token:capture.token,delivery}});assert.equal(f.coordinator.capture,null);
  }finally{f.cleanup();}
 });

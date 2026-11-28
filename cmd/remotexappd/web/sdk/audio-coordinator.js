@@ -24,6 +24,12 @@ export class AudioCoordinator {
       if(peer.playbackMedia?.binding===data.binding){this._closePlaybackMedia(peer);peer.ready=false;this._selectPlayer();this._broadcast();}
       return;
     }
+    if (data.op === 'capture-media') { this._bindCaptureMedia(peer,data); return; }
+    if (data.op === 'release-capture-media') {
+      const capture=this.capture;
+      if(capture?.peer===peer && capture.token===data.token && capture.media?.binding===data.binding){this._closeCaptureMedia(capture);this._broadcast();}
+      return;
+    }
     if (data.op === 'pong') return;
     if (data.op === 'capture-eligible') {
       peer.captureRetryAfter = 0;
@@ -89,11 +95,7 @@ export class AudioCoordinator {
     if (data.op === 'microphone-frame') { this._mic(peer,data); return; }
     if (data.op === 'capture-delivery-ready') {
       const capture = this.capture;
-      if (capture?.peer === peer && capture.ready && capture.token === data.token &&
-          capture.delivery && capture.delivery === data.delivery) {
-        this.env.clearTimeout(capture.deliveryTimer); capture.deliveryTimer = null;
-        capture.delivering = true; this._broadcast();
-      }
+      if(!capture?.media)this._captureDeliveryReady(peer,data);
       return;
     }
     if (data.op === 'capture-ready' || data.op === 'capture-failed') {
@@ -176,6 +178,45 @@ export class AudioCoordinator {
     const media=peer.playbackMedia;peer.playbackMedia=null;
     if(media){media.port.onmessage=media.port.onmessageerror=null;media.port.close();}
   }
+  _closeCaptureMedia(capture) {
+    const media=capture.media;capture.media=null;
+    capture.delivery=null;capture.delivering=false;
+    this.env.clearTimeout(capture.deliveryTimer);capture.deliveryTimer=null;
+    if(media){media.port.onmessage=media.port.onmessageerror=null;media.port.close();}
+  }
+  _failCaptureMedia(capture) {
+    if(this.capture!==capture || !capture.media)return;
+    const binding=capture.media.binding;
+    this._closeCaptureMedia(capture);
+    this._send(capture.peer,{type:'capture-media-failed',binding,token:capture.token});this._broadcast();
+  }
+  _bindCaptureMedia(peer,{binding,token,port}) {
+    const capture=this.capture;
+    if(capture?.peer!==peer || capture.token!==token || ![...this.routes.values()].some(r=>r.micRequested) ||
+       typeof binding!=='string' || !binding || binding.length>64 || ['postMessage','close','start'].some(key=>typeof port?.[key]!=='function')){
+      if(typeof port?.close==='function')port.close();return;
+    }
+    this._closeCaptureMedia(capture);
+    const media=capture.media={binding,port};
+    port.onmessage=({data})=>{
+      // Media progress is not proof that the owning document is responsive.
+      if(this.capture!==capture || capture.media!==media || !this.ports.has(peer.port) || data?.binding!==binding || data.token!==token)return;
+      if(Date.now()-peer.seen>5000){this._stopCapture('microphone-owner-suspended');return;}
+      if(data.type==='delivery-ready')this._captureDeliveryReady(peer,data);
+      if(data.type==='pcm')this._mic(peer,data,media);
+    };
+    port.onmessageerror=()=>{if(capture.media===media)this._failCaptureMedia(capture);};
+    port.start();
+    if(capture.ready)this._captureDelivery([...this.routes.values()].some(r=>r.mic && r.actualMic));
+    this._broadcast();
+  }
+  _captureDeliveryReady(peer,data) {
+    const capture=this.capture;
+    if(capture?.peer===peer && capture.ready && capture.token===data.token && capture.delivery && capture.delivery===data.delivery){
+      this.env.clearTimeout(capture.deliveryTimer);capture.deliveryTimer=null;
+      capture.delivering=true;this._broadcast();
+    }
+  }
   _failPlaybackMedia(peer) {
     const binding=peer.playbackMedia?.binding;
     this._closePlaybackMedia(peer);peer.ready=false;this._selectPlayer();
@@ -187,8 +228,10 @@ export class AudioCoordinator {
     const media=peer.playbackMedia={binding,port};
     port.onmessage=({data})=>{
       if(peer.playbackMedia!==media || this.player!==peer || !this.ports.has(peer.port))return;
-      if(data?.type==='credit' && data.binding===binding && data.epoch===peer.playbackEpoch)
+      if(data?.type==='credit' && data.binding===binding && data.epoch===peer.playbackEpoch){
         peer.credits=Math.min(peer.creditLimit,peer.credits+1);
+        peer.playbackStarvedAt=null;
+      }
     };
     port.onmessageerror=()=>{
       if(peer.playbackMedia!==media)return;
@@ -197,6 +240,7 @@ export class AudioCoordinator {
     port.start();this._resetPlayback(peer);
   }
   _resetPlayback(peer) {
+    peer.playbackStarvedAt=peer.playbackIngressAt=null;
     peer.playbackEpoch=this.env.crypto.randomUUID();peer.credits=peer.creditLimit;
     this._playback(peer,{type:'reset-playback'});
   }
@@ -237,10 +281,10 @@ export class AudioCoordinator {
       const base = new URL(data.base);
       if (base.origin !== this.env.location.origin || base.search || base.hash || base.username || base.password) throw Error('Invalid audio service origin');
       if (this.base && this.base !== data.base) throw Error('Audio service scope differs');
-      if(data.workerProtocol!==9)throw Error('Unsupported audio Worker contract');
+      if(data.workerProtocol!==10)throw Error('Unsupported audio Worker contract');
       peer.binding=data.binding || null;
       peer.holdsSource=!!data.sourceLive;
-      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:9,workerId:this.workerId,binding:this._binding()};
+      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:10,workerId:this.workerId,binding:this._binding()};
     }
     if (data.op === 'dispose') return this._remove(peer);
     if (data.op === 'suspend') { if (this.connection) await this._sync(); return; }
@@ -365,6 +409,7 @@ export class AudioCoordinator {
   _stopCapture(reason) {
     const capture = this.capture; this.capture = null;
     if (capture) {
+      this._closeCaptureMedia(capture);
       this.env.clearTimeout(capture.deliveryTimer);
       capture.reject?.(Error(reason));
       this._send(capture.peer,{type:'stop-capture',token:capture.token,reason});
@@ -386,7 +431,7 @@ export class AudioCoordinator {
         this._enqueue(()=>this._sync()).catch(()=>{});
       }
     },2000);
-    this._send(capture.peer,{type:'capture-delivery',token:capture.token,delivery});
+    this._send(capture.peer,{type:'capture-delivery',token:capture.token,delivery,mediaBinding:capture.media?.binding || null});
   }
   _releaseCaptureIfUnused() { if (![...this.routes.values()].some(r=>r.micRequested)) this._stopCapture('all-microphones-disabled'); }
   async _connect() {
@@ -543,13 +588,22 @@ export class AudioCoordinator {
     this.received += data.byteLength;
     const route = [...this.routes.values()].find(r=>r.slot===slot);
     const peer = this.player;
-    if (!route?.speaker || !route.actualSpeaker || !peer || peer.credits<1) { this.dropped++; return; }
+    if (!route?.speaker || !route.actualSpeaker || !peer) { this.dropped++; return; }
+    peer.playbackIngressAt=Date.now();
+    if(peer.credits<1){peer.playbackStarvedAt ??= Date.now();this.dropped++;return;}
     peer.credits--; const pcm = silent ? new ArrayBuffer(3840) : data.slice(8);
     this._playback(peer,{type:'playback',slot,pcm},[pcm]);
   }
-  _mic(peer,message) {
+  _mic(peer,message,media = null) {
     const capture = this.capture;
-    this._send(peer,{type:'microphone-credit'});
+    if(media){
+      if(capture?.media!==media)return;
+      try {media.port.postMessage({type:'credit',binding:media.binding,token:capture.token,delivery:message.delivery});}
+      catch {this._failCaptureMedia(capture);return;}
+    }else {
+      if(capture?.peer===peer && capture.media)return;
+      this._send(peer,{type:'microphone-credit'});
+    }
     if (capture?.peer!==peer || !capture.delivering || capture.token!==message.token || !capture.delivery || capture.delivery!==message.delivery ||
         !(message.pcm instanceof ArrayBuffer) || message.pcm.byteLength!==1920 || ![...this.routes.values()].some(r=>r.mic && r.actualMic)) return;
     if (this.socket?.readyState!==1 || this.socket.bufferedAmount>3840) { this.dropped++; return; }
@@ -576,6 +630,11 @@ export class AudioCoordinator {
     this.lastTick = now;
     // Heartbeats must not wait behind permission prompts or network requests.
     for (const peer of this.ports.values()) this._send(peer,{type:'ping'});
+    const player=this.player;
+    // A quiet source is not a failed channel. Require continued current PCM
+    // and three seconds without consumed credits; no extra probe is sent.
+    if(player?.playbackMedia && player.ready && player.playbackStarvedAt!=null &&
+       now-player.playbackStarvedAt>=3000 && now-player.playbackIngressAt<=1000)this._failPlaybackMedia(player);
     if (this.tickPending) return;
     this.tickPending = true;
     this._enqueue(async()=>{

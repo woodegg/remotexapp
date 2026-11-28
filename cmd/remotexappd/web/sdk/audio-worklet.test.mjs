@@ -96,3 +96,43 @@ test('malformed playback binding or media data cannot disrupt a current processo
  media.onmessage({data:{op:'frame',slot:1,epoch:'current',pcm:new Int16Array(1920).fill(8192).buffer}});assert.equal(run(p,[])[0][0],.25);
  p.port.onmessage({data:{op:'media-unbind',binding:'valid'}});assert.equal(media.closed,true);assert.equal(p.streams.size,0);
 });
+
+test('capture media bypasses the document and bounds current-delivery credits without sidetone',()=>{
+ const p=worklet('remotexapp-capture-v1'),media={messages:[],start(){},close(){this.closed=true;},postMessage(m){this.messages.push(m);}},input=[new Float32Array(128).fill(.25)];
+ p.port.onmessage({data:{op:'media-bind',binding:'capture-a',token:'token-a',port:media}});
+ p.port.onmessage({data:{op:'delivery',binding:'capture-a',token:'token-a',delivery:'delivery-a'}});
+ assert.ok(media.messages.some(m=>m.type==='delivery-ready'&&m.delivery==='delivery-a'&&m.token==='token-a'));
+ for(let i=0;i<100;i++)assert.ok(run(p,[input],1)[0].every(v=>v===0));
+ assert.equal(media.messages.filter(m=>m.type==='pcm').length,8);
+ assert.equal(p.messages.filter(m=>m.type==='pcm'||m.type==='delivery-ready').length,0);
+ for(const data of [{type:'credit',binding:'old',token:'token-a',delivery:'delivery-a'},{type:'credit',binding:'capture-a',token:'old',delivery:'delivery-a'},{type:'credit',binding:'capture-a',token:'token-a',delivery:'old'}])media.onmessage({data});
+ assert.equal(p.credits,0);
+ media.onmessage({data:{type:'credit',binding:'capture-a',token:'token-a',delivery:'delivery-a'}});
+ for(let i=0;i<8;i++)run(p,[input],1);assert.equal(media.messages.filter(m=>m.type==='pcm').length,9);
+ assert.ok(media.messages.filter(m=>m.type==='pcm').every(m=>m.binding==='capture-a'&&m.token==='token-a'));
+});
+
+test('capture media rebind and retirement discard stale deliveries and close both old and terminal ports',()=>{
+ const p=worklet('remotexapp-capture-v1'),make=()=>({messages:[],start(){},close(){this.closed=true;},postMessage(m){this.messages.push(m);}}),old=make(),fresh=make();
+ p.port.onmessage({data:{op:'media-bind',binding:'old',token:'old-token',port:old}});
+ const callback=old.onmessage;p.port.onmessage({data:{op:'delivery',binding:'old',token:'old-token',delivery:'old-delivery'}});
+ for(let i=0;i<7;i++)run(p,[[new Float32Array(128).fill(.5)]],1);
+ p.port.onmessage({data:{op:'media-bind',binding:'fresh',token:'fresh-token',port:fresh}});assert.equal(old.closed,true);
+ p.port.onmessage({data:{op:'delivery',binding:'old',token:'old-token',delivery:'old-delivery'}});assert.equal(p.delivery,null);
+ p.port.onmessage({data:{op:'delivery',binding:'fresh',token:'fresh-token',delivery:'fresh-delivery'}});
+ callback({data:{type:'credit',binding:'old',token:'old-token',delivery:'old-delivery'}});
+ for(let i=0;i<8;i++)run(p,[[new Float32Array(128).fill(.25)]],1);
+ assert.ok(new Int16Array(fresh.messages.find(m=>m.type==='pcm').pcm).every(v=>v===8192));
+ p.port.onmessage({data:{op:'dispose'}});assert.equal(fresh.closed,true);assert.equal(p.process([],[[new Float32Array(128)]]),false);
+ assert.ok(p.messages.some(m=>m.type==='disposed'));assert.equal(p.delivery,null);
+});
+
+test('capture reports sustained credit starvation in existing stats without adding heartbeat messages',()=>{
+ const p=worklet('remotexapp-capture-v1'),media={messages:[],start(){},close(){},postMessage(m){this.messages.push(m);}};
+ p.port.onmessage({data:{op:'media-bind',binding:'bound',token:'token',port:media}});
+ p.port.onmessage({data:{op:'delivery',binding:'bound',token:'token',delivery:'delivery'}});
+ for(let i=0;i<1500;i++)run(p,[[new Float32Array(128).fill(.25)]],1);
+ const stats=p.messages.filter(m=>m.type==='stats').at(-1);
+ assert.ok(stats.starvedFrames>=150);assert.equal(stats.binding,'bound');assert.equal(stats.token,'token');
+ assert.equal(media.messages.filter(m=>m.type==='pcm').length,8);
+});

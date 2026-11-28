@@ -11,12 +11,21 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Extend direct Worker/Worklet media to microphone PCM, delivery ACKs and credits.
+  The document keeps permission, source/graph ownership and explicit cancellation;
+  fresh binding, capture-token and delivery fences reject obsolete messages.
+  Preserve the valid source, processor and mux when rebinding a failed channel.
+  Existing PCM/credit/statistics progress detects sustained silent port failure
+  without adding network probes. Media cannot refresh an unresponsive document's
+  capture authority. Worker 10 isolates this development protocol from Worker 9;
+  new native artifact, full fault/resource and long-duration gates remain open.
+
 - Develop a direct Worker/Worklet playback media channel so PCM and consumed-frame
   credits do not depend on the parent UI task queue. Keep per-speaker queues at
   eight frames and the aggregate allowance at 64. Bind/reset epochs reject old
   credits and queued frames; release and processor retirement close media ports.
-  Worker 9 isolates this development contract. Microphone media, native artifact,
-  resource, fault and long-duration qualification remain in progress.
+  The initial Worker 9 contract is superseded by Worker 10 duplex media above;
+  native artifact, resource, fault and long-duration qualification remain open.
 
 - Reconcile capture after a delayed document watchdog tick. Previously the SDK
   fenced its local processor epoch without notifying the coordinator, leaving

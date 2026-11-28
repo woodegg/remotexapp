@@ -10,7 +10,7 @@ function fixture() {
   f.messages=[];f.workerNames=[];f.binding={service:'service',scope:'scope',login:'login'};f.workerId=webcrypto.randomUUID();
   function newPort(){
     const port={start(){},close(){f.closedPorts++;},postMessage(m){
-      f.messages.push(m);if(m.request)queueMicrotask(()=>port.onmessage?.({data:{reply:m.request,value:m.op==='init'?{protocol:'pcm-s16le-48k-v1',workerProtocol:9,workerId:f.workerId,binding:f.binding}:{speaker:true}}}));
+      f.messages.push(m);if(m.request)queueMicrotask(()=>port.onmessage?.({data:{reply:m.request,value:m.op==='init'?{protocol:'pcm-s16le-48k-v1',workerProtocol:10,workerId:f.workerId,binding:f.binding}:{speaker:true}}}));
     }};
     return port;
   }
@@ -170,7 +170,7 @@ test('transport delivery fencing disables a live track without retiring its sour
   const source=f.audio.stream,node=f.audio.capture;
   f.audio._message({type:'capture-delivery',token:'current-token',delivery:null});
   assert.equal(f.track.enabled,false);assert.equal(f.stops,0);assert.equal(f.audio.stream,source);
-  assert.deepEqual(node.messages.at(-1),{op:'delivery',delivery:null});
+  assert.deepEqual(node.messages.at(-1),{op:'delivery',delivery:null,binding:undefined,token:'current-token'});
   f.audio._message({type:'capture-delivery',token:'old-token',delivery:'old-delivery'});
   assert.equal(f.track.enabled,false);
   f.audio._message({type:'capture-delivery',token:'current-token',delivery:'fresh-delivery'});

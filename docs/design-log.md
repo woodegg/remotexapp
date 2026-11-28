@@ -6109,3 +6109,23 @@ ports. Do not increase the accepted P17 eight-frame/per-speaker and 64-credit
 aggregate bounds. This supersedes the parent playback-relay mechanism only when
 new artifact and full qualification pass. Microphone media needs corresponding
 source/delivery fencing; that part and final acceptance remain incomplete.
+
+## 2026-11-28 — Bind duplex media to capture delivery and observable progress
+
+Supersede only the playback-only Worker 9 implementation checkpoint with
+Worker 10 duplex media. The parent retains browser permission, the live source,
+track controls, graph ownership and terminal ACKs; direct PCM/credit traffic is
+not source authority. A fresh capture binding, token and delivery ACK gate mic
+transmission. Rebinding fences partial data and old credit epochs without a
+new device or shared WSS. Revoke/fence/retire closes media endpoints and cannot
+be undone by a late response or an old statistics message.
+
+Actual MessageChannel controls expose silent close without messageerror: eight
+credits can exhaust forever. Recover using existing PCM/consumed-credit progress
+and bounded capture statistics, with three-second/150-frame starvation thresholds,
+current binding/delivery checks and no extra network ping. A second red control
+shows that bypassing the UI also needs an explicit stale-owner check: media must
+not renew the document heartbeat, and an unresponsive owner cannot keep sending.
+Publish pending mic during rebind rather than retaining a stale effective flag.
+Source and graph policy, P17 bounds and the original full qualification gates
+are retained; model passage does not accept a native artifact or long soak.

@@ -38,7 +38,13 @@
   ],
   "schedulingFollowup": {
     "evidence": "tests/native-audio/results-speaker-scheduling-20261128.json",
-    "evidenceSHA256": "73e5eaf27d66dc26c8071aca52878e85c6c3f392460bd9a40d97b1c770c5fa32",
+    "evidenceSHA256": "fe25e2e656ed5ee3063f4bbb8999275d68d18af047489ee523f0251a4a5695d1",
     "scope": "Actual currentWorker8 diagnostics and developmentWorker9 playback models; not native repair or final qualification. OriginalP17 allocation result unchanged."
+  },
+  "duplexMediaFollowup": {
+    "evidence": "tests/native-audio/results-duplex-media-models-20261128.json",
+    "evidenceSHA256": "32faed38a34633d48d990b5832124f850e8cdee24439658f18c4d285ebcd8c6d",
+    "status": "models-only-native-and-final-qualification-pending",
+    "scope": "Worker10 duplex media and passive consumed-credit progress; preserve originalP17 allocation measurement."
   }
 }

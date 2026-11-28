@@ -38,7 +38,12 @@ function fixture(t){
    constructor(_url,{name}){
     doc.bootstraps++;
     let core=f.cores.get(name);if(!core){core={coordinator:coordinator(),clients:[]};f.cores.set(name,core);}core.clients.push(this);
-    this.port={start(){},close(){},postMessage:({port})=>{if(core.terminated || f.hangWorkers)port.close();else core.coordinator.add(port);}};
+    this.port={start(){},close(){},postMessage:({port})=>{
+     doc.lastAttachKnownDead=!!(core.terminated || f.hangWorkers);
+     if(core.terminated || f.hangWorkers)port.close();
+     else if(f.attachDelay)setTimeout(()=>{if(core.terminated || f.hangWorkers)port.close();else core.coordinator.add(port);},f.attachDelay);
+     else core.coordinator.add(port);
+    }};
    }
   };
   env.AudioContext=class extends EventTarget {
@@ -157,7 +162,7 @@ test('repeated silent exits require a fresh native bootstrap and retain the same
  const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
  // Shorten only the init deadline; an old native bootstrap deliberately drops
  // attached ports after silent termination instead of resurrecting its Worker.
- doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000?25:ms);
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
  await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
  const source=doc.audio.stream,node=doc.audio.capture;
  for(let i=0;i<20;i++){
@@ -175,7 +180,7 @@ test('repeated silent exits require a fresh native bootstrap and retain the same
 
 test('two unresponsive recovery names block within four native bootstraps and an explicit off still cancels intent',async t=>{
  const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
- doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000?25:ms);
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
  await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
  const source=doc.audio.stream;
  f.killWorker({silent:true});f.hangWorkers=true;doc.audio._fail('audio-worker-unresponsive');
@@ -189,7 +194,7 @@ test('two unresponsive recovery names block within four native bootstraps and an
 
 test('off during a silent-exit rebind prevents microphone replay and releases the retained source',async t=>{
  const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
- doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000?25:ms);
+ doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
  await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
  f.killWorker({silent:true});doc.audio._fail('audio-worker-unresponsive');
  await interest.setMicrophone(false);
@@ -200,13 +205,14 @@ test('off during a silent-exit rebind prevents microphone replay and releases th
 
 test('two participating documents rebind a silently dead Worker without retaining an unused source',async t=>{
  const f=fixture(t),a=f.makeDoc(),b=f.makeDoc();
- for(const doc of [a,b])doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000?25:ms);
+ for(const doc of [a,b])doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
  const first=await a.audio.acquire({id:'app',sessionGeneration:1}),second=await b.audio.acquire({id:'app',sessionGeneration:1});
  await first.setMicrophone(true);await second.setMicrophone(true);await until(()=>f.route(a)?.actualMic&&f.route(b)?.actualMic);
  assert.equal(f.gum,1);
  for(let i=0;i<5;i++){
   f.killWorker({silent:true});a.audio._fail('audio-worker-unresponsive');b.audio._fail('audio-worker-unresponsive');
-  await until(()=>a.audio.port&&b.audio.port&&f.route(a)?.actualMic&&f.route(b)?.actualMic&&f.sockets.length===i+2);
+  try {await until(()=>a.audio.port&&b.audio.port&&f.route(a)?.actualMic&&f.route(b)?.actualMic&&f.sockets.length===i+2);}
+  catch(error){throw new Error(JSON.stringify({cycle:i,sockets:f.sockets.length,cores:[...f.cores].map(([name,c])=>({name,ports:c.coordinator.ports.size,captureReady:!!c.coordinator.capture?.ready,deliveryReady:!!c.coordinator.capture?.delivering,reason:c.coordinator.reason})),documents:[a,b].map(d=>({reason:d.audio.stats.reason,connection:d.audio.stats.connection,port:!!d.audio.port,source:!!d.audio.stream,actualMic:!!f.route(d)?.actualMic,requestedMic:f.route(d)?.requested.microphone}))}),{cause:error});}
   assert.equal([...a.streams,...b.streams].filter(s=>s.getAudioTracks()[0].readyState==='live').length,1);
   assert.equal(f.cores.size,1);
  }
@@ -570,4 +576,88 @@ test('a playback media fault after explicit speaker off cannot re-enable it or d
  await interest.setSpeaker(false);old.port.onmessageerror();await until(()=>!node.mediaBinding);
  assert.equal(peer.playbackMedia,null);assert.equal(core.player,null);assert.equal(doc.audio.playback,node);
  assert.equal(doc.audio.stream,source);assert.equal(f.gum,1);assert.equal(f.route(doc).requested.speaker,false);assert.equal(f.route(doc).actualMic,true);
+});
+
+test('capture actual MessageChannels move PCM and credits while document control delivery is held',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const core=[...f.cores.values()][0].coordinator,node=doc.audio.capture,control=doc.audio.port;
+ await until(()=>!!core.capture?.media && !!node.processor.media);
+ const receive=control.onmessage,held=[];control.onmessage=e=>held.push(e);
+ const before=f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length;
+ try {
+  for(let cycle=0;cycle<3;cycle++){
+   for(let i=0;i<60;i++){
+    const out=[new Float32Array(128)];node.processor.process([[new Float32Array(128).fill(.25+cycle*.25)]],[out]);assert.ok(out[0].every(v=>v===0));
+   }
+   await until(()=>f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length===before+(cycle+1)*8);
+   await until(()=>node.processor.credits===8);
+  }
+  assert.equal(held.filter(e=>e.data.type==='microphone-credit').length,0);
+  assert.equal(f.gum,1);assert.equal(f.sockets.length,1);
+ }finally{control.onmessage=receive;for(const e of held)receive(e);}
+});
+
+test('capture media failure rebinds the same source and processor and rejects old delivery callbacks',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setSpeaker(true);await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const core=[...f.cores.values()][0].coordinator,node=doc.audio.capture,stream=doc.audio.stream,player=doc.audio.playback;
+ await until(()=>!!core.capture?.media && !!node.processor.media);const old=core.capture.media,oldCallback=old.port.onmessage,token=core.capture.token,delivery=core.capture.delivery;
+ old.port.onmessageerror();await until(()=>!!core.capture?.media && core.capture.media.binding!==old.binding && f.route(doc)?.actualMic);
+ assert.equal(doc.audio.capture,node);assert.equal(doc.audio.stream,stream);assert.equal(doc.audio.playback,player);assert.equal(f.gum,1);assert.equal(f.sockets.length,1);
+ const fresh=core.capture.media;doc.audio._message({type:'capture-media-failed',binding:old.binding,token});assert.equal(core.capture.media,fresh);
+ const sent=f.sockets[0].sent.length;oldCallback({data:{type:'pcm',binding:old.binding,token,delivery,pcm:new ArrayBuffer(1920)}});assert.equal(f.sockets[0].sent.length,sent);
+ await interest.setMicrophone(false);await until(()=>doc.audio.stream===null);
+ doc.audio._message({type:'capture-media-failed',binding:fresh.binding,token});await f.tick();assert.equal(f.gum,1);assert.equal(core.capture,null);assert.equal(f.route(doc).requested.microphone,false);
+});
+
+test('silent capture media close recovers from consumed-credit progress with no new device or mux',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const core=[...f.cores.values()][0].coordinator,node=doc.audio.capture,source=doc.audio.stream;
+ await until(()=>!!core.capture?.media && !!node.processor.media);const old=core.capture.media;old.port.close();
+ for(let batch=0;batch<4;batch++){
+  for(let i=0;i<375;i++)node.processor.process([[new Float32Array(128).fill(.25)]],[[new Float32Array(128)]]);
+  await turn();await turn();
+ }
+ await until(()=>!!core.capture?.media && core.capture.media.binding!==old.binding && f.route(doc)?.actualMic);
+ assert.equal(doc.audio.capture,node);assert.equal(doc.audio.stream,source);assert.equal(f.gum,1);assert.equal(f.sockets.length,1);
+ const before=f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length;
+ for(let i=0;i<8;i++)node.processor.process([[new Float32Array(128).fill(.5)]],[[new Float32Array(128)]]);
+ await until(()=>f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length>before);
+});
+
+test('silent playback media close recovers from incoming PCM and missing consumed credits',async t=>{
+ const original=Date.now;let now=original();Date.now=()=>now;
+ const f=fixture(t);try {
+  const doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});await interest.setSpeaker(true);await until(()=>f.route(doc)?.actualSpeaker);
+  const core=[...f.cores.values()][0].coordinator,node=doc.audio.playback;await until(()=>!!core.player?.playbackMedia && !!node.processor.mediaEpoch);
+  const old=core.player.playbackMedia,route=[...core.routes.values()][0];old.port.close();
+  const frame=()=>{const b=new ArrayBuffer(3848),v=new DataView(b);v.setUint8(0,1);v.setUint8(1,1);v.setUint8(2,route.slot);new Int16Array(b,8).fill(8192);return b;};
+  for(let i=0;i<8;i++)core._speaker(frame());core._speaker(frame());now+=3100;core._speaker(frame());await f.tick();
+  await until(()=>!!core.player?.playbackMedia && core.player.playbackMedia.binding!==old.binding && !!node.processor.mediaEpoch);
+  core._speaker(frame());await until(()=>node.processor.streams.get(route.slot)?.queue.length===1);
+  const output=[new Float32Array(128),new Float32Array(128)];node.processor.process([],[output]);assert.equal(output[0][0],.25);assert.equal(doc.audio.playback,node);assert.equal(f.sockets.length,1);
+ }finally{Date.now=original;}
+});
+
+test('direct capture PCM cannot keep an unresponsive document owner alive',async t=>{
+ const f=fixture(t),doc=f.makeDoc(),interest=await doc.audio.acquire({id:'app',sessionGeneration:1});
+ await interest.setMicrophone(true);await until(()=>f.route(doc)?.actualMic);
+ const core=[...f.cores.values()][0].coordinator,node=doc.audio.capture;await until(()=>!!core.capture?.media && !!node.processor.media);
+ core.capture.peer.seen=Date.now()-6000;const before=f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length;
+ for(let i=0;i<8;i++)node.processor.process([[new Float32Array(128).fill(.25)]],[[new Float32Array(128)]]);
+ await until(()=>core.capture===null && doc.audio.stream===null);
+ assert.equal(f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length,before);assert.equal(f.gum,1);
+});
+
+test('accelerated dead-bootstrap controls preserve the real deadline for a delayed healthy replacement',async t=>{
+ const f=fixture(t),a=f.makeDoc(),b=f.makeDoc();
+ for(const doc of [a,b])doc.env.setTimeout=(fn,ms)=>setTimeout(fn,ms===7000&&doc.lastAttachKnownDead?25:ms);
+ const first=await a.audio.acquire({id:'app',sessionGeneration:1}),second=await b.audio.acquire({id:'app',sessionGeneration:1});
+ await first.setMicrophone(true);await second.setMicrophone(true);await until(()=>f.route(a)?.actualMic&&f.route(b)?.actualMic);
+ f.attachDelay=60;f.killWorker({silent:true});a.audio._fail('audio-worker-unresponsive');b.audio._fail('audio-worker-unresponsive');
+ try {await until(()=>a.audio.port&&b.audio.port&&f.route(a)?.actualMic&&f.route(b)?.actualMic&&f.sockets.length===2&&f.cores.size===1);}
+ catch(error){throw new Error(JSON.stringify({sockets:f.sockets.length,cores:f.cores.size,reasons:[a,b].map(d=>d.audio.stats.reason),exhausted:[a,b].map(d=>!!d.audio.workerExhausted)}),{cause:error});}
+ assert.equal([...a.streams,...b.streams].filter(s=>s.getAudioTracks()[0].readyState==='live').length,1);
 });

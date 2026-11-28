@@ -489,7 +489,7 @@ sound or weakening a failed waveform check. Existing P17 results remain scoped
 to deterministic multiplexed credit allocation. Final natural, stress, resource
 and exact-candidate gates remain open.
 
-## Worker 9 playback media binding (in development)
+## Worker 9 playback media binding (initial development)
 
 The selected change removes the parent UI queue from playback PCM and consumed
 credits. The parent still owns requested state, browser permission, source and
@@ -517,3 +517,42 @@ off cannot trigger a new binding. A graph fault still uses graph recovery rather
 than pretending the node is usable. Model red/green controls and complete check
 pass, but actual suspension/handoff, new native media ports and immutable-artifact
 fault/resource proof remain required before qualification.
+
+## Worker 10 duplex media and passive channel health (development)
+
+This supersedes the Worker 9 playback-only checkpoint above. Both processors
+now use a separately transferred media port; the original node port remains
+with the document for permission/track enablement, graph controls, statistics
+and terminal acknowledgements. The document binds capture media only for its
+current capture token, then enables the track after fresh target authorization.
+The current processor acknowledges that delivery directly to the coordinator;
+no PCM is effective before that ACK. The coordinator checks capture identity,
+binding, delivery and current routes for every packet. It ignores obsolete
+control-path ACKs while a media binding exists.
+
+Rebinding clears partial PCM, old delivery and old credits. Capture credits are
+bounded at eight and carry binding/token/delivery correlation. Local fence,
+permission loss, explicit off, node retirement and Worker replacement close the
+old media endpoints; old callback completion cannot revive them. A current
+channel error rebinds the same eligible source/processor with fresh delivery,
+without a device request or WSS replacement. Invalid graph/device state instead
+uses the existing bounded graph/source recovery policy.
+
+Do not depend on a MessagePort close notification. The [HTML message-port
+contract](https://html.spec.whatwg.org/multipage/web-messaging.html#message-ports)
+provides message delivery, explicit disconnection and ownership semantics;
+channel health needs observable progress. Use existing consumed-credit ACKs and
+PCM/statistics instead of extra network pings. While a current ready speaker
+keeps receiving authorized PCM, three seconds of exhausted credits permit one
+current-binding failure/rebind. Quiet/disabled sources do not count. Capture's
+existing one-second statistics report consecutive credit-starved frames; 150
+such frames under the same binding/token/delivery permit rebind. Remove private
+correlation from public capture statistics. Fresh delivery resets the counters,
+and old statistics/off cannot initiate recovery.
+
+Direct media must never refresh the document's five-second capture ownership
+heartbeat. Stop stale-owner delivery synchronously on an incoming direct media
+message, independent of a pending network/control operation. Ordinary hidden
+responsive tabs retain their source. Actual suspension/handoff and repeated
+native endpoint retirement remain separate qualification gates, alongside the
+24-class, rich clipboard, resource, natural and stress requirements.

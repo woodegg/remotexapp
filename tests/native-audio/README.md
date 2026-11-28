@@ -382,3 +382,28 @@ and off-race guard before repair. Explicit speaker off prevents reopening; old
 failure notifications cannot replace the current binding. Full isolated check
 and coverage pass. Current native evidence still belongs to the previous
 Worker 8 artifact; Worker 9 native qualification is pending.
+
+## Worker 10 duplex media controls (development)
+
+The capture-media model follow-up transfers microphone PCM, delivery ACKs and
+credits directly between current processors and their coordinator. The parent
+still owns permission, devices, track enablement and graph retirement. Existing
+statistics/consumed-credit progress detect sustained silent channel failure;
+no extra network ping is added. Old binding/token/delivery events, explicit off
+and stale owner heartbeats cannot restore capture. Public capture statistics do
+not expose the private correlation values. Actual MessageChannel tests hold the
+document receiver while both directions make progress and verify failed and
+silently closed media rebind without another device or mux.
+
+Do not shorten a healthy model Worker's seven-second production init deadline
+to the 25 ms acceleration used for a known terminated fake bootstrap. A 60 ms
+healthy-reply control reproduces exhaustion under that invalid deadline; its
+correction preserves real production timing and the source/port bounds. The
+first concurrent full-check failure remains retained separately; its exact
+original failure state was not captured. A repeated full check and new immutable
+browser/Pulse proof are required, not a longer wait assertion or a relabeled
+failed run. The complete fault/resource/natural/stress gates remain open.
+
+[Worker 10 model results](results-duplex-media-models-20261128.json) bind the115
+audio cases, red controls, preserved failed run and repeated full/coverage gates.
+New immutable browser/Pulse and native endpoint proof remains pending.

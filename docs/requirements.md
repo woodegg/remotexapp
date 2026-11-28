@@ -158,17 +158,22 @@ supersedes AUD-003's mandatory extra click after every expired/replaced capture,
 not its cancellation, access or generation fences. Implementation/qualification
 are incomplete; legacy evidence does not accept the new policy.
 
-AUD-006 development Worker 9 separates playback media from the document control
-queue. Use a bounded direct Worker/Worklet MessageChannel for frames and consumed
-credits; keep intent, browser permission, graph/device ownership and retirement
-in the document controller. Bind a new endpoint to the current processor/Worker,
-reject replaced-port and reset-epoch frames/credits, preserve per-App mute and
-close both endpoints at retirement. A current channel failure must rebind a
-still-valid node without new capture or audio WSS; off or a replaced binding
-must fence that recovery. Eight frames per speaker and the aggregate
-64-credit cap remain unchanged. The analogous microphone media path and full
-native/resource/fault qualification remain incomplete. A diagnostic or model
-pass does not accept a release. See the [layered controls](../tests/native-audio/results-speaker-scheduling-20261128.json).
+AUD-006 development Worker 10 separates playback and microphone media from the
+parent UI queue using separately bound Worker/Worklet MessageChannels. Keep
+permission, source/graph ownership and explicit cancellation in the document.
+Current capture token, media binding and delivery ACK must precede effective mic
+or transmitted PCM. Media traffic is not an owner heartbeat: an unresponsive
+document loses capture authority even if its processor keeps producing frames.
+Reject old bindings, delivery ACKs, frames and credits; publish pending state
+while replacing delivery. Close both endpoints at fencing/retirement. A current
+channel fault may rebind a still-valid source/processor without new capture or
+WSS, while off/revocation/stale events cannot restore it. Three seconds of
+continued playback ingress without consumed credits, or 150 consecutive capture
+frames denied credits in existing statistics, permit passive channel recovery;
+quiet/idle/off or obsolete delivery observations must not trigger it. Preserve
+eight credits/frames per stream and the 64-credit playback aggregate cap. Module
+controls do not qualify the new native artifact, full fault/resource or duration
+gates. See [self-recovery](native-self-recovery.md).
 
 AUD-006 also distinguishes refreshed native cookies from authenticated-principal
 changes. The context supplies an opaque Manager-scoped principal correlation,

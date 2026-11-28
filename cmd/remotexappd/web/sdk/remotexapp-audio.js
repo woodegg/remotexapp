@@ -18,7 +18,7 @@ export class RemoteXAppAudio extends EventTarget {
     if (base.origin !== environment.location.origin) throw Error('Audio requires a same-origin Manager');
     if (!environment.isSecureContext || !environment.SharedWorker || !environment.MessageChannel || !environment.AudioContext || !environment.AudioWorkletNode) throw Error('Secure context, SharedWorker, MessageChannel and AudioWorklet are required');
     this.base = base.href.replace(/\/$/,''); this.requests = new Map(); this.interests = new Map(); this.next = 0; this.captureEpoch = 0; this.activating = 0; this.closed = false;
-    this.workerKey = "remotexapp-audio-v9:"+this.base;
+    this.workerKey = "remotexapp-audio-v10:"+this.base;
     this.stats = {connection:'idle',speakerOwner:false,micOwner:false,routes:[]};
     this.retirements = new Set(); this.retirementErrors = [];
     this.contextOps=new AudioContextOperations(environment,(_context,_kind,late)=>{
@@ -78,9 +78,9 @@ export class RemoteXAppAudio extends EventTarget {
     worker.onerror = () => { if (this.worker === worker) this._fail('audio-worker-ended'); };
     this.lastWorkerMessage = this.lastWatchdogTick = Date.now();
     const previous = this.binding;
-    this.ready = this._request('init',{base:this.base,binding:previous || null,workerProtocol:9,sourceLive:this._liveSource()}).then(async contract => {
+    this.ready = this._request('init',{base:this.base,binding:previous || null,workerProtocol:10,sourceLive:this._liveSource()}).then(async contract => {
       currentPort();
-      if(contract.protocol!=='pcm-s16le-48k-v1' || contract.workerProtocol!==9) {
+      if(contract.protocol!=='pcm-s16le-48k-v1' || contract.workerProtocol!==10) {
         this.workerExhausted=true;throw Object.assign(Error('Incompatible audio Worker assets'),{code:'audio-worker-contract'});
       }
       try{worker.confirm(contract.workerId);}catch(error){if(error.code==='audio-worker-contract')this.workerExhausted=true;throw error;}
@@ -321,7 +321,7 @@ export class RemoteXAppAudio extends EventTarget {
       if(token)this._post({op:'capture-failed',token,reason,retainedSource:this._liveSource()});
     }else this._post({op:'playback-ready',ready:false});
     this[kind]=null;
-    this._releasePlaybackMedia(node);
+    this._releaseMedia(node);
     node.onprocessorerror=null;node.port.onmessage=null;node.disconnect();node.port.close();
     // The native processorerror already stopped this processor. Replacing the
     // whole Context would unnecessarily terminate its healthy sibling graph.
@@ -486,19 +486,20 @@ export class RemoteXAppAudio extends EventTarget {
     try {
       node.port.postMessage({op:'media-bind',binding,port:port1},[port1]);
       this._post({op:'playback-media',binding,port:port2},[port2]);
-      node.mediaOwner=this.port;node.mediaBinding=binding;
+      node.mediaOwner=this.port;node.mediaBinding=binding;node.mediaKind='playback';
     }catch(error){node.port.postMessage({op:'media-unbind',binding});port1.close();port2.close();throw error;}
   }
-  _releasePlaybackMedia(node) {
-    if(!node.mediaBinding)return;
-    const binding=node.mediaBinding;node.mediaBinding=node.mediaOwner=null;
-    this._post({op:'release-playback-media',binding});
+  _releaseMedia(node) {
+    if(!node?.mediaBinding)return;
+    const binding=node.mediaBinding,token=node.mediaToken,kind=node.mediaKind;
+    node.mediaBinding=node.mediaOwner=node.mediaToken=node.mediaKind=node.mediaDelivery=null;
+    this._post({op:kind==='capture'?'release-capture-media':'release-playback-media',binding,...(token?{token}:{})});
     node.port.postMessage({op:'media-unbind',binding});
   }
   _playbackMediaFailed(binding) {
     const node=this.playback;
     if(this.closed || !node || node.mediaBinding!==binding)return;
-    this._releasePlaybackMedia(node);
+    this._releaseMedia(node);
     if(!this._graphIntent('speaker')){this._post({op:'playback-ready',ready:false});return;}
     try {
       if(this.context?.state!=='running' || this.graphInvalid)throw Error('Audio graph unavailable');
@@ -529,14 +530,39 @@ export class RemoteXAppAudio extends EventTarget {
     } catch { return null; }
   }
   _wireCapture(token,epoch) {
+    const node=this.capture;
+    this._releaseMedia(node);
     this.captureToken=token;
-    this.capture.port.onmessage=({data})=>{
-      if(epoch!==this.captureEpoch || this.closed) return;
-      if(data.type==='pcm')this._post({op:'microphone-frame',token,delivery:data.delivery,pcm:data.pcm},[data.pcm]);
-      if(data.type==='delivery-ready')this._post({op:'capture-delivery-ready',token,delivery:data.delivery});
-      if(data.type==='stats'){this.captureStats=data;this._emit();}
+    node.port.onmessage=({data})=>{
+      if(epoch!==this.captureEpoch || this.closed || this.capture!==node) return;
+      if(!node.mediaBinding && data.type==='pcm')this._post({op:'microphone-frame',token,delivery:data.delivery,pcm:data.pcm},[data.pcm]);
+      if(!node.mediaBinding && data.type==='delivery-ready')this._post({op:'capture-delivery-ready',token,delivery:data.delivery});
+      if(data.type==='media-error')this._captureMediaFailed(data.binding,data.token);
+      if(data.type==='stats'){
+        const {binding,token,delivery,...stats}=data;this.captureStats=stats;this._emit();
+        if(data.starvedFrames>=150 && delivery && delivery===node.mediaDelivery)this._captureMediaFailed(binding,token);
+      }
     };
-    this.capture.port.postMessage({op:'rebind'});
+    node.port.postMessage({op:'rebind'});
+    const {port1,port2}=new this.env.MessageChannel(),binding=this.env.crypto.randomUUID();
+    try {
+      node.port.postMessage({op:'media-bind',binding,token,port:port1},[port1]);
+      this._post({op:'capture-media',binding,token,port:port2},[port2]);
+      node.mediaOwner=this.port;node.mediaBinding=binding;node.mediaToken=token;node.mediaKind='capture';node.mediaDelivery=null;
+    }catch(error){node.port.postMessage({op:'media-unbind',binding});port1.close();port2.close();throw error;}
+  }
+  _captureMediaFailed(binding,token) {
+    const node=this.capture;
+    if(this.closed || !node || node.mediaBinding!==binding || this.captureToken!==token)return;
+    if(!this._liveSource() || ![...this.interests.values()].some(i=>i[resumeMicrophone] && this._micInterest({runtime:i.runtime,generation:i.generation}))){this._captureFailed('microphone-intent-retired');return;}
+    if(this.permission?.state==='denied'){this._captureFailed('microphone-permission-denied');return;}
+    if(this.stream.getAudioTracks().some(track=>track.muted)){
+      this._fenceCapture({disableTrack:false});this._post({op:'capture-failed',token,reason:'microphone-device-muted',retainedSource:true});return;
+    }
+    if(this.context?.state!=='running' || this.graphInvalid){this._graphFault('audio-capture-media-failed',{retire:true});this._recoverGraph();return;}
+    for(const track of this.stream.getAudioTracks())track.enabled=false;
+    try {this._wireCapture(token,this.captureEpoch);}
+    catch {this._graphFault('audio-capture-media-failed',{retire:true});this._recoverGraph();}
   }
   _wireSourceEvents(stream) {
     // Parent-owned track handlers must not share the capture-construction
@@ -606,6 +632,7 @@ export class RemoteXAppAudio extends EventTarget {
     ++this.captureEpoch;
     this.captureToken=null;this.pendingCaptureToken=null;
     if(disableTrack && this.stream)for(const track of this.stream.getTracks())track.enabled=false;
+    this._releaseMedia(this.capture);
     this.capture?.port.postMessage({op:'delivery',delivery:null});
   }
   _captureFailed(reason) { const token = this.captureToken || this.pendingCaptureToken; this._stopCapture(); if(token)this._post({op:'capture-failed',token,reason}); }
@@ -620,7 +647,7 @@ export class RemoteXAppAudio extends EventTarget {
   }
   _retireProcessor(node,{context=this.context,realm=this.graphRealm} = {}) {
     for(const record of this.retirements)if(record.node===node)return record;
-    this._releasePlaybackMedia(node);
+    this._releaseMedia(node);
     let resolve, timer;
     const record = {context,realm,node,done:new Promise(r=>{resolve=r;}), arm:()=>{
       timer ??= this.env.setTimeout(()=>finish(false),1000);
@@ -656,12 +683,14 @@ export class RemoteXAppAudio extends EventTarget {
   _message(message) {
     this.lastWorkerMessage = Date.now();
     if(message.type==='playback-media-failed'){this._playbackMediaFailed(message.binding);return;}
+    if(message.type==='capture-media-failed'){this._captureMediaFailed(message.binding,message.token);return;}
     if (message.reply) { const pending = this.requests.get(message.reply); if (!pending) return; this.requests.delete(message.reply); this.env.clearTimeout(pending.timeout); message.error ? pending.reject(Error(message.error)) : pending.resolve(message.value); return; }
     if (message.type === 'ping') { this._post({op:'pong'}); return; }
     if (message.type === 'capture') { void this._startCapture(message.token,message); return; }
     if (message.type === 'stop-capture') { if (!message.token || message.token===this.captureToken || message.token===this.pendingCaptureToken) this._stopCapture(); return; }
     if (message.type === 'capture-delivery') {
       if (this.captureToken !== message.token || !this.capture) return;
+      if(this.capture.mediaBinding && message.mediaBinding!==this.capture.mediaBinding)return;
       if(message.delivery && (this.context?.state!=='running' || this.graphInvalid)){
         this._graphFault('audio-context-unavailable',{retire:this.context?.state==='closed'});return;
       }
@@ -673,10 +702,11 @@ export class RemoteXAppAudio extends EventTarget {
         return;
       }
       for (const track of this.stream.getAudioTracks()) track.enabled = !!message.delivery;
-      this.capture.port.postMessage({op:'delivery',delivery:message.delivery});
+      this.capture.mediaDelivery=message.delivery;
+      this.capture.port.postMessage({op:'delivery',delivery:message.delivery,binding:this.capture.mediaBinding,token:message.token});
       return;
     }
-    if (message.type === 'microphone-credit') { this.capture?.port.postMessage({op:'credit'}); return; }
+    if (message.type === 'microphone-credit') { if(!this.capture?.mediaBinding)this.capture?.port.postMessage({op:'credit'}); return; }
     if (message.type === 'playback') {
       if (this.playback && this.context?.state === 'running') this.playback.port.postMessage({op:'frame',slot:message.slot,pcm:message.pcm},[message.pcm]);
       else this._post({op:'playback-credit'});

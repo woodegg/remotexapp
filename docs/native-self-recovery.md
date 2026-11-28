@@ -557,7 +557,7 @@ responsive tabs retain their source. Actual suspension/handoff and repeated
 native endpoint retirement remain separate qualification gates, alongside the
 24-class, rich clipboard, resource, natural and stress requirements.
 
-## Native bootstrap owner retirement (implementation required)
+## Native bootstrap owner retirement
 
 The [Worker 10 native follow-up](../tests/native-audio/results-duplex-native-bootstrap-20261128.json)
 passes seven scoped recovery cases but fails final bootstrap retirement. Nine
@@ -575,3 +575,14 @@ bounded incarnation/probe metadata without native handles. Never retire a realm
 with healthy participating clients or reset the unknown/hung-worker probe budget
 merely because its frame was removed. Implementation, composed state models and
 new immutable native/repeated-retirement proof are still required.
+
+
+The development implementation now constructs native bootstrap clients in those
+SDK-owned child realms. Registry v9 retains metadata-only entries after native
+retirement. A healthy current bootstrap remains reusable; a superseded bootstrap
+with live logical peers stays alive until their owners release. Late or released
+confirmations cannot select it again. Same-incarnation and unknown-worker probe
+budgets remain consumed, including after failed native construction or realm
+retirement. Parent permission, capture source, graph and logical channels retain
+their original ownership. Focused models cover these orderings; qualification
+requires a new immutable artifact and actual native endpoint measurements.

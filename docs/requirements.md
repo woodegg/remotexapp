@@ -1239,3 +1239,15 @@ See [next release train](next-release-train.md).
 Every feature pull request must update this register when it adds, changes,
 accepts, or defers a requirement. Use a new stable ID; do not renumber old
 entries. A behavior change must also update the design log and `CHANGELOG.md`.
+
+
+AUD-005/006 development refinement (2026-11-28): the document registry v9
+constructs each native bootstrap in an SDK-owned same-origin child realm.
+Logical audio ports and device/graph authority remain in the parent. Remove an
+obsolete realm only after its last logical client releases; keep one reusable
+healthy bootstrap. Metadata-only entries retain incarnation IDs and consumed
+probe budgets. Realm removal does not reset unknown/hung-worker limits or permit
+late confirmation to select a superseded owner. This implements the mechanism
+selected after the failed Worker 10 native-retirement control; new native and
+repeated-retirement qualification, the full fault inventory and long-duration
+resource acceptance remain required.

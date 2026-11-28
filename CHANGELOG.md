@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Own native audio Worker bootstraps in SDK-created same-origin hidden realms.
+  Retire failed, exhausted or superseded native owners after their logical
+  clients release, keeping one reusable healthy bootstrap. Preserve incarnation
+  and probe-budget metadata after realm removal; stale confirmations cannot
+  select an obsolete owner or bypass bounded recovery. Parent-owned permission,
+  source, graph and logical ports remain independent. This repairs the native
+  retirement mechanism; final browser/resource and long-duration acceptance
+  remain pending.
+
 - Extend direct Worker/Worklet media to microphone PCM, delivery ACKs and credits.
   The document keeps permission, source/graph ownership and explicit cancellation;
   fresh binding, capture-token and delivery fences reject obsolete messages.

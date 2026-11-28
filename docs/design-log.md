@@ -6145,3 +6145,18 @@ usable. Preserve incarnation/probe budget tombstones without native handles so
 retirement cannot turn timeouts into an unlimited namespace. This is the next
 implementation target. The original failed native attempt, counterfactual and
 mechanism proof stay separate; no new artifact is qualified by the mechanism.
+
+
+## 2026-11-28 — Implement bounded native bootstrap realm ownership
+
+Implement the prospective owner-realm decision above with registry v9. Only the
+native SharedWorker constructor belongs to the SDK child realm; the parent keeps
+logical channels, device consent, capture source and graphs. Confirming a new
+bootstrap marks other same-URL owners obsolete, but their active logical peers
+remain usable until release. Before a same-name probe, retire an unused old
+realm. Keep one reusable healthy bootstrap and retain bounded lineage/probe
+metadata when obsolete or exhausted native owners are removed. Released or
+superseded confirmations cannot resurrect a selection. This changes browser
+resource ownership, not media wire protocol 10 or caller intent semantics.
+Regression models cannot replace the new native/repeated-resource and complete
+long-duration gates; the preceding failed experiment remains a failure.

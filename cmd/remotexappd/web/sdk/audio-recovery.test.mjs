@@ -63,12 +63,12 @@ function fixture(t){
    }
    connect(){}disconnect(){}
   };
-  doc.frames=[];
+  doc.frames=[];doc.workerFrames=[];
   env.document.body={append(frame){frame.isConnected=true;}};
   env.document.createElement=()=>{
-   const frame={isConnected:false,contexts:[],setAttribute(){},remove(){this.isConnected=false;for(const context of this.contexts)context.state='closed';}};
-   frame.contentWindow={document:{},get AudioContext(){return class extends env.AudioContext{constructor(...args){super(...args);frame.contexts.push(this);}};},get AudioWorkletNode(){return env.AudioWorkletNode;}};
-   doc.frames.push(frame);return frame;
+   const frame={isConnected:false,contexts:[],setAttribute(name){if(name==='data-remotexapp-audio-graph')doc.frames.push(this);if(name==='data-remotexapp-audio-worker')doc.workerFrames.push(this);},remove(){this.isConnected=false;for(const context of this.contexts)context.state='closed';}};
+   frame.contentWindow={document:{},get SharedWorker(){return env.SharedWorker;},get AudioContext(){return class extends env.AudioContext{constructor(...args){super(...args);frame.contexts.push(this);}};},get AudioWorkletNode(){return env.AudioWorkletNode;}};
+   return frame;
   };
   doc.env=env;doc.audio=new RemoteXAppAudio({environment:env});return doc;
  };
@@ -171,9 +171,10 @@ test('repeated silent exits require a fresh native bootstrap and retain the same
   await until(()=>doc.audio.port&&f.route(doc)?.actualMic&&f.sockets.length===i+2);
   assert.equal(doc.audio.stream,source);assert.equal(doc.audio.capture,node);assert.equal(f.gum,1);
   assert.equal(doc.audio.workerGeneration,0);assert.equal(doc.audio.workerExhausted,undefined);
-  const hubs=doc.env[Symbol.for('remotexapp.audio-worker-hubs.v8')];
+  const hubs=doc.env[Symbol.for('remotexapp.audio-worker-hubs.v9')];
   assert.equal(hubs.size,1);assert.equal([...hubs.values()][0].clients.size,1);
   assert.equal(f.cores.size,1);assert.equal([...f.cores.values()][0].clients.length,1);
+  assert.equal(doc.workerFrames.filter(frame=>frame.isConnected).length,1,'superseded native owner realms must retire');
  }
  assert.equal(interest.released,false);assert.equal(source.getAudioTracks()[0].enabled,true);
 });
@@ -186,6 +187,7 @@ test('two unresponsive recovery names block within four native bootstraps and an
  f.killWorker({silent:true});f.hangWorkers=true;doc.audio._fail('audio-worker-unresponsive');
  await until(()=>doc.audio.workerExhausted && doc.audio.stats.connection==='blocked');
  assert.equal(doc.bootstraps,4);assert.equal(f.gum,1);assert.equal(source.getAudioTracks()[0].enabled,false);
+ assert.equal(doc.workerFrames.filter(frame=>frame.isConnected).length,0,'exhausted unknown owners retain budget metadata only');
  for(let i=0;i<20;i++){doc.audio._wake();await f.tick();}
  assert.equal(doc.bootstraps,4);assert.equal(f.gum,1);
  await interest.setMicrophone(false);assert.equal(doc.audio.stream,null);

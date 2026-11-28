@@ -20,10 +20,10 @@ function fixture() {
   f.values=new Map();f.permission=Object.assign(new EventTarget(),{state:'granted'});
   f.env.localStorage={getItem:k=>f.values.get(k)??null,setItem:(k,v)=>f.values.set(k,v)};
   f.env.navigator={locks:{request:(_key,options,fn)=>Promise.resolve().then(fn || options)},permissions:{query:async()=>f.permission},mediaDevices:new EventTarget()};
-  f.frames=[];f.env.document=Object.assign(new EventTarget(),{body:{append(frame){frame.isConnected=true;}},createElement(){
-    const frame={isConnected:false,contexts:[],setAttribute(){},remove(){this.isConnected=false;for(const context of this.contexts)context.state='closed';}};
-    frame.contentWindow={document:{},get AudioContext(){return class extends f.env.AudioContext{constructor(...args){super(...args);frame.contexts.push(this);}};},get AudioWorkletNode(){return f.env.AudioWorkletNode;}};
-    f.frames.push(frame);return frame;
+  f.frames=[];f.workerFrames=[];f.env.document=Object.assign(new EventTarget(),{body:{append(frame){frame.isConnected=true;}},createElement(){
+    const frame={isConnected:false,contexts:[],setAttribute(name){if(name==='data-remotexapp-audio-graph')f.frames.push(this);if(name==='data-remotexapp-audio-worker')f.workerFrames.push(this);},remove(){this.isConnected=false;for(const context of this.contexts)context.state='closed';}};
+    frame.contentWindow={document:{},get SharedWorker(){return f.env.SharedWorker;},get AudioContext(){return class extends f.env.AudioContext{constructor(...args){super(...args);frame.contexts.push(this);}};},get AudioWorkletNode(){return f.env.AudioWorkletNode;}};
+    return frame;
   }});
   f.audio=new RemoteXAppAudio({environment:f.env});
   f.attachCapture=()=>{

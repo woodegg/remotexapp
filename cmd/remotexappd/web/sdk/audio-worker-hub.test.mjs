@@ -16,7 +16,13 @@ function fixture(t) {
     }
   }};
   t.after(()=>{for(const port of remote)port.close();});
-  return {env,workers};
+  const frames=[];
+  env.document={body:{append(frame){frame.isConnected=true;}},createElement(){
+    const frame={isConnected:false,setAttribute(){},remove(){this.isConnected=false;}};
+    frame.contentWindow={document:{},SharedWorker:class extends env.SharedWorker{constructor(...args){super(...args);this.ownerFrame=frame;}}};
+    frames.push(frame);return frame;
+  }};
+  return {env,workers,frames};
 }
 const receive = port => new Promise(resolve => {port.onmessage=({data})=>resolve(data);port.start();});
 
@@ -60,7 +66,7 @@ test('worker generations and documents do not share native handles',t=>{
 });
 
 test('two recovery names retain reusable bootstraps and reject unbounded replacement clients',t=>{
- const {env,workers}=fixture(t),url='https://audio.test/sdk/audio-worker.js',key=Symbol.for('remotexapp.audio-worker-hubs.v8');
+ const {env,workers}=fixture(t),url='https://audio.test/sdk/audio-worker.js',key=Symbol.for('remotexapp.audio-worker-hubs.v9');
  let old=connectAudioWorker(env,url,'v8:0'),current=connectAudioWorker(env,url,'v8:1');
  assert.equal(env[key].size,2);
  old.port.close();old.release();
@@ -80,7 +86,7 @@ test('one hundred confirmed dead incarnations rebind the same name without exhau
    client=connectAudioWorker(env,url,name,{probeOf:old});client.confirm(randomUUID());
    assert.throws(()=>old.confirm(randomUUID()),/superseded/);
    old.port.close();old.release();
-   const hubs=env[Symbol.for('remotexapp.audio-worker-hubs.v8')];
+   const hubs=env[Symbol.for('remotexapp.audio-worker-hubs.v9')];
    assert.equal(hubs.size,1);assert.equal([...hubs.values()][0].clients.size,1);
    assert.equal([...hubs.values()][0].lineage.probes,0);
   }
@@ -110,4 +116,68 @@ test('concurrent stale probes reuse the newer bootstrap and native errors do not
  workers[1].onerror();
  assert.throws(()=>connectAudioWorker(env,url,'v8:0'),/probe-exhausted/);
  for(const c of [first,probe,concurrent]){c.port.close();c.release();}
+});
+
+
+test('native bootstraps belong to an SDK-owned realm and logical disposal keeps only a reusable healthy bootstrap',t=>{
+ const {env,workers,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
+ const client=connectAudioWorker(env,url,'v10:0');client.confirm(randomUUID());
+ assert.equal(frames.length,1);assert.equal(workers[0].ownerFrame,frames[0]);assert.equal(frames[0].isConnected,true);
+ client.port.close();client.release();assert.equal(frames[0].isConnected,true);
+ const next=connectAudioWorker(env,url,'v10:0');assert.equal(workers.length,1);next.port.close();next.release();
+});
+
+test('a confirmed alternate retires an unused unconfirmed native realm without erasing its budget metadata',t=>{
+ const {env,workers,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js',key=Symbol.for('remotexapp.audio-worker-hubs.v9');
+ const old=connectAudioWorker(env,url,'v10:0');old.port.close();old.release();
+ const next=connectAudioWorker(env,url,'v10:1');next.confirm(randomUUID());
+ assert.equal(frames[0].isConnected,false);assert.equal(workers[0].onerror,null);
+ const record=env[key].get(url+'\n'+'v10:0');assert.equal(record.worker,null);assert.equal(record.realm,null);
+ assert.equal(env[key].size,2);assert.equal(record.lineage.probes,0);
+ assert.throws(()=>connectAudioWorker(env,url,'v10:2'),/capacity/);
+ const retry=connectAudioWorker(env,url,'v10:0');assert.equal(record.lineage.probes,1);
+ retry.port.close();retry.release();
+ assert.equal(frames[2].isConnected,false);
+ assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/probe-exhausted/);
+ next.port.close();next.release();assert.equal(frames.filter(f=>f.isConnected).length,1);
+});
+
+test('a confirmed alternate cannot destroy another logical owner and late confirmation cannot select the retired lineage',async t=>{
+ const {env,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
+ const old=connectAudioWorker(env,url,'v10:0');old.confirm(randomUUID());
+ const other=connectAudioWorker(env,url,'v10:1');other.confirm(randomUUID());
+ assert.equal(frames[0].isConnected,true);
+ const response=receive(old.port);old.port.postMessage('healthy peer');assert.equal(await response,'healthy peer');
+ assert.throws(()=>old.confirm(randomUUID()),/superseded/);
+ old.port.close();old.release();assert.equal(frames[0].isConnected,false);
+ other.port.close();other.release();assert.equal(frames.filter(f=>f.isConnected).length,1);
+});
+
+test('one hundred confirmed replacements retire every superseded owner realm after its last logical peer',t=>{
+ const {env,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
+ let current=connectAudioWorker(env,url,'v10:0');current.confirm(randomUUID());
+ for(let i=0;i<100;i++){
+  const old=current;current=connectAudioWorker(env,url,'v10:0',{probeOf:old});current.confirm(randomUUID());
+  assert.equal(frames.filter(f=>f.isConnected).length,2);
+  old.port.close();old.release();assert.equal(frames.filter(f=>f.isConnected).length,1);
+ }
+ current.port.close();current.release();assert.equal(frames.filter(f=>f.isConnected).length,1);
+});
+
+test('failed idle and exhausted unknown native realms are destroyed without granting a third bootstrap',t=>{
+ const {env,workers,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
+ const first=connectAudioWorker(env,url,'v10:0');workers[0].onerror();
+ assert.equal(frames[0].isConnected,true);first.port.close();first.release();assert.equal(frames[0].isConnected,false);
+ const retry=connectAudioWorker(env,url,'v10:0');retry.port.close();retry.release();
+ assert.equal(frames.filter(f=>f.isConnected).length,0);
+ assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/probe-exhausted/);assert.equal(workers.length,2);
+});
+
+test('a failed native constructor removes its SDK realm and does not consume a metadata slot',t=>{
+ const {env,frames}=fixture(t),url='https://audio.test/sdk/audio-worker.js';
+ const create=env.document.createElement;
+ env.document.createElement=()=>{const frame=create();frame.contentWindow.SharedWorker=class {constructor(){throw Error('controlled constructor denial');}};return frame;};
+ assert.throws(()=>connectAudioWorker(env,url,'v10:0'),/controlled constructor denial/);
+ assert.equal(frames.length,1);assert.equal(frames[0].isConnected,false);
+ assert.equal(env[Symbol.for('remotexapp.audio-worker-hubs.v9')].size,0);
 });

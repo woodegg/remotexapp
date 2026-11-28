@@ -454,6 +454,15 @@ the remaining receiver, compatibility, combined or long qualification gates.
 
 ## Completion gates
 
+The [two short instrumentation preflights](../tests/native-audio/results-stability-harness-preflight-20261128.json)
+exercise the current immutable default SDK with Mousepad, Edge and KWrite in
+two documents/three Viewers. They verify fresh duplex PCM, bidirectional
+clipboard, actual canvas output, hidden/visible operation, speaker-only/no-mic
+and all-off phases, readable browser/backend accounting and post-interval native
+retirement. Their separate 180-second and 120-second intervals qualify the
+measurement harness, not the natural eight-hour or mixed stress gates below.
+Short memory endpoints are observations, not a long-term slope.
+
 1. Mandatory unit regressions, with no A-B-A TODOs; deterministic delayed callback,
    permission/off/logout, shared intent, multi-owner and old-frame controls.
 2. Real Chrome/Kasm/Pulse/X11 fault matrix, including actual service and Worker

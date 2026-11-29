@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Accept bounded X11 INCR clipboard chunks written with Append as well as
+  Replace. The native requestor previously rejected valid Append owners,
+  leaving the browser's old clipboard even though application-local copy worked.
+  Check the resulting property size before Xorg allocation. This requires a
+  newly built native component; full immutable-product qualification is pending.
+
 - Keep an eligible live microphone source through a transient disconnect when
   all still-requested target routes are temporarily unavailable. Delivery is
   fenced until fresh authorization; pending route state must not be mistaken

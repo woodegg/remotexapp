@@ -79,6 +79,18 @@ coalesce into the latest counter until the client processes it. A frozen or slow
 document cannot build a queue of revision notifications. Do not stamp a
 delayed cached payload with a later selection's revision.
 
+The X11 source collector must accept legitimate INCR owners that use either
+Replace or Append after the requestor deletes each chunk. Rejecting Append is
+not a destination conflict: it drops a valid remote copy before a transferable
+offer exists. Patch 0031 accepts both modes and bounds the resulting property,
+including any existing units, before Xorg allocation. Owner, requestor, target,
+format, whole-snapshot deadline and aggregate payload validation still apply.
+The applied-function regression covers accepted Append/Replace, empty terminal
+chunks, accumulated property overflow, TARGETS overflow and invalid ownership.
+Real baseline controls reproduce Append rejection while the same source serves
+an independent X11 reader. A rebuilt native pair and exact-product verification
+remain required; portable regression success is not that verification.
+
 The development v4 pair uses one fixed-size armed admission per connection.
 Complete validation precedes comparison; an accepted response additionally
 requires revision advance and confirmed X11 CLIPBOARD ownership. Conditional

@@ -62,3 +62,17 @@ to pass them. The final functional attempt passes eight checks; its raw profile
 removal flag is false, followed by a separate ownership-qualified cleanup audit.
 These cases do not replace the remaining slow-receiver, compatibility,
 multi-integration, long-duration, resource or final-candidate gates.
+
+
+## Separate INCR source compatibility defect
+
+The [matched native Append control](results-clipboard-append-20261128.json)
+reproduces a different loss before a transferable offer exists. A 512 KiB source
+using Replace reaches the browser; the same INCR source using Append remains
+readable by an independent X11 client but leaves the previous browser value.
+A fresh Replace source restores synchronization without reconnect. Patch 0031
+accepts legitimate Append while bounding the resulting property before Xorg
+allocation. Its regression compiles the applied Xorg guard with sanitizer
+checks, including existing-property overflow and ownership negatives. Native
+repair qualification requires a rebuilt immutable component and is still
+pending; these controls do not establish a historical application's cause.

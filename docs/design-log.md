@@ -6392,3 +6392,24 @@ change is introduced. The original uninstrumented FD control and corrected
 passive reproduction are distinct; an earlier observer that omitted transfer
 arguments is excluded as a harness failure. Full exact-artifact fault/resource
 and long-duration qualification remains required.
+
+
+## 2026-11-28 — Accept bounded X11 INCR Append chunks (#119)
+
+A matched real native control accepts a 512 KiB INCR source using Replace but
+leaves the old browser value when the same source uses Append. An independent
+X11 reader receives the latter value and a subsequent Replace owner restores
+automatic synchronization without reconnect. This locates the loss before a
+native transferable offer, separately from the repaired A-B-A echo comparison.
+The applied Xorg function reproduces the rejection in a focused regression.
+
+Supersede the source collector's Replace-only property admission from the rich
+clipboard implementation. Accept Replace and Append while retaining requestor,
+owner, target and format checks. On Append, validate the combined existing and
+incoming property units before calling Xorg; otherwise individually bounded
+appends could allocate an unbounded property. Preserve the aggregate payload
+limit, deadline, validation-before-publication and destination revision/CAS
+rules. This is native source compatibility, not a host retry or SDK auth change.
+It requires a new immutable component and exact-product qualification; the
+baseline reproduction and portable repair do not establish production readiness
+or prove any historical application's incident attribution.

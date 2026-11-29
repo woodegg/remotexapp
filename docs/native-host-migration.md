@@ -845,3 +845,15 @@ new route grants and a delivery nonce are acknowledged. This avoids another
 device acquisition when the original owner, permission and track remain valid.
 Explicit off/release and actual permission/access revocation retain their stop
 behavior. The embedding host continues to declare intent only.
+
+### Native X11 clipboard source compatibility (development)
+
+The development recipe also repairs valid X11 INCR owners that write Append
+chunks. The old native requestor accepted only Replace, so remote application
+copy could work locally while the browser retained an older value. The repair
+accepts bounded Append without changing host intent calls, MIME policy or the
+10 MiB aggregate limit; it does not add file or folder transfer. Existing native
+component pins remain immutable. Installing Core/SDK alone cannot change an
+already running native server: build and verify the new complete component,
+select its manifest and replace the affected runtime through the normal pinned
+lifecycle. Full candidate and consolidated UAT qualification remain pending.

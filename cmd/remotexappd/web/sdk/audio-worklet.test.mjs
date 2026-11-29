@@ -114,6 +114,28 @@ test('mic emits complete 20 ms frames, bounds credits and never monitors locally
  p.port.onmessage({data:{op:'credit'}});for(let i=0;i<8;i++)run(p,[input],1);assert.equal(p.messages.filter(m=>m.type==='pcm').length,9);
 });
 
+test('capture mixes indexed channels without creating a channel iterator per sample',()=>{
+ for(const count of [1,2,4]){
+  const p=worklet('remotexapp-capture-v1');let iterations=0;
+  const channels=Array.from({length:count},(_,channel)=>Float32Array.from({length:128},(_,i)=>
+   i%11===0?NaN:i%7===0?-2:(i%5-2)*.4+channel*.1));
+  channels[Symbol.iterator]=function(){iterations++;return Array.prototype[Symbol.iterator].call(this);};
+  p.port.onmessage({data:{op:'delivery',delivery:'current'}});
+  for(let block=0;block<15;block++)assert.ok(run(p,[channels],1)[0].every(v=>v===0));
+  const packets=p.messages.filter(m=>m.type==='pcm');assert.equal(packets.length,2);
+  for(let frame=0;frame<2;frame++){
+   const pcm=new Int16Array(packets[frame].pcm);
+   for(let n=0;n<960;n++){
+    const i=(frame*960+n)%128;let mixed=0;
+    for(let channel=0;channel<count;channel++)mixed+=channels[channel][i]||0;
+    mixed=Math.max(-1,Math.min(1,mixed/count));
+    assert.equal(pcm[n],Math.round(mixed*(mixed<0?32768:32767)));
+   }
+  }
+  assert.equal(iterations,0,'capture must not request per-sample channel iterators');
+ }
+});
+
 test('resumed microphone delivery discards the partial old frame',()=>{
  const p=worklet('remotexapp-capture-v1');
  const old=[new Float32Array(128).fill(.5)],fresh=[new Float32Array(128).fill(.25)];

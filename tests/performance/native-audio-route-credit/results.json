@@ -10,7 +10,7 @@
   },
   "candidateSourceSHA256": {
     "coordinator": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
-    "worklet": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86"
+    "worklet": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb"
   },
   "harnessSHA256": "4da59b6923fbd3a787cba73f09d80f08161a74fc0f9c73614873d836f29877b0",
   "cases": {

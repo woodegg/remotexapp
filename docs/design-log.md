@@ -6888,3 +6888,24 @@ credit/statistics/terminal replies. Those counts are not native CPU or latency
 measurements. The new source must still pass rebuilt default audio, faults,
 privacy/retirement, resources, natural/stress and final UAT; microphone native
 FIFO overruns remain a separate investigation.
+
+
+## 2026-11-29 — Remove per-sample microphone channel iteration (#119)
+
+The [rebuilt default diagnostic](../tests/native-audio/results-current-render-input-boundaries-20261129.json)
+still fails audio quality. Its native input bridge can lose PCM before Worker
+arrival without Worker drops or WSS backlog. Capture-thread small collections
+are frequent in a matched native trace; this does not establish the trigger
+for every native overrun or justify changing graph ownership or queue bounds.
+
+Use indexed channel access in the per-sample capture loop, preserving the
+same summation order, sample handling, averaging, clipping, rounding, complete
+frames, eight credits, delivery resets, silent local output and disposal.
+The regression fails on the old loop's1,920 iterator requests, then passes
+without requesting an iterator. [P31](../tests/performance/native-capture-channel-cost/README.md)
+compares actual sources across mono, multichannel clipping, silence, starvation
+and pause/rebind. Exact PCM and all replies match. Structural request counts
+are not native CPU/GC or audio-quality acceptance. No source, graph, Context,
+queue, authority, Worker12, wire or recovery-policy change is selected. Rebuilt
+default native, full faults/boundaries/platforms/privacy/retirement/resources,
+natural/stress and final UAT remain required.

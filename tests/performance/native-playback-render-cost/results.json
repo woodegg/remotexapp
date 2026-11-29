@@ -4,7 +4,7 @@
   "status": "Actual-source structural replay preserves samples/credits and removes declared-silence PCM reads/retention; rebuilt native quality and long qualification pending.",
   "baselineCommit": "72af491f9db28831ae4fa050b6892c0a158849b7",
   "baselineSourceSHA256": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4",
-  "candidateSourceSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+  "candidateSourceSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
   "harnessSHA256": "6b4759440cbe8ce47497f55828f48b97a189b99b98167c5073912daf091df912",
   "primaryVariable": "Process complete packet spans and advance declared compact silence by duration, without reading or retaining its zero PCM view. Same full PCM envelope, frame duration, priming, order, capacities, credits and fences.",
   "cases": {

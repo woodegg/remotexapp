@@ -157,7 +157,10 @@ class RemoteXAppCapture extends AudioWorkletProcessor {
     }
     const channels = inputs[0]; if (!this.delivery || !channels?.length) return true;
     for (let i=0;i<channels[0].length;i++) {
-      let value = 0; for (const channel of channels) value += channel[i] || 0;
+      // This loop runs once per sample, not once per render quantum. Indexed
+      // access avoids requesting a channel iterator 48,000 times per second.
+      let value = 0;
+      for (let channel=0;channel<channels.length;channel++) value += channels[channel][i] || 0;
       value = Math.max(-1,Math.min(1,value/channels.length)); this.energy += value*value;
       this.frame[this.offset++] = Math.round(value*(value < 0 ? 32768 : 32767));
       if (this.offset === 960) {

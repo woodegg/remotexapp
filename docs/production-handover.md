@@ -206,3 +206,13 @@ declared compact silence without a retained PCM view. The full PCM envelope
 keeps the optional internal hint compatible with old peers. Structural replay
 is not native CPU, audio quality, actual memory or long qualification; current
 caps, priming, Worker12, server framing and authority remain unchanged.
+
+
+Development [P31 capture cost](../tests/performance/native-capture-channel-cost/README.md)
+uses indexed channel access inside the per-sample microphone loop. Preserve
+summation/rounding, exact PCM, silent local output, frames, credits, delivery
+resets and disposal. Paired production-source replay removes96,000 structural
+iterator requests per two seconds with identical replies; it is not proof of
+native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
+latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
+Rebuilt default native and all final qualification remain pending.

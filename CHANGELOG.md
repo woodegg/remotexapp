@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Avoid per-sample channel iterator requests in microphone capture while
+  preserving exact PCM, statistics, credit limits, delivery resets, silent
+  local output and disposal. Graph ownership, Context/sample-rate, queues,
+  permissions and Worker12 remain unchanged. Source replay passes; native
+  CPU/GC, signal quality and long qualification remain pending.
+
 - Mix playback in packet spans and advance validated compact silence by duration
   without retaining a zero PCM view or reading its samples. Preserve exact
   stereo output, timed credits, priming, queue bounds and off/epoch fences.

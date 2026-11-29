@@ -1,0 +1,16 @@
+{
+  "experiment": "P31",
+  "baselineCommit": "6b8b47ebfba46de077de77d56273796250ad7723",
+  "baselineSourceSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+  "candidateSourceSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
+  "harnessSHA256": "7add235c4c5bb8daeb3d34347dcf0300477461f07e1816f146deef0fc9a47e7b",
+  "primaryVariable": "Use indexed channel access instead of creating a channel iterator for every captured sample. Preserve arithmetic order, clipping, rounding, frames, credits, delivery and terminal fences.",
+  "status": "pending-rebuilt-default-native-and-long-qualification",
+  "qualifiedScope": "paired production-source structural iterator requests and exact PCM/statistics/credits/reset/disposal parity only",
+  "resultSHA256": "e124c71c51e0d1eb8850b166fd2e40d22fbbc8c42c46e95b11dc62b7920e9a68",
+  "remaining": [
+    "Default native capture and speaker quality with actual CPU/GC",
+    "Full fault/boundary/platform/privacy/retirement/resources",
+    "Natural8h, separate90min1000ops, finalUAT"
+  ]
+}

@@ -494,3 +494,23 @@ accept old unhinted PCM. Silent queued frames retain no PCM view, but keep their
 normal timed credits. Host intent APIs, Worker12, capture, priming and all queue,
 age and off/epoch fences remain unchanged. Structural parity is not native or
 long-duration acceptance.
+
+The [rebuilt P30 native controls](../tests/native-audio/results-current-render-input-boundaries-20261129.json)
+still fail the original microphone gate. Separate creation-time zero-output
+capture and zero-output with actual40ms Context base latency also fail; these
+are diagnostic controls and do not change the default graph. A matched trace
+on the default graph observes native input FIFO overruns and impaired PCM
+before Worker handling, without coordinator drops or WSS backlog. A later
+speaker window also fails. Structural optimization, connected state and zero
+SDK drop counters cannot establish actual audio quality or final recovery
+qualification.
+
+
+Development [P31 capture cost](../tests/performance/native-capture-channel-cost/README.md)
+uses indexed channel access inside the per-sample microphone loop. Preserve
+summation/rounding, exact PCM, silent local output, frames, credits, delivery
+resets and disposal. Paired production-source replay removes96,000 structural
+iterator requests per two seconds with identical replies; it is not proof of
+native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
+latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
+Rebuilt default native and all final qualification remain pending.

@@ -1489,3 +1489,13 @@ peers ignore the hint and new peers accept legacy unhinted PCM. Worker12,
 eight frames per route,64 aggregate and eight unsent/200ms bounds remain.
 Structural read/retention counts and exact-sample parity do not qualify native
 CPU, signal quality, fault recovery, actual memory or long-duration behavior.
+
+
+AUD-005/006 capture cost refinement (2026-11-29): avoid per-sample channel
+iterator requests in the native capture Worklet. Preserve channel summation
+order, averaging, missing/NaN handling, clipping, PCM rounding, exact frame and
+credit limits, delivery resets, no sidetone and terminal cleanup. Structural
+counts and source parity do not qualify native CPU/GC, signal quality or
+recovery. Keep graph ownership, Context latency/sample rate, source constraints,
+wire/Worker contracts, all buffer/permission/off/epoch fences and the original
+fault, native retirement, natural/stress and resource qualification gates.

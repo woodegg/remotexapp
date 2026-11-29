@@ -561,3 +561,13 @@ Development [P30 render cost](../tests/performance/native-playback-render-cost/R
 has exact output/credit parity and lower structural reads/queued quiet PCM
 references. It establishes no new accepted CPU, latency or memory baseline.
 Default native quality, fault, retirement, resource and long gates remain.
+
+
+Development [P31 capture cost](../tests/performance/native-capture-channel-cost/README.md)
+uses indexed channel access inside the per-sample microphone loop. Preserve
+summation/rounding, exact PCM, silent local output, frames, credits, delivery
+resets and disposal. Paired production-source replay removes96,000 structural
+iterator requests per two seconds with identical replies; it is not proof of
+native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
+latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
+Rebuilt default native and all final qualification remain pending.

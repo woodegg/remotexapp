@@ -769,3 +769,14 @@ zero. This does not explain an earlier no-Worker-loss native-output failure.
 The observer preserves offline exact samples/credits/retirement but may affect
 native timing. Pending [P30](../performance/native-playback-render-cost/README.md)
 reduces structural render work; it still needs rebuilt default qualification.
+
+The [rebuilt input-boundary controls](results-current-render-input-boundaries-20261129.json)
+retain failures on the exact P30 candidate. Its uninstrumented microphone
+window fails; separate zero-output capture and zero-output plus actual40ms
+Context controls also fail. A later default-graph trace observes four native
+input FIFO overruns and an impaired first Worker ingress segment, without
+coordinator drops or WSS backlog. Its second owner window also fails speaker
+quality. No graph or latency intervention is accepted from these results.
+Short-block postmortem phase analysis is diagnostic only; it does not replace
+the original two-second quality gate. The trigger of the native input loss,
+speaker loss and all final fault/long/resource gates remain open.

@@ -1,0 +1,93 @@
+{
+  "experiment": "P31",
+  "outcome": "pending",
+  "status": "Actual-source indexed capture replay preserves PCM, stats, credit limits, delivery resets and disposal; native quality/CPU/GC and long qualification pending.",
+  "baselineCommit": "6b8b47ebfba46de077de77d56273796250ad7723",
+  "baselineSourceSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+  "candidateSourceSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
+  "harnessSHA256": "7add235c4c5bb8daeb3d34347dcf0300477461f07e1816f146deef0fc9a47e7b",
+  "primaryVariable": "Use indexed channel access instead of creating a channel iterator for every captured sample. Preserve arithmetic order, clipping, rounding, frames, credits, delivery and terminal fences.",
+  "cases": {
+    "mono": {
+      "inputFrames": 96000,
+      "channelCount": 1,
+      "pcmMessages": 100,
+      "droppedFrames": 0,
+      "baseline": {
+        "channelIteratorRequests": 96000
+      },
+      "candidate": {
+        "channelIteratorRequests": 0
+      },
+      "exactPCMAndStatsCreditsTerminalParity": true,
+      "repliesSHA256": "c0ee853ca21bbf351cd61b1ec6c7b889166deb4a4ceec7e7203f8ead8992117c",
+      "localOutputAlwaysZero": true
+    },
+    "four-channel-clipping": {
+      "inputFrames": 96000,
+      "channelCount": 4,
+      "pcmMessages": 100,
+      "droppedFrames": 0,
+      "baseline": {
+        "channelIteratorRequests": 96000
+      },
+      "candidate": {
+        "channelIteratorRequests": 0
+      },
+      "exactPCMAndStatsCreditsTerminalParity": true,
+      "repliesSHA256": "1ac05f599f5a24eadffd3fafa97bee862670442f1cbd074ab3084687ffab5cda",
+      "localOutputAlwaysZero": true
+    },
+    "silence": {
+      "inputFrames": 96000,
+      "channelCount": 1,
+      "pcmMessages": 100,
+      "droppedFrames": 0,
+      "baseline": {
+        "channelIteratorRequests": 96000
+      },
+      "candidate": {
+        "channelIteratorRequests": 0
+      },
+      "exactPCMAndStatsCreditsTerminalParity": true,
+      "repliesSHA256": "f294b4f60292f78f34367546b4a357991a4d44a456586bba3be8abd4c8d54ef7",
+      "localOutputAlwaysZero": true
+    },
+    "credit-starvation": {
+      "inputFrames": 96000,
+      "channelCount": 1,
+      "pcmMessages": 68,
+      "droppedFrames": 32,
+      "baseline": {
+        "channelIteratorRequests": 96000
+      },
+      "candidate": {
+        "channelIteratorRequests": 0
+      },
+      "exactPCMAndStatsCreditsTerminalParity": true,
+      "repliesSHA256": "22bd560b0969ccfb4bcde45a9fa1f8036c85030bb3144f5f1e71c44946eab892",
+      "localOutputAlwaysZero": true
+    },
+    "pause-and-rebind": {
+      "inputFrames": 96000,
+      "channelCount": 1,
+      "pcmMessages": 91,
+      "droppedFrames": 0,
+      "baseline": {
+        "channelIteratorRequests": 88320
+      },
+      "candidate": {
+        "channelIteratorRequests": 0
+      },
+      "exactPCMAndStatsCreditsTerminalParity": true,
+      "repliesSHA256": "4769a2ae11dae843eb25d135b5bdd487022700bb1b2502e2ff5a3f2fa4d94337",
+      "localOutputAlwaysZero": true
+    }
+  },
+  "limits": [
+    "Iterator request counts are structural; JIT allocation elision and native GC/CPU effects require default-browser measurement.",
+    "The old native capture thread has many minor GCs and input FIFO overruns, but this replay does not prove the loop caused every overrun.",
+    "No capture graph, Context latency, source, sample rate, queue, protocol, authorization or recovery-policy change.",
+    "Current-artifact fullfault/boundary/platform/privacy/native retirement/resource/natural8h/separate90min1000ops/finalUAT remain."
+  ]
+}

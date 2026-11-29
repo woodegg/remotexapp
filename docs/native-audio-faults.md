@@ -173,3 +173,16 @@ synthetic-device control, not the complete 24-class audit or production resource
 envelope. The earlier failed stopped-target attempt remains recorded separately;
 successful source/cookie recovery does not turn an explicitly stopped target
 into a recoverable domain outage.
+
+## Worker11 full-App recovery follow-up
+
+The [current-pair ten-case control](../tests/native-audio/results-namespace-multidoc-native-20261128.json)
+repeats the affected native App recovery cases after automatic public Manager
+partitioning. A real private Pulse SIGKILL replaces its domain epoch at the same
+runtime generation. Fresh two-target microphone and speaker data return under
+the original live source and shared channel without a host enable call. Actual
+WSS loss, Pulse pause, background owner freeze/handoff, partial off and another
+native Worker exit pass in the same attempt. The off target remains silent with
+no writer while the enabled peer stays fresh. Clipboard and final App/socket/
+profile cleanup pass. This establishes these finite cases on Worker11; it does
+not complete all24 classes, long resources, stress, physical media or final UAT.

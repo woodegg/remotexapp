@@ -778,3 +778,12 @@ The [subsequent twelve-check control](../tests/native-audio/results-multi-manage
 passes actual cross-Manager fresh media, independent renewal, one-service recovery
 and native retirement. Complete fault/resource and long-duration acceptance
 remain pending; no downstream deployment is qualified here.
+
+The [Worker11 full-App follow-up](../tests/native-audio/results-namespace-multidoc-native-20261128.json)
+passes ten complete finite checks on the same immutable namespace artifact,
+including actual Pulse epoch replacement, three preserved Viewers, fresh duplex
+media, real owner freeze, partial off and another native Worker exit. The source
+and shared channel survive the domain epoch change; off A remains silent while
+B recovers. Actual bidirectional clipboard and final cleanup also pass. This
+supersedes the absence of new-pair full-App finite evidence, while retaining the
+original complete24, remaining boundary, long-resource/stress and final UAT gates.

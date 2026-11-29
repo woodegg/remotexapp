@@ -644,3 +644,16 @@ and combined stress/resource acceptance remain separate.
 The earlier incomplete browser attempt failed because the harness supplied an
 unsupported argument to its CDP wait helper. Its raw failure is preserved; only
 the subsequent complete twelve-check attempt is accepted in this scoped result.
+
+[The Worker11 full-App follow-up](results-namespace-multidoc-native-20261128.json)
+then passes one complete ten-case control on immutable `35f77422fdb8` with the
+actual Core/Kasm and two Apps rather than only a test resolver. Three Viewers
+and two documents preserve fresh speaker/mic data through isolated audio WSS
+loss, exact Pulse pause/crash and changed domain epoch, real background freeze,
+partial off and another actual Worker exit. The Pulse crash keeps the runtime
+generation, original source and shared channel; automatic route regrant restores
+new audio. A stays off and has no writer while B automatically recaptures and
+continues fresh data. Both directions of clipboard work after the faults. Apps,
+Viewer/audio sockets and profile are cleaned. Four served SDK source files match
+the pinned commit. This finite current-pair control is separate from native heap,
+remaining fault/clipboard boundaries, long resource/stress and final UAT gates.

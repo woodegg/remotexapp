@@ -102,5 +102,18 @@
     "Repeat exact final uninstrumented fault and natural-phase preflights.",
     "Complete natural8h and independent90min/1000 acknowledged-operation stress intervals, then native/process/resource review.",
     "Complete the24-class disposition audit, exact immutable candidate qualification and one final human UAT."
-  ]
+  ],
+  "collectorTimingCorrection": {
+    "recordedDate": "2026-11-29",
+    "status": "historical-remote-monitor-alignment-not-proven",
+    "problem": "The controller submitted a producer, blocking UI-stall observer and three recorders to four executor slots. The remote speaker recorder was queued behind another task.",
+    "consequence": "The historical parallelRemoteSpeakerMonitorCoherentEnergy field describes its recorded signal, but that window is not a simultaneous source reference for the failing local window. It cannot assign the fault to the downstream boundary.",
+    "counterfactual": {
+      "fourSlotsStartAllFiveTasks": false,
+      "fiveSlotsStartAllFiveTasks": true
+    },
+    "repairEquipmentScope": "A private persistent native probe confirms pacat connection before PCM, prepares and continuously drains recorder streams before fault injection, and records actual first/last byte receipt times. It uses existing owned stdio and no network listener. Four native equipment controls pass, including a five-second source-start delay that defeats fixed-sleep readbacks. Product and repaired immutable browser qualification remain separate.",
+    "originalFailuresRetained": true,
+    "waveformFormulaAndThresholdsChanged": false
+  }
 }

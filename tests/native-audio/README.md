@@ -710,6 +710,17 @@ remains complete. The input/queue boundary and the downstream device boundary
 still need matched controls before choosing a repair. Observer nodes are
 diagnostic only; final qualification must use the default uninstrumented SDK.
 
+A later controller audit corrects one timing claim in that historical record:
+the producer, blocking stall observer and three recorders were submitted to
+four executor slots. The remote speaker recording was queued, so its
+`parallelRemoteSpeakerMonitorCoherentEnergy` field is not a simultaneous source
+reference for the impaired local window. It cannot establish a downstream
+cause. Both original failures remain failed. A private native probe now
+confirms source connection before PCM and prepares recorder streams before
+fault injection. Its delayed-start, concurrent-readback and EOF-cleanup controls
+qualify the equipment only; repaired product qualification remains separate.
+Waveform calculations and acceptance thresholds are unchanged.
+
 The current artifact has not completed the final natural eight-hour interval,
 90-minute/1,000-operation stress interval, resource review or exact-candidate UAT.
 

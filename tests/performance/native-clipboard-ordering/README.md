@@ -42,4 +42,11 @@ an additional required failure boundary; normal receipts do not qualify it.
 The separate single-missing-receipt native control reproduces selected clipboard
 stagnation with a still-ready Viewer and healthy peer/X11. The development
 follow-up adds an absolute120-second credit deadline. Its exact patched source
-is pinned below; actual deadline and complete resource acceptance remain pending.
+is pinned below; the finite real-deadline result follows. Complete resource
+acceptance remains pending.
+
+The [scoped real-deadline result](../../kasm-native/results-clipboard-receipt-deadline-20261128.json)
+now verifies automatic recovery after about 121.4 seconds, five pending changes
+without deadline extension, preserved healthy peer/source and fresh automatic
+copy on a new immutable pair. This closes the finite receipt case, while complete
+P21 allocation/natural/stress/resource acceptance remains pending.

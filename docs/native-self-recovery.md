@@ -873,4 +873,19 @@ it. Expiry closes only that native Viewer; the existing SDK must obtain fresh
 current authority and resume eligible intent without replaying old content.
 Actual repaired-artifact testing must wait this production deadline and verify
 fresh data, source preservation and healthy-peer continuity. That real deadline
-control and remaining combined/long/resource gates are still pending.
+control is recorded below; remaining combined/long/resource gates stay pending.
+
+The [actual deadline follow-up](../tests/kasm-native/results-clipboard-receipt-deadline-20261128.json)
+passes five checks on its new immutable pair. It waits the full production
+deadline and recovers in about 121.4 seconds despite five new pending selections.
+The peer keeps its original socket, the latest remote source remains unchanged,
+and a fresh copy synchronizes automatically with both requested directions
+retained. Independent artifact and complete cleanup checks pass. This closes
+the scoped missing-receipt case; the exact-pair repeated backlog, remaining
+combined/compatibility/resource and long-duration gates remain separate.
+
+The [same-pair repeated backlog control](../tests/kasm-native/results-clipboard-output-deadline-20261128.json)
+also passes all 15 checks: ten cycles/80 exact large healthy-peer copies, fresh
+automatic copy and source preservation after every cycle, actual retired lease410,
+terminal principal denial and complete independently audited cleanup. These
+finite controls qualify neither complete24 nor natural/stress resource acceptance.

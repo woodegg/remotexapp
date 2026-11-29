@@ -57,6 +57,10 @@ before changing browser input or transport.
   the persistent display. Never terminate a borrowed account bus.
 - RFB bytes and text acknowledgements are ordered, reliable traffic. Cursor
   snapshots may coalesce to the newest value; do not apply that policy to RFB.
+- The development native clipboard output may replace its latest **unsent**
+  selection cache before framing. It never drops or coalesces already-framed
+  RFB bytes. One in-flight snapshot uses bounded delivery credit and an absolute
+  receipt deadline; see [native self-recovery](native-self-recovery.md).
 - Keep normal text logging at `errors`. Content logging requires a short,
   explicitly authorized diagnostic window and private evidence handling.
 - A dead session leader does not prove its surviving children are disposable.

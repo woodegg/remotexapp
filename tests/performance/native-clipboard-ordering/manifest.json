@@ -11,7 +11,7 @@
     "third_party/kasm/patches/0030-server-nonblocking-clipboard.patch": "e67b07227824b82ba24d560447a1b667a2663b8bab87855affdb0160bfb09e48",
     "third_party/kasm/patches/0032-server-nonblocking-clipboard-output.patch": "a1b3aca85abf5f15b7f8a6c5e072c24a7a4084f1c69186c936a03b49e48fb24a"
   },
-  "resultSHA256": "8b00cd8a0cc86a0c9a30c75670ff795d3776766eba6ac50a5cb1f373a005e9b0",
+  "resultSHA256": "452b4772af7158c4275110d54e0394004a7f54e554cf593e75b5b158b9c3c9c2",
   "unchanged": [
     "RFB reliable ordered transport",
     "10MiB text/HTML/PNG format budget",

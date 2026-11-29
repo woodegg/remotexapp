@@ -956,3 +956,30 @@ caches, then a genuinely fresh remote copy synchronizes normally without replaci
 the healthy peer. Four programs, 86 native members, four served SDK files and
 full App/socket/helper/profile cleanup are independently verified. This closes
 the scoped baseline replay defect, not the remaining mixed/long resource gates.
+
+
+## Long outage and application retention are separate contracts
+
+The [current mixed failure record](../tests/native-audio/results-long-outage-lifecycle-20261129.json)
+retains an unsuccessful preflight rather than accepting its partial progress.
+During 120 seconds of full network unavailability, native Viewer leases cannot
+renew. The shipped Mousepad/KWrite vacant stop-instance policies then retire
+their runtime after 60 seconds; their actual shutdown reason is idle-timeout.
+The longer-retained Edge survives and its audio recovers. Expecting effective
+microphone routes for an already-stopped KWrite is inconsistent with terminal
+runtime fencing, not proof that its live audio route failed to recover.
+
+Keep the full-network case and verify both terminal short-policy Apps and the
+surviving App. Any later replacement is an explicit host action with fresh target
+authority. Separately block only audio for 120 seconds while all three runtimes
+remain live, then require automatic eligible media recovery and preservation of
+a target switched off during the fault. Neither changes product retention
+policy, bypasses an access fence or permits old clipboard/PCM replay. A new
+complete mixed attempt is required; the failed attempt is not concatenated.
+
+The [current protocol audit](../tests/native-audio/results-current-protocol-boundaries-20261129.json)
+executes 15 named Go HTTP/WebSocket tests, 32 including subtests, without a skip.
+It covers grant expiry/replay, account/runtime/domain/generation fences, quota,
+backpressure and canonical namespace/optional-login boundaries. Its domains are
+synthetic handler fixtures; actual browser/Pulse and long resource evidence are
+separate requirements.

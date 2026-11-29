@@ -929,3 +929,22 @@ while inactive does not become new merely because format discovery finishes
 after focus returns. Hosts need no additional filter or reconnect loop. New
 post-baseline copies, including A-B-A, still synchronize. Old component pins
 without destination revisions cannot provide this specific ordering guarantee.
+
+
+### Recovery does not override application retention policy
+
+Automatic integration recovery applies to a still-live runtime generation.
+If an App's configured vacant timeout expires during a disconnected interval,
+its retirement is terminal: the SDK releases the old routes and presents
+runtime-invalidated. It must not restart the App or transfer old microphone or
+clipboard authority to a replacement. A new App needs an explicit host launch
+and fresh intent. A background keepalive also depends on reaching the Manager;
+it cannot renew while that control path is unavailable.
+
+Account for this distinction when choosing template retention for long-lived
+workspaces. The shipped Mousepad and KWrite defaults retire a vacant instance
+after 60 seconds; a longer outage can legitimately outlive them. Test full-network
+outage and audio-only outage separately, checking actual runtime state and stop
+reason rather than treating both as a stuck audio connection. Do not extend an
+idle policy inside an audio retry loop or count an explicit replacement as
+automatic recovery of the retired runtime.

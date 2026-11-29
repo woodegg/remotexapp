@@ -690,3 +690,37 @@ final cleanup all pass. Controller expiry and actual controller SIGTERM each
 restore the original limits in separate preflights; neither is product acceptance
 alone. The complete24, remaining clipboard/resource/platform boundaries, natural
 8h, separate90min/1000-operation stress and final exact-candidate/UAT gates remain.
+
+## Current speaker signal investigation
+
+[The 2026-11-29 layer controls](results-speaker-layers-20261129.json) retain the
+final mixed-preflight failure and a separate failed audio diagnostic. A later
+scoped passing attempt does not qualify either earlier failure. Exact-frequency
+coherent energy is sensitive to phase discontinuities; it is not a packet-loss
+percentage. Raw synthetic audio also contains actual short gaps, so changing
+the detector alone would not establish a repair.
+
+Sixteen native controls compare continuous recording with short-lived recording,
+with and without real microphone capture and 3.5-second UI stalls. Their 32
+windows remain complete. These generated-tone controls have no concurrent SDK
+or three-Viewer load and do not establish SDK causality. A separate passive
+render-node tap on the unchanged SDK distinguishes early gaps already present
+in rendered data from an impaired final-output window whose rendered signal
+remains complete. The input/queue boundary and the downstream device boundary
+still need matched controls before choosing a repair. Observer nodes are
+diagnostic only; final qualification must use the default uninstrumented SDK.
+
+The current artifact has not completed the final natural eight-hour interval,
+90-minute/1,000-operation stress interval, resource review or exact-candidate UAT.
+
+[The current whole-browser suspension control](results-current-browser-suspension-20261129.json)
+separately passes actual hidden-page audio, a thirty-second stop/resume of the
+owned Chrome process family, automatic fresh duplex recovery and native
+retirement. An earlier attempt recaptures successfully but fails an early heap
+check: one stopped stream/track is rooted by Chromium's native promise metrics
+tracker. A same-binary no-SDK control reproduces that strong retaining path at
+request age 1.125 seconds and has zero stream/track wrappers at 10.008 seconds.
+The final controller retains its early snapshot and requires SDK graph objects
+to retire immediately; its later gate still requires every native audio object
+to be zero. The original failed attempt remains recorded. This bounded browser
+retention is separate from an ongoing capture or a proven SDK memory leak.

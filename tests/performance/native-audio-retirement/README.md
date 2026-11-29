@@ -208,3 +208,22 @@ python3 tests/native-audio/browser-retirement.py \
 Stage `--ignore-dispose` only in a private fault Worklet when testing missing
 terminal acknowledgements. Its generated hash and the ordinary throw-only
 Worklet hash are distinct in the evidence. Neither hook is a production asset.
+
+## Retained public graph failure follow-up (2026-11-28)
+
+The [scoped immutable-artifact evidence](../../native-audio/results-retained-public-graph-errors-20261128.json)
+reproduces a real bundled Worklet-module HTTP 503. Holding the public rejected
+speaker operation and Error after disposal retains one native Context, Worklet
+proxy and extra graph document on the baseline. A scalar-only counterfactual
+releases them with identical diagnostics; that is mechanism evidence only.
+
+On repaired product `116914cda890`, holding the original returned failure after
+awaited disposal leaves all nine sampled audio classes at zero, one permitted
+bootstrap Worker/port and two documents. The test does not clear caller failure
+references or substitute positive SDK code. The real Viewer remains healthy;
+all owned Apps, sockets and browser profile are subsequently cleaned. Focused
+models cover public speaker, microphone and release failures, including foreign
+realm errors. Native counts are diagnostic endpoint measurements, not a claim
+of zero whole-browser memory growth. The later namespace/Worker11/registry10 pair,
+all fault classes, natural eight-hour and independent combined stress/resource
+qualification and final human UAT remain separate gates.

@@ -172,6 +172,31 @@ At the 64-scope cap, only inactive scopes with no pending unexpired grants may
 be reclaimed. Live connections/reservations remain protected and can exhaust
 capacity honestly. This development contract is not full AUD-006 qualification.
 
+### Automatic public Manager partition (SDK 0.38 / Worker 11 development)
+
+Independent containers often use identical internal state paths and listen ports.
+Those values cannot identify browser cookies: cookies ignore TCP ports and can
+be shared by several public proxy paths. The coordinator automatically sends its
+canonical Manager base as `namespace` on audio HTTP requests and requires the
+exact context echo. The server binds scopes and principal correlation to it,
+derives independent cookie names, and limits each cookie to its escaped public
+base path. The WebSocket's existing one-use grant selects its scope/namespace;
+no token or namespace credential is added to its URL.
+
+This metadata partitions routes; it authenticates nobody. Trusted ingress,
+current principal/login, cookie, one-use grants and runtime/domain checks still
+apply. Restarting one Manager refreshes its service/scope and preserves its
+stable principal correlation without invalidating another Manager. Logout clears
+only the selected namespace's scope/cookie. No operator or embedding host must
+assign unique internal paths or introduce another recovery loop.
+
+Use the matched Core/SDK/Worker assets. Worker 11 uses new coordinator names and
+bootstrap registry 10 so old live Worker 10 implementations and their reservation
+budgets cannot process the new contract. Empty-namespace requests preserve the
+legacy API only; they do not gain the new multi-Manager guarantee. A new SDK
+rejects a missing/mismatched echo before acquiring media authority. These are
+development contracts, not final cross-Manager or long-duration qualification.
+
 Fresh authenticated HTTP renewal is required within 30 seconds, normally every
 10 seconds. Audio packets and Ping/Pong do not renew authorization. Explicit SDK
 logout revokes the epoch. Out-of-band identity-provider logout is observed when

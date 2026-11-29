@@ -22,7 +22,7 @@ function fixture(t){
    if(f.accessDenied)return {ok:false,status:401,json:async()=>({error:'current ingress access required'})};
    if(action==='route'&&body.runtime===f.retired)return {ok:false,status:410,json:async()=>({error:'runtime generation retired'})};
    if(action==='route'&&body.runtime===f.unavailable)return {ok:false,status:409,json:async()=>({error:'session audio unavailable'})};
-   return {ok:true,json:async()=>action==='context'?{scope:f.scope,service:f.service,principal:f.principal,login:'',protocol:'pcm-s16le-48k-v1'}:action==='grant'||action==='route'?{token:'e'.repeat(64),domain:'d'.repeat(32)}:{ok:true}};
+   return {ok:true,json:async()=>action==='context'?{namespace:body.namespace,scope:f.scope,service:f.service,principal:f.principal,login:'',protocol:'pcm-s16le-48k-v1'}:action==='grant'||action==='route'?{token:'e'.repeat(64),domain:'d'.repeat(32)}:{ok:true}};
   }});}
  f.makeDoc=()=>{
   const doc={captures:0,bootstraps:0,streams:[],contexts:[],listeners:new Map(),timers:new Map(),permission:Object.assign(new EventTarget(),{state:'granted'})};f.docs.push(doc);
@@ -176,7 +176,7 @@ test('repeated silent exits require a fresh native bootstrap and retain the same
   await until(()=>doc.audio.port&&f.route(doc)?.actualMic&&f.sockets.length===i+2);
   assert.equal(doc.audio.stream,source);assert.equal(doc.audio.capture,node);assert.equal(f.gum,1);
   assert.equal(doc.audio.workerGeneration,0);assert.equal(doc.audio.workerExhausted,undefined);
-  const hubs=doc.env[Symbol.for('remotexapp.audio-worker-hubs.v9')];
+  const hubs=doc.env[Symbol.for('remotexapp.audio-worker-hubs.v10')];
   assert.equal(hubs.size,1);assert.equal([...hubs.values()][0].clients.size,1);
   assert.equal(f.cores.size,1);assert.equal([...f.cores.values()][0].clients.length,1);
   assert.equal(doc.workerFrames.filter(frame=>frame.isConnected).length,1,'superseded native owner realms must retire');

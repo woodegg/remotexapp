@@ -61,7 +61,7 @@ export class RemoteXAppAudio extends EventTarget {
     if (base.origin !== environment.location.origin) throw Error('Audio requires a same-origin Manager');
     if (!environment.isSecureContext || !environment.SharedWorker || !environment.MessageChannel || !environment.AudioContext || !environment.AudioWorkletNode) throw Error('Secure context, SharedWorker, MessageChannel and AudioWorklet are required');
     this.base = base.href.replace(/\/$/,''); this.requests = new Map(); this.interests = new Map(); this.next = 0; this.captureEpoch = 0; this.activating = 0; this.acquisitions = new Set(); this.closed = false;
-    this.workerKey = "remotexapp-audio-v10:"+this.base;
+    this.workerKey = "remotexapp-audio-v11:"+this.base;
     this.stats = {connection:'idle',speakerOwner:false,micOwner:false,routes:[]};
     this.retirements = new Set(); this.retirementErrors = [];
     this.contextOps=new AudioContextOperations(environment,(_context,_kind,late)=>{
@@ -121,9 +121,9 @@ export class RemoteXAppAudio extends EventTarget {
     worker.onerror = () => { if (this.worker === worker) this._fail('audio-worker-ended'); };
     this.lastWorkerMessage = this.lastWatchdogTick = Date.now();
     const previous = this.binding;
-    this.ready = this._request('init',{base:this.base,binding:previous || null,workerProtocol:10,sourceLive:this._liveSource()}).then(async contract => {
+    this.ready = this._request('init',{base:this.base,binding:previous || null,workerProtocol:11,sourceLive:this._liveSource()}).then(async contract => {
       currentPort();
-      if(contract.protocol!=='pcm-s16le-48k-v1' || contract.workerProtocol!==10) {
+      if(contract.protocol!=='pcm-s16le-48k-v1' || contract.workerProtocol!==11) {
         this.workerExhausted=true;throw Object.assign(Error('Incompatible audio Worker assets'),{code:'audio-worker-contract'});
       }
       try{worker.confirm(contract.workerId);}catch(error){if(error.code==='audio-worker-contract')this.workerExhausted=true;throw error;}

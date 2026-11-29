@@ -128,7 +128,7 @@ export class AudioCoordinator {
     });
   }
   async _api(action,body = {}) {
-    const response = await this.env.fetch(this.base+'/api/audio/'+action,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});
+    const response = await this.env.fetch(this.base+'/api/audio/'+action,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,namespace:this.base}),signal:AbortSignal.timeout(5000)});
     if (!response.ok) {
       const data = await response.json().catch(()=>({}));
       throw Object.assign(Error(data.error || 'Audio API unavailable'),{status:response.status});
@@ -142,7 +142,7 @@ export class AudioCoordinator {
       if (error.status === 401 || error.status === 403) { this.accessBlocked=true;this._interrupt('audio-login-required',false); }
       throw error;
     }
-    if (context.protocol !== 'pcm-s16le-48k-v1' || !/^[a-f0-9]{64}$/.test(context.scope || '') || !/^[a-f0-9]{64}$/.test(context.service || '') || (context.login && !/^[a-f0-9]{64}$/.test(context.login)) || (context.principal !== undefined && !/^[a-f0-9]{64}$/.test(context.principal))) throw Error('Unsupported audio contract');
+    if (context.namespace !== this.base || context.protocol !== 'pcm-s16le-48k-v1' || !/^[a-f0-9]{64}$/.test(context.scope || '') || !/^[a-f0-9]{64}$/.test(context.service || '') || (context.login && !/^[a-f0-9]{64}$/.test(context.login)) || (context.principal !== undefined && !/^[a-f0-9]{64}$/.test(context.principal))) throw Error('Unsupported audio contract');
     const previous = this.context;
     this.accessBlocked=false;
     this.context = context;
@@ -281,10 +281,10 @@ export class AudioCoordinator {
       const base = new URL(data.base);
       if (base.origin !== this.env.location.origin || base.search || base.hash || base.username || base.password) throw Error('Invalid audio service origin');
       if (this.base && this.base !== data.base) throw Error('Audio service scope differs');
-      if(data.workerProtocol!==10)throw Error('Unsupported audio Worker contract');
+      if(data.workerProtocol!==11)throw Error('Unsupported audio Worker contract');
       peer.binding=data.binding || null;
       peer.holdsSource=!!data.sourceLive;
-      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:10,workerId:this.workerId,binding:this._binding()};
+      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:11,workerId:this.workerId,binding:this._binding()};
     }
     if (data.op === 'dispose') return this._remove(peer);
     if (data.op === 'suspend') { if (this.connection) await this._sync(); return; }

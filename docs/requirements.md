@@ -158,7 +158,7 @@ supersedes AUD-003's mandatory extra click after every expired/replaced capture,
 not its cancellation, access or generation fences. Implementation/qualification
 are incomplete; legacy evidence does not accept the new policy.
 
-AUD-006 development Worker 10 separates playback and microphone media from the
+AUD-006 development Worker 11 separates playback and microphone media from the
 parent UI queue using separately bound Worker/Worklet MessageChannels. Keep
 permission, source/graph ownership and explicit cancellation in the document.
 Current capture token, media binding and delivery ACK must precede effective mic
@@ -1338,3 +1338,19 @@ graph document. Verify an actual failed Worklet HTTP request and native resource
 counts in the same live page while the original public failure remains held;
 clearing caller references or a scalar-only counterfactual is not a fixed-product
 pass. Permission and synchronous off/capture fencing remain unchanged.
+
+AUD-006 multi-Manager isolation refinement (2026-11-28): the SDK automatically
+partitions audio context/control requests by its canonical public Manager base;
+verify the exact echoed namespace before accepting context authority. Derive
+cookie selectors and escaped public cookie paths from that namespace and bind
+scope lookup, one-use upgrade grants and principal correlation to it. Identical
+internal container state/listen settings, shared browser cookie jars, different
+ports and different proxy paths must not invalidate another Manager's scopes or
+live renewals. Namespace metadata is not authentication; retain ingress,
+principal/login, cookie, one-use grant and runtime/domain fences. Malformed or
+oversized metadata is rejected. A wrong namespace cannot borrow or revoke a
+scope. Worker 11 and bootstrap registry 10 prevent old live coordinators or old
+reservation budgets from handling the new contract. No host configuration or
+new login header is required. Legacy empty-namespace requests retain their API;
+complete multi-Manager isolation requires the matched new Core/SDK, not a mixed
+pair. Prove cross-Manager fresh media and independent shutdown before qualification.

@@ -1,7 +1,7 @@
 // One native SharedWorker client per document and Manager/worker generation.
 // Logical audio owners use disposable MessageChannels. Closing a SharedWorker
 // port alone can retain its browser-native client for the worker's lifetime.
-const registry = Symbol.for('remotexapp.audio-worker-hubs.v9');
+const registry = Symbol.for('remotexapp.audio-worker-hubs.v10');
 const clientHubs = new WeakMap();
 const failure = code => Object.assign(Error(code),{code});
 

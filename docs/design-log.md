@@ -6309,3 +6309,34 @@ Do not move capture fencing into an asynchronous callback or require host cleanu
 workarounds. Focused foreign-realm errors cover all three public methods; real
 unchanged-caller failure retention, native snapshots and full qualification are
 separate gates and remain required before a release claim.
+
+## 2026-11-28 — Partition audio authority by the public Manager base
+
+Two actual Manager audio services with identical internal state/listen settings
+choose the same legacy cookie selector. A shared browser-style cookie jar ignores
+ports: visiting B overwrites A, and refreshing A overwrites B. Actual established
+WebSockets then fail renewal with 403 despite an unchanged authenticated principal.
+Distinct selectors are the positive control. This proves the backend defect;
+it is not attribution of any historical host incident.
+
+Supersede the internal-config-only partition assumption for the new paired SDK.
+The coordinator sends its existing canonical public base as bounded namespace
+metadata on every audio HTTP request and checks the exact context echo before
+accepting authority. Scope cookies use a namespace-derived selector and escaped
+public path; lookup and principal correlation bind the namespace. Upgrade derives
+its expected selector from the existing one-use grant's scope. Wrong metadata
+cannot borrow or retire a different scope. Existing ingress identity, cookies,
+login correlation, generation/domain and revocation boundaries remain intact.
+No extra login header, operator uniqueness setting or persisted random identity
+file is introduced; cloned state would defeat the latter in any case.
+
+Worker 11 uses fresh names; bootstrap registry 10 also isolates the new contract
+from old Worker 10 registry-9 reservations. A concrete model reproduces capacity
+failure if both old reserved names are inherited by the new implementation.
+Do not close old owners implicitly or reset incarnation budgets within a protocol.
+Legacy empty-namespace clients retain their API, not the new multi-Manager
+isolation guarantee; a new SDK requires the paired Core. Distinct public bases
+remain distinct owners rather than silently transferring microphone permission.
+Service/model tests cover shared-origin paths, ports, live renewals, namespace
+forgery/missing cookie/replay/account change and restart. Actual cross-Manager
+fresh-media/native/long qualification remains required before adoption.

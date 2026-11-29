@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Partition native audio cookies and scope/principal correlation by the SDK's
+  canonical public Manager base. Identical internal container paths and listen
+  ports no longer cause independent Managers to overwrite each other's browser
+  cookies. Worker 11 supplies/verifies the namespace automatically; its registry
+  is separate from old Worker 10 reservations. Adopt the matched Core/SDK assets.
+
 - Normalize failures returned by public audio speaker, microphone and release
   operations through the same scalar-only boundary as initialization failures.
   A caller retaining a failed operation must not retain its retired native audio

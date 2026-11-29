@@ -1,7 +1,7 @@
 # Native audio faults and recovery
 
 The table preserves the Core 0.17.6 / SDK 0.37 baseline contract; development
-SDK 0.38 / Worker 10 prospectively supersedes selected manual-resume boundaries.
+SDK 0.38 / Worker 11 prospectively supersedes selected manual-resume boundaries.
 It is not a claim that every failure has automatic recovery or that an incident's
 cause is known. The owner has selected the [self-recovery implementation](native-self-recovery.md)
 to supersede several current manual-resume boundaries; it is not yet qualified.

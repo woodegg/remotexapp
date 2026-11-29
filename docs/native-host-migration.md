@@ -802,3 +802,23 @@ documented diagnostic fields rather than error object identity or undocumented
 properties. No additional host recovery/cleanup loop or permission call is
 required. This behavior still awaits exact repaired-artifact and final release
 qualification under #119.
+
+### Automatic multi-Manager audio isolation (SDK 0.38 development)
+
+Keep supplying the normal same-origin Manager `baseURL`; no additional setting
+is needed. Worker 11 automatically sends/verifies that canonical public base as
+the audio namespace. Cookie selectors, public paths and correlation are isolated
+even when separate containers have identical internal state/listen settings.
+The existing trusted ingress authenticates requests; the namespace is not a
+credential or another login requirement.
+
+Deploy Core, SDK, Worker and Worklet from one exact archive and refresh cached
+assets together. New coordinator names and bootstrap registry 10 isolate old
+Worker 10 implementations/reservations. The new SDK requires the matching Core's
+namespace echo; do not mix it with a legacy server. Legacy paired clients retain
+their original empty-namespace API, without the new isolation guarantee. Changing
+the public Manager base creates a different coordination scope; retire old host
+owners explicitly rather than transferring old microphone authority to a new URL.
+Qualification must show fresh playback/microphone data across two Managers,
+renewal continuity and independent logout/retirement. Final release/UAT remains
+pending under #119; no downstream deployment is implied by this document.

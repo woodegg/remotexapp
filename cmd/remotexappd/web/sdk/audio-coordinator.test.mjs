@@ -18,7 +18,7 @@ function fixture(){
   if(action==='route'&&body.runtime===f.retiredRuntime)return {ok:false,status:410,json:async()=>({error:'audio runtime generation retired'})};
   if(f.denied)return {ok:false,status:403,json:async()=>({error:'auth rejected'})};
   if(action==='route'&&body.runtime===f.unavailableRuntime)return {ok:false,status:409,json:async()=>({error:'session audio unavailable'})};
-  const data=action==='context'?{service:f.service,scope:f.scope,login:f.login,...(f.principal !== undefined ? {principal:f.principal} : {}),protocol:'pcm-s16le-48k-v1'}:action==='route'?{token:'c'.repeat(64),domain:'d'.repeat(32)}:action==='grant'?{token:'c'.repeat(64)}:{ok:true};
+  const data=action==='context'?{namespace:Object.hasOwn(f,'namespace')?f.namespace:body.namespace,service:f.service,scope:f.scope,login:f.login,...(f.principal !== undefined ? {principal:f.principal} : {}),protocol:'pcm-s16le-48k-v1'}:action==='route'?{token:'c'.repeat(64),domain:'d'.repeat(32)}:action==='grant'?{token:'c'.repeat(64)}:{ok:true};
   return {ok:true,json:async()=>data};
  }};
  f.coordinator=new AudioCoordinator(env);
@@ -33,8 +33,36 @@ function fixture(){
  f.cleanup=()=>f.coordinator._retire('test-finished');
  return f;
 }
-async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:10});}
+async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:11});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
+
+test('every audio API supplies the canonical Manager namespace without host configuration',async()=>{
+ for(const base of ['https://audio.test','https://audio.test/left','https://audio.test/right']){
+  const f=fixture();try{
+   const peer=f.peer();await peer.request('init',{base,workerProtocol:11});
+   await acquire(peer,'ref');
+   await peer.request('speaker',{ref:'ref',enabled:true});
+   assert.equal(f.coordinator.context.namespace,base);
+   for(const action of ['context','grant','route','renew','logout']){
+    await f.coordinator._api(action,{namespace:'https://audio.test/spoofed',runtime:'app',generation:1});
+    assert.equal(f.http.at(-1).body.namespace,base);
+   }
+  }finally{f.cleanup();}
+ }
+});
+
+test('missing or mismatched Manager namespace cannot establish media authority',async()=>{
+ for(const namespace of [undefined,'','https://audio.test/other']){
+  const f=fixture();try{
+   f.namespace=namespace;const peer=f.peer();await ready(peer);
+   await acquire(peer,'ref');
+   await assert.rejects(peer.request('speaker',{ref:'ref',enabled:true}),/Unsupported audio contract/);
+   assert.equal(f.coordinator.context,undefined);assert.equal(f.sockets.length,0);
+   assert.ok(f.http.every(call=>call.action==='context'));
+   assert.equal(f.coordinator.capture,null);
+  }finally{f.cleanup();}
+ }
+});
 
 test('capture owner off retires its server subscription while another target recovers',async()=>{
  const f=fixture();try{

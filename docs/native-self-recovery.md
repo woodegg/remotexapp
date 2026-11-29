@@ -754,3 +754,25 @@ identical diagnostic text; they do not qualify a product repair. Model tests
 cover copied error diagnostics, single getter reads and reply/timer receiver
 retention. Actual repaired-artifact snapshots and the complete original
 fault/resource/long-duration gates remain required.
+
+## Public graph failure ownership and Manager partition follow-up
+
+The [retained public graph failure control](../tests/native-audio/results-retained-public-graph-errors-20261128.json)
+extends scalar rejection ownership beyond cached Worker initialization/RPC errors.
+A real Worklet HTTP 503 on the default bundle previously retained one Context,
+Worklet proxy and extra graph document through the caller's failed speaker
+Promise/Error after disposal. The repaired immutable `116914cda890` control
+keeps those public references and returns all nine audio classes to zero, with
+one permitted bootstrap Worker/port and no extra document. It is scoped finite
+native evidence, not full fault/long or later-pair qualification.
+
+Worker 11 and bootstrap registry 10 additionally partition audio cookies/control
+requests by the canonical public Manager base automatically. The new paired Core
+checks the namespace and echoes it; the SDK requires exact agreement before
+media authority. This supersedes the earlier internal-config-only cookie
+partition and Worker10/registry9 generation for the new development pair.
+[Audio namespace contract](native-audio.md#automatic-public-manager-partition-sdk-038--worker-11-development)
+and [host adoption](native-host-migration.md#automatic-multi-manager-audio-isolation-sdk-038-development)
+retain ingress authentication, cancellation and runtime/domain fences. Actual
+cross-Manager fresh media, complete fault/resource and long-duration acceptance
+remain pending; no downstream deployment is qualified here.

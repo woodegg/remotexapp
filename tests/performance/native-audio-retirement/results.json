@@ -691,5 +691,41 @@
     },
     "policyIdleSeconds": 80.00042252999265,
     "evidenceSHA256": "4aa933df83fdc0b8e11099cbd21460db68d7245450872a42e0404ebacf30d166"
+  },
+  "retainedPublicGraphErrorDevelopment": {
+    "status": "passed-scoped-retained-public-graph-error-native-retirement",
+    "productCommit": "116914cda890875964cba88cbe3a8a4a5599f50c",
+    "releaseQualified": false,
+    "baselineNative": {
+      "AudioContext": 1,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 1,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 1,
+      "AudioDestinationNode": 1,
+      "HTMLDocument": 3
+    },
+    "fixedNative": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "evidence": "tests/native-audio/results-retained-public-graph-errors-20261128.json",
+    "evidenceSHA256": "f106058a4c323e5e71c0cd3512e0f2de5573d1fbe447dd0c5f9fa8c1f57c3732",
+    "limit": "Scoped default-bundled public speaker failure retirement only; later Worker11/registry10 and full24/natural8h/mixedstress qualification remain pending."
   }
 }

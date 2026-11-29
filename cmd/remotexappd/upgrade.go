@@ -81,9 +81,8 @@ func (e *upgradeOperationError) Error() string { return e.err.Error() }
 func (e *upgradeOperationError) Unwrap() error { return e.err }
 
 type digestEntry struct {
-	Size     int64
-	Modified time.Time
-	Digest   string
+	Stamp  componentFileStamp
+	Digest string
 }
 
 var componentDigestCache sync.Map
@@ -93,9 +92,13 @@ func componentDigest(path string) (string, error) {
 	if err != nil || !info.Mode().IsRegular() {
 		return "", errors.New("component file unavailable")
 	}
+	stamp, err := componentStamp(info)
+	if err != nil {
+		return "", err
+	}
 	if v, ok := componentDigestCache.Load(path); ok {
 		c := v.(digestEntry)
-		if c.Size == info.Size() && c.Modified.Equal(info.ModTime()) {
+		if c.Stamp == stamp {
 			return c.Digest, nil
 		}
 	}
@@ -109,7 +112,15 @@ func componentDigest(path string) (string, error) {
 		return "", err
 	}
 	result := hex.EncodeToString(h.Sum(nil))
-	componentDigestCache.Store(path, digestEntry{info.Size(), info.ModTime(), result})
+	after, err := os.Stat(path)
+	if err != nil {
+		return "", err
+	}
+	afterStamp, err := componentStamp(after)
+	if err != nil || afterStamp != stamp {
+		return "", errors.New("component changed while reading")
+	}
+	componentDigestCache.Store(path, digestEntry{stamp, result})
 	return result, nil
 }
 func contentRevision(v any) string {
@@ -201,6 +212,9 @@ func versionFor(spec classConfig, c runtimeComponents) runtimeVersion {
 	if identity == nil {
 		identity, _ = identifyCore(c)
 	}
+	return versionWithIdentity(spec, identity)
+}
+func versionWithIdentity(spec classConfig, identity *coreIdentity) runtimeVersion {
 	a := appVersion{ID: spec.ID, Version: spec.DriverVersion}
 	if spec.Package != nil {
 		a.SHA256 = spec.Package.ContentSHA256
@@ -214,7 +228,7 @@ func downgrade(a, b string) bool {
 	return semver.IsValid("v"+a) && semver.IsValid("v"+b) && semver.Compare("v"+b, "v"+a) < 0
 }
 func (m *manager) versionView(item *instance) *runtimeVersions {
-	v := &runtimeVersions{Current: versionFor(item.Spec, item.Components)}
+	v := &runtimeVersions{Current: m.descriptionVersionFor(item.Spec, item.Components)}
 	if displayProvider(item.Components) != displayProvider(m.currentComponents()) || item.Components.NativeUDP != m.currentComponents().NativeUDP || item.Components.NativeAudio != m.currentComponents().NativeAudio {
 		v.Reason = "display provider or native transport changes require a stopped, scoped migration"
 		return v
@@ -224,7 +238,7 @@ func (m *manager) versionView(item *instance) *runtimeVersions {
 		v.Reason = "template is not enabled"
 		return v
 	}
-	available := versionFor(target, m.currentComponents())
+	available := m.descriptionVersionFor(target, m.currentComponents())
 	v.Available = &available
 	if available.Core == nil || available.Core.Version == "unknown" || target.Package == nil {
 		v.Reason = "available release identity is unavailable"

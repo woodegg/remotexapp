@@ -1,0 +1,41 @@
+{
+  "experiment": "P24",
+  "outcome": "pending",
+  "status": "Warm metadata-fenced descriptions avoid repeated component payload reads in the portable control; rebuilt native cost and full product qualification remain pending.",
+  "primaryVariable": "Strict verification for every advisory description versus a bounded metadata-fenced description cache; activation validation remains strict.",
+  "scope": "Thirty warm operations per case over the same synthetic4MiB Kasm bundle. File reads are process rchar counters, not physical disk bandwidth. No audio, workload scaling or long-run slope inferred.",
+  "baselineSourceCommit": "603eb9afb8fe52a50c8415a3c336ec605055727c",
+  "baselineFunction": "versionFor (strict, still used outside advisory status)",
+  "candidateFunction": "manager.descriptionVersionFor",
+  "candidateSourcesSHA256": {
+    "cmd/remotexappd/version_description.go": "61dce28d5035ccfc1c122a0ef4c1ae51b99cd7fca6667c5e4e6fd61810975f4a",
+    "cmd/remotexappd/upgrade.go": "f3f9e3537977bacf29e93abc838ea02bbeb4577d7b8c7f77e22b9def7a99cd11",
+    "cmd/remotexappd/managed.go": "8ecc286a5990e2b6cedd1fc9fd7926348dc962572989584495266074c1a7ed5e",
+    "cmd/remotexappd/model.go": "bba1d5833b4e6da83c002b45790fda77385cb0577633370072afdb278cb30aa1"
+  },
+  "harnessSHA256": "4a52297d913adabbde8d1a436ece833df3bdd2c6389989b0bdc1cee192e64b16",
+  "benchmarkSourceSHA256": "3a4529fb808e5a8089f67a6d77200262d88d5a3e30f224fb09d2c108818df7f9",
+  "fixturePayloadBytes": 4194304,
+  "cases": {
+    "verify-every-description": {
+      "operations": 30,
+      "ns/op": 11549366.0,
+      "read-B/op": 4195239.0,
+      "B/op": 227102.0,
+      "allocs/op": 324.0
+    },
+    "metadata-fenced-description": {
+      "operations": 30,
+      "ns/op": 207925.0,
+      "read-B/op": 4.033,
+      "B/op": 28410.0,
+      "allocs/op": 348.0
+    }
+  },
+  "nativeAfter": null,
+  "limits": [
+    "The original native single-instance observation reads about14.5MB and takes about0.14CPU seconds; its after-cache comparison is pending.",
+    "No sole-cause claim for audio/render/transport failures.",
+    "Separate native fault, resource, natural/stress and final UAT gates remain."
+  ]
+}

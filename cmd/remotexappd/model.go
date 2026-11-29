@@ -312,4 +312,7 @@ type manager struct {
 	// environmentProcRoot is overridden only by focused tests. Production
 	// environment lookup always reads the kernel-owned /proc hierarchy.
 	environmentProcRoot string
+
+	// Advisory release descriptions never replace activation-time validation.
+	coreDescriptions coreDescriptionCache
 }

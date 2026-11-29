@@ -17,6 +17,11 @@ is pending repaired immutable native proof under #119. Its separate single-varia
 control preserves the unfinished current packet within the same eight-frame
 bound. This is a bounded-loss policy, not lossless playback or long-run acceptance.
 
+P24 [metadata-fenced version descriptions](../tests/performance/native-version-description/README.md)
+is pending rebuilt native proof under #119. The warm synthetic control avoids
+repeated Kasm payload reads while retaining filesystem invalidation and strict
+activation boundaries. It does not establish an audio or long-run acceptance.
+
 ## Rules
 
 Performance hypotheses are tested one at a time. An experiment must:

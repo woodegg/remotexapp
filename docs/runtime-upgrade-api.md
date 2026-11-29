@@ -30,6 +30,15 @@ latest `upgrade`. Version records contain `core: {version, commit, sha256}` and
 Available means selected locally, not newest on GitHub. The opaque targetRevision
 binds the selected release and policy; never construct it from a version string.
 
+Development status polling uses a bounded metadata-fenced cache for advisory
+Core version descriptions. File identity/change times, supported Core symlink
+activation and directory membership invalidate reuse; repaired inputs are
+verified again. A cached description is not authorization or proof of launch
+readiness. Activation, upgrade and recovery keep their validation boundaries;
+current runtime pins and the API response format are unchanged. See
+[P24](../tests/performance/native-version-description/README.md) for the measured
+cost and pending native qualification.
+
 POST preserves the ID, managed association, launch parameters and persistent
 HOME. Ephemeral HOME and unsaved data are discarded. Generation increases and
 connection descriptors become stale; control ports may change. The completion

@@ -6686,3 +6686,38 @@ repaired model retains the current packet's 832 remaining samples and matches
 all following samples after dropping the older complete packet. Native rebuilt
 artifact, combined fault, natural/stress/resource and final UAT acceptance are
 still required.
+
+
+## 2026-11-29 — Cache advisory version descriptions, not activation decisions
+
+Refs #119, [UPG-004](requirements.md) and
+[P24](../tests/performance/native-version-description/README.md). Native read-only
+measurements expose a status hot path: each available-version description
+reopens and verifies the entire pinned Kasm payload. The nine-runtime idle
+fixture reads about130.8 MB and consumes about1.2 CPU seconds for one list.
+The repeated reads are from pagecache. This demonstrates avoidable contention,
+not a sole-cause explanation for every observed audio failure.
+
+Replace repeated per-description verification with a Manager-local bounded64
+entry advisory cache. Observe file/device/inode/owner/mode/mtime/ctime, supported
+Core symlink targets and complete tree membership; exclude atime and irrelevant
+ancestor directory timestamps. Unknown or changing snapshots cannot reuse a
+last good result. Verify on a changed signature, check the signature again,
+cache both verified and rejected descriptions, return copies and automatically
+revalidate a repaired input. A dedicated singleflight mutex does not take the
+audio or lifecycle lock. Existing helper digest reuse also gains inode/ctime
+fencing and rejects a file changing during its read.
+
+Only version descriptions use this cache. Launch, upgrade, pinned recovery and
+Kasm symlink policy retain their existing verification entry points. The cache
+is not persisted, carries no caller authority and never updates a runtime pin.
+The response schema and SDK contract are unchanged. Core current-symlink
+activation remains supported; Kasm symlinks remain rejected. This supersedes
+only the repeated status-description verification mechanism, not the accepted
+[upgrade target and lifecycle contract](runtime-upgrade-api.md).
+
+The pre-fix real-file regressions reread12,585,819 bytes for three warm4MiB
+fixture descriptions and reuse an obsolete same-size/mtime replacement digest.
+Repaired filesystem/race controls pass. Portable read-cost comparison, rebuilt
+native before/after measurement and full fault/resource/long-run qualification
+are recorded separately; no short result is final release acceptance.

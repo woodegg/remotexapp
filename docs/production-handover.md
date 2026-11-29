@@ -150,3 +150,10 @@ The pending development audio controls
 [P23 overflow](../tests/performance/native-audio-overflow/README.md) have separate
 variables and retain the eight-frame playback bound. Their deterministic results
 do not qualify native output, device/credit pressure or long-run recovery.
+
+
+Development [P24 version descriptions](../tests/performance/native-version-description/README.md)
+reuse at most64 metadata-fenced advisory identities. A description is not an
+activation decision: launch/upgrade/recovery retain their verification entry
+points, current pins stay unchanged and filesystem repair invalidates a cached
+rejection. Rebuilt native and full qualification remain pending.

@@ -1308,3 +1308,13 @@ source repeat. Native buffering remains a latency request, not a physical
 latency guarantee. No SDK/Worker, wire, capture or off/retirement contract
 changes. Complete-product and long qualification remain pending, outside the
 completed register above.
+
+
+## P33: Owned graph callback headroom
+Development [P33 callback headroom](../tests/performance/native-audio-callback-headroom/README.md)
+requests 40 ms native latency for creation/replacement of SDK-owned 48 kHz
+contexts, with healthy-context reuse and unchanged capture/queue/epoch fences.
+Browsers select buffering; native delay and memory can increase. Two fresh
+constructor-proxy controls and the factory regression pass, but exact rebuilt
+default, fault/resource/long and final UAT qualification remain pending. This
+is not a new host API, published tuple or completed performance experiment.

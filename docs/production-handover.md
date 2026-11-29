@@ -223,3 +223,12 @@ adds bounded elapsed-deadline catch-up and requests100ms native buffering.
 Short native controls separate clock-only/buffer-only failures from combined
 positives; this does not qualify complete-browser/fault/long recovery or
 physical latency. Existing intent, authority, FIFO and retirement fences stay.
+
+
+Development [P33 callback headroom](../tests/performance/native-audio-callback-headroom/README.md)
+requests 40 ms native latency for creation/replacement of SDK-owned 48 kHz
+contexts, with healthy-context reuse and unchanged capture/queue/epoch fences.
+Browsers select buffering; native delay and memory can increase. Two fresh
+constructor-proxy controls and the factory regression pass, but exact rebuilt
+default, fault/resource/long and final UAT qualification remain pending. This
+is not a new host API, published tuple or completed performance experiment.

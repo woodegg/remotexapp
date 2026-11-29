@@ -1061,3 +1061,16 @@ Worker12, current SDK pairing, grants, FIFO, priming and off/retirement fences
 stay unchanged. [P32](../tests/performance/native-microphone-clock/README.md)
 records scoped native controls. Complete-product/fault/resource/long/UAT gates
 remain pending; there is no new published adoption tuple yet.
+
+
+### Development #119: owned audio callback headroom
+
+The development SDK requests 40 ms native latency for new/replacement 48 kHz
+contexts in its own execution realm. No host retry loop, capture permission,
+method, Worker12 or backend wire-version change is needed. Serve matching raw
+SDK/default bundles and reload adopting documents; an already loaded old SDK
+keeps its old policy. Capture still follows current intent, permission and
+source authorization. Browsers choose actual buffering, so latency and native
+memory can increase. [P33](../tests/performance/native-audio-callback-headroom/README.md)
+records the tradeoff and diagnostic controls. Exact changed-source and long
+qualification remain pending; this is not a published adoption tuple.

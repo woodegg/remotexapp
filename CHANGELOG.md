@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Request 40 ms native callback headroom for initial and replacement SDK-owned
+  audio contexts instead of `interactive`. Keep 48 kHz, realm ownership,
+  queues, capture authorization and Worker12 unchanged. Browsers choose actual
+  buffering; reported latency and native memory can increase. Two fresh
+  diagnostic controls and factory regressions pass; exact default-artifact,
+  full fault and long qualification remain pending.
+
 - Recover native microphone writer deadlines after coalesced timer wake-ups,
   with at most eight catch-up writes and no stale replay debt. Request100ms
   native buffering instead of60ms to cover short scheduling pauses; Pulse

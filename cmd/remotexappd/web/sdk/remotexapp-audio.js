@@ -539,7 +539,10 @@ export class RemoteXAppAudio extends EventTarget {
       let context;
       try {
         this.graphRealm=new AudioGraphRealm(this.env);
-        context=this.context=this.graphRealm.context({sampleRate:48000,latencyHint:'interactive'});
+        // Request native callback headroom in this owned execution realm.
+        // The browser selects actual buffering/latency; capture still needs
+        // the existing explicit intent, permission and current source grant.
+        context=this.context=this.graphRealm.context({sampleRate:48000,latencyHint:.04});
       }catch(error){this.graphRealm?.retire();this.graphRealm=null;throw error;}
       if (context.sampleRate !== 48000) {this.graphInvalid=true;await this._discardGraph();throw Error('48 kHz audio context unavailable');}
       this.module=this.contextOps.run(context,'module',()=>context.audioWorklet.addModule(this.base+'/sdk/audio-worklet.js')).catch(error=>{

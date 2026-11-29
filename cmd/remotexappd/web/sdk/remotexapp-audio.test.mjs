@@ -35,6 +35,25 @@ function fixture() {
   return f;
 }
 
+test('initial and replacement graphs request callback headroom without acquiring capture',async()=>{
+  const f=fixture(),options=[];let captureRequests=0;
+  f.env.navigator.mediaDevices.getUserMedia=async()=>{captureRequests++;throw Error('unexpected capture');};
+  f.env.AudioContext=class{
+    constructor(value){options.push(value);this.sampleRate=48000;this.state='running';this.audioWorklet={addModule:async()=>{}};this.destination={};}
+    createGain(){return {gain:{value:1},connect(){},disconnect(){}};}
+    async close(){this.state='closed';}
+  };
+  try{
+    await f.audio.ready;
+    const first=await f.audio._context();assert.equal(await f.audio._context(),first);
+    first.state='closed';const replacement=await f.audio._context();assert.notEqual(replacement,first);
+    assert.deepEqual(options,[{sampleRate:48000,latencyHint:.04},{sampleRate:48000,latencyHint:.04}]);
+    assert.equal(f.frames[0].isConnected,false,'old graph execution realm retires');
+    assert.equal(f.frames[1].isConnected,true,'replacement retains SDK execution-realm ownership');
+    assert.equal(captureRequests,0,'scheduling policy cannot acquire a microphone');
+  }finally{await f.audio.dispose();}
+});
+
 test('legacy playback relay preserves frame-credit identity and reset/removal fences',async()=>{
  const f=fixture(),relayed=[];try{
   await f.audio.ready;f.audio.context={state:'running'};f.audio.playback={port:{postMessage:m=>relayed.push(m)}};

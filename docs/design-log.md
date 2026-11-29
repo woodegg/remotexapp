@@ -6941,3 +6941,32 @@ lose audio; off/retirement cancels the native child rather than draining stale
 media. These short native controls are separate from immutable complete-product
 qualification, all24 faults, privacy/native retirement, resources, natural8h,
 independent90min/1000ops and final UAT. Those gates remain pending.
+
+
+## 2026-11-29 — Request native callback reserve inside the owned audio realm (#119)
+
+Supersede the `interactive` request for initial and replacement 48 kHz SDK-owned
+AudioContexts. Keep graph realm ownership, healthy-context reuse, PCM framing,
+SDK queues, credits, permission/source grants and off/retirement fences. Request
+numeric 40 ms native latency, allowing the browser to select actual buffering.
+Do not borrow a host execution realm or acquire another capture source. This
+is an internal scheduling policy, not a new host intent API or Worker protocol.
+
+With P32's native writer repair, the immutable default still fails microphone
+quality in its fifth strict UI-stall window. Two fresh
+[P33 controls](../tests/performance/native-audio-callback-headroom/README.md)
+change only the owned Context constructor request; all twelve strict windows,
+revocation/no-new-capture and natural native retirement pass. The repeat joins
+resource sampling before intentional browser-root close, after all original
+fault/control observations. Its active-window gates are identical. Preserve
+all earlier failures. Constructor-proxy success is not the new source's default
+artifact acceptance.
+
+The production factory regression fails on the old request and verifies the
+new request for creation/replacement, reuse, owned-realm retirement and zero
+capture requests. Audited pinned Chromium source supports an input batching/
+FIFO mechanism; more headroom can increase native buffering and memory. API
+latency observations increase in the controls, but physical and end-to-end
+latency are not qualified. No SDK PCM queue is enlarged. Rebuilt immutable
+native/default, all faults/boundaries/platforms/privacy/retirement/resources,
+natural eight hours, separate90min/1000ops and final UAT remain mandatory.

@@ -1064,3 +1064,12 @@ records native clock-only/buffer-only failures and combined scoped positives.
 This changes neither intent/capture authorization nor SDK/Worker/wire APIs.
 Complete rebuilt browser, fault, resource, natural/stress and final UAT remain
 required; the native-only pause control does not qualify all audio recovery.
+
+
+Development [P33 callback headroom](../tests/performance/native-audio-callback-headroom/README.md)
+requests 40 ms native latency for creation/replacement of SDK-owned 48 kHz
+contexts, with healthy-context reuse and unchanged capture/queue/epoch fences.
+Browsers select buffering; native delay and memory can increase. Two fresh
+constructor-proxy controls and the factory regression pass, but exact rebuilt
+default, fault/resource/long and final UAT qualification remain pending. This
+is not a new host API, published tuple or completed performance experiment.

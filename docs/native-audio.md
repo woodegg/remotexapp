@@ -520,3 +520,22 @@ iterator requests per two seconds with identical replies; it is not proof of
 native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
 latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
 Rebuilt default native and all final qualification remain pending.
+
+
+### Owned graph callback scheduling (development)
+
+Initial and replacement SDK-owned 48 kHz AudioContexts request 40 ms native
+latency rather than `interactive`. Reuse a healthy context and retire its owned
+execution realm when replacing it. Do not borrow host Context constructors or
+capture another microphone to obtain scheduling headroom. Current permission,
+source and route authorization still control capture; no host method, Worker12
+or PCM wire contract changes.
+
+Browsers select actual buffers and timing. This request can increase native
+latency and memory; it neither guarantees a 40 ms callback nor preserves the
+old physical delay. There is no additional SDK PCM queue. Two short diagnostic
+controls and the creation/replacement regression are recorded in
+[P33](../tests/performance/native-audio-callback-headroom/README.md). Exact
+rebuilt default-browser, fault, privacy/retirement, resource and long qualification
+remain required. Hosts reload the matching served SDK to adopt this internal
+policy and keep the existing intent/observation integration.

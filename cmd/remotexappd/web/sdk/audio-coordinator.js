@@ -262,10 +262,11 @@ export class AudioCoordinator {
     const capture = this.capture;
     const retainSource = allowCaptureRecovery && capture?.ready &&
         this.ports.has(capture.peer.port) && Date.now()-capture.peer.seen <= 5000 &&
-        [...this.routes.values()].some(route=>route.mic);
+        [...this.routes.values()].some(route=>route.micRequested);
     // A transport lease is not the lifetime of an already-authorized source.
     // _disconnect fenced delivery; retain only while its live owner and
-    // requested routes survive. Owner loss/off still stops it.
+    // requested routes survive. Temporarily unavailable domains can fence
+    // delivery without cancelling that request. Owner loss/off still stops it.
     if (!retainSource) this._stopCapture(reason);
     this.reason = reason;
     this._broadcast();

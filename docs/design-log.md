@@ -6369,3 +6369,26 @@ control passes. The SDK model additionally requires unavailable metadata to
 survive sanitized observation, then recover before a genuine current error still
 invalidates. The exact repaired artifact must repeat the real pressure/fresh-data
 and cleanup proof; model passage does not close resource, long or final UAT gates.
+
+## 2026-11-28 — Keep requested source lifetime separate from pending delivery
+
+The observation-state repair restores real Viewer/audio connectivity after FD
+exhaustion, but the unchanged source-preservation assertion fails: the SDK makes
+another device request. A corrected passive control captures both requested mic
+routes becoming ineligible with `domain-retired`, followed by `stop-capture` with
+`network-disconnected`; the same owner later receives another capture command.
+A focused production-coordinator model reproduces the same sequence. The
+interrupt predicate tests current `route.mic`, even though unavailability can
+set every route's delivery eligibility false while `micRequested` remains true.
+
+Refine the earlier short-outage source lifetime rule: retain an otherwise valid,
+ready source for still-requested microphone routes. Keep existing owner liveness,
+permission/off/release fences and the transient-only recovery classification.
+Disconnect still invalidates delivery; retaining the local source grants no
+permission to send to an unavailable target. Fresh route grants and delivery
+nonce/acknowledgement remain necessary. A genuine access rejection still stops
+even a requested valid source. No host device/retry loop or Worker wire-format
+change is introduced. The original uninstrumented FD control and corrected
+passive reproduction are distinct; an earlier observer that omitted transfer
+arguments is excluded as a harness failure. Full exact-artifact fault/resource
+and long-duration qualification remains required.

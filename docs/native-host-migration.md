@@ -837,3 +837,11 @@ Drivers keep their existing writable state set; they must not publish
 access rejection and runtime-generation replacement retain their existing
 retirement behavior. Adopt the paired Core and SDK assets; this remains part of
 the incomplete development qualification, not a downstream release acceptance.
+
+If all requested microphone routes temporarily lose delivery eligibility, the
+SDK keeps an eligible existing source across a simultaneous transport outage;
+it does not turn pending routes into off requests. Delivery stays fenced until
+new route grants and a delivery nonce are acknowledged. This avoids another
+device acquisition when the original owner, permission and track remain valid.
+Explicit off/release and actual permission/access revocation retain their stop
+behavior. The embedding host continues to declare intent only.

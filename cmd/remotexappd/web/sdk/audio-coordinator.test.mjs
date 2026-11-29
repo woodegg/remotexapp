@@ -36,6 +36,24 @@ function fixture(){
 async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:11});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
 
+test('transient disconnect retains a valid source while all requested routes await domain recovery',async()=>{
+ const f=fixture();try{
+  const peer=f.peer();await ready(peer);await acquire(peer,'ref');
+  await peer.request('speaker',{ref:'ref',enabled:true});await peer.request('microphone',{ref:'ref',enabled:true});
+  const source=f.coordinator.capture;
+  f.unavailableRuntime='app';const route=[...f.coordinator.routes.values()][0];route.applied='';
+  await f.coordinator._syncRoute(route);
+  assert.equal(route.mic,false);assert.equal(route.micRequested,true);assert.equal(f.coordinator.capture,source);
+  f.coordinator._interrupt('network-disconnected',true);
+  assert.equal(f.coordinator.capture,source,'temporary delivery eligibility is not the lifetime of requested, valid capture');
+  assert.equal(source.delivering,false);
+  assert.ok(!peer.messages.some(m=>m.type==='stop-capture'));
+  f.coordinator._interrupt('audio-login-required',false);
+  assert.equal(f.coordinator.capture,null,'authorization rejection still stops even a requested valid source');
+  assert.equal(peer.messages.findLast(m=>m.type==='stop-capture').reason,'audio-login-required');
+ }finally{f.cleanup();}
+});
+
 test('every audio API supplies the canonical Manager namespace without host configuration',async()=>{
  for(const base of ['https://audio.test','https://audio.test/left','https://audio.test/right']){
   const f=fixture();try{

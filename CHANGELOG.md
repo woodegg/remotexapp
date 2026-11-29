@@ -11,6 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Keep an eligible live microphone source through a transient disconnect when
+  all still-requested target routes are temporarily unavailable. Delivery is
+  fenced until fresh authorization; pending route state must not be mistaken
+  for an off request and cause unnecessary device reacquisition.
+
 - Report unreadable, malformed or stale-generation application status as the
   Manager-only `unavailable` observation instead of synthesizing a terminal App
   error. SDK runtime observation retains that state without retiring the live

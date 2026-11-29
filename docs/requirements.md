@@ -1368,3 +1368,14 @@ unchanged generation, observed unavailable/recovered status, restored limits,
 fresh duplex data and clipboard continuity without host re-enable before
 qualifying this boundary. Controller expiry and interrupted cleanup are separate
 preflights; neither alone establishes product recovery.
+
+AUD-006 compound-outage source refinement (2026-11-28): retain an otherwise
+eligible live source using still-requested microphone intent rather than current
+per-route delivery eligibility. Domain metadata failure can fence every route
+before a transport disconnect without cancelling any request. The disconnect
+must keep that source muted/fenced, then require fresh route authorization and
+delivery nonce before transmitting again. An actual current access rejection,
+permission/device loss, owner release or explicit off still stops capture.
+Prove real all-target domain uncertainty plus WSS loss, original-source identity,
+no additional device request, fresh authorized media and off/revocation controls;
+never classify a retained source as effective delivery during the outage.

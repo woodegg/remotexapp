@@ -121,6 +121,45 @@
   "limits": [
     "One real default-bundled speaker Worklet failure, not all graph-failure paths or complete24 qualification.",
     "Foreign-realm model regressions additionally cover public speaker/microphone/release scalar boundaries.",
-    "Later Worker11/registry10 pair, natural8h, independent90min/1000-operation stress, complete resource review and one human UAT remain required."
-  ]
+    "Natural8h, independent90min/1000-operation stress, complete resource/fault review and one human UAT remain required."
+  ],
+  "laterNamespacePairControl": {
+    "productCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+    "coreSHA256": "6a57337b15f7e8e370c625b97e189b1e71624110ef04b68e244a3e3ccc2022f9",
+    "workerProtocol": 11,
+    "bootstrapRegistry": 10,
+    "status": "passed-scoped-retained-public-graph-error-native-retirement",
+    "nativeBeforeFailure": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "nativeAfterDisposeHoldingOriginalError": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "profileRemoved": true,
+    "privateResultSHA256": "346a8fe6c062b96bbed27d6498ff9f825174468b7011a5b3e31fe6e531682124",
+    "privateDriverSHA256": "f4561858d3a7a12bbe317b99990e8cdd78662c0224a0fd4a218f1d6742c8c087",
+    "releaseQualified": false
+  }
 }

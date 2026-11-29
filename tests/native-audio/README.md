@@ -609,3 +609,38 @@ Another Worker exit preserves that off state, B's valid source and fresh mic plu
 speaker data without a host enable call. All owned Apps, sockets and profile are
 retired. This is a full-App fault control, still separate from native heap and
 long-duration resource, remaining fault/clipboard, platform and final UAT gates.
+
+## Automatic multi-Manager audio partition (Worker 11 development)
+
+[The twelve-check real duplex control](results-multi-manager-audio-20261128.json)
+uses two production `manager.audioService()` constructors with identical internal
+settings, actual private Pulse domains, the default embedded SDK and one sandboxed
+headed Chrome profile. Distinct paths on one TLS test origin remain independent
+past the initial grant lease. Each receives a fresh microphone marker and sends
+its own speaker marker through the native output device. Restarting one service
+recovers its media without a host enable call and preserves the other channel.
+Partial off leaves the disabled target silent and the peer fresh; logout and
+awaited disposal retire both graphs with two permitted Manager bootstrap clients.
+No full Manager/App lifecycle or long-resource claim is inferred from this fixture.
+
+The reusable opt-in server is scoped to a non-root disposable account:
+
+```sh
+REMOTEXAPP_AUDIO_NAMESPACE_FIXTURE=/private/namespace-fixture.json \
+  go test ./cmd/remotexappd \
+  -run '^TestAudioCanonicalNamespaceBrowserFixture$' -count=1 -timeout=20m
+```
+
+It serves only loopback TLS and writes private metadata with mode 0600. Use the
+reported SPKI for an owned test browser, grant only its synthetic microphone,
+create audio owners at `/left` and `/right`, and use the existing headed/Pulse
+helpers for real data readback. Ordinary host code supplies only `baseURL`, not
+namespace fields or a special login header. The fixture exposes content-free
+POST status, single-service restart and stop controls. Stop it after browser
+retirement and verify process/domain-root/profile cleanup. Real production
+identity/ingress, physical devices, the complete fault matrix, natural eight-hour
+and combined stress/resource acceptance remain separate.
+
+The earlier incomplete browser attempt failed because the harness supplied an
+unsupported argument to its CDP wait helper. Its raw failure is preserved; only
+the subsequent complete twelve-check attempt is accepted in this scoped result.

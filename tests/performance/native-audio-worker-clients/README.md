@@ -187,3 +187,18 @@ are retained, not cleared to manufacture retirement. Diagnostic GC occurs only
 at the retirement endpoint. These controls qualify the demonstrated lifetime
 boundary; full-class, natural/stress, whole-process and final-candidate gates
 remain separate. Earlier failed controls and the minimal baseline stay intact.
+
+## Two public Manager bases and Worker 11 (2026-11-28)
+
+The [multi-Manager native control](../../native-audio/results-multi-manager-audio-20261128.json)
+retains two audio owners in one document at distinct public bases. The new
+Worker 11 names and registry 10 isolate old protocol reservations. Both live
+channels independently renew and carry real synthetic duplex data; one-service
+replacement and partial off preserve the other channel. After awaited disposal,
+all nine sampled audio classes are zero, with exactly two permitted Manager
+bootstrap Workers/ports and three documents. Those counts are per two Manager
+bases, not an increase in one Manager's accepted budget. No in-interval GC is
+used; the final native snapshot is diagnostic. This is a finite endpoint control,
+not fifty replacement cycles, whole-browser trends, natural8h, mixed stress,
+full24 or final release qualification. Original single-Manager baselines remain
+unchanged.

@@ -195,7 +195,10 @@ bootstrap registry 10 so old live Worker 10 implementations and their reservatio
 budgets cannot process the new contract. Empty-namespace requests preserve the
 legacy API only; they do not gain the new multi-Manager guarantee. A new SDK
 rejects a missing/mismatched echo before acquiring media authority. These are
-development contracts, not final cross-Manager or long-duration qualification.
+development contracts. The [twelve-check native control](../tests/native-audio/results-multi-manager-audio-20261128.json)
+passes two actual services, real duplex data, independent renewal, single-service
+recovery and retirement; full App lifecycle and long-duration qualification remain
+separate.
 
 Fresh authenticated HTTP renewal is required within 30 seconds, normally every
 10 seconds. Audio packets and Ping/Pong do not renew authorization. Explicit SDK

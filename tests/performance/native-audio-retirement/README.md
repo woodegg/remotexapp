@@ -227,3 +227,9 @@ realm errors. Native counts are diagnostic endpoint measurements, not a claim
 of zero whole-browser memory growth. The later namespace/Worker11/registry10 pair,
 all fault classes, natural eight-hour and independent combined stress/resource
 qualification and final human UAT remain separate gates.
+
+The subsequent `35f77422fdb8` Worker11/registry10 artifact repeats the retained
+public graph failure control successfully with the original Promise/Error held:
+nine audio classes remain zero and only one bootstrap Worker/port plus two
+Documents remain. This updates the later-pair finite gate above; complete fault,
+natural/stress resource and final-candidate qualification remain pending.

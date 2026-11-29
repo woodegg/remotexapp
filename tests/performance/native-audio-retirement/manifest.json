@@ -17,7 +17,7 @@
     "tests/native-audio/retirement-host.html": "86900336a05a331f00fa1577f5eb5e53ded26f6528ac0c51c632a5eb5d1f14c7",
     "tests/native-audio/retirement-host.mjs": "17c1fa3a44b15d4a726e8c267133483c1b55c1d04232a2d5a87c0d8d5081eed8"
   },
-  "resultSHA256": "47d5ff24a850566e07cdcf881237109c461916741ac60dbaa033627243ae7d97",
+  "resultSHA256": "79eb866159f48a462c2150c488869531c87613fa19f5797499749f60d330daf2",
   "unchanged": [
     "worker protocol v5 and PCM wire format",
     "microphone permissions and capture epoch fencing",
@@ -53,5 +53,5 @@
   "retainedPublicGraphErrorSourceSHA256": {
     "cmd/remotexappd/web/sdk/remotexapp-audio.js": "afe8e99a0f2d7beb62a095570dfba50443f7d6a717a529037889edc3afcf79c3"
   },
-  "retainedPublicGraphErrorEvidenceSHA256": "f106058a4c323e5e71c0cd3512e0f2de5573d1fbe447dd0c5f9fa8c1f57c3732"
+  "retainedPublicGraphErrorEvidenceSHA256": "bd79a908e01f8462e55f804d9f98cb7bb9d4edaf3acd8d405c7a2703c0b9135d"
 }

@@ -9,7 +9,7 @@
     "tests/native-audio/browser-worker-hub-retirement.py": "6b2c0617441b3ca57b3719a50f89ea8ed527b956459aa6c1cd7b9af679fe47bf",
     "tests/native-audio/worker-hub-retirement.html": "e3223d4139d5b50b2d0eefd89f1b8ed8dcd57693628444706aea51729ca88cc7"
   },
-  "resultSHA256": "6fded5ceb9116a695d58d8c7864dd299240a371dee90bd7e5e1b7beb8c2ca81b",
+  "resultSHA256": "936f2aa8f4223bcafa8718050bda34c65e8e9a9491c33dbadb52a16a90ab0f44",
   "initialMechanismSourceSHA256": {
     "cmd/remotexappd/web/sdk/audio-worker-hub.js": "4e27b8cd4afc6d40dc0bf1cba428f25f72c795c39d54d2ce1098572071ffad06",
     "cmd/remotexappd/web/sdk/audio-worker.js": "cfdfbb1b992609e6b9bea2dce9f558bd2d56144fc0b92e17f1bd096859be22ce",
@@ -37,5 +37,12 @@
   "ownedBootstrapRealmFollowupEvidenceSHA256": "52b0288dc305c14f6e4c9ed4c7a679a2aea82fa6a97d3de923571948315d950f",
   "retainedStatisticsRealmFollowupEvidenceSHA256": "9e4f4654a0d11ab67bea77a910b82a17ab40946be35539444404385a2d263bbe",
   "parentStatisticsNativeFollowupEvidenceSHA256": "cc6a0f61a32ffb287579336d4a4527a2877d5cd308066332a8e2f32040dcc2ce",
-  "retainedFailureNativeFollowupEvidenceSHA256": "21424a7d31b1d8ba26f9472dc235bd9c0ab575d3d93a0e9db1e34c1d45b2f133"
+  "retainedFailureNativeFollowupEvidenceSHA256": "21424a7d31b1d8ba26f9472dc235bd9c0ab575d3d93a0e9db1e34c1d45b2f133",
+  "multiManagerNamespaceNativeFollowupEvidenceSHA256": "1c3b5ed23e5ea43cbf934c48b39c7bc064b7bc92c2491ee324414f0ee0e227f9",
+  "multiManagerNamespaceSourceSHA256": {
+    "cmd/remotexappd/native_audio.go": "fd4784ac0637372d4182edad412a1f3992f67cb90862c12aefd7a575c7c4ce71",
+    "cmd/remotexappd/web/sdk/audio-coordinator.js": "3858439a9cdb919d0698401b70ac0e33074ea51fcdc9bccc858756d33094683a",
+    "cmd/remotexappd/web/sdk/audio-worker-hub.js": "c2aaa762a9fa098334c0bd386381e22a76ec0d56fa36aac88c902b61b8b08f17",
+    "cmd/remotexappd/web/sdk/remotexapp-audio.js": "78fe2c495829d4cd170aefd210761a66be6104b41c7e055582c1fdcb2b03ef0d"
+  }
 }

@@ -773,6 +773,8 @@ media authority. This supersedes the earlier internal-config-only cookie
 partition and Worker10/registry9 generation for the new development pair.
 [Audio namespace contract](native-audio.md#automatic-public-manager-partition-sdk-038--worker-11-development)
 and [host adoption](native-host-migration.md#automatic-multi-manager-audio-isolation-sdk-038-development)
-retain ingress authentication, cancellation and runtime/domain fences. Actual
-cross-Manager fresh media, complete fault/resource and long-duration acceptance
+retain ingress authentication, cancellation and runtime/domain fences.
+The [subsequent twelve-check control](../tests/native-audio/results-multi-manager-audio-20261128.json)
+passes actual cross-Manager fresh media, independent renewal, one-service recovery
+and native retirement. Complete fault/resource and long-duration acceptance
 remain pending; no downstream deployment is qualified here.

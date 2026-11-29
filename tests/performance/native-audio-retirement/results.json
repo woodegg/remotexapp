@@ -725,7 +725,46 @@
       "HTMLDocument": 2
     },
     "evidence": "tests/native-audio/results-retained-public-graph-errors-20261128.json",
-    "evidenceSHA256": "f106058a4c323e5e71c0cd3512e0f2de5573d1fbe447dd0c5f9fa8c1f57c3732",
-    "limit": "Scoped default-bundled public speaker failure retirement only; later Worker11/registry10 and full24/natural8h/mixedstress qualification remain pending."
+    "evidenceSHA256": "bd79a908e01f8462e55f804d9f98cb7bb9d4edaf3acd8d405c7a2703c0b9135d",
+    "limit": "Scoped default-bundled public speaker failure retirement on both fixed artifacts; full24/natural8h/mixedstress qualification remain pending.",
+    "laterNamespacePair": {
+      "productCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+      "coreSHA256": "6a57337b15f7e8e370c625b97e189b1e71624110ef04b68e244a3e3ccc2022f9",
+      "workerProtocol": 11,
+      "bootstrapRegistry": 10,
+      "status": "passed-scoped-retained-public-graph-error-native-retirement",
+      "nativeBeforeFailure": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 2,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "nativeAfterDisposeHoldingOriginalError": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "profileRemoved": true,
+      "privateResultSHA256": "346a8fe6c062b96bbed27d6498ff9f825174468b7011a5b3e31fe6e531682124",
+      "privateDriverSHA256": "f4561858d3a7a12bbe317b99990e8cdd78662c0224a0fd4a218f1d6742c8c087",
+      "releaseQualified": false
+    }
   }
 }

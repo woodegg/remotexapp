@@ -325,5 +325,27 @@
     "retainedQuotaErrors": 12,
     "quotaFinalPorts": 1,
     "naturalOrStressAccepted": false
+  },
+  "multiManagerNamespaceNativeFollowup": {
+    "status": "passed-scoped-two-manager-default-bundled-real-duplex-and-recovery",
+    "productCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+    "evidenceSHA256": "1c3b5ed23e5ea43cbf934c48b39c7bc064b7bc92c2491ee324414f0ee0e227f9",
+    "checks": 12,
+    "managerBases": 2,
+    "finalNative": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 2,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 3
+    },
+    "naturalOrStressAccepted": false
   }
 }

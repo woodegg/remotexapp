@@ -724,3 +724,13 @@ The final controller retains its early snapshot and requires SDK graph objects
 to retire immediately; its later gate still requires every native audio object
 to be zero. The original failed attempt remains recorded. This bounded browser
 retention is separate from an ongoing capture or a proven SDK memory leak.
+
+[The selected input/render control](results-playback-jitter-cause-20261129.json)
+then isolates one playback defect: complete ordered WSS frames with no Worker
+drops become a rendered gap when ordinary arrivals exceed the immediate
+renderer reserve. Three regressions fail before repair. Three-frame independent
+priming passes the frozen actual-arrival replay with bounded queues and a
+measured initial-delay tradeoff; see pending
+[P22](../performance/native-audio-jitter/README.md). Repaired immutable browser
+proof remains required. This does not assign all previously observed downstream
+output impairments to the same cause.

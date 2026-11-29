@@ -504,3 +504,14 @@ listeners at warm-up, twenty and forty cycles. Collected JS heap was 1.732,
 2.318 and 2.376 MiB; these are short diagnostic samples, not a long-term leak
 slope or process-memory guarantee. One explicit background owner was held until
 final logout. This does not replace the historical TigerVNC server baseline.
+
+## Native audio jitter priming, 2026-11-29 development
+
+[Pending P22](../tests/performance/native-audio-jitter/README.md) replays two
+frozen actual speaker arrival traces under four render phases. Immediate
+rendering inserts 704–1,408 silence samples despite receiving every frame;
+three-frame priming inserts none, preserves sample order and drops no frames.
+The additional initial delay is 29.3–64.0 ms in these cases, with the same
+eight-frame queue cap. Actual repaired output, downstream device behavior and
+long-run resources remain unqualified; these are model measurements rather
+than browser/WAN latency or memory-saving claims.

@@ -1398,3 +1398,14 @@ memory on the same live task. An unproved exit or unreadable identity remains
 an unreadable sample. Resource comparisons require matching application phases
 and stable browser-family/backend-UID membership; preserve excluded/raw records.
 Sampler conformance and a finite preflight are not long-duration acceptance.
+
+AUD-006 playback-jitter refinement (2026-11-29): complete ordered 20 ms frames with
+ordinary arrival jitter must not repeatedly start an empty renderer. Prime three
+frames per speaker before initial rendering and after starvation, adding about
+40ms lookahead while preserving eight queued frames per speaker and 64 aggregate
+credits. One re-priming speaker must not block healthy peers. Do not return
+consumption credits before consuming/dropping the corresponding frame. Explicit
+off, route removal, media epoch/reset and retirement retain immediate discard
+and stale-frame fences. Current immutable input/render controls, frozen arrival
+replays, measured startup-delay tradeoff and real repaired output are separate
+proofs; model passes do not qualify downstream device or long-duration behavior.

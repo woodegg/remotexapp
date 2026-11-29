@@ -1,0 +1,211 @@
+{
+  "experiment": "P22",
+  "outcome": "pending",
+  "status": "Three-frame per-speaker priming eliminates processor-inserted silence in all eight measured-arrival/render-phase replays; actual repaired browser and long-duration qualification remain pending.",
+  "scope": "Deterministic replay of sanitized actual ordered arrival timing, preserving complete synthetic PCM. Not a browser/WAN/acoustic latency benchmark.",
+  "baselineCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+  "baselineSourceSHA256": "b822823e42a2d123e655c3092a941b3acbb15dd0ca611aac9928a083ce7f4bef",
+  "candidateSourceSHA256": "581e31658f64a7c62ef289e84ab96dfccf85f856c1daecd09e5489516c28b2ec",
+  "harnessSHA256": "d49d32191d42e5c82785e47c3a1ecd26c3e51dd9ef8da80d5fa3c208c5ca77a7",
+  "arrivalFixtureSHA256": "8f885730473520e716c2955824de83cc3109ad203c187899842e1460e3b7c0fa",
+  "cases": [
+    {
+      "before": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 0,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 832,
+        "maximumGapMilliseconds": 5.333333333333333,
+        "firstAudibleAfterFirstPacketMilliseconds": 0,
+        "maximumQueuedFrames": 2,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 0,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 32,
+        "maximumQueuedFrames": 4,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 32,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 832,
+        "maximumGapMilliseconds": 5.333333333333333,
+        "firstAudibleAfterFirstPacketMilliseconds": 0.6666666666666666,
+        "maximumQueuedFrames": 2,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 32,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 32.666666666666664,
+        "maximumQueuedFrames": 4,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 64,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 704,
+        "maximumGapMilliseconds": 5.333333333333333,
+        "firstAudibleAfterFirstPacketMilliseconds": 1.3333333333333333,
+        "maximumQueuedFrames": 2,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 64,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 33.333333333333336,
+        "maximumQueuedFrames": 4,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 96,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 704,
+        "maximumGapMilliseconds": 5.333333333333333,
+        "firstAudibleAfterFirstPacketMilliseconds": 2,
+        "maximumQueuedFrames": 2,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-1",
+        "renderPhaseSamples": 96,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 31.333333333333332,
+        "maximumQueuedFrames": 3,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 0,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 1408,
+        "maximumGapMilliseconds": 22.666666666666668,
+        "firstAudibleAfterFirstPacketMilliseconds": 0,
+        "maximumQueuedFrames": 3,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 0,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 64,
+        "maximumQueuedFrames": 5,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 32,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 1408,
+        "maximumGapMilliseconds": 22.666666666666668,
+        "firstAudibleAfterFirstPacketMilliseconds": 0.6666666666666666,
+        "maximumQueuedFrames": 3,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 32,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 64.66666666666667,
+        "maximumQueuedFrames": 5,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 64,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 1408,
+        "maximumGapMilliseconds": 20,
+        "firstAudibleAfterFirstPacketMilliseconds": 1.3333333333333333,
+        "maximumQueuedFrames": 3,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 64,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 62.666666666666664,
+        "maximumQueuedFrames": 5,
+        "droppedFrames": 0
+      }
+    },
+    {
+      "before": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 96,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 1408,
+        "maximumGapMilliseconds": 20,
+        "firstAudibleAfterFirstPacketMilliseconds": 2,
+        "maximumQueuedFrames": 3,
+        "droppedFrames": 0
+      },
+      "after": {
+        "trace": "owned-selected-slot-2",
+        "renderPhaseSamples": 96,
+        "offeredFrames": 200,
+        "deliveredSamples": 192000,
+        "internalSilenceSamples": 0,
+        "maximumGapMilliseconds": 0,
+        "firstAudibleAfterFirstPacketMilliseconds": 63.333333333333336,
+        "maximumQueuedFrames": 5,
+        "droppedFrames": 0
+      }
+    }
+  ],
+  "tradeoff": "Collect three20ms frames before starting/restarting each speaker, adding about40ms lookahead relative to immediate first-packet rendering. Queue cap remains eight frames per speaker; reset/remove/retirement discard queued media.",
+  "limits": [
+    "No repaired immutable artifact/browser acceptance inferred from this model.",
+    "No packet-loss percentage inferred from waveform coherent energy.",
+    "Separate downstream output impairments and natural/stress/resource gates remain."
+  ]
+}

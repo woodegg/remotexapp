@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Prime three 20 ms frames per speaker before playback and after queue starvation.
+  Ordinary ordered-frame arrival jitter must not repeatedly start an empty
+  renderer and splice gaps into complete PCM. This adds about 40 ms lookahead;
+  the eight-frame per-speaker queue and 64 aggregate credits stay bounded.
+  Speakers prime independently, and off/reset/retirement still discard media.
+  Repaired immutable browser and long-run qualification remain pending.
+
 - Make long-run process accounting distinguish an identity-confirmed task exit
   from unreadable memory. Linux can return ESRCH while reading an already-open
   smaps file; record exit/churn explicitly and exclude incomplete samples from

@@ -995,3 +995,12 @@ its exact development artifact. Final collector/harness, natural eight-hour,
 separate90-minute/1000-operation stress/resource review and one final human UAT
 remain required; choose a published exact Core/SDK/Worker/component tuple when
 that release becomes available.
+
+Development speaker playback now collects three 20 ms frames independently for
+each App before initial playback or re-priming after starvation. This adds about
+40 ms lookahead at steady cadence while retaining the existing bounded queues.
+The host keeps the same audio interest and sends intent once; do not add a host
+timer, toggle sequence or reconnect to implement this buffering. An accepted
+speaker request or route state alone is still not proof of acoustic output.
+The [pending P22 record](../tests/performance/native-audio-jitter/README.md)
+separates measured arrival replay from repaired immutable and long-run proof.

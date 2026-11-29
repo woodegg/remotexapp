@@ -6,6 +6,12 @@ slow-link and resource acceptance before measurement. Its pending records are
 separate from the completed register below; portable regression counts and a
 compiled component are not native/performance acceptance.
 
+P22 [per-speaker audio jitter priming](../tests/performance/native-audio-jitter/README.md)
+is pending repaired immutable browser proof under #119. Frozen actual packet
+arrival times reproduce processor-inserted gaps; three-frame priming passes the
+deterministic replay with about 40 ms lookahead. Its pending measurements do not
+enter the completed register or qualify downstream output and long-run behavior.
+
 ## Rules
 
 Performance hypotheses are tested one at a time. An experiment must:

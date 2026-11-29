@@ -130,6 +130,14 @@ The authoritative register, result files and reproduction instructions are in
 | P19 native audio retirement | Exact Edge 157 control retains 6/6/6 native Context/Node/Proxy; terminal rendering plus awaited cleanup returns 0/0/0 | [Controlled and three-hour retirement accepted](../tests/performance/native-audio-retirement/README.md); fifty cycles and live idle pass, exact candidate and human UAT are separate |
 | P20 native audio Worker clients | Direct native clients retain 51 Worker/port wrappers; the document bootstrap retains one after fifty logical retirements | [Controlled construction accepted](../tests/performance/native-audio-worker-clients/README.md); actual served SDK/Pulse and UAT separate |
 
+Development [P22](../tests/performance/native-audio-jitter/README.md) additionally
+primes three 20 ms frames per speaker before starting or re-starting rendering.
+The existing queue/credit bounds and media fences remain. Frozen actual-arrival
+replays eliminate processor-inserted silence with additional initial delay of
+29.3–64.0 ms in the measured cases (about 40 ms lookahead at steady cadence).
+This experiment is pending repaired immutable/browser qualification and does
+not change any historical acceptance above or qualify downstream output faults.
+
 For RFB queue changes repeat [P05](../tests/performance/rfb-queue/README.md).
 For cursor fan-out changes repeat [P11](../tests/performance/cursor-fanout/README.md).
 For batching/input changes repeat [P12](../tests/performance/text-batching/README.md)

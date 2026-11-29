@@ -1,0 +1,24 @@
+{
+  "experiment": "P22",
+  "status": "pending-repaired-immutable-browser-proof",
+  "primaryVariable": "per-speaker immediate rendering versus three20ms frame priming and re-priming",
+  "baselineCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+  "baselineSourceSHA256": "b822823e42a2d123e655c3092a941b3acbb15dd0ca611aac9928a083ce7f4bef",
+  "candidateSourceSHA256": "581e31658f64a7c62ef289e84ab96dfccf85f856c1daecd09e5489516c28b2ec",
+  "harnessSHA256": "d49d32191d42e5c82785e47c3a1ecd26c3e51dd9ef8da80d5fa3c208c5ca77a7",
+  "arrivalFixtureSHA256": "8f885730473520e716c2955824de83cc3109ad203c187899842e1460e3b7c0fa",
+  "resultSHA256": "c9de12c13f406a9049b4a2ef9417c5aa2ce0802f11ba3c741484a6e4f9809cbd",
+  "unchanged": [
+    "20ms stereo PCM packet format",
+    "eight queued frames per speaker",
+    "64 aggregate playback credits",
+    "microphone capture and writer logic",
+    "off/reset/retirement media fences"
+  ],
+  "qualifiedScope": "deterministic complete ordered PCM replay over eight actual-arrival/render-phase cases only",
+  "remaining": [
+    "Repaired immutable served browser/native input/render/output proof",
+    "Separate downstream output disposition",
+    "Natural/stress/resource and exact-candidate UAT"
+  ]
+}

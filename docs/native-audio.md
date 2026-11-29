@@ -12,7 +12,7 @@ acceptance, post-merge qualification and publication remain separate.
 
 ## Ownership and compatibility
 
-Development SDK 0.38 / Worker 8 implements the selected
+Development SDK 0.38 / Worker 11 implements the selected
 [self-recovery contract](native-self-recovery.md): the owner expresses intent
 once, and valid intent may survive Worker replacement or reacquire an ended
 source when current permission is granted and a fresh target writer is reserved.
@@ -25,6 +25,15 @@ the older manual-resume statements below for this new SDK only. Its real browser
 full fault/resource and release qualification are not complete. Twenty actual
 silent exits now pass a scoped headed SDK control; see the self-recovery plan
 for the separate resource observation and remaining graph defects.
+
+This development SDK primes three 20 ms frames independently for each speaker
+before playback and after starvation. The short lookahead adds about 40 ms to
+immediate first-packet rendering and absorbs ordinary arrival jitter without
+repeated gaps. The queue cap remains eight frames per speaker, with at most64
+aggregate playback credits. Waiting does not acknowledge unconsumed frames;
+explicit off, media reset and retirement discard the queue. Other speakers
+continue while one route re-primes. This is separate from microphone capture,
+browser/device output faults and the remaining immutable/long-run qualification.
 
 For failure causes, the distinct epoch fences, automatic-recovery limits and
 isolated fault-injection steps, see [audio faults and recovery](native-audio-faults.md).

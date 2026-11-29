@@ -575,7 +575,9 @@ test('playback media channel failure rebinds the current node without reopening 
  doc.audio._message({type:'playback-media-failed',binding:old.binding});assert.equal(core.player.playbackMedia,current);
  const route=[...core.routes.values()][0],bytes=new ArrayBuffer(3848),head=new DataView(bytes);head.setUint8(0,1);head.setUint8(1,1);head.setUint8(2,route.slot);new Int16Array(bytes,8).fill(8192);core._speaker(bytes);
  await until(()=>node.processor.streams.get(route.slot)?.queue.length===1);
- const output=[new Float32Array(128),new Float32Array(128)];node.processor.process([],[output]);assert.equal(output[0][0],.25);
+ const output=[new Float32Array(128),new Float32Array(128)];node.processor.process([],[output]);assert.equal(output[0][0],0);
+ core._speaker(bytes);core._speaker(bytes);await until(()=>node.processor.streams.get(route.slot)?.queue.length===3);
+ node.processor.process([],[output]);assert.equal(output[0][0],.25);
 });
 
 test('a playback media fault after explicit speaker off cannot re-enable it or disrupt the live mic',async t=>{
@@ -647,7 +649,9 @@ test('silent playback media close recovers from incoming PCM and missing consume
   for(let i=0;i<8;i++)core._speaker(frame());core._speaker(frame());now+=3100;core._speaker(frame());await f.tick();
   await until(()=>!!core.player?.playbackMedia && core.player.playbackMedia.binding!==old.binding && !!node.processor.mediaEpoch);
   core._speaker(frame());await until(()=>node.processor.streams.get(route.slot)?.queue.length===1);
-  const output=[new Float32Array(128),new Float32Array(128)];node.processor.process([],[output]);assert.equal(output[0][0],.25);assert.equal(doc.audio.playback,node);assert.equal(f.sockets.length,1);
+  const output=[new Float32Array(128),new Float32Array(128)];node.processor.process([],[output]);assert.equal(output[0][0],0);
+  core._speaker(frame());core._speaker(frame());await until(()=>node.processor.streams.get(route.slot)?.queue.length===3);
+  node.processor.process([],[output]);assert.equal(output[0][0],.25);assert.equal(doc.audio.playback,node);assert.equal(f.sockets.length,1);
  }finally{Date.now=original;}
 });
 

@@ -6616,3 +6616,24 @@ samples, distinguish readable from stable membership, and exclude churn from
 phase-matched budget comparisons while reporting excluded counts. Qualify the
 collector before natural/stress intervals; do not reinterpret older failed runs
 as accepted or count short counterfactuals as long-duration product evidence.
+
+## 2026-11-29 — Prime each audio speaker against ordinary arrival jitter (#119)
+
+A bounded input tap on the unchanged immutable SDK records complete ordered
+speaker frames, no sequence gaps and no Worker drops while the rendered output
+adds a 4 ms gap. Packet intervals reach 34.7 ms for 20 ms frames. The selected route
+has valid playback credit, so aggregate credit starvation is not the cause.
+Frozen relative arrival timings reproduce processor-inserted silence in a
+deterministic render-quantum replay. Separate same-context native-tone controls
+and an additional downstream-output observation remain recorded; this does not
+assign every observed audio impairment to one cause.
+
+Supersede immediate first-frame rendering with three-frame per-speaker priming
+and re-priming after starvation. This provides about 40 ms lookahead, keeps the
+existing eight-frame/64-credit bounds and never lets one waiting speaker block
+another. No early consumption credits or stale media replay are introduced.
+Route removal, reset/epoch and explicit off discard queued state as before.
+The microphone plane, host intent API, authorization and connection recovery do
+not change. Preserve the measured latency tradeoff and the pre-fix actual and
+model failures. P22 remains pending repaired immutable/browser proof; natural
+eight-hour, stress/resource and exact-candidate UAT remain separate gates.

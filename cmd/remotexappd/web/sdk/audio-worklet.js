@@ -40,7 +40,7 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     if (data.op === 'remove') { const s = this.streams.get(data.slot); if (s) for (const _ of s.queue) this._credit(); this.streams.delete(data.slot); return; }
     if (data.op !== 'frame' || !(data.pcm instanceof ArrayBuffer) || data.pcm.byteLength !== 3840 || data.slot < 1 || data.slot > 8) return;
     let stream = this.streams.get(data.slot);
-    if (!stream) { stream = {queue:[], offset:0}; this.streams.set(data.slot,stream); }
+    if (!stream) { stream = {queue:[], offset:0,started:false,rebuffering:false}; this.streams.set(data.slot,stream); }
     if (stream.queue.length >= 8) { stream.queue.shift(); stream.offset = 0; this.dropped++; this._credit(); }
     stream.queue.push(new Int16Array(data.pcm));
   }
@@ -53,6 +53,14 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     const out = outputs[0]; if (!out?.length) return true;
     for (const channel of out) channel.fill(0);
     for (const stream of this.streams.values()) {
+      // Packets carry 20 ms while render quanta carry 128 samples. Starting on the
+      // first packet turns ordinary arrival jitter into gaps/phase splices.
+      // Prime 60 ms per stream (40 ms lookahead), including after starvation;
+      // retain the existing eight-frame bound and independent speaker mixing.
+      if (!stream.started) {
+        if (stream.queue.length<3) { if(stream.rebuffering)this.underruns++; continue; }
+        stream.started=true;stream.rebuffering=false;
+      }
       let missed = false;
       for (let i=0;i<out[0].length;i++) {
         const frame = stream.queue[0]; if (!frame) { missed = true; break; }
@@ -60,7 +68,7 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
         if (out[1]) out[1][i] += frame[stream.offset*2+1]/32768;
         if (++stream.offset === 960) { stream.queue.shift(); stream.offset = 0; this._credit(); }
       }
-      if (missed) this.underruns++;
+      if (missed) { this.underruns++;stream.started=false;stream.rebuffering=true; }
     }
     for (const channel of out) for (let i=0;i<channel.length;i++) { channel[i] = Math.max(-1,Math.min(1,channel[i])); this.peak = Math.max(this.peak,Math.abs(channel[i])); }
     if (++this.blocks >= 375) { this.blocks = 0; this.port.postMessage({type:'stats',underrunBlocks:this.underruns,droppedFrames:this.dropped,peak:this.peak,queuedFrames:[...this.streams.values()].reduce((n,s)=>n+s.queue.length,0)}); this.peak = 0; }

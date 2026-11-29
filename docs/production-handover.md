@@ -216,3 +216,10 @@ iterator requests per two seconds with identical replies; it is not proof of
 native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
 latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
 Rebuilt default native and all final qualification remain pending.
+
+
+Development [P32 native microphone clock](../tests/performance/native-microphone-clock/README.md)
+adds bounded elapsed-deadline catch-up and requests100ms native buffering.
+Short native controls separate clock-only/buffer-only failures from combined
+positives; this does not qualify complete-browser/fault/long recovery or
+physical latency. Existing intent, authority, FIFO and retirement fences stay.

@@ -1054,3 +1054,13 @@ No production graph, sample-rate, buffer, wire or authority policy changes are
 accepted from these observations. Continue tracing the first loss independently
 for capture and playback, retain the failed controls, and require repaired
 default-artifact audio, retirement, full fault, natural and stress evidence.
+
+
+Development native microphone writer recovery now accounts coalesced timer
+wake-ups by elapsed20ms deadlines, bounded to eight catch-up frames, with no
+old replay debt. A100ms native buffer request supersedes60ms scheduling reserve;
+Pulse still selects actual latency. [P32](../tests/performance/native-microphone-clock/README.md)
+records native clock-only/buffer-only failures and combined scoped positives.
+This changes neither intent/capture authorization nor SDK/Worker/wire APIs.
+Complete rebuilt browser, fault, resource, natural/stress and final UAT remain
+required; the native-only pause control does not qualify all audio recovery.

@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Recover native microphone writer deadlines after coalesced timer wake-ups,
+  with at most eight catch-up writes and no stale replay debt. Request100ms
+  native buffering instead of60ms to cover short scheduling pauses; Pulse
+  selects actual buffering, so this increases the latency request, not a
+  guaranteed hardware delay. FIFO/priming, capture authority, wire/SDK APIs and
+  off/retirement fences stay unchanged. Isolated native pause controls pass;
+  rebuilt complete-browser, fault and long qualification remain pending.
+
 - Avoid per-sample channel iterator requests in microphone capture while
   preserving exact PCM, statistics, credit limits, delivery resets, silent
   local output and disposal. Graph ownership, Context/sample-rate, queues,
@@ -56,7 +64,8 @@ implementation; move them to a version section when publishing a release.
 
 - Buffer native microphone playout until three complete 20 ms frames are ready,
   and re-prime after starvation. Retain eight queued frames with drop-oldest
-  overload behavior and request 60 ms native writer latency. Admit one authorized
+  overload behavior and request100ms native writer latency under the later
+  elapsed-deadline scheduling repair. Admit one authorized
   eight-frame capture batch into the browser WebSocket byte budget, including
   packet headers and compact silence. Explicit off, authorization and retirement
   still fence media. Deterministic regressions pass; default native and long-run

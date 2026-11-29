@@ -6909,3 +6909,35 @@ are not native CPU/GC or audio-quality acceptance. No source, graph, Context,
 queue, authority, Worker12, wire or recovery-policy change is selected. Rebuilt
 default native, full faults/boundaries/platforms/privacy/retirement/resources,
 natural/stress and final UAT remain required.
+
+
+## 2026-11-29 — Bound native microphone deadline catch-up and scheduling reserve (#119)
+
+Supersede the native writer wake accounting and60ms request in the earlier
+microphone jitter decision; retain its eight-frame FIFO, three-frame prime,
+oldest-complete-frame overload behavior and silence. A timer notification may
+represent several elapsed deadlines. One write per receive underfeeds native
+playback after repeated short process pauses, while coherent input fills and
+eventually drops from the FIFO. Use one monotonic origin, catch up at most eight
+20ms frames and account the whole elapsed interval, leaving no unbounded stale
+replay debt. Check cancellation between writes. No SDK/Worker, capture,
+permission, grant, wire, source or graph ownership contract changes.
+
+[P32](../tests/performance/native-microphone-clock/README.md) separates the
+controls. Actual production native source with a private811Hz Pulse source and
+independent recorders reproduces impaired microphone readback under repeated
+30ms helper pauses without a browser or network. Elapsed-clock accounting
+removes queue drops, but60ms requested buffering still has native readback
+phase jumps despite continuous, nonzero writes. Requesting100ms with the old
+clock still drops and fails. The combined repair preserves continuity in the
+instrumented control, a control with the observer removed, and the exact new
+source control. Retain every failed result. This does not prove that every
+previous browser or output failure has this cause.
+
+Select100ms requested native buffering, a40ms increase in the request; Pulse
+chooses actual buffering and hardware latency remains unqualified. The Go FIFO
+and catch-up cap are not enlarged. Long pauses and sustained pressure may still
+lose audio; off/retirement cancels the native child rather than draining stale
+media. These short native controls are separate from immutable complete-product
+qualification, all24 faults, privacy/native retirement, resources, natural8h,
+independent90min/1000ops and final UAT. Those gates remain pending.

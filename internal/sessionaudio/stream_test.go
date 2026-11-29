@@ -3,7 +3,103 @@ package sessionaudio
 import (
 	"bytes"
 	"testing"
+	"time"
 )
+
+func TestMicrophoneClockAccountsCoalescedTicksWithoutDrift(t *testing.T) {
+	origin := time.Unix(100, 0)
+	clock := microphoneClock{origin: origin}
+	for _, check := range []struct {
+		elapsed time.Duration
+		frames  int
+	}{
+		{19 * time.Millisecond, 0},
+		{20 * time.Millisecond, 1},
+		{65 * time.Millisecond, 2}, // One timer receive can represent two deadlines.
+		{65 * time.Millisecond, 0}, // An old/coalesced notification cannot double-write.
+		{83 * time.Millisecond, 1},
+		{104 * time.Millisecond, 1},
+		{123 * time.Millisecond, 1},          // Fractional wake delays do not discard frame time.
+		{time.Second, microphoneQueueFrames}, // Bound catch-up after a long suspension.
+		{time.Second, 0},
+		{1020 * time.Millisecond, 1}, // Do not carry an unbounded stale replay debt.
+	} {
+		if got := clock.frames(origin.Add(check.elapsed)); got != check.frames {
+			t.Fatalf("at %s: got %d frames, want %d", check.elapsed, got, check.frames)
+		}
+	}
+}
+
+func TestMicrophoneClockDelayedWakePreservesFIFOAndSilence(t *testing.T) {
+	origin := time.Unix(100, 0)
+	clock := microphoneClock{origin: origin}
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+	playout := microphonePlayout{}
+	for i := 1; i <= microphoneQueueFrames; i++ {
+		frame := make([]byte, MicBytes)
+		frame[0] = byte(i)
+		s.Push(frame)
+	}
+	var output []byte
+	for _, wake := range []time.Duration{20, 65, 84, 105, 125, 140, 160} {
+		for n := clock.frames(origin.Add(wake * time.Millisecond)); n > 0; n-- {
+			frame := playout.next(s.input)
+			if frame == nil {
+				t.Fatal("late timer receive inserted silence into a complete capture batch")
+			}
+			output = append(output, frame[0])
+		}
+	}
+	if !bytes.Equal(output, []byte{1, 2, 3, 4, 5, 6, 7, 8}) || s.Dropped.Load() != 0 {
+		t.Fatalf("late wake changed FIFO: %v, dropped=%d", output, s.Dropped.Load())
+	}
+	if playout.next(s.input) != nil {
+		t.Fatal("exhausted input must still re-prime with silence")
+	}
+}
+
+// Compare timer-receive accounting with elapsed deadlines under the same
+// bounded, ordered input. This is a virtual clock control, not native timing.
+func BenchmarkMicrophoneClock(b *testing.B) {
+	for _, elapsed := range []bool{false, true} {
+		name := "one-frame-per-receive"
+		if elapsed {
+			name = "elapsed-deadlines"
+		}
+		b.Run(name, func(b *testing.B) {
+			var emitted, dropped, maximumCatchUp int
+			for n := 0; n < b.N; n++ {
+				origin := time.Unix(100, 0)
+				clock := microphoneClock{origin: origin}
+				s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+				playout := microphonePlayout{}
+				for i := 0; i < microphonePrimeFrames; i++ {
+					s.Push(make([]byte, MicBytes))
+				}
+				for tick := 1; tick <= 300; tick++ {
+					s.Push(make([]byte, MicBytes))
+					if tick%6 == 2 {
+						continue // Coalesce this receive into the following deadline.
+					}
+					frames := 1
+					if elapsed {
+						frames = clock.frames(origin.Add(time.Duration(tick) * microphoneFramePeriod))
+					}
+					maximumCatchUp = max(maximumCatchUp, frames)
+					for i := 0; i < frames; i++ {
+						if playout.next(s.input) != nil {
+							emitted++
+						}
+					}
+				}
+				dropped += int(s.Dropped.Load())
+			}
+			b.ReportMetric(float64(emitted)/float64(b.N), "emitted-frames/op")
+			b.ReportMetric(float64(dropped)/float64(b.N), "dropped-frames/op")
+			b.ReportMetric(float64(maximumCatchUp), "max-catch-up")
+		})
+	}
+}
 
 func TestPCMProtocolBoundsSilenceAndSequence(t *testing.T) {
 	for _, kind := range []byte{1, 2} {

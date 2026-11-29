@@ -411,12 +411,18 @@ network drain never restores an explicitly disabled route.
 The native writer holds at most eight complete 20 ms frames (160ms queued PCM),
 primes three before starting and re-primes after starvation. This adds about40ms
 lookahead at steady arrival cadence; the deterministic burst control starts at
-60ms. It requests 60 ms native Pulse latency instead of20ms to leave scheduling
-headroom. Requested Pulse latency is not a guarantee of physical latency, and
+60ms. The later deadline repair requests100ms native Pulse latency instead of
+60ms. Count elapsed20ms deadlines from one monotonic origin, since timer
+notifications can coalesce. Catch up at most eight frames per wake, check
+cancellation between writes and account any older debt without replaying it.
+Requested Pulse latency is not a guarantee of physical latency, and
 true overload can still discard the oldest complete packet. No stale audio is
 replayed after off, revocation or retirement. Host intent and wire APIs do not
 change. See [P25](../tests/performance/native-microphone-jitter/README.md) for the
-single-variable model control and its pending default native qualification.
+single-variable priming control and [P32](../tests/performance/native-microphone-clock/README.md)
+for separate clock/headroom controls. Short native controls pass; complete
+browser, full fault and long qualification remain pending. A short native pause
+can now retain continuity in those controls, not through arbitrary suspension.
 
 
 ### Development playback credit buffering (#119)

@@ -1,0 +1,21 @@
+{
+  "experiment": "P32",
+  "primaryVariable": "One write per timer receive versus actual elapsed20ms deadlines, bounded by the unchanged eight-frame FIFO.",
+  "candidateSourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+  "benchmarkSourceSHA256": "ea6c7542d51416207f4854a8fe41806c94c8d2be550a0b633fd7cbb0434d0e66",
+  "harnessSHA256": "1d558d313d41a86078216874be262b008b5972a2a78b0d11b902120df2dc9dd7",
+  "status": "pending-complete-browser-and-long-qualification",
+  "resultSHA256": "27ef786c367efde3eb9c52bbf8a3ad93ac5e60b23051ccbf93a7e4374e9c8723",
+  "nativeObservationSHA256": "beab23881d288bb2113609d3f34455e9afee3e32cbc0e715c3e36aad407984eb",
+  "nativeHarnessSHA256": "f497d9b41a332d86c6da919438a67e608183384868f18ce573f7f14210e5b19b",
+  "nativeHelperSHA256": "3da033de4e8eb3c6d49365b9d2e421fed44bbdd889cefa1706c4433688c9f26f",
+  "nativeProbeClientSHA256": "6295b669eedfcc529f8fb0d59122eb4681645de37821b7cc73cfd4c290b230f7",
+  "nativeProbeWorkerSHA256": "58c52b01740c573f9ccd3274db179e7c1929f6121eaa11e2d3e84ab6119cac9e",
+  "qualifiedScope": "bounded virtual production-clock replay and short private synthetic native pause controls only",
+  "remaining": [
+    "Rebuilt immutable complete-product browser/default quality",
+    "Full24 faults/boundaries/platform/privacy/retirement/resources",
+    "Natural8h and separate90min1000ops",
+    "FinalUAT"
+  ]
+}

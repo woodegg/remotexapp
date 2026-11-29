@@ -1,0 +1,28 @@
+{
+  "experiment": "P32",
+  "outcome": "pending",
+  "status": "Elapsed deadlines remove lost timer accounting in the bounded virtual replay. Native pause controls are recorded separately; rebuilt complete browser, faults and long qualification remain pending.",
+  "primaryVariable": "One write per timer receive versus actual elapsed20ms deadlines, bounded by the unchanged eight-frame FIFO.",
+  "scope": "Three-frame prime,300 source frames over virtual6s; one of six timer receives coalesced into the next. Uses actual production clock and playout methods. This is not native scheduling.",
+  "cases": {
+    "one-frame-per-receive": {
+      "dropped-frames/op": 46.0,
+      "emitted-frames/op": 250.0,
+      "max-catch-up": 1.0
+    },
+    "elapsed-deadlines": {
+      "dropped-frames/op": 0.0,
+      "emitted-frames/op": 300.0,
+      "max-catch-up": 2.0
+    }
+  },
+  "candidateSourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+  "benchmarkSourceSHA256": "ea6c7542d51416207f4854a8fe41806c94c8d2be550a0b633fd7cbb0434d0e66",
+  "harnessSHA256": "1d558d313d41a86078216874be262b008b5972a2a78b0d11b902120df2dc9dd7",
+  "limits": [
+    "Native Pulse requested latency60-to100ms is separate from this clock replay.",
+    "Catch-up never exceeds8 frames; sustained pressure and long suspensions may lose audio.",
+    "Native latency is a request, not measured end-to-end hardware delay.",
+    "No complete browser,24fault,resource,natural8h,separate90min1000ops or UAT qualification."
+  ]
+}

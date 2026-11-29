@@ -21,6 +21,25 @@ const HeaderBytes = 8
 const microphoneQueueFrames = 8
 const microphonePrimeFrames = 3
 
+const microphoneFramePeriod = 20 * time.Millisecond
+
+type microphoneClock struct {
+	origin    time.Time
+	accounted int64
+}
+
+func (c *microphoneClock) frames(now time.Time) int {
+	due := int64(now.Sub(c.origin) / microphoneFramePeriod)
+	if due <= c.accounted {
+		return 0
+	}
+	frames := min(due-c.accounted, int64(microphoneQueueFrames))
+	// Account the whole interval, including a long suspension. Catch up only
+	// within the existing FIFO bound, never replay an unbounded stale backlog.
+	c.accounted = due
+	return int(frames)
+}
+
 type microphonePlayout struct{ primed bool }
 
 func (p *microphonePlayout) next(input <-chan []byte) []byte {
@@ -167,10 +186,10 @@ func OpenReader(record Record, onFrame func([]byte)) (*Stream, error) {
 
 func OpenWriter(record Record) (*Stream, error) {
 	ctx, cancel := context.WithCancel(context.Background())
-	// A twenty-millisecond native buffer has no scheduling headroom for a
-	// twenty-millisecond writer. Request three frames while retaining bounded
-	// FIFO admission and immediate cancellation on off/retirement.
-	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=60", "--device="+MicrophoneSink)
+	// Reserve native scheduling headroom as well as the bounded Go FIFO. Pulse
+	// chooses its actual buffer; the request adds latency but lets short writer
+	// pauses recover without draining the native stream before catch-up runs.
+	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=100", "--device="+MicrophoneSink)
 	cmd.Env = Environment(record, os.Environ())
 	cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGTERM}
 	input, err := cmd.StdinPipe()
@@ -191,23 +210,32 @@ func OpenWriter(record Record) (*Stream, error) {
 		defer input.Close()
 		// Keep the selected source live during exact silence; this is independent
 		// of whether the browser sends audio or its leased route expires.
-		timer := time.NewTicker(20 * time.Millisecond)
+		clock := microphoneClock{origin: time.Now()}
+		timer := time.NewTicker(microphoneFramePeriod)
 		defer timer.Stop()
 		silence := make([]byte, MicBytes)
 		playout := microphonePlayout{}
 		for {
-			var data []byte
 			select {
 			case <-ctx.Done():
 				return
 			case <-timer.C:
-				data = playout.next(s.input)
+			}
+			// Ticker notifications coalesce under scheduling pressure. Count the
+			// actual elapsed deadlines instead of treating one receive as one frame.
+			for n := clock.frames(time.Now()); n > 0; n-- {
+				select {
+				case <-ctx.Done():
+					return
+				default:
+				}
+				data := playout.next(s.input)
 				if data == nil {
 					data = silence
 				}
-			}
-			if _, err := input.Write(data); err != nil {
-				return
+				if _, err := input.Write(data); err != nil {
+					return
+				}
 			}
 		}
 	}()

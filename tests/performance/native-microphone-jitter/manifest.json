@@ -2,10 +2,10 @@
   "experiment": "P25",
   "status": "pending-default-native-and-long-qualification",
   "primaryVariable": "Immediate reading versus three complete frames of priming; both controls use the same eight-frame queue and arrival timeline.",
-  "candidateSourceSHA256": "d0f9fbd330ddb4ea0ea395d4e3312814c9f889dd0a67fd39da1cc81c899adcf7",
-  "benchmarkSourceSHA256": "7621e30d7156be382bdc32ec96fadcf4a3a070cbdcab95f83c858ac5ca9b0156",
+  "candidateSourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+  "benchmarkSourceSHA256": "ea6c7542d51416207f4854a8fe41806c94c8d2be550a0b633fd7cbb0434d0e66",
   "harnessSHA256": "fe8bf75d36851d2cb706eedc4740a99722ce66b3379f8d57827bd3e0821d27b8",
-  "resultSHA256": "3b1ee9836049beac4c46aea17b3bff1c0589018b86fe62a1d4dead445b2145fd",
+  "resultSHA256": "1abb9720afc8aeabc32cd5df1c90a67f4dd5514847641c22f85ee874a63f13f1",
   "qualifiedScope": "deterministic complete-frame arrival replay and focused admission regressions only",
   "remaining": [
     "Default rebuilt native duplex and faults",

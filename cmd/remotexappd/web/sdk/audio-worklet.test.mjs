@@ -6,6 +6,35 @@ const source=readFileSync(new URL('./audio-worklet.js',import.meta.url),'utf8');
 function worklet(name){const classes=new Map();class AudioWorkletProcessor{constructor(){this.messages=[];this.port={postMessage:m=>this.messages.push(m)};}}const context={AudioWorkletProcessor,registerProcessor:(name,Class)=>classes.set(name,Class),Float32Array,Int16Array,ArrayBuffer,Math,Map};vm.runInNewContext(source,context);return new(classes.get(name))();}
 function run(processor,input,channels=2){const output=Array.from({length:channels},()=>new Float32Array(128));processor.process(input,[output]);return output;}
 function frames(port,data){for(let i=0;i<3;i++)port.onmessage({data});}
+
+test('playback overflow preserves the partially rendered frame and drops one complete older packet',()=>{
+ const p=worklet('remotexapp-playback-v1');
+ const packet=n=>new Int16Array(1920).fill(n*1000);
+ for(let n=1;n<=8;n++)p.port.onmessage({data:{op:'frame',slot:1,pcm:packet(n).buffer}});
+ assert.ok(run(p,[])[0].every(value=>value===1000/32768));
+ p.port.onmessage({data:{op:'frame',slot:1,pcm:packet(9).buffer}});
+ assert.equal(p.dropped,1);assert.equal(p.streams.get(1).queue.length,8);
+ // 832 remaining samples of the first packet, then complete packets 3–9.
+ // Losing the unfinished first packet splices at an arbitrary render quantum.
+ let index=0;
+ for(let quantum=0;quantum<59;quantum++){
+  const out=run(p,[]);
+  for(let i=0;i<128;i++,index++){
+   const expected=(index<832?1000:3000+Math.floor((index-832)/960)*1000)/32768;
+   assert.equal(out[0][i],expected,`sample ${index}`);assert.equal(out[1][i],expected);
+  }
+ }
+ assert.equal(p.streams.get(1).queue.length,0);
+ assert.equal(p.messages.filter(m=>m.type==='credit').length,9);
+});
+
+test('playback overflow before rendering still discards the oldest complete head',()=>{
+ const p=worklet('remotexapp-playback-v1');
+ for(let n=1;n<=9;n++)p.port.onmessage({data:{op:'frame',slot:1,pcm:new Int16Array(1920).fill(n*1000).buffer}});
+ assert.equal(p.dropped,1);assert.equal(p.streams.get(1).queue.length,8);
+ assert.ok(run(p,[])[0].every(value=>value===2000/32768));
+ assert.equal(p.messages.filter(m=>m.type==='credit').length,1);
+});
 test('playback preserves stereo samples, clips mixed streams and bounds queues',()=>{
  const p=worklet('remotexapp-playback-v1');const frame=new Int16Array(1920);for(let i=0;i<960;i++){frame[2*i]=16384;frame[2*i+1]=-8192;}
  frames(p.port,{op:'frame',slot:1,pcm:frame.buffer});const out=run(p,[]);assert.equal(out[0][0],.5);assert.equal(out[1][0],-.25);

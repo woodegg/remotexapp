@@ -6661,3 +6661,28 @@ admission policy; previous media, epoch and retirement decisions remain.
 Real-browser fault/data recovery, source-waveform diagnosis and the full
 natural/stress resource qualification are still required. A short queue
 regression is not acceptance of the development release.
+
+
+## 2026-11-29 — Keep the current playback packet intact during overflow
+
+Refs #119, [AUD-003](requirements.md) and
+[P23](../tests/performance/native-audio-overflow/README.md). Layered native
+controls with a coherent source expose changes between received and rendered
+PCM under queue/credit pressure. A separate deterministic regression proves one
+mechanism: evicting the partly rendered head skips its remaining samples at an
+arbitrary render quantum. That observation does not assign every impairment
+or credit-pressure loss to one mechanism.
+
+Supersede partial-head eviction only for ordinary overflow: finish that packet
+and discard the next complete older queued packet. An untouched head can still
+be discarded whole. Keep eight queued packets, one returned admission credit
+per retired packet and independent speaker mixing. A whole-packet drop can lose
+more PCM than the old partial drop; no lossless or concealment claim is made.
+Explicit off, removal, reset/epoch and retirement still discard media promptly.
+The priming policy, wire format, authorization and host intent API do not change.
+
+The pre-fix golden-output regression fails at its first resumed sample. The
+repaired model retains the current packet's 832 remaining samples and matches
+all following samples after dropping the older complete packet. Native rebuilt
+artifact, combined fault, natural/stress/resource and final UAT acceptance are
+still required.

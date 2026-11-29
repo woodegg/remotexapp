@@ -143,3 +143,10 @@ For cursor fan-out changes repeat [P11](../tests/performance/cursor-fanout/READM
 For batching/input changes repeat [P12](../tests/performance/text-batching/README.md)
 and the real native-IME matrix. For performance changes update the experiment
 README, result JSON and register, then run `make performance-docs-check`.
+
+
+The pending development audio controls
+[P22 priming](../tests/performance/native-audio-jitter/README.md) and
+[P23 overflow](../tests/performance/native-audio-overflow/README.md) have separate
+variables and retain the eight-frame playback bound. Their deterministic results
+do not qualify native output, device/credit pressure or long-run recovery.

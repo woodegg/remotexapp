@@ -41,7 +41,11 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     if (data.op !== 'frame' || !(data.pcm instanceof ArrayBuffer) || data.pcm.byteLength !== 3840 || data.slot < 1 || data.slot > 8) return;
     let stream = this.streams.get(data.slot);
     if (!stream) { stream = {queue:[], offset:0,started:false,rebuffering:false}; this.streams.set(data.slot,stream); }
-    if (stream.queue.length >= 8) { stream.queue.shift(); stream.offset = 0; this.dropped++; this._credit(); }
+    if (stream.queue.length >= 8) {
+      // Finish the current packet before skipping an older complete packet.
+      // Dropping a partly rendered head splices PCM at an arbitrary quantum.
+      stream.queue.splice(stream.offset>0?1:0,1); this.dropped++; this._credit();
+    }
     stream.queue.push(new Int16Array(data.pcm));
   }
   process(_inputs, outputs) {

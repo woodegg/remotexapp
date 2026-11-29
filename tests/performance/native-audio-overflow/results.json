@@ -1,0 +1,38 @@
+{
+  "experiment": "P23",
+  "outcome": "pending",
+  "status": "Complete-packet eviction preserves the unfinished current packet and exact golden output under bounded overflow; repaired native and long-run qualification remain pending.",
+  "primaryVariable": "On overflow, discard an older complete queued packet instead of the partly rendered head.",
+  "baselineCommit": "9baf5fb00dd9a0227ca89e891cedff577e06ed24",
+  "baselineSourceSHA256": "581e31658f64a7c62ef289e84ab96dfccf85f856c1daecd09e5489516c28b2ec",
+  "candidateSourceSHA256": "fb9a70d9a6aeee8c83e41143c2239ce4ea78afb9aa57b5bbcea1e8535441ac0f",
+  "harnessSHA256": "83aaf43d0c4ae96724c2d6db91aff7818d06e1ffbf9395217ba1107f5a355d47",
+  "before": {
+    "offeredFrames": 9,
+    "renderedBeforeOverflowSamples": 128,
+    "maximumQueuedFrames": 8,
+    "droppedFrames": 1,
+    "retainedCurrentPacketTailSamples": 0,
+    "expectedTailSamples": 832,
+    "wholePacketGoldenMatches": false,
+    "returnedCredits": 8,
+    "pendingFramesAfterGolden": 1
+  },
+  "after": {
+    "offeredFrames": 9,
+    "renderedBeforeOverflowSamples": 128,
+    "maximumQueuedFrames": 8,
+    "droppedFrames": 1,
+    "retainedCurrentPacketTailSamples": 832,
+    "expectedTailSamples": 832,
+    "wholePacketGoldenMatches": true,
+    "returnedCredits": 9,
+    "pendingFramesAfterGolden": 0
+  },
+  "tradeoff": "Discard one whole960-sample queued packet, which can discard more PCM than the old partial-head policy. Retain the eight-frame cap, one returned credit per retired packet and current off/reset/epoch fences.",
+  "limits": [
+    "Deliberate overload still loses PCM; this is not a lossless or codec concealment claim.",
+    "Synthetic deterministic rendering is not native output, device, WAN or stability qualification.",
+    "SharedWorker credit pressure and separate native output impairments remain separate observations."
+  ]
+}

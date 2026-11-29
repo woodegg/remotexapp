@@ -1,0 +1,16 @@
+{
+  "experiment": "P23",
+  "status": "pending-repaired-immutable-browser-proof",
+  "primaryVariable": "On overflow, discard an older complete queued packet instead of the partly rendered head.",
+  "baselineCommit": "9baf5fb00dd9a0227ca89e891cedff577e06ed24",
+  "qualifiedScope": "deterministic unfinished-packet/golden-output regression only",
+  "remaining": [
+    "Repaired immutable default-browser audio proof",
+    "Remaining credit/output fault disposition",
+    "Natural/stress/resource and final UAT"
+  ],
+  "baselineSourceSHA256": "581e31658f64a7c62ef289e84ab96dfccf85f856c1daecd09e5489516c28b2ec",
+  "candidateSourceSHA256": "fb9a70d9a6aeee8c83e41143c2239ce4ea78afb9aa57b5bbcea1e8535441ac0f",
+  "harnessSHA256": "83aaf43d0c4ae96724c2d6db91aff7818d06e1ffbf9395217ba1107f5a355d47",
+  "resultSHA256": "3113d6d09f3f8d9ec8fd122aef5547f1218bbe8f801d8c235909d732f53cc475"
+}

@@ -12,6 +12,11 @@ arrival times reproduce processor-inserted gaps; three-frame priming passes the
 deterministic replay with about 40 ms lookahead. Its pending measurements do not
 enter the completed register or qualify downstream output and long-run behavior.
 
+P23 [whole-packet playback overflow](../tests/performance/native-audio-overflow/README.md)
+is pending repaired immutable native proof under #119. Its separate single-variable
+control preserves the unfinished current packet within the same eight-frame
+bound. This is a bounded-loss policy, not lossless playback or long-run acceptance.
+
 ## Rules
 
 Performance hypotheses are tested one at a time. An experiment must:

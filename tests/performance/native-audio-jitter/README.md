@@ -32,7 +32,9 @@ bind both source hashes, timing fixture and harness.
 | Frames dropped | 0 | 0 |
 | Additional initial delay relative to baseline | — | 29.3–64.0 ms |
 
-Only per-speaker priming changes. Collecting three 20 ms frames adds about 40 ms
+The replay does not overflow its queues. The candidate also contains the
+separate [P23 overflow policy](../native-audio-overflow/README.md), which is
+inactive in all eight cases here. Collecting three 20 ms frames adds about 40 ms
 lookahead relative to immediate first-packet rendering. Existing eight-frame
 queues,64 aggregate credits, current media fences and microphone delivery remain
 unchanged. After actual starvation, that speaker waits for its reserve again;

@@ -254,6 +254,15 @@ browser credits, route authorization and microphone writer bounds are unchanged.
 The deterministic saturated-queue regression is separate from real-browser
 recovery, waveform quality and long-run qualification.
 
+On development Worklet overflow, finish a partially rendered head packet and
+discard the next complete older packet. If the head has not started, discard
+that whole head. Retain eight queued frames and return exactly one credit for
+each discarded packet. This can discard more samples than the former partial
+head eviction; pressure can still lose PCM. Explicit off, reset/epoch and
+retirement continue discarding all applicable media immediately.
+[P23](../tests/performance/native-audio-overflow/README.md) separates the
+deterministic packet-boundary proof from pending repaired native qualification.
+
 Non-silent PCM payload is 1.536 Mbit/s per speaker and 0.768 Mbit/s for one mic
 before WebSocket/TLS/IP overhead. Silence markers reduce quiet traffic, not
 connection lifetime. The audio rate display counts protocol packets including their PCM headers,

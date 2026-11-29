@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- On native playback queue overflow, finish the current partially rendered
+  packet and discard one older complete queued packet. Preserve the eight-frame
+  bound and off/reset/epoch fencing; arbitrary mid-packet eviction must not
+  splice the next render quantum. Native and long-run qualification remain
+  pending; bounded overload can still lose PCM.
+
 - Reserve bounded server audio queue capacity for control replies without
   increasing the eight-frame PCM backlog. PCM pressure must not disconnect
   otherwise healthy shared speaker/microphone transport when acknowledging a

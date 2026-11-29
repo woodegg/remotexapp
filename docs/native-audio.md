@@ -417,3 +417,22 @@ true overload can still discard the oldest complete packet. No stale audio is
 replayed after off, revocation or retirement. Host intent and wire APIs do not
 change. See [P25](../tests/performance/native-microphone-jitter/README.md) for the
 single-variable model control and its pending default native qualification.
+
+
+### Development playback credit buffering (#119)
+
+Worker11 keeps up to eight additional unsent stereo frames in one FIFO across
+routes (30,720 PCM payload bytes). A short consumption-ACK delay no longer
+immediately drops current sound. Existing per-speaker eight-frame Worklet queues
+and aggregate64 in-flight credits remain unchanged. Only actual available
+credits admit pending frames to the Worklet. Sustained pressure drops the oldest
+unsent whole frame; delivery older than200ms is rejected using monotonic browser time. Extra buffering can
+add latency and is not lossless playback.
+
+Connection, playback owner/reset epoch, route identity/domain and speaker-intent
+revision fence every pending frame. Off, retirement, disconnect and rebinding
+discard old pending sound. Direct reset/removal uses the actual bound media
+port. Host intent APIs, permissions and media wire format do not change.
+[P26](../tests/performance/native-playback-credit/README.md) proves only the
+deterministic ACK-delay mechanism; default native quality, resource, fault and
+long-run qualification remain pending.

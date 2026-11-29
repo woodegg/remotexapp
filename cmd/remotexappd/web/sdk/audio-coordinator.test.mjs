@@ -35,6 +35,88 @@ function fixture(){
 }
 async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:11});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
+function speakerPacket(value,slot=1){
+ const packet=new ArrayBuffer(3848);new Uint8Array(packet).set([1,1,slot,0]);new Int16Array(packet,8).fill(value);return packet;
+}
+
+test('a delayed consumed-credit ACK retains the next speaker frame in FIFO order',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=1;i<=10;i++)f.coordinator._speaker(speakerPacket(i));
+  assert.equal(f.coordinator.dropped,0,'a short ACK delay is not sustained overload');
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,8);
+  a.send('playback-credit');a.send('playback-credit');
+  assert.deepEqual(a.messages.filter(m=>m.type==='playback').map(m=>new Int16Array(m.pcm)[0]),[1,2,3,4,5,6,7,8,9,10]);
+ }finally{f.cleanup();}
+});
+
+test('sustained delayed credits retain only eight latest complete unsent frames',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=1;i<=100;i++)f.coordinator._speaker(speakerPacket(i));
+  assert.equal(f.coordinator.playbackPending.length,8);assert.equal(f.coordinator.dropped,84);
+  assert.equal(f.coordinator.playbackPending.reduce((n,v)=>n+v.pcm.byteLength,0),8*3840);
+  for(let i=0;i<8;i++)a.send('playback-credit');
+  assert.deepEqual(a.messages.filter(m=>m.type==='playback').map(m=>new Int16Array(m.pcm)[0]),[1,2,3,4,5,6,7,8,93,94,95,96,97,98,99,100]);
+  assert.equal(f.coordinator.playbackPending.length,0);
+ }finally{f.cleanup();}
+});
+
+test('an ACK after the pending age bound cannot replay old sound',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:10000});
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=1;i<=9;i++)f.coordinator._speaker(speakerPacket(i));
+  t.mock.timers.tick(201);a.send('playback-credit');
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,8);assert.equal(f.coordinator.playbackPending.length,0);assert.equal(f.coordinator.dropped,1);
+  f.coordinator._speaker(speakerPacket(10));assert.equal(new Int16Array(a.messages.findLast(m=>m.type==='playback').pcm)[0],10);
+ }finally{f.cleanup();}
+});
+
+test('pending speaker age uses monotonic time even when the wall clock moves backward',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:10000});
+ const f=fixture();try{
+  let now=0;f.coordinator.env.performance={now:()=>now};
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=1;i<=9;i++)f.coordinator._speaker(speakerPacket(i));
+  now=201;t.mock.timers.setTime(100);a.send('playback-credit');
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,8);assert.equal(f.coordinator.playbackPending.length,0);assert.equal(f.coordinator.dropped,1);
+ }finally{f.cleanup();}
+});
+
+test('unsent speaker audio is fenced by off, retirement, domain, reconnect and playback owner',async()=>{
+ for(const boundary of ['off','retire','domain','reconnect','owner','port']){
+  const f=fixture();try{
+   const a=f.peer(),b=f.peer();await ready(a);await ready(b);await acquire(a,'a');a.send('playback-ready',{ready:true});b.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+   const media={sent:[],start(){},close(){},postMessage(m){this.sent.push(m);}};a.send('playback-media',{binding:'before',port:media});
+   for(let i=1;i<=9;i++)f.coordinator._speaker(speakerPacket(i));
+   assert.equal(f.coordinator.playbackPending.length,1);const epoch=f.coordinator.player.playbackEpoch,oldCredit=media.onmessage;
+   const route=[...f.coordinator.routes.values()][0];
+   if(boundary==='off')await a.request('speaker',{ref:'a',enabled:false});
+   if(boundary==='retire')f.coordinator._retireRoute(route);
+   if(boundary==='domain')f.coordinator._serverMessage({type:'state',slot:route.slot,speaker:true,domain:'e'.repeat(32)});
+   if(boundary==='reconnect')f.coordinator._interrupt('network-disconnected',true);
+   if(boundary==='owner')a.send('playback-ready',{ready:false});
+   if(boundary==='port')a.send('playback-media',{binding:'after',port:{start(){},close(){},postMessage(){}}});
+   await f.coordinator.serial;oldCredit({data:{type:'credit',binding:'before',epoch}});
+   assert.equal(f.coordinator.playbackPending.length,0,boundary);
+   assert.equal(media.sent.filter(m=>m.op==='frame').length,8,boundary);
+   assert.equal(b.messages.filter(m=>m.type==='playback').length,0,'old sound never follows a new owner');
+   if(boundary==='reconnect')assert.ok(media.sent.some(m=>m.op==='reset' && m.epoch!==epoch),'direct Worklet is reset through its actual media port');
+  }finally{f.cleanup();}
+ }
+});
+
+test('removing one route discards its unsent sound while another route drains current PCM',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a','app-a');await acquire(a,'b','app-b');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});await a.request('speaker',{ref:'b',enabled:true});
+  for(let i=0;i<16;i++)f.coordinator._speaker(speakerPacket(1));
+  f.coordinator._speaker(speakerPacket(9,1));f.coordinator._speaker(speakerPacket(10,2));
+  f.coordinator._serverMessage({type:'state',slot:1,speaker:false});a.send('playback-credit');
+  assert.equal(f.coordinator.playbackPending.length,0);
+  const last=a.messages.findLast(m=>m.type==='playback');assert.equal(last.slot,2);assert.equal(new Int16Array(last.pcm)[0],10);
+ }finally{f.cleanup();}
+});
 
 test('transient disconnect retains a valid source while all requested routes await domain recovery',async()=>{
  const f=fixture();try{
@@ -358,7 +440,7 @@ test('speaker delivery is bounded by credits and capture respects websocket pres
  const f=fixture();try{
   const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
   const packet=new ArrayBuffer(3848);const view=new Uint8Array(packet);view.set([1,1,1,0]);
-  for(let i=0;i<100;i++)f.coordinator._speaker(packet);assert.equal(a.messages.filter(m=>m.type==='playback').length,8);assert.equal(f.coordinator.dropped,92);
+  for(let i=0;i<100;i++)f.coordinator._speaker(packet);assert.equal(a.messages.filter(m=>m.type==='playback').length,8);assert.equal(f.coordinator.dropped,84);
   a.send('playback-credit');f.coordinator._speaker(packet);assert.equal(a.messages.filter(m=>m.type==='playback').length,9);
   await a.request('microphone',{ref:'a',enabled:true});const token=f.coordinator.capture.token;f.sockets.at(-1).bufferedAmount=1<<20;
   const before=f.sockets.at(-1).sent.length;a.send('microphone-frame',{token,delivery:f.coordinator.capture.delivery,pcm:new ArrayBuffer(1920)});assert.equal(f.sockets.at(-1).sent.length,before);

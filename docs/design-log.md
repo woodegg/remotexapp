@@ -6748,3 +6748,31 @@ before sending. Pressure neither replaces a healthy source nor resets the shared
 socket. Explicit off and fresh route/delivery fences remain authoritative. No
 host API, durable state, protocol version or capture permission change. Model
 passes do not qualify native freeze/device/overload, resources or long runs.
+
+
+## 2026-11-29 — Retain bounded unsent playback through credit return delay (#119)
+
+A bounded diagnostic shows coherent, sequence-contiguous active-speaker frames
+reaching Worker11 while its available playback credits temporarily reach zero.
+The coordinator immediately drops them. This is one observed speaker-loss
+mechanism; separate microphone/native timing impairments are not attributed to
+it. Numeric Context latency trials are not a complete fix and do not change
+production latency defaults.
+
+Supersede immediate drop at zero credits with one FIFO of at most eight
+additional unsent stereo frames across routes, 30,720 PCM payload bytes. Keep
+P17 per-speaker eight-frame Worklet queues and aggregate64 in-flight credits.
+Drain only with actual credits; sustained overload drops the oldest unsent
+whole frame and delivery older than200ms is rejected. This adds bounded
+buffering and can increase latency; it does not promise lossless output.
+
+Snapshot connection, playback owner/reset epoch, route object/domain and
+speaker-intent revision. Off, retirement, domain replacement, disconnect and
+media rebind discard pending sound. Reset/removal must traverse a bound direct
+media port rather than relying on the parent relay. Fresh credits cannot
+replay an earlier owner's audio. No new host API, permission, media version or
+consent. [P26](../tests/performance/native-playback-credit/README.md) imports
+hash-verified prior and current production source: twelve virtual packets,
+eight ACKs delayed until180ms, one old drop versus zero candidate drops and
+one20ms deferral. Model off/expiry/owner/epoch/route tests are separate from
+rebuilt default native, privacy/retirement, resource and natural/stress gates.

@@ -1424,3 +1424,15 @@ revocation, generation change and retirement cancel/discard without draining old
 speech. No new host API, permission, media token or wire version is introduced.
 Model batch and jitter proofs remain separate from real default-artifact duplex,
 privacy, retirement, resource and natural/stress acceptance.
+
+AUD-006 playback-credit refinement (2026-11-29): a delayed consumed-credit ACK
+must not immediately discard otherwise valid speaker PCM. Keep a single FIFO
+of at most eight additional unsent stereo frames (30,720 PCM payload bytes)
+across routes, in addition to existing Worklet queues and aggregate64 in-flight
+credits. Drain only with actual available credits. Drop the oldest unsent
+complete frame on sustained overload and reject delivery older than200ms using monotonic browser time.
+Fence pending frames by connection, playback owner/reset epoch, route identity,
+domain and speaker-intent revision. Off, retirement, disconnect and rebinding
+discard pending old audio without replay into a new owner or domain. Reset and
+removal must reach a bound direct playback port. No new host action or wire
+version; model proof does not qualify real device timing or long stability.

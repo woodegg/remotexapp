@@ -1,0 +1,16 @@
+{
+  "experiment": "P26",
+  "baselineCommit": "2890432fc89db0d0468b3e0a6e4a4a021eab4321",
+  "baselineSourceSHA256": "33bcb52c4bbb8faaf2a82c42d558acce3fc5df5694e309f3d64e92ca827d7eec",
+  "candidateSourceSHA256": "489559e22845a29cf38b8ff810cd8473a48581d8e86b8d16abfad6c5cee0d907",
+  "harnessSHA256": "e282da39fc984a7a1743c148da186bdd3ed5795e204ed763cdfd984d3b78fcee",
+  "primaryVariable": "Immediate drop at zero playback credits versus a bounded unsent FIFO, with the same eight in-flight credits, packet/ACK timeline and source.",
+  "status": "pending-default-native-and-long-qualification",
+  "resultSHA256": "f39f5772b26acb002705434dab7de4681dacb7b070c02dea2fcabadcc506fef3",
+  "qualifiedScope": "deterministic delayed-credit scheduling replay and focused fences only",
+  "remaining": [
+    "Rebuilt default native duplex and all faults",
+    "Privacy, native retirement and resources",
+    "Natural eight hours, separate stress and final UAT"
+  ]
+}

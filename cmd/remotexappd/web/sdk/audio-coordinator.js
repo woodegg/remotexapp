@@ -2,10 +2,14 @@
 // and worker protocol. A server-issued cookie binds the current login epoch.
 // One authorized capture-credit batch, including each full PCM packet header.
 const MAX_MIC_PENDING_BYTES = 8 * (8 + 1920);
+const MAX_PLAYBACK_PENDING_FRAMES = 8;
+const MAX_PLAYBACK_PENDING_MS = 200;
+const playbackTime = env => env.performance?.now() ?? Date.now();
 export class AudioCoordinator {
   constructor(env = globalThis) {
     this.env = env; this.ports = new Map(); this.routes = new Map(); this.pending = new Map(); this.serial = Promise.resolve(); this.client = env.crypto.randomUUID();
     this.workerId=env.crypto.randomUUID();
+    this.playbackPending=[];
     this.connection = null; this.socket = null; this.capture = null; this.player = null; this.next = 0; this.epoch = 0; this.sequence = 0; this.received = 0; this.sent = 0; this.dropped = 0; this.reason = ''; this.lastTick = Date.now();
     this.timer = env.setInterval(()=>this._tick(),1000);
   }
@@ -93,7 +97,7 @@ export class AudioCoordinator {
       }
       if (this.capture?.peer === peer && ![...peer.refs.values()].some(r=>r.micIntent)) this._stopCapture('microphone-owner-disabled');
     }
-    if (data.op === 'playback-credit') { if(!peer.playbackMedia)peer.credits = Math.min(peer.creditLimit,peer.credits+1); return; }
+    if (data.op === 'playback-credit') { if(!peer.playbackMedia){peer.credits = Math.min(peer.creditLimit,peer.credits+1);this._drainPlayback();} return; }
     if (data.op === 'microphone-frame') { this._mic(peer,data); return; }
     if (data.op === 'capture-delivery-ready') {
       const capture = this.capture;
@@ -233,6 +237,7 @@ export class AudioCoordinator {
       if(data?.type==='credit' && data.binding===binding && data.epoch===peer.playbackEpoch){
         peer.credits=Math.min(peer.creditLimit,peer.credits+1);
         peer.playbackStarvedAt=null;
+        this._drainPlayback();
       }
     };
     port.onmessageerror=()=>{
@@ -242,6 +247,7 @@ export class AudioCoordinator {
     port.start();this._resetPlayback(peer);
   }
   _resetPlayback(peer) {
+    if(this.player===peer)this.playbackPending.length=0;
     peer.playbackStarvedAt=peer.playbackIngressAt=null;
     peer.playbackEpoch=this.env.crypto.randomUUID();peer.credits=peer.creditLimit;
     this._playback(peer,{type:'reset-playback'});
@@ -256,6 +262,7 @@ export class AudioCoordinator {
   _muteSpeaker(route,reason = '') {
     route.speaker = false;
     route.reason = reason;
+    this._forgetPlayback(route);
     if (this.player) this._playback(this.player,{type:'remove-playback',slot:route.slot});
   }
   _interrupt(reason,allowCaptureRecovery = false) {
@@ -397,6 +404,7 @@ export class AudioCoordinator {
       // fixed eight credits starves ordinary bursts when several routes play.
       const peer = this.player; peer.credits = Math.max(0,Math.min(budget,peer.credits+budget-peer.creditLimit)); peer.creditLimit = budget;
     }
+    this._drainPlayback();
   }
   async _ensureCapture(peer,ref,automatic = false) {
     if (this.capture?.ready) return this.capture;
@@ -470,12 +478,13 @@ export class AudioCoordinator {
     });
   }
   _disconnect(reason) {
+    this.playbackPending.length=0;
     this._captureDelivery(false);
     ++this.epoch; const socket = this.socket; this.socket = null; this.connection = null;
     if (socket) { socket.onmessage = socket.onclose = socket.onerror = null; socket.close(); }
     for (const pending of this.pending.values()) { this.env.clearTimeout(pending.timeout); pending.reject(Error(reason)); } this.pending.clear();
     for (const route of this.routes.values()) { route.subscribed = false; route.applied = ''; route.actualSpeaker = route.actualMic = false; }
-    for (const peer of this.ports.values()) this._send(peer,{type:'reset-playback'});
+    for (const peer of this.ports.values()) this._resetPlayback(peer);
   }
   _control(message) {
     const request = String(++this.next);
@@ -488,6 +497,7 @@ export class AudioCoordinator {
   _serverMessage(message) {
     const route = [...this.routes.values()].find(r=>r.slot===message.slot);
     if (route && !route.retired && message.type==='state') {
+      if(!message.speaker || (message.domain && message.domain!==route.domain))this._forgetPlayback(route);
       route.actualSpeaker = !!message.speaker && route.speaker; route.actualMic = !!message.mic;
       if (message.domain) route.domain = message.domain;
       if (message.reason && message.reason!=='reconfigured' && message.reason!=='disabled') {
@@ -496,7 +506,7 @@ export class AudioCoordinator {
         if (message.reason==='generation-retired') this._retireRoute(route);
         if (message.reason.startsWith('mic-')) {route.mic = false;route.micRetryAfter=Date.now()+5000;}
       }
-      if (!route.actualSpeaker && this.player) this._send(this.player,{type:'remove-playback',slot:route.slot});
+      if (!route.actualSpeaker && this.player) this._playback(this.player,{type:'remove-playback',slot:route.slot});
     }
     const pending = this.pending.get(message.request);
     if (pending) { this.pending.delete(message.request); this.env.clearTimeout(pending.timeout); message.type==='error' ? pending.reject(Error(message.reason)) : pending.resolve(message); }
@@ -588,6 +598,24 @@ export class AudioCoordinator {
         Date.now()>=(ref.peer.captureRetryAfter || 0) && Date.now()-ref.peer.seen<=5000)
       .sort((a,b)=>Number(!!b.peer.holdsSource)-Number(!!a.peer.holdsSource))[0];
   }
+  _forgetPlayback(route) {
+    this.playbackPending=this.playbackPending.filter(frame=>frame.route!==route);
+  }
+  _drainPlayback() {
+    const peer=this.player;
+    while(this.playbackPending.length){
+      const frame=this.playbackPending[0],route=frame.route;
+      if(!peer?.ready || !this.ports.has(peer.port) || frame.peer!==peer || frame.epoch!==peer.playbackEpoch || frame.connection!==this.connection ||
+          !route.speaker || !route.actualSpeaker || route.retired || frame.domain!==route.domain ||
+          frame.revision!==route.speakerRevision || ![...this.routes.values()].includes(route)){
+        this.playbackPending.shift();continue;
+      }
+      if(playbackTime(this.env)-frame.at>MAX_PLAYBACK_PENDING_MS){this.playbackPending.shift();this.dropped++;continue;}
+      if(peer.credits<1){peer.playbackStarvedAt ??= Date.now();return;}
+      this.playbackPending.shift();peer.credits--;
+      this._playback(peer,{type:'playback',slot:route.slot,pcm:frame.pcm},[frame.pcm]);
+    }
+  }
   _speaker(data) {
     if (data.byteLength<8) return;
     const head = new DataView(data); const slot = head.getUint8(2), silent = head.getUint8(3);
@@ -597,9 +625,13 @@ export class AudioCoordinator {
     const peer = this.player;
     if (!route?.speaker || !route.actualSpeaker || !peer) { this.dropped++; return; }
     peer.playbackIngressAt=Date.now();
-    if(peer.credits<1){peer.playbackStarvedAt ??= Date.now();this.dropped++;return;}
-    peer.credits--; const pcm = silent ? new ArrayBuffer(3840) : data.slice(8);
-    this._playback(peer,{type:'playback',slot,pcm},[pcm]);
+    // Consumption and its credit ACK are asynchronous. Keep a bounded unsent
+    // FIFO through short ACK delays; sustained overload still drops whole PCM.
+    this._drainPlayback();
+    if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){this.playbackPending.shift();this.dropped++;}
+    this.playbackPending.push({at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,
+      revision:route.speakerRevision,pcm:silent?new ArrayBuffer(3840):data.slice(8)});
+    this._drainPlayback();
   }
   _mic(peer,message,media = null) {
     const capture = this.capture;

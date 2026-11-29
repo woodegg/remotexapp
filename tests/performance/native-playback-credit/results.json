@@ -1,0 +1,58 @@
+{
+  "experiment": "P26",
+  "outcome": "pending",
+  "status": "A deterministic delayed-credit replay retains one otherwise dropped valid frame. Rebuilt default/native, resource and long-duration qualification remain pending.",
+  "primaryVariable": "Immediate drop at zero playback credits versus a bounded unsent FIFO, with the same eight in-flight credits, packet/ACK timeline and source.",
+  "baselineCommit": "2890432fc89db0d0468b3e0a6e4a4a021eab4321",
+  "baselineSourceSHA256": "33bcb52c4bbb8faaf2a82c42d558acce3fc5df5694e309f3d64e92ca827d7eec",
+  "candidateSourceSHA256": "489559e22845a29cf38b8ff810cd8473a48581d8e86b8d16abfad6c5cee0d907",
+  "harnessSHA256": "e282da39fc984a7a1743c148da186bdd3ed5795e204ed763cdfd984d3b78fcee",
+  "cases": {
+    "immediate-drop": {
+      "inputFrames": 12,
+      "deliveredFrames": 11,
+      "droppedFrames": 1,
+      "maxPendingFrames": 0,
+      "maximumDeferredMs": 0,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ]
+    },
+    "bounded-pending": {
+      "inputFrames": 12,
+      "deliveredFrames": 12,
+      "droppedFrames": 0,
+      "maxPendingFrames": 1,
+      "maximumDeferredMs": 20,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "limits": [
+    "Twelve virtual20ms packets, ACKs delayed to180ms. No real Worklet, Pulse, scheduler or network.",
+    "Up to eight unsent stereo PCM frames add at most30720 payload bytes; delivery rejects frames older than200ms. Sustained pressure still drops whole packets.",
+    "Does not prove native speaker or microphone quality, physical latency, long-run stability or a lossless transport."
+  ]
+}

@@ -1016,3 +1016,17 @@ current grants and explicit off semantics. Do not add reconnect/re-enable loops
 or change capture permissions. True overload may still drop PCM. Default native,
 long-run/resource and final UAT qualification remain pending; see
 [the audio contract](native-audio.md#bounded-microphone-jitter-buffering-development).
+
+
+### Development #119: delayed playback credits
+
+The SDK internally retains at most eight extra unsent stereo frames across
+routes while waiting for consumption credits (30,720 PCM payload bytes).
+Worklet queue and in-flight credit caps are unchanged. Extra buffering may add
+latency; overload still drops whole frames and delivery older than200ms is
+rejected. Off, source domain, playback owner/reset epoch, reconnect and
+retirement fence pending sound. No host retry loop, extra capture permission,
+SDK method or wire-version change is required. Actual bound media ports receive
+reset/removal commands. See [audio contract](native-audio.md) and
+[P26](../tests/performance/native-playback-credit/README.md). This development
+change is not yet a qualified release or downstream adoption tuple.

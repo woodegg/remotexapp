@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Retain up to eight unsent speaker frames through delayed playback-credit
+  acknowledgments instead of immediately discarding valid PCM. Keep existing
+  Worklet/in-flight bounds; discard oldest unsent frames on sustained overload
+  and reject delivery older than 200 ms. Off, domain/owner/reset and connection
+  changes fence pending sound. Send direct playback reset/removal through the
+  actual media port. Model regressions pass; default native and long-run
+  qualification remain pending.
+
 - Buffer native microphone playout until three complete 20 ms frames are ready,
   and re-prime after starvation. Retain eight queued frames with drop-oldest
   overload behavior and request 60 ms native writer latency. Admit one authorized

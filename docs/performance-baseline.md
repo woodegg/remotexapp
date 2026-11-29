@@ -522,3 +522,12 @@ compares eager reading with three-frame priming at the same eight-frame capacity
 The replay removes one interior gap with 60 ms initial delay; native writer and
 browser byte-budget changes require separate rebuilt default qualification.
 This pending measurement is not an accepted long-run or resource baseline.
+
+
+Development [P26 playback credits](../tests/performance/native-playback-credit/README.md)
+isolates immediate drop versus bounded unsent PCM under the same delayed-ACK
+timeline and eight in-flight credits. One otherwise dropped frame is retained
+with20ms deferral in the virtual replay. Existing Worklet bounds remain; eight
+additional unsent frames/30,720 PCM bytes and a200ms delivery age cap add bounded
+buffering. Real default native/device, resource and long qualification remain
+pending; this is not an accepted baseline.

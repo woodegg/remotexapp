@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-11-29T05:32:23.591979+00:00",
-  "status": "actual-baseline-reproduced-portable-repair-passed-actual-repair-pending",
+  "status": "passed-scoped-real-valid-grant-control-plane-outage",
   "releaseQualified": false,
   "baseline": {
     "sourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
@@ -22,8 +22,47 @@
     "logSHA256": "9c88ad63844c7749adbf0ef92b33b7dfd9a3ca8ecf9986c657ac7daa0f187634"
   },
   "remaining": [
-    "Same actual controller on newly built immutable repair",
     "Complete mixed/24-class disposition/resource/long gates",
     "Final candidate and one human UAT"
-  ]
+  ],
+  "actualRepair": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "coreSHA256": "a98fac31468b6c3ce3dd475cd9c861e136ed2191c8e34f0262c570fad151750b",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "sameControllerAsActualNegative": true,
+    "checks": [
+      {
+        "name": "immutable-current-default-bundle-two-Viewers-preflight",
+        "status": "passed"
+      },
+      {
+        "name": "original-two-native-channels-survive45s-control-fault-within-existing-authority",
+        "status": "passed"
+      },
+      {
+        "name": "fresh-native-clipboard-crosses-existing-WSS-while-all-new-HTTP-is-unavailable",
+        "status": "passed"
+      },
+      {
+        "name": "fresh-upload-after-control-recovery-keeps-both-epochs-and-intent",
+        "status": "passed"
+      },
+      {
+        "name": "owners-retired-and-all-sockets-closed",
+        "status": "passed"
+      }
+    ],
+    "faultSeconds": 45.1343980160309,
+    "observations": 173,
+    "originalNativeViewerConnectionsPreserved": true,
+    "freshNativeClipboardDeliveredDuringFault": true,
+    "freshUploadAfterRestore": true,
+    "profileRemoved": true,
+    "rawResultSHA256": "6a9e4be4c8aaf11520a5a9bd361e9492ef43b979d1787f7080d6a2bbdeb3e942",
+    "independentAuditSHA256": "e3deaf91b707d24106d556ea38f3efd3921c259bdd8108d138f118c5c34661d1",
+    "defaultSDKBundleSHA256": "84d9df89935f1bee6fd4db08447002c86bd0bf93280c68355e0c97726f952ebb",
+    "verifiedCorePrograms": 4,
+    "verifiedComponentFiles": 86,
+    "servedSDKFilesVerified": 5
+  }
 }

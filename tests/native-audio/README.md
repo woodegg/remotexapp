@@ -657,3 +657,29 @@ continues fresh data. Both directions of clipboard work after the faults. Apps,
 Viewer/audio sockets and profile are cleaned. Four served SDK source files match
 the pinned commit. This finite current-pair control is separate from native heap,
 remaining fault/clipboard boundaries, long resource/stress and final UAT gates.
+
+## Real FD exhaustion and compounded source recovery
+
+[The current six-case control](results-fd-observation-source-20261128.json)
+qualifies two defects found by actual descriptor pressure. An unreadable status
+file previously became an App `error`, permanently invalidating SDK ownership
+while the same App/generation remained running. A real authenticated keepalive
+HTTP control proves ready/error/ready across that fault. The repaired projection
+is ready/unavailable/ready, with no runtime retirement.
+
+The first observation repair reconnects but fails the unchanged original-source
+assertion. A separate corrected passive trace proves all requested mic routes
+became pending before a real network cut, then `network-disconnected` incorrectly
+stopped the valid source and triggered another device request. The interrupt
+predicate now uses requested intent, retaining its other eligibility/revocation
+fences. An earlier observer that dropped transfer arguments is explicitly excluded.
+
+The final immutable artifact uses no message observer or SDK substitution. Lower
+only the identity-qualified owned Manager's soft FD limit to six for twelve
+seconds, preserve its hard limit, wait for both actual routes to become pending,
+then cut the shared audio WSS. Fresh two-App duplex data, unchanged source/device
+request count, three preserved Viewer sockets, real bidirectional clipboard and
+final cleanup all pass. Controller expiry and actual controller SIGTERM each
+restore the original limits in separate preflights; neither is product acceptance
+alone. The complete24, remaining clipboard/resource/platform boundaries, natural
+8h, separate90min/1000-operation stress and final exact-candidate/UAT gates remain.

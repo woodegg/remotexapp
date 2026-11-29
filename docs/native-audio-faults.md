@@ -186,3 +186,22 @@ native Worker exit pass in the same attempt. The off target remains silent with
 no writer while the enabled peer stays fresh. Clipboard and final App/socket/
 profile cleanup pass. This establishes these finite cases on Worker11; it does
 not complete all24 classes, long resources, stress, physical media or final UAT.
+
+## Bounded descriptor pressure and transient observation
+
+[The real FD/source control](../tests/native-audio/results-fd-observation-source-20261128.json)
+lowers only an exact project-owned Manager's soft descriptor limit for twelve
+seconds. Its hard limit and other processes are unchanged. Actual allocation
+failures, not just setting a limit, are required. A separate source-of-truth
+response shows why unreadable status must be `unavailable`, not an App `error`:
+the runtime/generation remain live before, during and after the fault.
+
+Both requested routes becoming temporarily ineligible before WSS loss must not
+cancel a valid source. The complete repaired control retains the original source,
+Viewer sockets and intent, then proves fresh authorized duplex data and clipboard
+without another host enable or device request. Actual current driver error/exit,
+access/permission revocation and explicit off still retain their stop behavior.
+Normal-expiry and controller-SIGTERM restoration preflights protect the test
+boundary; the product proof also verifies final limits/Apps/sockets/profile cleanup.
+These are finite resource-failure cases, not OOM, complete24, full natural/stress
+resource qualification or human acceptance.

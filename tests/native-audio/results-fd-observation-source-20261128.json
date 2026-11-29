@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-actual-FD-compound-observation-and-source-recovery",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "36c3c7ba1f6df213d79be6ac403d90a24efa9a01",
+    "coreSHA256": "8d5223a5b3cd03a0a8ba2f2b7393d383d284c67be0f0553d189f97b0a05421b5",
+    "programsSHA256": {
+      "remotexappd": "8d5223a5b3cd03a0a8ba2f2b7393d383d284c67be0f0553d189f97b0a05421b5",
+      "novnc-input": "9d744aadb58b99416e295d8056426d167bf31e0232310ae92847756cb4d8d745",
+      "remotexapp-status": "724de0eb132f459e485f70844a13c0e8106f5117425574eb8c6278230dcc69da",
+      "remotexapp-operator-helper": "eda8ce2fdb75c5c1630ac4316ec610b82fc464d03ba265d2f28f372b9c59c8a5"
+    },
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 11,
+    "registry": 10,
+    "browser": "Chrome/158.0.8127.88",
+    "servedAssetSHA256": {
+      "audio-coordinator.js": "1b439f33eb3ebdbf1788f2c11eacd34208027da26b746cffbe25a0a44f1cbe2f",
+      "remotexapp-audio.js": "78fe2c495829d4cd170aefd210761a66be6104b41c7e055582c1fdcb2b03ef0d",
+      "audio-worker.js": "cfdfbb1b992609e6b9bea2dce9f558bd2d56144fc0b92e17f1bd096859be22ce",
+      "audio-worker-hub.js": "c2aaa762a9fa098334c0bd386381e22a76ec0d56fa36aac88c902b61b8b08f17",
+      "remotexapp-coordinator.js": "2629e0e6c64c8b3bc08d12942c036c9edd48c69d8e9f793871c17a6b5557973e",
+      "index.d.ts": "1569f9d232c69022e3d112b8e9b4253eee1a35604b1eb7b552787ca4d3fdbc6f"
+    }
+  },
+  "scope": "One complete uninstrumented actual Core/Kasm/two-App/two-document/three-Viewer FD/domain-uncertainty plus audio-WSS-loss control, synthetic real Pulse routing/native output, explicit original-source/no-extra-device/Viewer-preservation assertions. Not all resource failures or long-resource/stress acceptance.",
+  "fault": {
+    "temporarySoftFDLimit": 6,
+    "durationSeconds": 12,
+    "hardLimitChanged": false,
+    "oneExactOwnedManagerPIDStartUIDBinaryAndUnitQualified": true,
+    "hostGlobalPressure": false,
+    "waitActualAllRequestedRoutesPendingBeforeWSSCut": true,
+    "positiveSDKSubstitution": false,
+    "messageObserver": false,
+    "diagnosticGC": false
+  },
+  "baseline": {
+    "originalProductCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+    "originalFaultStatus": "failed-after-two-setup-checks",
+    "permanentRuntimeInvalidationObserved": true,
+    "actualAllocationFailureLogCount": 18,
+    "keepaliveHTTPRootControl": {
+      "beforeObservation": {
+        "httpStatus": 200,
+        "generation": 1,
+        "state": "server-ready",
+        "sessionState": "running",
+        "applicationState": "ready",
+        "summary": "Mousepad is ready"
+      },
+      "duringObservation": {
+        "httpStatus": 200,
+        "generation": 1,
+        "state": "server-ready",
+        "sessionState": "running",
+        "applicationState": "error",
+        "summary": "Application status is unavailable"
+      },
+      "afterObservation": {
+        "httpStatus": 200,
+        "generation": 1,
+        "state": "server-ready",
+        "sessionState": "running",
+        "applicationState": "ready",
+        "summary": "Mousepad is ready"
+      }
+    },
+    "rawFalseProfileFlagPreservedWithIndependentCleanupAudit": true,
+    "firstRepairProductCommit": "903af9a65c61c6136b31539a58bbb393c01308c2",
+    "firstRepairConnectsButOriginalSourceGateFails": true,
+    "firstRepairCaptureRequests": [
+      2,
+      0
+    ],
+    "correctedPassiveSourceControl": {
+      "status": "reproduced-scoped-pending-routes-transport-loss-source-churn",
+      "requestedRouteStatesBeforeCut": [
+        {
+          "mic": false,
+          "requested": {
+            "speaker": true,
+            "microphone": true
+          },
+          "reason": "domain-retired"
+        },
+        {
+          "mic": false,
+          "requested": {
+            "speaker": true,
+            "microphone": true
+          },
+          "reason": "domain-retired"
+        }
+      ],
+      "controlEvents": [
+        [
+          {
+            "at": 1795913490694,
+            "type": "stop-capture",
+            "reason": "network-disconnected"
+          },
+          {
+            "at": 1795913503449,
+            "type": "capture",
+            "reason": null
+          }
+        ],
+        []
+      ],
+      "sameOriginalSource": false,
+      "captureRequestsAfter": [
+        2,
+        0
+      ],
+      "productAcceptance": false
+    },
+    "excludedObserverAttempt": "The first passive wrapper dropped a transfer-list argument. Its failed result is preserved and excluded; only the corrected full-argument observer supports the source cause."
+  },
+  "fixedObservations": {
+    "beforeObservation": {
+      "httpStatus": 200,
+      "generation": 1,
+      "state": "server-ready",
+      "sessionState": "running",
+      "applicationState": "ready",
+      "summary": "Mousepad is ready"
+    },
+    "duringObservation": {
+      "httpStatus": 200,
+      "generation": 1,
+      "state": "server-ready",
+      "sessionState": "running",
+      "applicationState": "unavailable",
+      "summary": "Application status is unavailable"
+    },
+    "afterObservation": {
+      "httpStatus": 200,
+      "generation": 1,
+      "state": "server-ready",
+      "sessionState": "running",
+      "applicationState": "ready",
+      "summary": "Mousepad is ready"
+    }
+  },
+  "checks": [
+    {
+      "name": "two-documents-three-Viewers-two-templates-share-one-audio-channel-and-only-selected-mic",
+      "status": "passed",
+      "micA": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6364.26462948915,
+          "expectedHz": 880,
+          "markerEnergyFraction": 0.9999999388654661
+        }
+      ],
+      "micB": {
+        "frames": 24000,
+        "peak": 0,
+        "rms": 0.0,
+        "expectedHz": 880,
+        "markerEnergyFraction": 0
+      },
+      "captureRequests": [
+        1,
+        0
+      ],
+      "audioSocketUnchanged": true
+    },
+    {
+      "name": "two-selected-App-domains-share-original-capture-and-play-independent-speakers",
+      "status": "passed",
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6235.058211757128,
+            "expectedHz": 1100,
+            "markerEnergyFraction": 0.9599999424879575
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.629639731296,
+            "expectedHz": 1100,
+            "markerEnergyFraction": 0.9999999400916224
+          }
+        ]
+      ],
+      "browserOutput": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9003,
+            "rms": 6318.745247367155,
+            "expectedHz": 440,
+            "markerEnergyFraction": 0.9853221760594945
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6365.352244966495,
+            "expectedHz": 660,
+            "markerEnergyFraction": 0.9999999798991245
+          }
+        ]
+      ],
+      "captureRequests": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "actual-owned-Manager-FD-exhaustion-and-audio-cut-recover-with-original-source",
+      "status": "passed",
+      "temporarySoftLimit": 6,
+      "hardLimitPreserved": true,
+      "allocationFailureLogCount": 17,
+      "restoredOriginalLimits": true,
+      "originalManagerPIDPreserved": true,
+      "originalCapturePreserved": true,
+      "observationUnavailableWithoutRuntimeRetirement": true,
+      "ViewerSocketsPreserved": 3
+    },
+    {
+      "name": "fresh-duplex-after-actual-FD-exhaustion-arrives-at-both-authorized-targets",
+      "status": "passed",
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.481944119763,
+            "expectedHz": 2411,
+            "markerEnergyFraction": 0.9999999692230889
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.482004702777,
+            "expectedHz": 2411,
+            "markerEnergyFraction": 0.9999999692121798
+          }
+        ]
+      ],
+      "browserOutput": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9493,
+            "rms": 6337.701735773387,
+            "expectedHz": 1679,
+            "markerEnergyFraction": 0.9521617445859089
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6296.181518557498,
+            "expectedHz": 1871,
+            "markerEnergyFraction": 0.9792345551813179
+          }
+        ]
+      ],
+      "captureRequests": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "both-direction-real-clipboard-remains-functional-after-FD-exhaustion",
+      "status": "passed"
+    },
+    {
+      "name": "final-two-document-retirement-releases-mux-and-actual-capture",
+      "status": "passed"
+    }
+  ],
+  "controllerPreflight": {
+    "naturalExpiryRestoration": true,
+    "actualControllerSIGTERMRestoration": true,
+    "sameExactFixedManagerIdentity": true,
+    "productRecoveryInferredFromPreflightAlone": false
+  },
+  "cleanup": {
+    "ownedRuntimeStatesAllStopped": true,
+    "allEdgeSocketsGone": true,
+    "profileRemoved": true,
+    "matchingOwnedChromeProcesses": 0,
+    "originalManagerPIDStartAndBinaryPreserved": true,
+    "originalSoftHardLimitsRestored": true,
+    "primaryOwnManagerAndEdgeIntentionallyRetainedForRemainingQualification": true
+  },
+  "gates": {
+    "fullCheckPassed": true,
+    "coverageCheckPassed": true,
+    "sdkCoverage": {
+      "lines": 92.54,
+      "branches": 86.21,
+      "functions": 88.26
+    },
+    "audioCoordinatorModels": 41,
+    "runtimeObservationModels": 11,
+    "sourceObservationModelDesiredRedCases": 5,
+    "actualCurrentDriverErrorControlPassed": true,
+    "observationGoRacePassed": true
+  },
+  "privateEvidenceSHA256": {
+    "fixedDriver": "c750d9444acfb041805135d5dbf35ef4ee9f2d0af04c996551840a07dc257d10",
+    "fixedResult": "0fcefc31a6d78b04ed624f4456af7132bed1be6887aa8e205ddf9c2add7bbace",
+    "fixedPlan": "2aa6e4016175356c8a4ae39761ec018901d3863fd25684ef8da1d93736868268",
+    "fixedCleanup": "6eb530aef83d478c01546677385165f2b5e35dcfd84d73721736c1fa7dd1280c",
+    "fixedControllerPreflight": "1666357ed749344a52bb55767158f8b13054cc8bf76160357e03443324d54850",
+    "originalFailure": "cef78570e40f17594fdb910bc809e8f55c69a27c0df9ef56fcfd65748312df57",
+    "originalManagerLog": "ed9d69690edcca1599b0e01c9e63a17521ea61a11306f82688a0eac018937cdd",
+    "actualHTTPRootCause": "0dec44f291f05b72793c11cdd47ff099f5d37ebff073f1db948575824be9305c",
+    "rootCauseCleanupAudit": "d2d549572594324907ed6ead9ba6a398ac8b1ebf8eb63d76a96080cdb9592fdb",
+    "observationModelRed": "005533f5510b43aeedc1f4030870a31f19e67f625a3ecd9f08f7d8cc796290dc",
+    "correctedPassiveSourceTrace": "41b855fe37cbcd6b02c1afea30eed96bab4c9f9e4f69543e3cf54b5c2e17296b",
+    "correctedObserverSource": "c7f8c7534af7fe07f109bb0b0fcf1e9ed0b5bbbdbd941673f049ba34d79cfcc9",
+    "sourceModelRed": "9a73fb16fce35453bac71a9b0722f6ab4a435b17679df24306901ea0cabfa1ec",
+    "sourceModelGreen": "df4f28cd500e66d7e48d76a4c00a38eef2281f15c52fb706d38d2237a4e2eea9"
+  },
+  "limits": [
+    "Only one bounded soft-FD failure and its compound domain/transport consequences, not host-wide exhaustion, OOM, all24 classes or physical hardware quality.",
+    "No final native heap snapshots or long PSS/anonymousPSS/SwapPss/heap/DOM/listener trend are measured by this finite control.",
+    "Original unfinished natural8h remains failed; new natural8h and separate90min/1000-operation mixedstress/resource review, remaining clipboard/compatibility/platform/security/exact-candidate and ONE human UAT are still required.",
+    "Only owned local fixtures were operated. No sandbox/WAOS/public UAT/Gateway change or downstream qualification is implied."
+  ]
+}

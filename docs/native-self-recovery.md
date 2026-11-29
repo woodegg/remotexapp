@@ -787,3 +787,22 @@ and shared channel survive the domain epoch change; off A remains silent while
 B recovers. Actual bidirectional clipboard and final cleanup also pass. This
 supersedes the absence of new-pair full-App finite evidence, while retaining the
 original complete24, remaining boundary, long-resource/stress and final UAT gates.
+
+## Descriptor exhaustion: observation and source lifetime
+
+The [actual FD compound control](../tests/native-audio/results-fd-observation-source-20261128.json)
+passes six complete checks on immutable `36c3c7ba1f6d`. Its baseline reproduces
+permanent runtime invalidation from a transient status-file read failure;
+keepalive HTTP proves the App and generation stayed live. A subsequent baseline
+recovers connectivity but unnecessarily replaces the valid microphone source
+when all requested routes are pending before network loss.
+
+Core now distinguishes unavailable observation from App failure. The coordinator
+retains an eligible source according to requested microphone intent, with delivery
+fenced until fresh grants/nonce acknowledgement. The final control preserves the
+original source, device request count and three Viewer sockets after real FD
+allocation errors, then reads fresh two-target duplex audio and bidirectional
+clipboard. Both normal and interrupted pressure-controller cleanup restore only
+the qualified Manager's original limits; final Apps/sockets/profile cleanup passes.
+This closes these finite FD boundaries, not all resource failures or the original
+complete24, remaining clipboard, natural/stress/resource and final UAT gates.

@@ -476,3 +476,12 @@ before reserving unsent space. An immediately deliverable route must not evict
 another route's pending sound. Same-route FIFO, current-owner/epoch fences and
 8 unsent/200ms bounds remain; see [P28](../tests/performance/native-playback-admission/README.md).
 Its paired source regression is not default native or long-run qualification.
+
+
+Development [P29 silence admission](../tests/performance/native-playback-silence/README.md)
+supersedes oldest-only unsent overload selection: discard declared compact
+silence before waiting sound, while preserving eight unsent frames/200ms,
+per-route credits, retained order and epoch/off/privacy fences. Paired actual
+source replay preserves one otherwise-lost sound frame in each of two cases;
+it is not rebuilt default/native, resource or long qualification. All-sound
+pressure still drops whole frames. Microphone quality remains separate.

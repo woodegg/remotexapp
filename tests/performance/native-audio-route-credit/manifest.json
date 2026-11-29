@@ -6,13 +6,13 @@
     "worklet": "fb9a70d9a6aeee8c83e41143c2239ce4ea78afb9aa57b5bbcea1e8535441ac0f"
   },
   "candidateSourceSHA256": {
-    "coordinator": "4f04e888dc9abda6d2113099899ef3c8eb3e96b6912bee05b37e64c83e44416f",
+    "coordinator": "a587a2fd7e28d0319024b251a4b1591a19e83d69f8addb2ceb20fb5ba8243aa2",
     "worklet": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4"
   },
   "harnessSHA256": "4da59b6923fbd3a787cba73f09d80f08161a74fc0f9c73614873d836f29877b0",
   "primaryVariable": "Aggregate24 credits for three enabled routes versus8 per route with the same aggregate cap, Worklet8-frame capacity and12-frame single-route burst before rendering.",
   "status": "pending-default-native-and-long-qualification",
-  "resultSHA256": "250165717bcf0b40681241695d097ee1e2dabde0d50f4bfaebcff60432adc1bb",
+  "resultSHA256": "9f2d0b0996a54e26d8d537cc39a8763a71e6a9e31645633fe294c751a60d5f1e",
   "qualifiedScope": "deterministic production-code scheduling/admission replay and focused fences only",
   "remaining": [
     "Rebuilt default native duplex and all faults",

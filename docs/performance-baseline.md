@@ -547,3 +547,12 @@ With8 outstanding/8 unsent A frames, immediately deliverable B/C traffic used
 to evict one A frame unnecessarily. The paired actual-source control preserves
 all16 A frames instead of15 and all16 B/C frames without larger queues. Native,
 fault, privacy/retirement, resource and long qualification remain pending.
+
+
+Development [P29 silence admission](../tests/performance/native-playback-silence/README.md)
+supersedes oldest-only unsent overload selection: discard declared compact
+silence before waiting sound, while preserving eight unsent frames/200ms,
+per-route credits, retained order and epoch/off/privacy fences. Paired actual
+source replay preserves one otherwise-lost sound frame in each of two cases;
+it is not rebuilt default/native, resource or long qualification. All-sound
+pressure still drops whole frames. Microphone quality remains separate.

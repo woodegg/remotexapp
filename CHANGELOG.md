@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Under speaker backpressure, discard declared compact silence before waiting
+  sound. When all waiting frames contain sound, incoming silence cannot evict
+  them; all-sound overload keeps oldest whole-frame dropping. Retain eight
+  unsent frames/200 ms, existing credits and starvation/epoch/off fences.
+  Paired production-source regressions pass; native and long qualification
+  remain pending. Microphone quality requires separate verification.
+
 - Deliver already-admissible speaker frames before claiming unsent FIFO space.
   A healthy route must not evict another route's waiting sound merely to
   enqueue and immediately dequeue its own frame. Keep all credit/epoch/FIFO

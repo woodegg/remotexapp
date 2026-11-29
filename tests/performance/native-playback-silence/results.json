@@ -1,0 +1,103 @@
+{
+  "experiment": "P29",
+  "outcome": "pending",
+  "status": "Hash-verified actual coordinator replay preserves active sound when explicit silent frames can be discarded instead. Native default/fault/resource/long qualification pending.",
+  "primaryVariable": "At the same eight-frame unsent capacity, discard oldest declared compact silence (or incoming silence if all pending frames are sound), otherwise retain oldest whole-frame overload policy.",
+  "baselineCommit": "f73477b21f36e9eefab09bd68bd0a892284c62a1",
+  "baselineSourceSHA256": "4f04e888dc9abda6d2113099899ef3c8eb3e96b6912bee05b37e64c83e44416f",
+  "candidateSourceSHA256": "a587a2fd7e28d0319024b251a4b1591a19e83d69f8addb2ceb20fb5ba8243aa2",
+  "harnessSHA256": "7d8c9956a5ac690af85ef51ca9516388d122f846b297f0b2d9d27900c5beea57",
+  "cases": {
+    "oldest-only": {
+      "incoming-silence": {
+        "audibleRouteOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "unsentAtPressure": 8,
+        "totalDroppedWholeFrames": 1,
+        "audibleFramesLost": 1,
+        "quietRouteOutstanding": 8
+      },
+      "queued-silence": {
+        "audibleRouteOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "unsentAtPressure": 8,
+        "totalDroppedWholeFrames": 1,
+        "audibleFramesLost": 1,
+        "quietRouteOutstanding": 8
+      }
+    },
+    "explicit-silence-first": {
+      "incoming-silence": {
+        "audibleRouteOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "unsentAtPressure": 8,
+        "totalDroppedWholeFrames": 1,
+        "audibleFramesLost": 0,
+        "quietRouteOutstanding": 8
+      },
+      "queued-silence": {
+        "audibleRouteOrder": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "unsentAtPressure": 8,
+        "totalDroppedWholeFrames": 1,
+        "audibleFramesLost": 0,
+        "quietRouteOutstanding": 8
+      }
+    }
+  },
+  "limits": [
+    "Production source replay; no browser, Pulse, scheduler or network.",
+    "Diagnostic native observations motivate this independent case but do not qualify this new source.",
+    "No larger buffer, age, priming, protocol, permission, capture or Context-latency change. All-sound overload can still drop PCM."
+  ]
+}

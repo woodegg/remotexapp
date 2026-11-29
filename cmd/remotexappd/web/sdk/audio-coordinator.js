@@ -662,14 +662,23 @@ export class AudioCoordinator {
     this._drainPlayback();
     const credit=this._playbackSlot(peer,route);credit.ingressAt=Date.now();
     const frame={at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,credit,
-      revision:route.speakerRevision,pcm:silent?new ArrayBuffer(3840):data.slice(8)};
+      revision:route.speakerRevision,silent:!!silent,pcm:silent?new ArrayBuffer(3840):data.slice(8)};
     if(!this._playbackCurrent(frame))return;
     // An immediately deliverable frame does not occupy the unsent FIFO. Do not
     // evict another route's sound merely to enqueue and immediately dequeue it.
     if(peer.credits>0 && credit.inflight.size<8 && !this.playbackPending.some(pending=>pending.route===route)){
       this._sendPlaybackFrame(frame);return;
     }
-    if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){this.playbackPending.shift();this.dropped++;}
+    if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){
+      // Compact silence is replaceable under pressure. It must not evict sound
+      // on another route while a whole silent frame can be discarded instead.
+      const quiet=this.playbackPending.findIndex(pending=>pending.silent);
+      this.dropped++;
+      if(quiet>=0)this.playbackPending.splice(quiet,1);
+      else if(frame.silent){
+        peer.playbackStarvedAt ??= Date.now();credit.starvedAt ??= Date.now();return;
+      }else this.playbackPending.shift();
+    }
     this.playbackPending.push(frame);
     this._drainPlayback();
   }

@@ -125,6 +125,34 @@ test('a deliverable speaker frame cannot evict another route full unsent FIFO',a
  }finally{f.cleanup();}
 });
 
+function silentSpeakerPacket(slot=1){
+ const packet=new ArrayBuffer(8);new Uint8Array(packet).set([1,1,slot,1]);return packet;
+}
+
+for(const pendingSilence of [false,true])test(`full playback FIFO protects sound from ${pendingSilence?'queued':'incoming'} explicit silence`,async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);a.send('playback-ready',{ready:true});
+  for(let slot=1;slot<=2;slot++){await acquire(a,String(slot),'app-'+slot);await a.request('speaker',{ref:String(slot),enabled:true});}
+  for(let n=1;n<=8;n++)f.coordinator._speaker(speakerPacket(n,1));
+  for(let n=0;n<8;n++)f.coordinator._speaker(silentSpeakerPacket(2));
+  f.coordinator._speaker(speakerPacket(9,1));
+  if(pendingSilence){
+   for(let n=0;n<7;n++)f.coordinator._speaker(silentSpeakerPacket(2));
+   f.coordinator._speaker(speakerPacket(10,1));
+  }else{
+   for(let n=10;n<=16;n++)f.coordinator._speaker(speakerPacket(n,1));
+   f.coordinator._speaker(silentSpeakerPacket(2));
+  }
+  assert.equal(f.coordinator.playbackPending.length,8);
+  assert.equal(f.coordinator.dropped,1,'one whole silent frame is still accounted as overload');
+  const expected=Array.from({length:pendingSilence?2:8},(_,i)=>i+9);
+  assert.deepEqual(f.coordinator.playbackPending.filter(frame=>frame.route.slot===1).map(frame=>new Int16Array(frame.pcm)[0]),expected);
+  for(let n=0;n<8;n++)a.send('playback-credit',{slot:1});
+  assert.deepEqual(a.messages.filter(m=>m.type==='playback'&&m.slot===1).map(m=>new Int16Array(m.pcm)[0]),Array.from({length:pendingSilence?10:16},(_,i)=>i+1));
+  assert.ok(f.coordinator.player.playbackSlots.get(2).starvedAt!=null,'discarded silence cannot hide an unacknowledged route');
+ }finally{f.cleanup();}
+});
+
 test('eight independent speaker windows retain at most64 in-flight and eight unsent frames',async()=>{
  const f=fixture();try{
   const a=f.peer();await ready(a);a.send('playback-ready',{ready:true});

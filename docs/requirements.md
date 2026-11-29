@@ -1467,3 +1467,14 @@ delivery; retain eight aggregate unsent frames/200ms and8 outstanding per route,
 64 aggregate. True pressure may still discard complete unsent frames. No host
 API, permission, Worker protocol or Context latency change. Paired actual-source
 replay is separate from rebuilt native/device/fault/resource/long qualification.
+
+AUD-006 silence admission refinement (2026-11-29): at the existing eight-frame
+unsent bound, prefer discarding the oldest pending frame declared silent by
+the validated compact wire flag. If none is pending, discard incoming declared
+silence instead of queued sound; retain consumed-credit starvation accounting
+for that route. All-sound pressure keeps oldest complete-frame eviction. Do
+not infer silence by examining content, change route order among retained
+frames, enlarge buffers or alter the 200ms/credit/epoch/off/privacy bounds.
+This supersedes oldest-only overload selection in the preceding playback
+refinements; host APIs, Worker12 and capture behavior remain unchanged.
+Paired source replay does not replace default native and long qualification.

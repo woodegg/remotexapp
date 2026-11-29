@@ -6835,3 +6835,30 @@ Worker12/hub10, host intent methods, server PCM and Context latency remain.
 frames versus the previous15, while B/C each deliver8. Regression/model proofs
 remain separate from default immutable native, fault, privacy/retirement,
 resource, natural/stress and final UAT gates.
+
+## 2026-11-29 — Preserve sound before explicit silence under pressure (#119)
+
+Bounded private native diagnostics observed a current silent route packet
+evicting another route's sound with other declared silent frames still waiting.
+The active route's incoming PCM was continuous; actual delivered PCM then had
+a missing frame and phase discontinuity. This is one directly observed loss
+mechanism, not an explanation for all native speaker/microphone failures.
+An independent paired production-source replay reproduces the same selection
+defect without browser instrumentation.
+
+Supersede oldest-only selection at the existing eight-frame unsent limit:
+discard the oldest pending frame with the validated compact silence flag;
+if none is pending, discard incoming declared silence rather than waiting
+sound. All-sound overload still drops the oldest whole frame. Track missing
+consumption progress even for discarded incoming silence so pressure cannot
+hide a failed route. Account each discarded whole frame in existing counters.
+Do not inspect PCM content for classification or enlarge any latency/memory
+bound. Retained frames keep per-route order and all current owner, epoch,
+connection, domain, revision, expiry and off/retirement fences. Worker12,
+hub10, host intent APIs, capture permissions and Context policy stay unchanged.
+
+[P29](../tests/performance/native-playback-silence/README.md) preserves all
+sound in both incoming-silence and queued-silence cases while still dropping
+one whole frame at the same capacity. Rebuilt default native quality, full
+fault/boundary/platform, privacy/retirement, resource, natural/stress and final
+UAT remain pending. The existing native microphone investigation is separate.

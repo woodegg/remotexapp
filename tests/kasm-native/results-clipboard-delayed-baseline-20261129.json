@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T04:27:13.596505+00:00",
+  "status": "reproduced-native-delayed-baseline-replay-with-portable-repair",
+  "releaseQualified": false,
+  "scope": "Actual immutable Core/default SDK/Kasm, two real Viewers/one Mousepad. Standard X11 source delays its data4s, with ownership metadata arriving before focus/local baseline. No browserAPI/SDK/RFB override. Not a historical app attribution or complete artifact qualification.",
+  "baseline": {
+    "sourceCommit": "624121b4d0af630f739268fb849edc2a35f4bdb6",
+    "coreSHA256": "935344ba112bfe85465ceebe65c9b43a828fa6af299b67967686ecce30bea635",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "browser": "Chrome/158.0.8127.88",
+    "checksBeforeFailure": [
+      {
+        "name": "immutable-current-default-bundle-two-Viewers-preflight",
+        "status": "passed"
+      },
+      {
+        "name": "actual-new-baseline-observes-owner-revision-before-delayed-payload",
+        "status": "passed"
+      }
+    ],
+    "sameKnownAndBaselineRevision": true,
+    "localBaselineBytes": 50,
+    "localAfterLatePayloadBytes": 49,
+    "nativeAndPeerBytes": 49,
+    "phase": "copied-to-local",
+    "profileRemoved": true,
+    "rawResultSHA256": "ec763cbe0779d07372f9bf8d400b021293bd69ecc9534d53ee773452c99af052",
+    "controllerSHA256": "60ad6daba476a1cbf268026b4d2d0f4422e4c5174f461dd2d38aed06a0ef1f67"
+  },
+  "portableRepair": {
+    "strictBaselineFailed": 2,
+    "focusedPolicyTestsPassed": 51,
+    "mechanism": "Ignore conditional snapshot revision equal to already-observed baseline; use opaque equality, not payload history or counter arithmetic.",
+    "sdkPolicySHA256": "291c243a00f1a253c647f29cd5574c3d5fb15de63dc4a97249d9035dcae4e4ff"
+  },
+  "remaining": [
+    "Actual repaired immutable same-controller native control",
+    "Current combined24/native/resources/natural8h/separate90min1000operations",
+    "Exact final candidate/adoption/workbench and one human UAT"
+  ]
+}

@@ -921,3 +921,11 @@ not automatically replay a failed or uncertain manual transfer. Returning focus
 starts a fresh baseline, and offers from that acquisition interval are not replayed.
 The implementation and finite regressions are in development; exact current/old
 component and complete combined/long artifact qualification remains required.
+
+
+For conditional-capable components, the SDK also rejects late content for the
+selection revision already captured by the local baseline. A remote copy made
+while inactive does not become new merely because format discovery finishes
+after focus returns. Hosts need no additional filter or reconnect loop. New
+post-baseline copies, including A-B-A, still synchronize. Old component pins
+without destination revisions cannot provide this specific ordering guarantee.

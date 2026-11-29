@@ -177,7 +177,11 @@ export class NativeClipboard {
     if (!this.eligible() || this.effective('toLocal') !== 'auto' || text.bytes === 0) return;
     // Do not replay an offer observed during baseline acquisition or a conflict.
     if (this.baseline === undefined || this.conflict) return;
-    if (this.client.capabilities.clipboardConditional && !destinationRevision(revision)) return;
+    if (this.client.capabilities.clipboardConditional &&
+      (!destinationRevision(revision) || revision === this.baselineRemoteRevision)) return;
+    // Ownership metadata precedes asynchronous X11 payload discovery. Content
+    // for the revision already captured by our local baseline is preexisting,
+    // even if it arrives after focus returns. Only a new selection may offer it.
     // A payload is not a transaction identity: remote A after B is a new copy,
     // even if this Viewer uploaded A earlier. sync compares against the actual
     // local value/baseline to suppress echoes and preserve concurrent changes.

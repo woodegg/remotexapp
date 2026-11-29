@@ -908,3 +908,42 @@ failure, true concurrent-content conflict and uncertain writes retain their
 existing boundaries. Manual transfer/paste remains an explicit source choice;
 a busy or uncertain manual action is not automatically replayed. Model red/green
 proof is separate from actual repaired-artifact and final qualification.
+
+
+The [actual browser-read recovery control](../tests/kasm-native/results-clipboard-read-recovery-20261128.json)
+passes five checks with the unchanged production five-second read deadline. One
+real browser read returns after 6.5 seconds; the pending slot remains single,
+the expired source never uploads, and fresh bidirectional copies resume without
+host re-enablement or healthy-peer replacement. The same controller fails on the
+previous artifact after the read has actually settled, rather than merely while
+it is still pending. Four programs, 86 component members, served SDK files and
+complete cleanup are independently verified.
+
+The same Core/default SDK also passes nine compatibility checks each with genuine
+v2 and v3 components. Both advertise their actual size limit and retain automatic
+download with explicit upload, since they lack conditional admission. Text,
+HTML, PNG, A-B-A, exact-limit/over-limit, explicit clear and fresh download after
+reconnect pass. The v2 positive actually observes read invalidation followed by
+fresh observation and download; the v3 positive does not exercise that exception.
+These controls do not qualify old-component output pressure, complete fault classes or final long-duration resource acceptance.
+
+
+The same report also records five completed default-v4 snapshot checks using only
+standard Clipboard writes and public Viewer reconnects, without a browser API,
+SDK or RFB override. The second of two cycles actually observes read invalidation,
+then a fresh baseline and bidirectional copies without re-enablement. The healthy
+peer stays connected. This qualifies that finite read-invalidation path; delayed
+preexisting snapshots, whole-fault and long-resource gates remain separate.
+
+
+## Delayed payload after a new clipboard baseline (development)
+
+The [real delayed-source negative](../tests/kasm-native/results-clipboard-delayed-baseline-20261129.json)
+reproduces a distinct ordering defect: ownership metadata is observed while the
+Viewer is inactive, then a fresh local baseline captures that revision. Four
+seconds later, the preexisting payload arrives and incorrectly overwrites the
+local baseline. Conditional-capable SDK offer admission now ignores the revision
+already captured by that baseline. New revisions still deliver, including A-B-A;
+there is no permanent payload echo cache or additional host protocol. Strict
+regressions cover replay and false conflict, but actual repaired-artifact and
+remaining full qualification are separate gates.

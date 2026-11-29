@@ -6545,3 +6545,25 @@ Clock-gap checks cover both fulfilled and invalidated late reads before the time
 callback runs. This is SDK observation policy, not a native wire or host API
 change; actual repaired current/legacy pairs and combined/long qualification
 remain required before final UAT.
+
+
+## 2026-11-29 — Ignore late content for the observed clipboard baseline (#119)
+
+A real two-Viewer Chrome/X11 negative control on immutable624 establishes a new
+local baseline at destination revision3 while the source delays its data for
+four seconds. The selected Viewer already observed the ownership change while
+inactive. When the payload finally arrives at that same revision, the SDK
+incorrectly overwrites the50-byte local baseline with49-byte preexisting remote
+content. Both native Viewer caches and X11 agree, so this is SDK offer admission,
+not lost native transport or the separate browser-invalidated-read defect.
+
+Supersede offer acceptance by arrival time with equality against the observed
+baseline revision. For a conditional-capable component, ignore the payload whose
+revision is already captured by that baseline. Treat the revision as opaque:
+no arithmetic, content hash, wall-clock inference or global payload history.
+New remote selections advance revision and remain eligible, including A-B-A.
+Old pins without revision metadata keep their explicit-upload fallback and
+existing automatic-download capability; they cannot claim this ordering proof.
+No host retry, UI API or native protocol change is required. Strict RED cases
+cover both replay over an unchanged baseline and false conflict with a fresh
+local copy. Actual repaired native and remaining combined/long gates are required.

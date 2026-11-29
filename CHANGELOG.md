@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Ignore a delayed native clipboard snapshot whose selection revision was already
+  captured by the new local baseline. Payload discovery can finish after focus
+  returns; its late arrival must not replay a copy made while inactive or create
+  a false conflict with a fresh local copy. A genuinely new revision, including
+  the same content copied again after B, remains eligible.
+
 - Resume automatic clipboard observation after Chrome invalidates a read
   snapshot (`InvalidStateError`), instead of permanently latching a content
   conflict. A read-only timeout retains its single-flight quarantine until the

@@ -43,6 +43,11 @@ with a newer event received during the read. Only an accepted native transaction
 acknowledgement advances the upload baseline. A remote offer carries its own
 revision, so browser write verification and subsequent offers remain ordered.
 Two simultaneous uploaders cannot both succeed against the same revision.
+A payload arriving after baseline acquisition is not necessarily a new copy:
+ignore a snapshot whose revision is already captured by that baseline. X11
+format discovery or INCR transfer may finish long after the ownership metadata.
+Use revision equality, never payload-history suppression, so a new A after B
+remains a new copy.
 
 Keep one bounded pending submission per Viewer, with a finite deadline and
 connection/target/consent fences. Stale acknowledgements cannot complete a new

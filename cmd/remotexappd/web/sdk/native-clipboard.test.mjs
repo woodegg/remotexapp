@@ -130,6 +130,25 @@ test('capability arriving after baseline acquires a safe fresh revision without 
   assert.deepEqual(c.sent,[]);f.io.text='fresh after baseline';await c.clipboard.sync();assert.deepEqual(c.sent,['fresh after baseline']);
 });
 
+test('late content for an already-observed baseline revision cannot replay preexisting remote history',async t=>{
+  const f=fixture(t),c=await f.start(),s=c.clipboard;
+  const revision=c._display.clipboardRevision;
+  NativeClipboard.prototype.offer.call(s,'preexisting remote snapshot',revision);
+  await s.sync();assert.equal(f.io.text,'baseline');assert.deepEqual(f.io.writes,[]);
+  assert.equal(s.conflict,false);assert.deepEqual(c.sent,[]);
+  for(const text of ['fresh remote A','fresh remote B','fresh remote A']) {
+    s.offer(text);await s.sync();assert.equal(f.io.text,text);
+  }
+});
+
+test('a late baseline snapshot cannot turn a fresh local copy into a false conflict',async t=>{
+  const f=fixture(t),c=await f.start(),s=c.clipboard;
+  f.io.text='fresh local choice';
+  NativeClipboard.prototype.offer.call(s,'preexisting remote snapshot',c._display.clipboardRevision);
+  await s.sync();assert.equal(s.conflict,false);assert.deepEqual(f.io.writes,[]);
+  assert.deepEqual(c.sent,['fresh local choice']);
+});
+
 test('a delayed snapshot is not relabelled after a newer selection without transferable content',async t=>{
   const f=fixture(t),c=await f.start(),s=c.clipboard;
   s.offer('old snapshot');c.destination.revision++;c.destination.selection='new unsupported owner';

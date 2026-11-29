@@ -243,7 +243,10 @@ export class RemoteXAppNativeClient extends EventTarget {
           } catch (cause) {
             if (epoch !== this._epoch) return;
             const temporary = retryable(cause);
-            const delay = delays[failures++];
+            // Gone confirms this credential cannot be renewed. Reauthorize a
+            // fresh channel instead of retrying the retired lease.
+            const gone = (cause?.status || cause?.cause?.status) === 410;
+            const delay = gone ? undefined : delays[failures++];
             if (temporary && delay !== undefined && Date.now()+delay < expiresAt) {
               schedule(delay);
               return;

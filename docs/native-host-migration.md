@@ -18,7 +18,7 @@ and component pins. See the
 
 ## Choose the exact migration target
 
-The development target is Core 0.17.6 / SDK 0.38 / audio Worker 8 under
+The development target is Core 0.17.6 / SDK 0.38 / audio Worker 11 under
 [the systematic recovery plan](native-self-recovery.md). It is not yet a
 qualified release or final UAT candidate. Initial speaker/mic enables remain
 user actions; the host should keep the same live interest and render requested
@@ -857,3 +857,23 @@ component pins remain immutable. Installing Core/SDK alone cannot change an
 already running native server: build and verify the new complete component,
 select its manifest and replace the affected runtime through the normal pinned
 lifecycle. Full candidate and consolidated UAT qualification remain pending.
+
+### Retired native Viewer leases (SDK 0.38 development)
+
+An HTTP 410 from `/remotexapps/{id}/native/lease` means the old connection
+credential is gone. The SDK closes that attachment and immediately enters its
+configured reconnect policy, rechecking the current authorized App generation
+and component before requesting a fresh grant. It retains requested clipboard
+directions, rechecks permission/focus and establishes a fresh baseline; it does
+not replay the clipboard copied during an unavailable interval. No host enable
+loop or extra login header is required. The same-App audio coordinator remains
+independent of the display attachment.
+
+Adopt the paired Core/SDK: the repaired Core returns 410 for a retired lease;
+the SDK avoids retrying that obsolete credential. Genuine 401/403, generation
+or component replacement, explicit disconnect/release/logout and the selected
+retry budget retain their stop behavior. Revoking a grant invalidates that
+credential and channel; fresh grants still require current authorization.
+HTTP 410 on an App/audio retirement endpoint remains terminal for that exact
+target. These endpoint-specific meanings must not be combined into a global
+"retry every 410" rule. Complete candidate qualification remains pending.

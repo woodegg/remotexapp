@@ -6427,3 +6427,34 @@ served SDK modules and complete App/socket/helper/profile retirement. See the
 Two fixture failures remain separate and excluded. This records the repaired
 source-compatibility case; the remaining complete fault/resource/long-duration
 and final candidate/UAT gates are unchanged.
+
+
+## 2026-11-28 — Classify retired Viewer leases separately from access denial (#119)
+
+Repeated actual eight-copy/10 MiB nonreader controls expose a race between the
+bounded display transport shutdown and HTTP renewal. A healthy peer receives
+the exact new sources and X11 remains responsive. If the browser first sees
+transport closure, SDK recovery runs; if renewal first sees the removed grant,
+the old API returns403 and the SDK permanently stops as for withdrawn access.
+A passive native disconnect observer records the SDK's clean retirement after
+`grant-expired`/403. An independent real-WebSocket Go regression exercises the
+production15-second write deadline and reproduces the removed grant's403 while
+the App and authenticated principal remain valid.
+
+Supersede the generic forbidden response only for missing/expired Viewer lease
+resources. Return410 from the lease endpoint; malformed credentials and known
+identity/binding mismatches remain forbidden. The response renews nothing and
+cannot authorize replay. Fresh grant issuance remains behind the existing
+request authentication, generation/component and one-use channel checks. No
+tombstone registry or new authentication header is introduced. A grant revoke
+invalidates its token/channel; withdrawing future access remains the external
+authorization boundary. Explicit client disconnect cancels desired recovery.
+
+The SDK treats that lease410 as known retirement and skips pointless renewal
+retries, then uses its existing reconnect policy to revalidate the App and obtain
+new authority. Preserve requested clipboard directions with fresh permission,
+focus and baseline checks; do not replay clipboard/input from an unavailable
+interval. Leave audio target410 terminal and actual401/403/generation retirement
+unchanged. Portable regressions cover new authorization, healthy peers and
+cancellation; a new uninstrumented immutable product must repeat real backlog,
+resource and remaining full qualification before final UAT.

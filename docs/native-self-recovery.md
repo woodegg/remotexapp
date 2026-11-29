@@ -8,6 +8,12 @@ qualification, not separate acceptance of small implementation checkpoints.
 PR #118 now carries this implementation, superseding its initial test-only scope.
 This document is an implementation target and gate list, not a claim of passage.
 
+The current development pair uses audio Worker 11 and bootstrap registry 10.
+Earlier numbered checkpoints below describe their original scoped artifacts.
+The newer native Viewer lease-retirement repair at the end of this document
+changes the Core/SDK recovery classification without changing that Worker wire
+contract. Complete fault, resource and final-artifact qualification remains open.
+
 Development checkpoint: SDK 0.38 / Worker 8 now connects the intent journal to
 the audio owner/coordinator. Integrated module models cover rebind with a live
 source, ended-source reacquisition, permission revoke/grant, late-result/off,
@@ -806,3 +812,25 @@ clipboard. Both normal and interrupted pressure-controller cleanup restore only
 the qualified Manager's original limits; final Apps/sockets/profile cleanup passes.
 This closes these finite FD boundaries, not all resource failures or the original
 complete24, remaining clipboard, natural/stress/resource and final UAT gates.
+
+
+## Retired display lease versus authorization loss (development)
+
+The native Viewer lease endpoint now distinguishes a retired connection
+credential (410) from authorization/binding rejection (401/403). A real
+backpressure control reproduces the old403 after the production write deadline
+retires a nonreading Viewer. Depending on renewal/EOF order, the old SDK either
+reconnects or permanently stops. The new Core classification and SDK immediate
+fresh-authorization path remove this dependency on event ordering; the bounded
+transport shutdown itself remains intact. The existing authenticated App and
+fresh-grant checks decide whether recovery is authorized, never the410 alone.
+
+Requested clipboard directions survive a permitted same-runtime recovery,
+with fresh permission/focus and a new local baseline. Clipboard contents from
+an unavailable interval are not replayed. A new copy after recovery must work.
+Explicit off/disconnect/logout/runtime retirement still fences late work and
+other Viewers/audio remain independently owned. This is specific to a display
+lease resource; an App/audio target's410 still retires that target. See the
+[adoption contract](native-host-migration.md#retired-native-viewer-leases-sdk-038-development).
+Actual repaired-artifact backlog and full long-duration qualification remain
+required; the finite Go/SDK regression alone is insufficient.

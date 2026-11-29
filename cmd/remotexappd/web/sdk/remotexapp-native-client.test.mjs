@@ -493,6 +493,69 @@ test('one Viewer lease failure preserves clipboard intent and leaves a second Vi
   assert.deepEqual(f.display.sent, []);
 });
 
+test('a gone Viewer lease immediately reauthorizes without retrying the retired credential', async t => {
+  const f = await leaseFailure(t, Object.assign(Error('native Viewer lease retired'), {status:410}));
+  const other = fixture({udp:true, controls:true});
+  t.after(() => other.viewer.dispose());
+  await other.viewer.connect('app');
+  f.viewer.enableClipboard(true);
+  const requested = structuredClone(f.viewer.getClipboardState().requested);
+  const request = f.viewer.manager.request;
+  let leases = 0;
+  f.viewer.manager.request = (path, options) => path.endsWith('/lease') && ++leases > 1
+    ? Promise.resolve({status:'ok'}) : request(path, options);
+  t.mock.timers.tick(20000); await settleLease();
+  assert.equal(f.old.closed, 1);
+  assert.equal(f.viewer.state, 'reconnecting');
+  assert.deepEqual(f.viewer.getClipboardState().requested, requested);
+  assert.equal(other.viewer.state, 'ready');
+  assert.equal(other.display.closed, 0);
+  t.mock.timers.tick(1); await settleLease();
+  assert.equal(f.viewer.state, 'ready');
+  assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 2);
+  assert.deepEqual(f.viewer.getClipboardState().requested, requested);
+  assert.equal(f.viewer.clipboardEnabled, true);
+  assert.deepEqual(f.display.sent, []);
+  t.mock.timers.tick(20000); await settleLease();
+  assert.equal(leases, 2);
+  assert.equal(f.viewer.state, 'ready');
+  assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 2);
+});
+
+test('gone-lease reauthorization still stops on denied access or generation replacement', async t => {
+  for (const condition of ['unauthorized','forbidden','generation','component','stopped']) await t.test(condition, async t => {
+    const f = await leaseFailure(t, Object.assign(Error('retired'), {status:410}));
+    t.mock.timers.tick(20000); await settleLease();
+    assert.equal(f.viewer.state, 'reconnecting');
+    if (condition === 'unauthorized' || condition === 'forbidden')
+      f.viewer.manager.getInstance = async () => { throw Object.assign(Error('denied'), {status:condition === 'unauthorized' ? 401 : 403}); };
+    if (condition === 'generation') f.state.sessionGeneration++;
+    if (condition === 'component') f.state.displayComponentDigest = 'c'.repeat(64);
+    if (condition === 'stopped') f.state.sessionState = 'stopped';
+    t.mock.timers.tick(1); await settleLease();
+    t.mock.timers.tick(60000); await settleLease();
+    assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 1);
+    assert.equal(f.viewer.state, 'disconnected');
+    assert.equal(f.viewer._reconnect.timer, null);
+  });
+});
+
+test('explicit disconnect, disposal or runtime release cancels gone-lease recovery', async t => {
+  for (const action of ['disconnect','dispose','release']) await t.test(action, async t => {
+    const f = await leaseFailure(t, Object.assign(Error('retired'), {status:410}));
+    const runtime = new EventTarget();
+    Object.assign(runtime, {manager:f.viewer.manager,state:'tracking',instanceId:'app',sessionGeneration:3});
+    f.viewer.bindRuntime(runtime);
+    t.mock.timers.tick(20000); await settleLease();
+    if (action === 'release') { runtime.state='released';runtime.dispatchEvent(new Event('release')); }
+    else f.viewer[action]();
+    t.mock.timers.tick(60000); await settleLease();
+    assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 1);
+    assert.equal(f.viewer._grantTimer, null);
+    assert.equal(f.viewer._reconnect.timer, null);
+  });
+});
+
 test('UDP renewal failure retires the display and does not renew a replacement',async t=>{
   t.mock.timers.enable({apis:['setTimeout']});
   const f=fixture({udp:true});await f.viewer.connect('app');

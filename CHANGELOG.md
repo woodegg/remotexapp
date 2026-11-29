@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Distinguish a retired native Viewer lease (HTTP 410) from denied access
+  (HTTP 401/403). A bounded slow-connection shutdown previously removed its
+  grant, so a racing renewal could permanently stop SDK recovery. The SDK now
+  obtains a fresh authorized same-generation channel immediately after 410,
+  retaining clipboard intent without replaying old content or input. Explicit
+  disconnect, runtime replacement and authorization denial still stop recovery.
+
 - Accept bounded X11 INCR clipboard chunks written with Append as well as
   Replace. The native requestor previously rejected valid Append owners,
   leaving the browser's old clipboard even though application-local copy worked.

@@ -1,11 +1,15 @@
 """Real Linux process ownership checks for the long-run resource sampler."""
 import contextlib
+import errno
+import os
+from pathlib import Path
 import json
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from process_resources import ProcessFamily, arguments, role
 
@@ -99,6 +103,95 @@ finally:child.terminate();child.wait(timeout=3)
             root.stdout.close()
             sibling.terminate()
             sibling.wait(timeout=3)
+
+
+class ProcessResourcesExitRaceTest(unittest.TestCase):
+    def child(self):
+        child = subprocess.Popen(
+            [sys.executable, '-u', '-c',
+             'import time;print("ready",flush=True);time.sleep(30)'],
+            stdout=subprocess.PIPE, text=True)
+
+        def cleanup():
+            child.stdout.close()
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=5)
+
+        self.addCleanup(cleanup)
+        self.assertEqual(child.stdout.readline(), 'ready\n')
+        child.stdout.close()
+        return child
+
+    def sampled_failure(self, child, error):
+        family = ProcessFamily(os.getpid())
+        self.assertIn(child.pid, family.members())
+        original = Path.read_text
+        target = Path('/proc', str(child.pid), 'smaps_rollup')
+
+        def read(path, *args, **kwargs):
+            if path == target:
+                raise error
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, 'read_text', read):
+            return family.sample()
+
+    def test_actual_kernel_esrch_after_owned_child_exit_is_explicit_churn(self):
+        child = self.child()
+        family = ProcessFamily(os.getpid())
+        self.assertIn(child.pid, family.members())
+        original = Path.read_text
+        target = Path('/proc', str(child.pid), 'smaps_rollup')
+        events = []
+
+        def read(path, *args, **kwargs):
+            if path == target:
+                # Force the real kernel race after open, not a mocked ESRCH.
+                with path.open() as opened:
+                    child.terminate()
+                    child.wait(timeout=5)
+                    try:
+                        return opened.read()
+                    except ProcessLookupError as error:
+                        events.append(error.errno)
+                        raise
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, 'read_text', read):
+            sample = family.sample()
+        self.assertEqual(events, [errno.ESRCH])
+        self.assertEqual(sample['unreadable'], [])
+        self.assertIn(child.pid, sample['exitedDuringSample'])
+        self.assertFalse(sample['completeStableFamily'])
+        self.assertFalse(any(row['pid'] == child.pid for row in sample['processes']))
+
+    def test_live_permission_denial_remains_unreadable(self):
+        child = self.child()
+        sample = self.sampled_failure(child, PermissionError(errno.EACCES, 'test'))
+        self.assertFalse(sample['completeStableFamily'])
+        self.assertTrue(any(row['pid'] == child.pid for row in sample['unreadable']))
+        self.assertNotIn(child.pid, sample['exitedDuringSample'])
+
+    def test_live_process_esrch_without_identity_proof_is_unreadable(self):
+        child = self.child()
+        sample = self.sampled_failure(child, ProcessLookupError(errno.ESRCH, 'test'))
+        self.assertTrue(any(row['pid'] == child.pid for row in sample['unreadable']))
+        self.assertNotIn(child.pid, sample['exitedDuringSample'])
+
+    def test_live_missing_rollup_is_unreadable_not_a_proved_exit(self):
+        child = self.child()
+        sample = self.sampled_failure(child, FileNotFoundError(errno.ENOENT, 'test'))
+        self.assertTrue(any(row['pid'] == child.pid for row in sample['unreadable']))
+        self.assertNotIn(child.pid, sample['exitedDuringSample'])
+
+    def test_real_stable_family_has_nonzero_identity_fenced_pss(self):
+        child = self.child()
+        sample = ProcessFamily(os.getpid()).sample()
+        self.assertTrue(sample['completeStableFamily'])
+        self.assertFalse(sample['unreadable'])
+        self.assertIn(child.pid, [row['pid'] for row in sample['processes']])
+        self.assertGreater(sample['totalsKiB']['Pss_Anon'], 0)
 
 
 if __name__ == '__main__':

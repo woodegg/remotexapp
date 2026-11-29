@@ -304,6 +304,13 @@ when explicitly requested, detached crash handlers carrying that private
 profile's marker. Unrelated same-UID browsers are excluded. Process records
 include roles, PSS, anonymous PSS, SwapPSS, RSS, FD/thread counts and cgroups;
 family totals are accompanied by exit, unreadable and membership-change flags.
+After a failed proc read, recheck PID/start-time/UID. Linux may return ESRCH from
+an already-open smaps descriptor after the process exits. A proved exit or
+identity change is explicit churn; denied/missing memory on the same live task,
+or a failed identity recheck, remains unreadable. This distinction is tested
+with actual owned Linux children and a real post-exit descriptor read.
+See the [scoped collector control](results-resource-exit-sampling-20261129.json);
+the earlier failed attempt lacks an identity recheck and remains incomplete.
 Discard incomplete samples from equal-endpoint comparisons instead of counting
 missing processes as zero. Keep raw process identities and paths outside Git.
 

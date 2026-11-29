@@ -99,6 +99,7 @@ class ProcessFamily:
         started = time.monotonic()
         before = self.members()
         records, exited, unreadable = [], [], []
+        exit_details, changed_during_read = [], []
         for pid, expected in sorted(before.items()):
             path = Path('/proc', str(pid))
             try:
@@ -118,20 +119,41 @@ class ProcessFamily:
                                 'fdCount': len(list((path / 'fd').iterdir())),
                                 'threads': int(status['Threads']),
                                 'cgroup': (path / 'cgroup').read_text().splitlines()})
-            except FileNotFoundError:
-                exited.append(pid)
             except (OSError, RuntimeError, ValueError) as error:
-                unreadable.append({'pid': pid, 'error': type(error).__name__ + ': ' + str(error)})
+                failure = {'pid': pid, 'error': type(error).__name__ + ': ' + str(error),
+                           'errno': getattr(error, 'errno', None)}
+                # /proc/smaps_rollup can return ESRCH from an already-open
+                # descriptor when the task exits. Prove exit or identity change;
+                # a missing memory file on the same live task is still unreadable.
+                try:
+                    observed = identity(pid)
+                except (FileNotFoundError, ProcessLookupError):
+                    exited.append(pid)
+                    exit_details.append({**failure, 'beforeIdentity': expected,
+                                         'afterIdentity': None, 'afterProcessAbsent': True})
+                except (OSError, ValueError, IndexError) as proof_error:
+                    unreadable.append({**failure, 'identityProofError': type(proof_error).__name__})
+                else:
+                    if observed['state'] in ('Z', 'X'):
+                        exited.append(pid)
+                        exit_details.append({**failure, 'beforeIdentity': expected,
+                                             'afterIdentity': observed})
+                    elif any(observed[key] != expected[key] for key in ('uid', 'startTicks')):
+                        changed_during_read.append(pid)
+                    else:
+                        unreadable.append({**failure, 'observedIdentity': observed})
         after = self.members()
         changed = [pid for pid in before.keys() | after.keys() if
                    pid not in before or pid not in after or
                    before[pid]['startTicks'] != after[pid]['startTicks']]
+        changed = sorted(set(changed) | set(changed_during_read))
         self._verify_root()
         totals = {key: sum(record['memoryKiB'].get(key, 0) for record in records) for key in MEMORY_FIELDS}
         totals['PssAnonPlusSwapPss'] = totals['Pss_Anon'] + totals['SwapPss']
         return {'at': time.time(), 'durationSeconds': time.monotonic() - started,
                 'root': self.root, 'completeStableFamily': not exited and not unreadable and not changed,
-                'exitedDuringSample': exited, 'unreadable': unreadable, 'membershipChanged': changed,
+                'exitedDuringSample': exited, 'exitDetails': exit_details,
+                'unreadable': unreadable, 'membershipChanged': changed,
                 'processes': records, 'totalsKiB': totals,
                 'totalFDs': sum(row['fdCount'] for row in records),
                 'totalThreads': sum(row['threads'] for row in records),

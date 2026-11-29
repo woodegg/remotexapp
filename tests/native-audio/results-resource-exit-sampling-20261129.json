@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T06:25:04.116433+00:00",
+  "status": "passed-scoped-real-kernel-exit-and-live-unreadable-collector-conformance",
+  "releaseQualified": false,
+  "scope": "Only owned synthetic Linux children and read-only process accounting. Not SDK runtime fault, leak-free proof or long-duration acceptance.",
+  "originalFailedAttempt": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "completedRounds": 14,
+    "acknowledgedOperations": 270,
+    "errorClass": "ProcessLookupError",
+    "errno": 3,
+    "browserFamilyReadable": true,
+    "backendSampleUnreadable": true,
+    "originalPIDAfterIdentityProofRecorded": false,
+    "notRetrospectivelyQualified": true,
+    "rawResultSHA256": "6061d6562d9f45d70fc05e59fd438591b7be07059b32b31845518430f0c6f10d",
+    "independentCleanupSHA256": "6a2d1fa3f093dec3aca38437b14297d7024d4534894675ef0eeed48608bc5b4a"
+  },
+  "kernelCounterfactual": {
+    "actualOpenSmapsDescriptor": true,
+    "ownedChildTerminatedAndReapedBeforeRead": true,
+    "actualException": "ProcessLookupError",
+    "actualErrno": 3,
+    "afterProcessAbsent": true,
+    "rawSHA256": "c646194537f7c02f4ab098d9c408ec340317dc41fd2708a05cee33fcf000c73d"
+  },
+  "browserCollector": {
+    "actualOldHelperMisclassificationReproduced": true,
+    "strictREDTests": 2,
+    "conformanceAndExistingOwnershipTestsPassed": 8,
+    "skipped": 0,
+    "originalSourceSHA256": "d2cebbaf2f2732e5407d07f7865932ff28c4b0e6c1f84384838c9ffc20594f77",
+    "repairedSourceSHA256": "a0e0e677852a892fd5188acebefc039e9b54b57147473e9b04624c59ac1aa8c2",
+    "logSHA256": "d71938c3fe61da62eeee6ed9b100d95375d6bae72ec1650dadef8159745df9f8",
+    "liveMissingOrDeniedMemoryStillUnreadable": true,
+    "unprovedESRCHStillUnreadable": true,
+    "verifiedExitIsExplicitIncompleteNotStableZero": true
+  },
+  "privateBackendUIDCollector": {
+    "testsPassed": 8,
+    "skipped": 0,
+    "sourceSHA256": "322f0516d58444c1dc77a92cf04a0694e31d51e15ca17515f6155e44083cacb8",
+    "testsLogSHA256": "8fc350bfce46cf0a5f5cb0ed9f060c1aa6593696b1d445be388862cc6f4b9de4",
+    "actualQuietDedicatedUIDReadWasStable": true,
+    "quietSampleSHA256": "e0c1b20564613a155b2fb8eba67345f515df5d8699531c934f20113e0e9422c5"
+  },
+  "evidenceInterpretation": "An actual post-exit kernel counterfactual explains a valid ESRCH path, but the original failed sample has no after-identity proof and remains incomplete. Never reclassify old failed evidence as passed. Compare matching phases with stable browser-family and backend-UID membership; report and retain excluded churn and unreadable records.",
+  "remaining": [
+    "Exact final resource-collector/harness preflight",
+    "Natural8h and independent90min1000-operation resource/stability review",
+    "Final24-class disposition/candidate/one human UAT"
+  ]
+}

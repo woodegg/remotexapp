@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Make long-run process accounting distinguish an identity-confirmed task exit
+  from unreadable memory. Linux can return ESRCH while reading an already-open
+  smaps file; record exit/churn explicitly and exclude incomplete samples from
+  matched resource comparisons. Missing or denied memory on the same live task
+  remains a failure. This changes test evidence collection, not SDK transport.
+
 - Preserve a healthy native Viewer during transient grant-renewal failures until
   its last confirmed absolute grant deadline. Retry at 1, 2, 5 and then at most
   10-second intervals, clipping to that deadline; only a successful renewal

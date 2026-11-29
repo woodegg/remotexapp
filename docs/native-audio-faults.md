@@ -122,6 +122,9 @@ provide current finite evidence. The first compound positive attempt failed a
 premature canvas assertion; the same-product follow-up observes automatic
 three-Viewer recovery24.38seconds after audio returned. Preserve that failed
 attempt and await display independently: audio readiness is not display readiness.
+The [current finite mixed preflight](../tests/native-audio/results-current-mixed-preflight-20261129.json)
+passes24injections/480acknowledged operations with actual media, rich/large
+clipboard, authority retirement and independent artifact/native/process cleanup.
 A24-injection mixed attempt is not a bijection with this24-class inventory.
 Complete current evidence/disposition audit, natural eight-hour and separate
 90-minute/1000-operation stress/resource review remain required before final UAT.

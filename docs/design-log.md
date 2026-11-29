@@ -6594,3 +6594,25 @@ Portable RED/green evidence and actual immutable positives are distinct gates.
 Preserve failed compound evidence and the lifecycle retirement policy; require
 same-controller positive, complete mixed injection and long resource review
 before final UAT. See native-self-recovery.md for the qualification boundary.
+
+## 2026-11-29 — Classify proven process exits in resource evidence (#119)
+
+A complete mixed attempt stops after14rounds when the backend UID sampler treats
+one actual ProcessLookupError/ESRCH from smaps as unreadable. The browser family
+is readable; the failed raw attempt remains failed. An independent own-child
+counterfactual opens its real smaps descriptor, exits/reaps the child, then reads
+the descriptor and reproduces kernelESRCH. A second independent control reproduces
+the same classification defect in the browser-family collector. This is an
+accounting race, not evidence of an application memory-read permission failure.
+The original sample has no after-identity proof, so its specific task exit is
+not retrospectively proved and its failed attempt remains incomplete.
+
+Supersede FileNotFoundError-only exit handling with PID/start/UID revalidation.
+A proven absent/terminal task is explicit exit/churn; a replacement is identity
+change. Denied/missing memory or ESRCH without exit proof on the same live task
+remains unreadable and fails the gate. Identity-proof failure also remains
+unreadable. Never fill unknown measurements with zero. Preserve original raw
+samples, distinguish readable from stable membership, and exclude churn from
+phase-matched budget comparisons while reporting excluded counts. Qualify the
+collector before natural/stress intervals; do not reinterpret older failed runs
+as accepted or count short counterfactuals as long-duration product evidence.

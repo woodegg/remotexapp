@@ -1389,3 +1389,12 @@ media state separately. A live-port semantic rejection, uncommitted journal
 write, newer local/shared intent, release or disposal must not be acknowledged
 by this exception. No automatic on replay, host retry loop or new capture is
 introduced. Actual compound recovery and remaining long gates stay required.
+
+AUD-006 resource-evidence refinement (2026-11-29): proportional-memory collection
+must recheck PID/start-time/UID after a failed proc read. Record a proven exit or
+identity replacement as explicit incomplete/churn evidence, never stable zero.
+ESRCH from an open smaps descriptor after task exit differs from denied/missing
+memory on the same live task. An unproved exit or unreadable identity remains
+an unreadable sample. Resource comparisons require matching application phases
+and stable browser-family/backend-UID membership; preserve excluded/raw records.
+Sampler conformance and a finite preflight are not long-duration acceptance.

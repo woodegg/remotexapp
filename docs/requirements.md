@@ -1457,3 +1457,13 @@ route's ACK cannot hide three seconds of missing ACKs on another route with
 continued current PCM. Quiet routes do not trigger that watchdog. Recovery
 rebinds the existing playback graph/media; no new capture authorization or
 transport heartbeat is introduced.
+
+AUD-006 playback admission refinement (2026-11-29): a frame that can immediately
+use its current route's available credits must not evict another route's unsent
+PCM. Validate current playback owner, connection/reset epoch, route object,
+domain and speaker revision before direct admission. Never overtake an earlier
+unsent frame on the same route. Use the same scoped credit allocator as queued
+delivery; retain eight aggregate unsent frames/200ms and8 outstanding per route,
+64 aggregate. True pressure may still discard complete unsent frames. No host
+API, permission, Worker protocol or Context latency change. Paired actual-source
+replay is separate from rebuilt native/device/fault/resource/long qualification.

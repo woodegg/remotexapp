@@ -1251,3 +1251,11 @@ one twelve-frame burst overflow its eight-frame receiver by four frames.
 Per-route admission retains four unsent and renders all twelve in order.
 Outstanding IDs are bounded8 per route/64 aggregate; unsent8/200ms stays bounded.
 Native, privacy/retirement, resources and natural/stress acceptance are pending.
+
+
+Development [P28 playback admission](../tests/performance/native-playback-admission/README.md)
+isolates enqueue-before-admission from direct delivery under the same bounds.
+With8 outstanding/8 unsent A frames, immediately deliverable B/C traffic used
+to evict one A frame unnecessarily. The paired actual-source control preserves
+all16 A frames instead of15 and all16 B/C frames without larger queues. Native,
+fault, privacy/retirement, resource and long qualification remain pending.

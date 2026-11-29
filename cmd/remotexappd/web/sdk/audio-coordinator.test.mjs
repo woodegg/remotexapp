@@ -110,6 +110,21 @@ test('a route awaiting its own credit does not block another speaker',async()=>{
  }finally{f.cleanup();}
 });
 
+test('a deliverable speaker frame cannot evict another route full unsent FIFO',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);a.send('playback-ready',{ready:true});
+  for(let slot=1;slot<=3;slot++){await acquire(a,String(slot),'app-'+slot);await a.request('speaker',{ref:String(slot),enabled:true});}
+  for(let n=1;n<=16;n++)f.coordinator._speaker(speakerPacket(n,1));
+  assert.equal(f.coordinator.playbackPending.length,8);
+  for(let slot=2;slot<=3;slot++)for(let n=1;n<=8;n++)f.coordinator._speaker(speakerPacket(n,slot));
+  assert.equal(f.coordinator.dropped,0,'frames immediately deliverable on other routes need no unsent queue space');
+  assert.deepEqual(f.coordinator.playbackPending.map(frame=>new Int16Array(frame.pcm)[0]),[9,10,11,12,13,14,15,16]);
+  for(let n=0;n<8;n++)a.send('playback-credit',{slot:1});
+  assert.deepEqual(a.messages.filter(m=>m.type==='playback'&&m.slot===1).map(m=>new Int16Array(m.pcm)[0]),Array.from({length:16},(_,i)=>i+1));
+  assert.equal(f.coordinator.playbackPending.length,0);
+ }finally{f.cleanup();}
+});
+
 test('eight independent speaker windows retain at most64 in-flight and eight unsent frames',async()=>{
  const f=fixture();try{
   const a=f.peer();await ready(a);a.send('playback-ready',{ready:true});

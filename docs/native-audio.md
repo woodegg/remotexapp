@@ -470,3 +470,9 @@ route's ACK cannot hide three seconds of missing ACKs on another route with
 continued current PCM. Quiet routes do not trigger that watchdog. Recovery
 rebinds the existing playback graph/media; no new capture authorization or
 transport heartbeat is introduced.
+
+Development playback admission also checks whether a new frame can be sent
+before reserving unsent space. An immediately deliverable route must not evict
+another route's pending sound. Same-route FIFO, current-owner/epoch fences and
+8 unsent/200ms bounds remain; see [P28](../tests/performance/native-playback-admission/README.md).
+Its paired source regression is not default native or long-run qualification.

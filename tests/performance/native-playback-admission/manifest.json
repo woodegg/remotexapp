@@ -1,0 +1,16 @@
+{
+  "experiment": "P28",
+  "baselineCommit": "3d26a20d72204f8e46a9a552a5a7903f17d8dee5",
+  "baselineSourceSHA256": "7a2144abc7f145f782fd38e079f7305bc445ba60fd3e8b0e7f2903f823151856",
+  "candidateSourceSHA256": "4f04e888dc9abda6d2113099899ef3c8eb3e96b6912bee05b37e64c83e44416f",
+  "harnessSHA256": "a9b4d4d891ae46c739e88716c89eca7b7a05120207696aabd519bf3580c9a0bc",
+  "primaryVariable": "Enqueue and evict before checking current route credits versus direct delivery before allocating unsent FIFO space. Same eight unsent, eight per-route outstanding and24 aggregate credits.",
+  "status": "pending-default-native-and-long-qualification",
+  "resultSHA256": "2dfde269d78dd7acc7c7c6ad3646bc2f4f7f37b1dab3c4ec180ebbbdeba041c6",
+  "qualifiedScope": "deterministic actual coordinator admission replay and focused tests only",
+  "remaining": [
+    "Default immutable native duplex/all faults",
+    "Privacy/native retirement/resources",
+    "Natural eight hours/separate stress/final UAT"
+  ]
+}

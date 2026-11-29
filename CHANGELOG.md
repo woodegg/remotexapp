@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Deliver already-admissible speaker frames before claiming unsent FIFO space.
+  A healthy route must not evict another route's waiting sound merely to
+  enqueue and immediately dequeue its own frame. Keep all credit/epoch/FIFO
+  fences and existing eight-frame/200 ms bounds. Paired production-source
+  regression removes one avoidable loss; native and long qualification pending.
+
 - Isolate playback admission to eight outstanding frame IDs per runtime route,
   64 aggregate, so one speaker cannot borrow a quiet route's queue space.
   Fence credits by playback/route epochs and consume each frame ID once.

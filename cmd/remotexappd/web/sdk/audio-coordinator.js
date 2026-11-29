@@ -625,20 +625,27 @@ export class AudioCoordinator {
     peer.credits=Math.min(peer.creditLimit,peer.credits+1);peer.playbackStarvedAt=null;state.starvedAt=null;
     this._drainPlayback();
   }
+  _playbackCurrent(frame,peer=this.player) {
+    const route=frame.route;
+    return peer===this.player && peer?.ready && this.ports.has(peer.port) && frame.peer===peer && frame.epoch===peer.playbackEpoch && frame.connection===this.connection &&
+      route.speaker && route.actualSpeaker && !route.retired && frame.domain===route.domain && frame.revision===route.speakerRevision &&
+      peer.playbackSlots.get(route.slot)===frame.credit && [...this.routes.values()].includes(route);
+  }
+  _sendPlaybackFrame(frame) {
+    const {peer,route,credit,pcm}=frame;
+    peer.credits--;const creditId=++credit.next;credit.inflight.add(creditId);
+    this._playback(peer,{type:'playback',slot:route.slot,routeEpoch:credit.epoch,creditId,pcm},[pcm]);
+  }
   _drainPlayback() {
     const peer=this.player;
     for(let index=0;index<this.playbackPending.length;){
-      const frame=this.playbackPending[index],route=frame.route;
-      if(!peer?.ready || !this.ports.has(peer.port) || frame.peer!==peer || frame.epoch!==peer.playbackEpoch || frame.connection!==this.connection ||
-          !route.speaker || !route.actualSpeaker || route.retired || frame.domain!==route.domain ||
-          frame.revision!==route.speakerRevision || peer.playbackSlots.get(route.slot)!==frame.credit || ![...this.routes.values()].includes(route)){
+      const frame=this.playbackPending[index];
+      if(!this._playbackCurrent(frame,peer)){
         this.playbackPending.splice(index,1);continue;
       }
       if(playbackTime(this.env)-frame.at>MAX_PLAYBACK_PENDING_MS){this.playbackPending.splice(index,1);this.dropped++;continue;}
       if(peer.credits<1 || frame.credit.inflight.size>=8){peer.playbackStarvedAt ??= Date.now();frame.credit.starvedAt ??= Date.now();index++;continue;}
-      this.playbackPending.splice(index,1);peer.credits--;
-      const creditId=++frame.credit.next;frame.credit.inflight.add(creditId);
-      this._playback(peer,{type:'playback',slot:route.slot,routeEpoch:frame.credit.epoch,creditId,pcm:frame.pcm},[frame.pcm]);
+      this.playbackPending.splice(index,1);this._sendPlaybackFrame(frame);
     }
   }
   _speaker(data) {
@@ -653,10 +660,17 @@ export class AudioCoordinator {
     // Consumption and its credit ACK are asynchronous. Keep a bounded unsent
     // FIFO through short ACK delays; sustained overload still drops whole PCM.
     this._drainPlayback();
-    if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){this.playbackPending.shift();this.dropped++;}
     const credit=this._playbackSlot(peer,route);credit.ingressAt=Date.now();
-    this.playbackPending.push({at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,credit,
-      revision:route.speakerRevision,pcm:silent?new ArrayBuffer(3840):data.slice(8)});
+    const frame={at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,credit,
+      revision:route.speakerRevision,pcm:silent?new ArrayBuffer(3840):data.slice(8)};
+    if(!this._playbackCurrent(frame))return;
+    // An immediately deliverable frame does not occupy the unsent FIFO. Do not
+    // evict another route's sound merely to enqueue and immediately dequeue it.
+    if(peer.credits>0 && credit.inflight.size<8 && !this.playbackPending.some(pending=>pending.route===route)){
+      this._sendPlaybackFrame(frame);return;
+    }
+    if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){this.playbackPending.shift();this.dropped++;}
+    this.playbackPending.push(frame);
     this._drainPlayback();
   }
   _mic(peer,message,media = null) {

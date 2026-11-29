@@ -6816,3 +6816,22 @@ route's ACK cannot hide three seconds of missing ACKs on another route with
 continued current PCM. Quiet routes do not trigger that watchdog. Recovery
 rebinds the existing playback graph/media; no new capture authorization or
 transport heartbeat is introduced.
+
+## 2026-11-29 — Check playback admission before unsent eviction (#119)
+
+A paired production-code control independently reproduces one avoidable loss:
+route A has eight outstanding and eight unsent frames; a frame on B has its own
+available credits, yet enqueue-first evicts A's oldest waiting frame immediately
+before sending B. B never needed waiting space. This is one queue defect, not
+an explanation for every native capture/render impairment.
+
+Supersede enqueue-before-admission with direct delivery when the current frame
+passes the same owner/connection/epoch/route/domain/revision fences and scoped
+credit limits and has no older pending frame on its own route. Both direct and
+queued paths share credit allocation; queued paths retain their invalidation,
+expiry and independent-route ordering. Do not enlarge any buffer or age cap.
+Worker12/hub10, host intent methods, server PCM and Context latency remain.
+[P28](../tests/performance/native-playback-admission/README.md) preserves all16 A
+frames versus the previous15, while B/C each deliver8. Regression/model proofs
+remain separate from default immutable native, fault, privacy/retirement,
+resource, natural/stress and final UAT gates.

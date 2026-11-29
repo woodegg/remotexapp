@@ -8,7 +8,7 @@ qualification, not separate acceptance of small implementation checkpoints.
 PR #118 now carries this implementation, superseding its initial test-only scope.
 This document is an implementation target and gate list, not a claim of passage.
 
-The current development pair uses audio Worker 11 and bootstrap registry 10.
+The current development pair uses audio Worker 12 and bootstrap registry 10.
 Earlier numbered checkpoints below describe their original scoped artifacts.
 The newer native Viewer lease-retirement repair at the end of this document
 changes the Core/SDK recovery classification without changing that Worker wire
@@ -1009,3 +1009,9 @@ natural eight-hour review remain pending. Baseline evidence is preserved in
 [valid lease window](../tests/kasm-native/results-valid-native-lease-window-20261129.json)
 and [committed off](../tests/native-audio/results-committed-off-worker-loss-20261129.json).
 Neither result is release or UAT acceptance.
+
+Development playback admission also checks whether a new frame can be sent
+before reserving unsent space. An immediately deliverable route must not evict
+another route's pending sound. Same-route FIFO, current-owner/epoch fences and
+8 unsent/200ms bounds remain; see [P28](../tests/performance/native-playback-admission/README.md).
+Its paired source regression is not default native or long-run qualification.

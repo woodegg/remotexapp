@@ -8,15 +8,15 @@
     "cmd/remotexappd/managed.go": "8ecc286a5990e2b6cedd1fc9fd7926348dc962572989584495266074c1a7ed5e",
     "cmd/remotexappd/model.go": "bba1d5833b4e6da83c002b45790fda77385cb0577633370072afdb278cb30aa1"
   },
-  "harnessSHA256": "4a52297d913adabbde8d1a436ece833df3bdd2c6389989b0bdc1cee192e64b16",
+  "harnessSHA256": "e1677321d5d82d44c6107ea0ac92417d7d3930ba8a020603b7f1d543c9067a81",
   "benchmarkSourceSHA256": "3a4529fb808e5a8089f67a6d77200262d88d5a3e30f224fb09d2c108818df7f9",
-  "status": "pending-repaired-native-and-long-qualification",
-  "resultSHA256": "9ad054e3a70de39ebae706817261d6ff5fbb846f84e8ae07943f28fff6d5c6c2",
-  "qualifiedScope": "portable warm description read-cost comparison and filesystem invalidation regressions only",
+  "status": "pending-native-audio-and-long-qualification",
+  "resultSHA256": "e3813c4bac57e5771fcbb12e06aa076304e3cd9e45549c3400f5fb7a05dffe82",
+  "qualifiedScope": "portable and native warm description read-cost controls and filesystem invalidation regressions only",
   "remaining": [
-    "Rebuilt native before/after read and CPU cost",
     "Default native audio/fault recovery",
     "Natural/stress/resource and exact-candidate UAT"
   ],
-  "nativeBeforeSHA256": "6a5da9be88aaa38c2839d9277fa78bb548c94b9b29ff58cf4f5226aac114e554"
+  "nativeBeforeSHA256": "6a5da9be88aaa38c2839d9277fa78bb548c94b9b29ff58cf4f5226aac114e554",
+  "nativeAfterSHA256": "3f10dcb505c2552907e73f0dbcc617a27f14dec4ffa0b213d1e7fc8d1bbd8c3d"
 }

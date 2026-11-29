@@ -242,6 +242,18 @@ the shared connection. The Pulse writer retains at most five queued frames
 (100 ms), dropping the oldest under pressure. Packet read bounds and the
 independent control-message limit remain in place.
 
+The development server reserves sixteen additional entries for control replies
+in its ordered output queue. At most eight queued entries may contain PCM;
+ordinary PCM pressure drops excess frames instead of closing shared audio on a
+microphone or speaker switch acknowledgment. Control and PCM keep one FIFO:
+priority replies must not overtake already admitted media across an off/rebind
+boundary. The writer returns PCM admission capacity when dequeuing a frame.
+The total queue remains bounded at twenty-four entries; control-only overload still
+closes the channel rather than silently losing acknowledgments. Wire format,
+browser credits, route authorization and microphone writer bounds are unchanged.
+The deterministic saturated-queue regression is separate from real-browser
+recovery, waveform quality and long-run qualification.
+
 Non-silent PCM payload is 1.536 Mbit/s per speaker and 0.768 Mbit/s for one mic
 before WebSocket/TLS/IP overhead. Silence markers reduce quiet traffic, not
 connection lifetime. The audio rate display counts protocol packets including their PCM headers,

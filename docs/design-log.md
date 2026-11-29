@@ -6637,3 +6637,27 @@ The microphone plane, host intent API, authorization and connection recovery do
 not change. Preserve the measured latency tradeoff and the pre-fix actual and
 model failures. P22 remains pending repaired immutable/browser proof; natural
 eight-hour, stress/resource and exact-candidate UAT remain separate gates.
+
+
+## 2026-11-29 — Reserve audio control capacity in the existing FIFO
+
+Refs #119 and [AUD-003](requirements.md). A deterministic real-WebSocket
+regression fills the server's eight-entry output queue with admitted speaker
+PCM, then submits a normal microphone-switch acknowledgment. The former shared
+queue treats that acknowledgment as control overload and closes all shared
+audio. This proves a pressure failure mechanism, not the cause of every native
+audio impairment or a completed end-to-end qualification.
+
+Keep one FIFO and limit queued PCM to eight frames, with sixteen additional
+entries available for control (removal plus replacement state for all eight
+routes). Return PCM admission capacity at dequeue, and
+return it immediately if admission fails. Preserve bounded control-only
+overload termination. Separate priority control/media queues are not selected:
+reordering an off/rebind acknowledgment ahead of old PCM would weaken the
+existing media boundary. No wire format, authorization, browser credits or host
+intent API changes. This supersedes only the server's shared eight-entry
+admission policy; previous media, epoch and retirement decisions remain.
+
+Real-browser fault/data recovery, source-waveform diagnosis and the full
+natural/stress resource qualification are still required. A short queue
+regression is not acceptance of the development release.

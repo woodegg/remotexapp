@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -22,6 +23,10 @@ const audioLease = 30 * time.Second
 const audioMaxRoutes = 8
 const audioMaxScopes = 64
 const audioGrantPrefix = "remotexapp-audio."
+const audioPCMQueueLimit = 8
+
+// Reconfiguration can emit removal plus replacement state for every route.
+const audioControlQueueReserve = 2 * audioMaxRoutes
 
 var errAudioGenerationRetired = errors.New("audio runtime generation retired")
 
@@ -64,12 +69,19 @@ type audioConnection struct {
 	expires     time.Time
 	routes      map[byte]*audioRoute
 	output      chan audioOutput
+	queuedPCM   atomic.Int32
 	done        chan struct{}
 	once        sync.Once
 	sequence    uint32
 	hasSequence bool
 	dropped     uint64
 }
+
+func newAudioConnection(service *audioService, scope *audioScope) *audioConnection {
+	return &audioConnection{service: service, scope: scope, id: audioToken(), expires: time.Now().Add(audioLease),
+		routes: map[byte]*audioRoute{}, output: make(chan audioOutput, audioPCMQueueLimit+audioControlQueueReserve), done: make(chan struct{})}
+}
+
 type audioService struct {
 	closed            bool
 	mu                sync.Mutex
@@ -420,7 +432,7 @@ func (a *audioService) upgrade(w http.ResponseWriter, r *http.Request) {
 	}
 	delete(a.grants, key)
 	// Reserve before upgrade so two simultaneous handshakes cannot own one scope.
-	c := &audioConnection{service: a, scope: scope, id: audioToken(), expires: time.Now().Add(audioLease), routes: map[byte]*audioRoute{}, output: make(chan audioOutput, 8), done: make(chan struct{})}
+	c := newAudioConnection(a, scope)
 	scope.connection = c
 	up := websocket.Upgrader{ReadBufferSize: 4096, WriteBufferSize: 4096, CheckOrigin: sameOrigin, Subprotocols: []string{protocol}}
 	socket, err := up.Upgrade(w, r, nil)
@@ -481,9 +493,18 @@ func (c *audioConnection) sendJSON(value any) {
 	}
 }
 func (c *audioConnection) sendPCM(data []byte) {
+	// Reserve space for control replies without moving them ahead of older PCM.
+	// A shared full PCM/control queue otherwise closes the entire connection on
+	// an ordinary route acknowledgment. Keep the existing eight-PCM-frame cap.
+	if c.queuedPCM.Add(1) > audioPCMQueueLimit {
+		c.queuedPCM.Add(-1)
+		c.dropped++
+		return
+	}
 	select {
 	case c.output <- audioOutput{websocket.BinaryMessage, data}:
 	default:
+		c.queuedPCM.Add(-1)
 		c.dropped++
 	}
 }
@@ -495,6 +516,9 @@ func (c *audioConnection) writeLoop() {
 		case <-c.done:
 			return
 		case out := <-c.output:
+			if out.kind == websocket.BinaryMessage {
+				c.queuedPCM.Add(-1)
+			}
 			_ = c.socket.SetWriteDeadline(time.Now().Add(3 * time.Second))
 			if c.socket.WriteMessage(out.kind, out.data) != nil {
 				c.socket.Close()

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Reserve bounded server audio queue capacity for control replies without
+  increasing the eight-frame PCM backlog. PCM pressure must not disconnect
+  otherwise healthy shared speaker/microphone transport when acknowledging a
+  route switch. Keep one FIFO so old PCM cannot overtake an off/rebind reply.
+  Control-only overload still closes the connection. Real-browser and long-run
+  qualification of this change remain pending.
+
 - Prime three 20 ms frames per speaker before playback and after queue starvation.
   Ordinary ordered-frame arrival jitter must not repeatedly start an empty
   renderer and splice gaps into complete PCM. This adds about 40 ms lookahead;

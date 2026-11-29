@@ -6862,3 +6862,29 @@ sound in both incoming-silence and queued-silence cases while still dropping
 one whole frame at the same capacity. Rebuilt default native quality, full
 fault/boundary/platform, privacy/retirement, resource, natural/stress and final
 UAT remain pending. The existing native microphone investigation is separate.
+
+## 2026-11-29 — Render packet spans and declared silence (#119)
+
+The [current native diagnostics](../tests/native-audio/results-playback-render-boundaries-20261129.json)
+reproduce more than one loss boundary. A later
+playback-owner stall fills the all-sound unsent FIFO and changes otherwise pure
+ingress into impaired delivered/rendered audio. This does not assign every
+earlier output or native input failure to the queue. Reduce avoidable rendering
+work before enlarging buffers or changing native scheduling ownership.
+
+Render contiguous spans within the current packet, returning its existing
+credit only after the same960 samples. Preserve the order of route mixing and
+Float32 assignments, clipping, three-frame priming and partial-head overflow.
+Carry an optional `silent:true` hint only for a validated compact wire packet;
+skip mixing those samples and retain only duration/credit metadata. Never
+content-classify full PCM. Keep its3840-byte envelope: old Worklets ignore the
+hint, and new Worklets render old unhinted frames normally. The legacy document
+relay preserves a strict boolean hint. Worker12 and all existing wire, buffer,
+age, authorization, capture and off/epoch bounds remain unchanged.
+
+[P30](../tests/performance/native-playback-render-cost/README.md) measures fewer
+structural reads and queued PCM references with identical stereo samples and
+credit/statistics/terminal replies. Those counts are not native CPU or latency
+measurements. The new source must still pass rebuilt default audio, faults,
+privacy/retirement, resources, natural/stress and final UAT; microphone native
+FIFO overruns remain a separate investigation.

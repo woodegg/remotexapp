@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Mix playback in packet spans and advance validated compact silence by duration
+  without retaining a zero PCM view or reading its samples. Preserve exact
+  stereo output, timed credits, priming, queue bounds and off/epoch fences.
+  An optional internal hint retains the full PCM envelope for old peers;
+  host APIs, Worker12 and server framing stay unchanged. Structural replay
+  passes; native CPU, audio quality and long qualification remain pending.
+
 - Under speaker backpressure, discard declared compact silence before waiting
   sound. When all waiting frames contain sound, incoming silence cannot evict
   them; all-sound overload keeps oldest whole-frame dropping. Retain eight

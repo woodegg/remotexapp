@@ -556,3 +556,8 @@ per-route credits, retained order and epoch/off/privacy fences. Paired actual
 source replay preserves one otherwise-lost sound frame in each of two cases;
 it is not rebuilt default/native, resource or long qualification. All-sound
 pressure still drops whole frames. Microphone quality remains separate.
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+has exact output/credit parity and lower structural reads/queued quiet PCM
+references. It establishes no new accepted CPU, latency or memory baseline.
+Default native quality, fault, retirement, resource and long gates remain.

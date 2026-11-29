@@ -1,0 +1,91 @@
+{
+  "experiment": "P30",
+  "outcome": "pending",
+  "status": "Actual-source structural replay preserves samples/credits and removes declared-silence PCM reads/retention; rebuilt native quality and long qualification pending.",
+  "baselineCommit": "72af491f9db28831ae4fa050b6892c0a158849b7",
+  "baselineSourceSHA256": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4",
+  "candidateSourceSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+  "harnessSHA256": "6b4759440cbe8ce47497f55828f48b97a189b99b98167c5073912daf091df912",
+  "primaryVariable": "Process complete packet spans and advance declared compact silence by duration, without reading or retaining its zero PCM view. Same full PCM envelope, frame duration, priming, order, capacities, credits and fences.",
+  "cases": {
+    "declared-quiet": {
+      "renderedFrames": 76800,
+      "outputSHA256": "af6c5d292873cf0126568c191ee680a1eeb26ae60592175f5a6868bbed0cc89c",
+      "exactStereoOutputParity": true,
+      "creditsStatsAndTerminalParity": true,
+      "baseline": {
+        "queueHeadReads": 230640,
+        "quietSampleReads": 307200,
+        "quietRetainedPCMBytesAtPrime": 30720
+      },
+      "candidate": {
+        "queueHeadReads": 2160,
+        "quietSampleReads": 0,
+        "quietRetainedPCMBytesAtPrime": 0
+      },
+      "drops": 0,
+      "underruns": 0
+    },
+    "legacy-quiet": {
+      "renderedFrames": 76800,
+      "outputSHA256": "af6c5d292873cf0126568c191ee680a1eeb26ae60592175f5a6868bbed0cc89c",
+      "exactStereoOutputParity": true,
+      "creditsStatsAndTerminalParity": true,
+      "baseline": {
+        "queueHeadReads": 230640,
+        "quietSampleReads": 307200,
+        "quietRetainedPCMBytesAtPrime": 30720
+      },
+      "candidate": {
+        "queueHeadReads": 2160,
+        "quietSampleReads": 307200,
+        "quietRetainedPCMBytesAtPrime": 30720
+      },
+      "drops": 0,
+      "underruns": 0
+    },
+    "all-sound": {
+      "renderedFrames": 76800,
+      "outputSHA256": "a01ab958d704a70733953ddb0aa8ec974d6f8fe6e2f6e004cf537a3ae9ff3a7d",
+      "exactStereoOutputParity": true,
+      "creditsStatsAndTerminalParity": true,
+      "baseline": {
+        "queueHeadReads": 230640,
+        "quietSampleReads": 0,
+        "quietRetainedPCMBytesAtPrime": 0
+      },
+      "candidate": {
+        "queueHeadReads": 2160,
+        "quietSampleReads": 0,
+        "quietRetainedPCMBytesAtPrime": 0
+      },
+      "drops": 0,
+      "underruns": 0
+    },
+    "starvation-and-reprime": {
+      "renderedFrames": 76800,
+      "outputSHA256": "efc76960b553b66696de5fcef4e7f197a20873bf435ba6d43220f1d580c7381b",
+      "exactStereoOutputParity": true,
+      "creditsStatsAndTerminalParity": true,
+      "baseline": {
+        "queueHeadReads": 202389,
+        "quietSampleReads": 269568,
+        "quietRetainedPCMBytesAtPrime": 30720
+      },
+      "candidate": {
+        "queueHeadReads": 1899,
+        "quietSampleReads": 0,
+        "quietRetainedPCMBytesAtPrime": 0
+      },
+      "drops": 0,
+      "underruns": 222
+    }
+  },
+  "limits": [
+    "Proxy counts measure structural reads; they are not native CPU time, a latency improvement or a scheduler guarantee.",
+    "Declared silence metadata comes from validated wire framing; old peers retain full PCM behavior.",
+    "This imports production Worklet source, not a browser/Pulse/native or end-to-end fault test.",
+    "No queue, Context latency, capture, server PCM-wire, Worker contract or authority change; all-sound overload remains lossy.",
+    "Default native duplex/fault/boundary/privacy/retirement/resources, natural8h, separate stress and final UAT remain."
+  ]
+}

@@ -2,11 +2,11 @@
   "experiment": "P28",
   "baselineCommit": "3d26a20d72204f8e46a9a552a5a7903f17d8dee5",
   "baselineSourceSHA256": "7a2144abc7f145f782fd38e079f7305bc445ba60fd3e8b0e7f2903f823151856",
-  "candidateSourceSHA256": "a587a2fd7e28d0319024b251a4b1591a19e83d69f8addb2ceb20fb5ba8243aa2",
+  "candidateSourceSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
   "harnessSHA256": "a9b4d4d891ae46c739e88716c89eca7b7a05120207696aabd519bf3580c9a0bc",
   "primaryVariable": "Enqueue and evict before checking current route credits versus direct delivery before allocating unsent FIFO space. Same eight unsent, eight per-route outstanding and24 aggregate credits.",
   "status": "pending-default-native-and-long-qualification",
-  "resultSHA256": "3d15c73dd9b8a81a69af77ab067ba44c78f3b92830a33a18dbc1fda84e8ecb96",
+  "resultSHA256": "11e9647d9dd3d3db9be133d0f6d730868ee550ed605e727b5864917d4e87c941",
   "qualifiedScope": "deterministic actual coordinator admission replay and focused tests only",
   "remaining": [
     "Default immutable native duplex/all faults",

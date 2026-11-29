@@ -47,6 +47,25 @@ function speakerPacket(value,slot=1){
  const packet=new ArrayBuffer(3848);new Uint8Array(packet).set([1,1,slot,0]);new Int16Array(packet,8).fill(value);return packet;
 }
 
+test('only validated compact silence carries the optional render hint and retains a legacy PCM envelope',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  const quiet=new ArrayBuffer(8);new Uint8Array(quiet).set([1,1,1,1]);
+  f.coordinator._speaker(quiet);
+  const sent=a.messages.findLast(m=>m.type==='playback');
+  assert.equal(sent.silent,true);assert.equal(sent.pcm.byteLength,3840);assert.ok(new Int16Array(sent.pcm).every(v=>v===0));
+  f.coordinator._speaker(speakerPacket(0));
+  assert.equal(Object.hasOwn(a.messages.findLast(m=>m.type==='playback'),'silent'),false,'full zero PCM is not classified by inspecting its contents');
+  const count=a.messages.filter(m=>m.type==='playback').length;
+  const malformed=speakerPacket(1000);new Uint8Array(malformed)[3]=1;f.coordinator._speaker(malformed);
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,count,'a compact flag with a full body remains invalid');
+  const direct=[],media={start(){},close(){},postMessage:m=>direct.push(m)};
+  a.send('playback-media',{binding:'quiet-render',port:media});f.coordinator._speaker(quiet);
+  const frame=direct.findLast(m=>m.op==='frame');
+  assert.equal(frame.silent,true,'direct Worker/Worklet media preserves the optional hint');assert.equal(frame.pcm.byteLength,3840);
+ }finally{f.cleanup();}
+});
+
 test('one speaker cannot borrow another route credits and overflow its actual Worklet',async()=>{
  const f=fixture();try{
   const a=f.peer();await ready(a);for(let i=1;i<=3;i++){await acquire(a,String(i),'app-'+i);await a.request('speaker',{ref:String(i),enabled:true});}

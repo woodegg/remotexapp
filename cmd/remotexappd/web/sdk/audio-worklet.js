@@ -59,7 +59,11 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
       // Dropping a partly rendered head splices PCM at an arbitrary quantum.
       const [discarded]=stream.queue.splice(stream.offset>0?1:0,1); this.dropped++; this._credit(data.slot,stream.routeEpoch,discarded.creditId);
     }
-    stream.queue.push({samples:new Int16Array(data.pcm),creditId:data.creditId});
+    // Optional metadata comes only from a validated compact-silence packet.
+    // Keep the full PCM envelope for old peers, but retain no sample view for
+    // declared silence. Its duration and credit remain identical to sound.
+    const silent=data.silent===true;
+    stream.queue.push({samples:silent?null:new Int16Array(data.pcm),silent,creditId:data.creditId});
   }
   process(_inputs, outputs) {
     if (this.disposed) {
@@ -79,11 +83,18 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
         stream.started=true;stream.rebuffering=false;
       }
       let missed = false;
-      for (let i=0;i<out[0].length;i++) {
+      for (let i=0;i<out[0].length;) {
         const frame = stream.queue[0]; if (!frame) { missed = true; break; }
-        out[0][i] += frame.samples[stream.offset*2]/32768;
-        if (out[1]) out[1][i] += frame.samples[stream.offset*2+1]/32768;
-        if (++stream.offset === 960) { stream.queue.shift(); stream.offset = 0; this._credit(slot,stream.routeEpoch,frame.creditId); }
+        const count=Math.min(out[0].length-i,960-stream.offset);
+        if(!frame.silent){
+          const samples=frame.samples,left=out[0],right=out[1];
+          for(let n=0,offset=stream.offset*2;n<count;n++,offset+=2){
+            left[i+n]+=samples[offset]/32768;
+            if(right)right[i+n]+=samples[offset+1]/32768;
+          }
+        }
+        i+=count;stream.offset+=count;
+        if (stream.offset === 960) { stream.queue.shift(); stream.offset = 0; this._credit(slot,stream.routeEpoch,frame.creditId); }
       }
       if (missed) { this.underruns++;stream.started=false;stream.rebuffering=true; }
     }

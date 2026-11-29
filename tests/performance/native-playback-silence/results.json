@@ -5,7 +5,7 @@
   "primaryVariable": "At the same eight-frame unsent capacity, discard oldest declared compact silence (or incoming silence if all pending frames are sound), otherwise retain oldest whole-frame overload policy.",
   "baselineCommit": "f73477b21f36e9eefab09bd68bd0a892284c62a1",
   "baselineSourceSHA256": "4f04e888dc9abda6d2113099899ef3c8eb3e96b6912bee05b37e64c83e44416f",
-  "candidateSourceSHA256": "a587a2fd7e28d0319024b251a4b1591a19e83d69f8addb2ceb20fb5ba8243aa2",
+  "candidateSourceSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
   "harnessSHA256": "7d8c9956a5ac690af85ef51ca9516388d122f846b297f0b2d9d27900c5beea57",
   "cases": {
     "oldest-only": {

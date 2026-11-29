@@ -255,7 +255,7 @@ export class AudioCoordinator {
     const media=peer.playbackMedia;
     if(!media){this._send(peer,{...message,epoch:peer.playbackEpoch},transfer);return;}
     const op=message.type==='playback'?'frame':message.type==='remove-playback'?'remove':'reset';
-    try {media.port.postMessage({op,epoch:peer.playbackEpoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId,pcm:message.pcm},transfer || []);}
+    try {media.port.postMessage({op,epoch:peer.playbackEpoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId,pcm:message.pcm,...(message.silent===true?{silent:true}:{})},transfer || []);}
     catch {this._failPlaybackMedia(peer);}
   }
   _muteSpeaker(route,reason = '') {
@@ -634,7 +634,7 @@ export class AudioCoordinator {
   _sendPlaybackFrame(frame) {
     const {peer,route,credit,pcm}=frame;
     peer.credits--;const creditId=++credit.next;credit.inflight.add(creditId);
-    this._playback(peer,{type:'playback',slot:route.slot,routeEpoch:credit.epoch,creditId,pcm},[pcm]);
+    this._playback(peer,{type:'playback',slot:route.slot,routeEpoch:credit.epoch,creditId,pcm,...(frame.silent?{silent:true}:{})},[pcm]);
   }
   _drainPlayback() {
     const peer=this.player;

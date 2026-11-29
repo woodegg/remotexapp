@@ -485,3 +485,12 @@ per-route credits, retained order and epoch/off/privacy fences. Paired actual
 source replay preserves one otherwise-lost sound frame in each of two cases;
 it is not rebuilt default/native, resource or long qualification. All-sound
 pressure still drops whole frames. Microphone quality remains separate.
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+renders contiguous packet spans and advances declared silence by duration.
+Only validated compact wire silence receives optional internal `silent:true`;
+its3840-byte envelope remains, so old Worklets still render zeros and new ones
+accept old unhinted PCM. Silent queued frames retain no PCM view, but keep their
+normal timed credits. Host intent APIs, Worker12, capture, priming and all queue,
+age and off/epoch fences remain unchanged. Structural parity is not native or
+long-duration acceptance.

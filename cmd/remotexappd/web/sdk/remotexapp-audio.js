@@ -829,7 +829,7 @@ export class RemoteXAppAudio extends EventTarget {
     }
     if (message.type === 'microphone-credit') { if(!this.capture?.mediaBinding)this.capture?.port.postMessage({op:'credit'}); return; }
     if (message.type === 'playback') {
-      if (this.playback && this.context?.state === 'running') this.playback.port.postMessage({op:'frame',epoch:message.epoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId,pcm:message.pcm},[message.pcm]);
+      if (this.playback && this.context?.state === 'running') this.playback.port.postMessage({op:'frame',epoch:message.epoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId,pcm:message.pcm,...(message.silent===true?{silent:true}:{})},[message.pcm]);
       else this._post({op:'playback-credit',epoch:message.epoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId});
       return;
     }

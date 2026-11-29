@@ -1478,3 +1478,14 @@ frames, enlarge buffers or alter the 200ms/credit/epoch/off/privacy bounds.
 This supersedes oldest-only overload selection in the preceding playback
 refinements; host APIs, Worker12 and capture behavior remain unchanged.
 Paired source replay does not replace default native and long qualification.
+
+AUD-005/006 playback render-cost refinement (2026-11-29): process packet spans
+without changing stereo sample order, clipping, partial-head continuity,
+priming, starvation, credits or off/epoch fences. Validated compact wire silence
+may carry an optional strict-boolean internal hint. Advance its actual duration
+without mixing or retaining a zero PCM view; do not return credits early or
+infer silence from full PCM content. Keep the full3840-byte envelope so old
+peers ignore the hint and new peers accept legacy unhinted PCM. Worker12,
+eight frames per route,64 aggregate and eight unsent/200ms bounds remain.
+Structural read/retention counts and exact-sample parity do not qualify native
+CPU, signal quality, fault recovery, actual memory or long-duration behavior.

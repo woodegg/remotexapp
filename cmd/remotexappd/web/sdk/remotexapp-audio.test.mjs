@@ -41,6 +41,10 @@ test('legacy playback relay preserves frame-credit identity and reset/removal fe
   const identity={epoch:'connection-owner',slot:2,routeEpoch:'current-route',creditId:17};
   const pcm=new ArrayBuffer(3840);f.audio._message({type:'playback',...identity,pcm});
   assert.deepEqual(relayed.at(-1),{op:'frame',...identity,pcm});
+  f.audio._message({type:'playback',...identity,pcm,silent:true});
+  assert.deepEqual(relayed.at(-1),{op:'frame',...identity,pcm,silent:true});
+  f.audio._message({type:'playback',...identity,pcm,silent:1});
+  assert.deepEqual(relayed.at(-1),{op:'frame',...identity,pcm});
   f.audio._message({type:'remove-playback',...identity});assert.deepEqual(relayed.at(-1),{op:'remove',epoch:identity.epoch,slot:2,routeEpoch:identity.routeEpoch});
   f.audio._message({type:'reset-playback',epoch:'next'});assert.deepEqual(relayed.at(-1),{op:'reset',epoch:'next'});
   f.audio.context.state='suspended';f.audio._message({type:'playback',...identity,pcm});

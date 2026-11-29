@@ -759,3 +759,13 @@ fails speaker output and still has an input FIFO overrun in the fault trace.
 None of these controls is an accepted product repair. Preserve the original
 quality, authority, cleanup and long-duration gates; do not infer a fix from
 a thread name, requested sample rate or passing subsection of a fault.
+
+The [actual-render boundary control](results-playback-render-boundaries-20261129.json)
+then observes bounded scalar spectra around the unchanged production renderer.
+One owner stall stays pure through Worker intake/delivery, rendering and native
+output. Another fills the all-sound Worker FIFO: pure ingress becomes impaired
+delivery and rendering, although the Worklet's own drop/underrun counters stay
+zero. This does not explain an earlier no-Worker-loss native-output failure.
+The observer preserves offline exact samples/credits/retirement but may affect
+native timing. Pending [P30](../performance/native-playback-render-cost/README.md)
+reduces structural render work; it still needs rebuilt default qualification.

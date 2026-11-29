@@ -1,0 +1,16 @@
+{
+  "experiment": "P30",
+  "baselineCommit": "72af491f9db28831ae4fa050b6892c0a158849b7",
+  "baselineSourceSHA256": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4",
+  "candidateSourceSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+  "harnessSHA256": "6b4759440cbe8ce47497f55828f48b97a189b99b98167c5073912daf091df912",
+  "primaryVariable": "Process complete packet spans and advance declared compact silence by duration, without reading or retaining its zero PCM view. Same full PCM envelope, frame duration, priming, order, capacities, credits and fences.",
+  "status": "pending-rebuilt-default-native-and-long-qualification",
+  "qualifiedScope": "paired production-source structural reads/retention and exact-output/credit/statistics parity only",
+  "resultSHA256": "8ee71100beaed0c0469eed3da33e34702419283c586f0d572b4cc89fc164990b",
+  "remaining": [
+    "Default native duplex and full fault/boundary/platform controls",
+    "Privacy/native retirement and actual resources",
+    "Natural8h, separate90min1000ops and finalUAT"
+  ]
+}

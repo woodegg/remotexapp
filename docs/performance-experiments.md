@@ -1269,3 +1269,15 @@ per-route credits, retained order and epoch/off/privacy fences. Paired actual
 source replay preserves one otherwise-lost sound frame in each of two cases;
 it is not rebuilt default/native, resource or long qualification. All-sound
 pressure still drops whole frames. Microphone quality remains separate.
+
+## P30: Packet spans and declared silence rendering
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+compares actual production Worklet sources. Stereo samples and all credit,
+statistics and terminal replies remain identical in declared quiet, legacy
+quiet, all-sound and starvation/re-priming cases. In the three-route declared
+quiet case, structural quiet sample reads fall307,200 to0, queue-head reads
+230,640 to2,160 and queued quiet PCM references30,720 bytes to0. These proxy
+counts are not native CPU/latency or browser reclamation measurements. All
+buffer/age/credit/epoch/capture fences remain; rebuilt default native and long
+qualification are pending, outside the completed register above.

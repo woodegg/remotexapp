@@ -199,3 +199,10 @@ per-route credits, retained order and epoch/off/privacy fences. Paired actual
 source replay preserves one otherwise-lost sound frame in each of two cases;
 it is not rebuilt default/native, resource or long qualification. All-sound
 pressure still drops whole frames. Microphone quality remains separate.
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+preserves exact samples/credits while rendering packet spans and advancing
+declared compact silence without a retained PCM view. The full PCM envelope
+keeps the optional internal hint compatible with old peers. Structural replay
+is not native CPU, audio quality, actual memory or long qualification; current
+caps, priming, Worker12, server framing and authority remain unchanged.

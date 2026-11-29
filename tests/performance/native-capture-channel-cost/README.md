@@ -38,3 +38,12 @@ See [results](results.json) and [manifest](manifest.json). Default rebuilt
 native signal quality, CPU/GC, all faults/boundaries/platforms, privacy/native
 retirement, resources, natural eight hours, separate stress and final UAT
 remain required. This experiment is outside the completed register.
+
+
+A [finite native observation](native-observation.json) subsequently measures
+18 capture-thread small collections in the baseline owner-stall window and
+zero in the candidate window. This is one matched actor window per product,
+with the same native trace/Worker observer. It is not a statistical CPU or
+scheduling improvement: candidate wall time is higher, native input FIFO loss
+remains and both whole runs fail audio quality. No default-quality or long
+qualification follows from the observed collection reduction.

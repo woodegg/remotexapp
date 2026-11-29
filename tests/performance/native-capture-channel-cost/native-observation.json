@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "experiment": "P31",
+  "outcome": "pending",
+  "releaseQualified": false,
+  "status": "Finite native observation of fewer capture collections, but default native audio quality still fails.",
+  "method": {
+    "browser": "Chrome/158.0.8127.88",
+    "sourceRevision": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "syntheticOnly": true,
+    "headedAndSandboxed": true,
+    "templates": 3,
+    "documents": 2,
+    "viewers": 3,
+    "ownerStalled": "capture",
+    "durationMilliseconds": 3500,
+    "sameGraphAndContextPolicy": true,
+    "intentionalGCInInterval": false,
+    "instrumented": true,
+    "observationMayAffectTiming": true,
+    "rawPCMInPublicEvidence": false
+  },
+  "observations": [
+    {
+      "sourceCommit": "6b8b47ebfba46de077de77d56273796250ad7723",
+      "workletSHA256": "7255276cd3d9788547ef20b61356a53018f8307d365a3e51e67a4645f86f2c86",
+      "captureThread": {
+        "scope": "capture",
+        "nativeThreadKind": "Semi-Realtime AudioWorklet thread",
+        "minorGCCount": 18,
+        "minorGCWallMilliseconds": 52.706,
+        "renderCalls": 297,
+        "renderCPUms": 416.607,
+        "renderWallms": 661.651,
+        "maximumRenderStartGapMilliseconds": 22.486
+      },
+      "playbackThread": {
+        "scope": "playback",
+        "nativeThreadKind": "Semi-Realtime AudioWorklet thread",
+        "minorGCCount": 1,
+        "minorGCWallMilliseconds": 1.78,
+        "renderCalls": 299,
+        "renderCPUms": 218.6,
+        "renderWallms": 382.756,
+        "maximumRenderStartGapMilliseconds": 28.324
+      },
+      "nativeInputFIFOEventsInsideStall": 0,
+      "workerInputOneSecondEnergy": [
+        0.9999999424392457,
+        0.9999999424400949,
+        0.9999999424397847
+      ],
+      "workerDrops": 0,
+      "nativeSpeakerEnergy": 0.9887588433848434,
+      "nativeMicEnergy": 0.9999999424402785,
+      "inputSourceEnergy": 0.9999999993708572,
+      "speakerSourceEnergy": 0.9999999993708567,
+      "cleanup": {
+        "profileRemoved": true,
+        "originalNativeProbeIdentitiesExited": true,
+        "livePageNativeRetirementQualified": false
+      },
+      "privateReceiptSHA256": "06643459cd8091d1c23a5969c9c9f2c68a37ff19824fdd2638624d44b2bcf0d3"
+    },
+    {
+      "sourceCommit": "6ee3160bd1b052095ca6e8b692534627133a5563",
+      "workletSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
+      "captureThread": {
+        "scope": "capture",
+        "nativeThreadKind": "Semi-Realtime AudioWorklet thread",
+        "minorGCCount": 0,
+        "minorGCWallMilliseconds": 0.0,
+        "renderCalls": 296,
+        "renderCPUms": 404.105,
+        "renderWallms": 750.435,
+        "maximumRenderStartGapMilliseconds": 34.008
+      },
+      "playbackThread": {
+        "scope": "playback",
+        "nativeThreadKind": "Semi-Realtime AudioWorklet thread",
+        "minorGCCount": 1,
+        "minorGCWallMilliseconds": 1.634,
+        "renderCalls": 297,
+        "renderCPUms": 208.894,
+        "renderWallms": 337.922,
+        "maximumRenderStartGapMilliseconds": 25.069
+      },
+      "nativeInputFIFOEventsInsideStall": 2,
+      "workerInputOneSecondEnergy": [
+        0.4216048021341425,
+        0.9999999427617396,
+        0.999999942758551
+      ],
+      "workerDrops": 0,
+      "nativeSpeakerEnergy": 0.20456687103300475,
+      "nativeMicEnergy": 0.8409099163626614,
+      "inputSourceEnergy": 0.9999999993708565,
+      "speakerSourceEnergy": 0.9999999993708576,
+      "cleanup": {
+        "profileRemoved": true,
+        "originalNativeProbeIdentitiesExited": true,
+        "livePageNativeRetirementQualified": false
+      },
+      "privateReceiptSHA256": "47be4765700372969a66e2e35dfb3c83a673128dea3ea25cdbe293f17e148acb"
+    }
+  ],
+  "privateComparisonReceiptSHA256": "3c5cf2ea85ee26d0c9a66b0c1e92456357681573898c736e7fdee063a5c7defb",
+  "limitations": [
+    "One matched actor window per product; not a statistical CPU/GC comparison.",
+    "Observed capture collections18 to0 do not establish a scheduler or audio-quality guarantee. Both whole runs fail original gates.",
+    "The candidate first loses microphone signal before Worker handling and also fails native speaker quality.",
+    "No full24 faults, natural8h, separate90min1000ops, resource qualification or finalUAT acceptance."
+  ]
+}

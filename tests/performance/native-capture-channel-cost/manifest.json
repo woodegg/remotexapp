@@ -12,5 +12,6 @@
     "Default native capture and speaker quality with actual CPU/GC",
     "Full fault/boundary/platform/privacy/retirement/resources",
     "Natural8h, separate90min1000ops, finalUAT"
-  ]
+  ],
+  "nativeObservationSHA256": "217b105a7f3e3c1cd296f62220fd08a09aba6a28b1890ccad209dd5e24ac5885"
 }

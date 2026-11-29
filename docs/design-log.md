@@ -6458,3 +6458,39 @@ interval. Leave audio target410 terminal and actual401/403/generation retirement
 unchanged. Portable regressions cover new authorization, healthy peers and
 cancellation; a new uninstrumented immutable product must repeat real backlog,
 resource and remaining full qualification before final UAT.
+
+
+## 2026-11-28 — Bound native output and coalesce pending clipboard snapshots (#119)
+
+Repeated actual two-Viewer controls, each copying eight independent 10 MiB
+sources, expose a separate native event-loop stall after the lease-retirement
+repair. The healthy peer misses new content while an independent persistent
+X11 round trip takes about eight seconds. Low-overhead kernel sampling locates
+the native main thread in socket write-ready waits. The actual applied descriptor
+stream reproduces the wait even when constructed nonblocking: buffer overrun
+explicitly calls the waiting flush path. Its sanitizer regression fails on the
+original source and passes with the bounded stream prototype.
+
+Supersede synchronous native output, not the ordered RFB byte-stream contract.
+Opt native Viewer sockets into nonblocking flush plus a grow-on-demand 64 MiB
+outbox ceiling; leave other stream users unchanged. Preserve queued byte order
+and length accounting, convert allocation/capacity failures to connection-local
+stream exceptions, and never drop partial framed messages. The ceiling admits
+ordinary large framebuffer updates as well as the 10 MiB clipboard limit.
+
+Reserve a complete clipboard message and its Fences before framing. Hold one
+in-flight snapshot and only the latest pending native selection cache per
+connection. After the entire body, send a standard Fence Request/BlockBefore
+with a monotonically increasing connection-local receipt. The existing paired
+browser echoes it after parsing prior RFB messages. Only an exact current
+response advances credit; stale/duplicate/future responses do not. This receipt
+means native body parsing, not browser permission or OS clipboard-write success.
+New unsupported or empty selections discard unsent data without recalling a
+framed body. Repeated A-B-A content still represents fresh selections. Preserve
+source revision and destination/CAS checks and configured DLP delay. Legacy
+clients without Fence support defer new bodies while output is queued.
+
+No new host loop, public SDK option, authentication state, custom browser
+operation or protocol-ID change is needed. Build a new immutable native pair;
+never rewrite an existing pin. Focused sanitizer success is not actual-product,
+remaining fault, resource or long-duration acceptance.

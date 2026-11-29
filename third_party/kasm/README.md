@@ -25,6 +25,17 @@ by default. Server and browser client form one separately installed,
 manifest-pinned pair.
 Do not update files inside an installed component directory.
 
+Patch 0032 makes native connection output nonblocking with a 64 MiB maximum
+buffer that grows only when needed. Unlike merely setting descriptor output to
+nonblocking, it also removes the stream's buffer-overrun wait. Clipboard output
+reserves a complete framed message and permits one in-flight snapshot plus the
+latest pending cache. A standard RFB Fence request after the body supplies the
+delivery receipt; the paired browser already echoes it. Receipt credit never
+deduplicates equal content or changes destination revision/CAS admission. This
+does not change the public SDK API or protocol identifier, but it requires a
+new immutable component. Actual slow-recipient, healthy-peer and resource
+qualification remains required; the focused sanitizer tests are not acceptance.
+
 Patch 0025 closes per-Viewer control/display BroadcastChannels, removes global
 window listeners and cancels gesture/resize timers during retirement.
 Previously those channels retained disconnected RFB objects, detached canvases

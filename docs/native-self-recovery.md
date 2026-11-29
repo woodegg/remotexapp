@@ -834,3 +834,24 @@ lease resource; an App/audio target's410 still retires that target. See the
 [adoption contract](native-host-migration.md#retired-native-viewer-leases-sdk-038-development).
 Actual repaired-artifact backlog and full long-duration qualification remain
 required; the finite Go/SDK regression alone is insufficient.
+
+
+## Slow native clipboard recipient (development)
+
+A repaired Viewer lease does not prevent a distinct shared native output stall.
+Repeated 10 MiB sources can fill a slow recipient's descriptor buffer; the
+original stream waits inside its buffer-overrun path and delays the X11 event
+loop and healthy Viewers. Patch 0032 makes native connection output nonblocking
+and bounded, and uses standard Fence receipts for one in-flight clipboard body
+plus the latest pending selection. Complete-message reservation preserves RFB
+framing. Stale receipts cannot release current credit; replacing an unsent
+selection does not remove the outstanding receipt for a body already on the
+wire. A-B-A selections remain distinct even when their payloads match.
+
+The 64 MiB ceiling bounds connection output, not the clipboard transfer size,
+which remains 10 MiB in aggregate. Capacity/allocation failure retires only the
+affected connection through existing recovery; it must not freeze the shared
+server. Old component pins keep their original behavior. This requires a new
+component and actual repeated slow-recipient/healthy-peer, memory and cleanup
+checks before complete fault and long-duration qualification. No acceptance is
+claimed from the focused stream/credit sanitizer tests alone.

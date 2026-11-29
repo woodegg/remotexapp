@@ -877,3 +877,19 @@ credential and channel; fresh grants still require current authorization.
 HTTP 410 on an App/audio retirement endpoint remains terminal for that exact
 target. These endpoint-specific meanings must not be combined into a global
 "retry every 410" rule. Complete candidate qualification remains pending.
+
+
+### Bounded native output and clipboard delivery (development)
+
+Adopt a newly built component containing patch 0032 with the qualified Core/SDK
+pair. Updating Core/SDK while retaining an old component does not remove its
+native blocking output. The SDK and host call surface is unchanged: the paired
+browser already echoes standard RFB Fence requests. Hosts must not implement
+clipboard receipt retries, cache/replay intermediate content or add a second
+Viewer recovery loop. The component bounds connection output and retains one
+in-flight clipboard snapshot plus the latest pending selection. Clipboard
+admission, local permission/focus requirements and the aggregate 10 MiB limit
+remain in effect. The 64 MiB output-buffer ceiling is not an expanded clipboard
+limit. Exact new-component repeated slow-recipient and combined/long resource
+qualification remains pending; this development note is not a release or
+migration acceptance record.

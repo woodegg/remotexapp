@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Keep the native X11 event loop responsive when a Viewer stops receiving large
+  clipboard snapshots. Native output now uses an opt-in, bounded nonblocking
+  buffer. Fence-capable clients allow one in-flight clipboard snapshot and the
+  latest pending selection, advanced by a standard RFB delivery receipt. Slow
+  recipients cannot accumulate every intermediate clipboard body. This needs
+  a newly built native component; complete product qualification is pending.
+
 - Distinguish a retired native Viewer lease (HTTP 410) from denied access
   (HTTP 401/403). A bounded slow-connection shutdown previously removed its
   grant, so a racing renewal could permanently stop SDK recovery. The SDK now

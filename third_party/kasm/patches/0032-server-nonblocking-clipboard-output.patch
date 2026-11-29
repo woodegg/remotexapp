@@ -1,0 +1,274 @@
+--- a/common/rdr/BufferedOutStream.h
++++ b/common/rdr/BufferedOutStream.h
+@@ -38,6 +38,11 @@
+ 
+     size_t bufferUsage();
+ 
++    // Opt-in bounded output. Callers must also use a nonblocking descriptor.
++    // Capacity exhaustion fails this connection instead of waiting for a peer.
++    void setBufferLimit(size_t limit);
++    bool reserveBytes(size_t needed);
++
+   private:
+     // flushBuffer() requests that the stream be flushed. Returns true if it is
+     // able to progress the output (which might still not mean any bytes
+@@ -50,6 +55,7 @@
+ 
+   private:
+     size_t bufSize;
++    size_t bufferLimit;
+     size_t offset;
+     U8* start;
+ 
+--- a/common/rdr/BufferedOutStream.cxx
++++ b/common/rdr/BufferedOutStream.cxx
+@@ -22,6 +22,8 @@
+ #include <config.h>
+ #endif
+ 
++#include <new>
++#include <algorithm>
+ #include <rdr/BufferedOutStream.h>
+ #include <rdr/Exception.h>
+ 
+@@ -31,7 +33,7 @@
+ static const size_t DEFAULT_BUF_SIZE = 16384;
+ 
+ BufferedOutStream::BufferedOutStream()
+-  : bufSize(DEFAULT_BUF_SIZE), offset(0)
++  : bufSize(DEFAULT_BUF_SIZE), bufferLimit(0), offset(0)
+ {
+   ptr = start = sentUpTo = new U8[bufSize];
+   end = start + bufSize;
+@@ -71,8 +73,40 @@
+     ptr = sentUpTo = start;
+ }
+ 
++void BufferedOutStream::setBufferLimit(size_t limit)
++{
++  if (limit < DEFAULT_BUF_SIZE || limit < bufSize)
++    throw Exception("Invalid output buffer limit");
++  bufferLimit = limit;
++}
++
++bool BufferedOutStream::reserveBytes(size_t needed)
++{
++  if (!bufferLimit || needed > bufferLimit) return false;
++  flush();
++  const size_t pending = bufferUsage();
++  if (pending > bufferLimit - needed) return false;
++  if (needed <= avail()) return true;
++  // Compact and grow geometrically, retaining exactly the pending wire bytes.
++  const size_t growth = bufSize <= bufferLimit / 2 ? bufSize * 2 : bufferLimit;
++  const size_t capacity = std::max(growth, pending + needed);
++  U8* replacement = new (std::nothrow) U8[capacity];
++  if (!replacement) throw Exception("Output buffer allocation failed");
++  memcpy(replacement, sentUpTo, pending);
++  delete [] start;
++  start = sentUpTo = replacement;
++  ptr = start + pending;
++  bufSize = capacity;
++  end = start + bufSize;
++  return true;
++}
++
+ void BufferedOutStream::overrun(size_t needed)
+ {
++  if (bufferLimit) {
++    if (!reserveBytes(needed)) throw Exception("Native output buffer limit exceeded");
++    return;
++  }
+   if (needed > bufSize)
+     throw Exception("BufferedOutStream overrun: "
+                     "requested size of %lu bytes exceeds maximum of %lu bytes",
+--- /dev/null
++++ b/common/rfb/NativeClipboardOutput.h
+@@ -0,0 +1,49 @@
++// Per-connection bounded clipboard delivery credit. No payload/history is held here.
++#ifndef RFB_NATIVE_CLIPBOARD_OUTPUT_H
++#define RFB_NATIVE_CLIPBOARD_OUTPUT_H
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <limits>
++
++namespace rfb {
++class NativeClipboardOutput {
++public:
++  static constexpr size_t receiptLength = 34;
++  bool dirty = false;
++  bool waiting = false;
++  uint64_t sequence = 0;
++
++  void changed() { dirty = true; }
++  // Replacing/invalidating an unsent selection cannot recall a framed message.
++  void discardPending() { dirty = false; }
++  bool exhausted() const { return sequence == std::numeric_limits<uint64_t>::max(); }
++  bool begin(bool receipt, char* payload) {
++    if (!dirty || waiting || (receipt && exhausted())) return false;
++    dirty = false;
++    if (!receipt) return true;
++    waiting = true;
++    ++sequence;
++    std::memcpy(payload, "rx-clip-delivered:", 18);
++    for (size_t i = 0; i < 16; ++i)
++      payload[18+i] = "0123456789abcdef"[(sequence >> ((15-i)*4)) & 15];
++    return true;
++  }
++  static bool owned(const char* data, size_t len) {
++    return data && len >= 18 && !std::memcmp(data, "rx-clip-delivered:", 18);
++  }
++  bool acknowledge(const char* data, size_t len) {
++    if (!waiting || len != receiptLength || !owned(data, len)) return false;
++    uint64_t value = 0;
++    for (size_t i = 18; i < receiptLength; ++i) {
++      const char c = data[i];
++      if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
++      value = (value << 4) | (c <= '9' ? c-'0' : c-'a'+10);
++    }
++    if (value != sequence) return false;
++    waiting = false;
++    return true;
++  }
++};
++}
++#endif
+--- a/common/rfb/VNCSConnectionST.h
++++ b/common/rfb/VNCSConnectionST.h
+@@ -34,6 +34,7 @@
+ #include <rfb/SConnection.h>
+ #include <rfb/Timer.h>
+ #include <rfb/NativeClipboardOrder.h>
++#include <rfb/NativeClipboardOutput.h>
+ #include <rfb/unixRelayLimits.h>
+ 
+ #include <rfb/encoders/EncoderProbe.h>
+@@ -330,6 +331,7 @@
+     Timer clipboardReadTimer;
+     bool nativeClipboardRejected = false;
+     NativeClipboardOrder clipboardOrder;
++    NativeClipboardOutput clipboardOutput;
+     rdr::U64 clipboardCommitRevision = 0;
+     rdr::U64 nativeClipboardDataRevision = 0;
+     bool clipboardOrderingAllowed();
+--- a/common/rfb/VNCSConnectionST.cxx
++++ b/common/rfb/VNCSConnectionST.cxx
+@@ -76,6 +76,10 @@
+     udpFramesSinceFull(0), complainedAboutNoViewRights(false),
+     clientUsername("username_unavailable")
+ {
++  // This shared X11 event loop must never wait for a slow recipient. Grow only
++  // as needed, bounded above even if a client forges delivery acknowledgements.
++  sock->outStream().setBlocking(false);
++  sock->outStream().setBufferLimit(64 * 1024 * 1024);
+   setStreams(&sock->inStream(), &sock->outStream());
+   peerEndpoint.buf = sock->getPeerEndpoint();
+   VNCServerST::connectionsLog.write(1,"accepted: %s", peerEndpoint.buf);
+@@ -279,8 +283,10 @@
+     sock->outStream().flush();
+     // Flushing the socket might release an update that was previously
+     // delayed because of congestion.
+-    if (sock->outStream().bufferUsage() == 0)
++    if (sock->outStream().bufferUsage() == 0) {
++      writeBinaryClipboard();
+       writeFramebufferUpdate();
++    }
+   } catch (rdr::Exception &e) {
+     close(e.str());
+   }
+@@ -478,6 +484,7 @@
+   binclipTimer.stop();
+   nativeClipboardRejected = false;
+   nativeClipboardDataRevision = 0;
++  clipboardOutput.discardPending();
+   clearBinaryClipboard();
+ }
+ 
+@@ -501,6 +508,7 @@
+     if (invalid) {
+       nativeClipboardRejected = true;
+       binclipTimer.stop();
++      clipboardOutput.discardPending();
+       clearBinaryClipboard();
+       return;
+     }
+@@ -516,10 +524,13 @@
+ 
+     if (binaryClipboard.empty()) nativeClipboardDataRevision = server->nativeClipboardRevision();
+     if (clipboardOrder.subscribed && nativeClipboardDataRevision != server->nativeClipboardRevision()) {
+-      nativeClipboardRejected = true; binclipTimer.stop(); clearBinaryClipboard(); return;
++      nativeClipboardRejected = true; binclipTimer.stop(); clipboardOutput.discardPending(); clearBinaryClipboard(); return;
+     }
+     addBinaryClipboard(mime, data, len, id);
+-    if (complete) writeBinaryClipboard();
++    if (complete) {
++      clipboardOutput.changed();
++      writeBinaryClipboard();
++    }
+   } catch(rdr::Exception& e) {
+     close(e.str());
+   }
+@@ -1178,6 +1189,14 @@
+ {
+   rdr::U8 type;
+ 
++  // Standard Fence receipt follows the entire clipboard body. Requests are
++  // still handled normally; only an exact response releases delivery credit.
++  if (!(flags & fenceFlagRequest) && NativeClipboardOutput::owned(data, len)) {
++    if (flags == fenceFlagBlockBefore && clipboardOutput.acknowledge(data, len))
++      writeBinaryClipboard();
++    return;
++  }
++
+   if (NativeClipboardFence::owned(data, len)) {
+     NativeClipboardFence message;
+     if (flags != fenceFlagRequest || !NativeClipboardFence::parse(data, len, message) || !message.request)
+@@ -1731,20 +1750,36 @@
+ 
+ void VNCSConnectionST::writeBinaryClipboard()
+ {
+-  if (nativeClipboardRejected || binaryClipboard.empty()) return;
+-  if (msSince(&lastClipboardOp) < (unsigned) rfb::Server::DLP_ClipDelay) {
+-    vlog.info("DLP: client %s: refused to send binary clipboard, too soon",
+-              sock->getPeerAddress());
+-    return;
+-  }
+-
+-  if (clipboardOrder.subscribed && clipboardOrderingAllowed()) {
+-    // A delayed old cache must not be relabelled as the new selection.
+-    if (!nativeClipboardDataRevision || nativeClipboardDataRevision != server->nativeClipboardRevision()) return;
++  if (!clipboardOutput.dirty || clipboardOutput.waiting || nativeClipboardRejected || binaryClipboard.empty()) return;
++  if (state() != RFBSTATE_NORMAL || !(accessRights & AccessCutText) || !rfb::Server::sendCutText) {
++    clipboardOutput.discardPending();
++    return;
++  }
++  const unsigned elapsed = msSince(&lastClipboardOp);
++  const unsigned delay = rfb::Server::DLP_ClipDelay;
++  if (elapsed < delay) {
++    binclipTimer.start(delay - elapsed);
++    return;
++  }
++  if (clipboardOrder.subscribed && clipboardOrderingAllowed() &&
++      (!nativeClipboardDataRevision || nativeClipboardDataRevision != server->nativeClipboardRevision())) {
++    clipboardOutput.discardPending();
++    return;
++  }
++  // Without Fence support, do not append another body while the previous
++  // output is congested. Default paired clients use explicit receipt credit.
++  if (!cp.supportsFence && sock->outStream().bufferUsage()) return;
++  size_t bytes = 256; // binary headers plus optional ordering and delivery Fences
++  for (const auto& item : binaryClipboard) bytes += item.data.size() + strlen(item.mime) + 9;
++  if (!sock->outStream().reserveBytes(bytes)) return;
++  if (cp.supportsFence && clipboardOutput.exhausted()) throw Exception("Clipboard delivery sequence exhausted");
++  char receipt[NativeClipboardOutput::receiptLength];
++  if (!clipboardOutput.begin(cp.supportsFence, receipt)) return;
++  if (clipboardOrder.subscribed && clipboardOrderingAllowed())
+     clipboardOrderReply('O', 0);
+-  }
+   writer()->writeBinaryClipboard(binaryClipboard);
+-
++  if (cp.supportsFence)
++    writer()->writeFence(fenceFlagRequest | fenceFlagBlockBefore, sizeof(receipt), receipt);
+   gettimeofday(&lastClipboardOp, nullptr);
+ }
+ 

@@ -76,3 +76,14 @@ allocation. Its regression compiles the applied Xorg guard with sanitizer
 checks, including existing-property overflow and ownership negatives. Native
 repair qualification requires a rebuilt immutable component and is still
 pending; these controls do not establish a historical application's cause.
+
+
+The subsequent [immutable repaired-component control](results-clipboard-append-fixed-20261128.json)
+passes one complete eight-check run. Every declared INCR payload uses 32 KiB
+chunks: 64 KiB, 512 KiB and 10 MiB reach the browser with matching independent
+X11 readback. A 10 MiB plus one-byte source preserves the previous browser
+value; a fresh legal Replace source still synchronizes. The new component's
+89 tests and independent four-program/81-component-file/served-SDK/cleanup audit
+also pass. Two earlier fixture failures remain excluded, not concatenated into
+this run. Broader compatibility, fault, resource, natural/stress and final
+candidate/UAT gates remain pending.

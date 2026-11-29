@@ -223,3 +223,15 @@ old closed-socket tail cannot replay, and fresh admission/readback succeeds.
 RTT requests are rate limited; elapsed probe scheduling is not network latency.
 These scoped controls do not qualify pending input replay/cancellation, large
 completed outbound queues, old-pair fallback or final long-duration acceptance.
+
+
+## Scoped INCR Append artifact control
+
+The [complete eight-check repaired-component run](../tests/kasm-native/results-clipboard-append-fixed-20261128.json)
+verifies actual 32 KiB INCR Append chunks at 64 KiB, 512 KiB and 10 MiB, exact
+browser and independent X11 readback, one-byte oversize preservation, fresh
+Replace synchronization and retirement. It uses the immutable recipe containing
+patch 0031 and the default embedded SDK; all 89 component tests and a separate
+artifact/cleanup audit pass. This supersedes only the pending repaired-native
+Append control above. It does not complete old-component, repeated backlog,
+whole24, resource, natural/stress or final candidate/UAT qualification.

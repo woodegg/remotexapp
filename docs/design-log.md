@@ -6413,3 +6413,17 @@ rules. This is native source compatibility, not a host retry or SDK auth change.
 It requires a new immutable component and exact-product qualification; the
 baseline reproduction and portable repair do not establish production readiness
 or prove any historical application's incident attribution.
+
+
+## 2026-11-28 — Scoped native INCR Append artifact verification (#119)
+
+The immutable recipe containing patch 0031 builds and passes all 89 component
+tests. A complete actual headed Chrome/X11 run verifies eight checks, including
+32 KiB Append chunks at 64 KiB, 512 KiB and 10 MiB, independent readback, oversize
+browser-destination preservation and fresh subsequent Replace synchronization.
+An independent audit verifies the default four binaries, all81 native files,
+served SDK modules and complete App/socket/helper/profile retirement. See the
+[scoped result](../tests/kasm-native/results-clipboard-append-fixed-20261128.json).
+Two fixture failures remain separate and excluded. This records the repaired
+source-compatibility case; the remaining complete fault/resource/long-duration
+and final candidate/UAT gates are unchanged.

@@ -855,3 +855,11 @@ server. Old component pins keep their original behavior. This requires a new
 component and actual repeated slow-recipient/healthy-peer, memory and cleanup
 checks before complete fault and long-duration qualification. No acceptance is
 claimed from the focused stream/credit sanitizer tests alone.
+
+The [immutable output control](../tests/kasm-native/results-clipboard-output-20261128.json)
+now passes 15 finite checks, including ten nonreader cycles and 80 exact healthy
+peer transfers, fresh automatic copy after each cycle, actual lease410 and
+terminal principal denial. Independent binary/component/served-SDK and complete
+cleanup checks pass. This closes that scoped repeated-backlog case. A missing
+delivery receipt and the remaining combined, compatibility, resource and
+long-duration gates still require separate evidence.

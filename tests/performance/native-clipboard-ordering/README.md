@@ -28,3 +28,13 @@ attempts; neither a low final RSS nor a fixed object count proves leak freedom.
 Complete real native, natural/stress and final-candidate gates before recording
 an outcome in the completed register. Models and a successfully compiled component
 are separate evidence, not this experiment's acceptance.
+
+The [scoped output follow-up](../../kasm-native/results-clipboard-output-20261128.json)
+compares the native descriptor stall with patch 0032 on actual immutable pairs.
+Ten nonreader cycles verify all 80 healthy-peer 10 MiB source hashes, automatic
+fresh copy and source preservation, one actual lease410 and terminal principal
+denial. The persistent X11 probe's maximum round trip is about 84 ms in that
+repaired run versus about 8.3 seconds in the failing baseline. These finite
+functional/responsiveness observations are not allocation, long-duration or
+complete P21 performance acceptance. A separately missing delivery receipt is
+an additional required failure boundary; normal receipts do not qualify it.

@@ -27,6 +27,9 @@ Drain only with actual available credits. On sustained overload discard the
 oldest unsent complete frame; reject delivery older than 200 ms using monotonic browser time. No lossless or
 end-to-end latency guarantee is made. This can add buffering latency.
 
+P27 subsequently isolates admission and FIFO draining per route; its additional
+frame IDs do not change this single-route delayed-ACK control.
+
 Each pending frame is fenced by connection, playback owner/reset epoch, route
 identity/domain and speaker-intent revision. Off, route retirement, source-domain
 replacement, disconnect and media rebinding discard pending old sound. A route

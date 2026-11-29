@@ -1,0 +1,22 @@
+{
+  "experiment": "P27",
+  "baselineCommit": "0ff6bbc8dd43519216ce3ec5675095d6bd30212e",
+  "baselineSourceSHA256": {
+    "coordinator": "489559e22845a29cf38b8ff810cd8473a48581d8e86b8d16abfad6c5cee0d907",
+    "worklet": "fb9a70d9a6aeee8c83e41143c2239ce4ea78afb9aa57b5bbcea1e8535441ac0f"
+  },
+  "candidateSourceSHA256": {
+    "coordinator": "7a2144abc7f145f782fd38e079f7305bc445ba60fd3e8b0e7f2903f823151856",
+    "worklet": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4"
+  },
+  "harnessSHA256": "4da59b6923fbd3a787cba73f09d80f08161a74fc0f9c73614873d836f29877b0",
+  "primaryVariable": "Aggregate24 credits for three enabled routes versus8 per route with the same aggregate cap, Worklet8-frame capacity and12-frame single-route burst before rendering.",
+  "status": "pending-default-native-and-long-qualification",
+  "resultSHA256": "a48e37fc81f567fe3088d8b693b1a9fee0b8be44bfc395d707e1dee4cfc0143a",
+  "qualifiedScope": "deterministic production-code scheduling/admission replay and focused fences only",
+  "remaining": [
+    "Rebuilt default native duplex and all faults",
+    "Privacy, native retirement and resources",
+    "Natural eight hours, separate stress and final UAT"
+  ]
+}

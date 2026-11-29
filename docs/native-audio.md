@@ -12,7 +12,7 @@ acceptance, post-merge qualification and publication remain separate.
 
 ## Ownership and compatibility
 
-Development SDK 0.38 / Worker 11 implements the selected
+Development SDK 0.38 / Worker 12 implements the selected
 [self-recovery contract](native-self-recovery.md): the owner expresses intent
 once, and valid intent may survive Worker replacement or reacquire an ended
 source when current permission is granted and a fresh target writer is reserved.
@@ -436,3 +436,37 @@ port. Host intent APIs, permissions and media wire format do not change.
 [P26](../tests/performance/native-playback-credit/README.md) proves only the
 deterministic ACK-delay mechanism; default native quality, resource, fault and
 long-run qualification remain pending.
+
+
+### Development per-route playback admission (#119, Worker12)
+
+The coordinator admits at most eight outstanding frame IDs per runtime route
+and64 in total. Each ACK names its playback reset epoch, route epoch and exact
+frame ID; only an outstanding current ID releases one credit. Off, domain
+replacement, owner/rebind/reset and retirement invalidate old IDs. Quiet routes
+cannot lend their queue space to a busy speaker. Keep at most eight additional
+unsent stereo frames/30,720 PCM bytes across routes; each route retains FIFO
+order, while another eligible route can drain independently. The monotonic
+200ms delivery-age cap and whole-frame overload behavior remain.
+
+This supersedes aggregate-only admission in Worker11 and global head-of-line
+draining in P26. Three-frame priming, eight-frame Worklet queues and the server
+PCM format are unchanged. Worklet credits include the consumed/dropped frame
+identity; the parent fallback relay preserves the same fields. The SDK selects
+a new Worker12 name and rejects an older handshake. Hub registry10 is unchanged
+because its existing worker-name key already isolates generations. Serve the
+matching SDK/Worker/Worklet and reload development Worker11 documents. Hosts
+continue using speaker/microphone intent methods; the SDK owns all credit IDs.
+
+[P27](../tests/performance/native-audio-route-credit/README.md) uses paired
+production sources: a twelve-frame burst formerly admitted twelve frames into
+one eight-frame queue and lost four. The new path admits eight, retains four
+unsent, then renders all twelve in order. This deterministic proof is separate
+from native scheduling, observed capture impairments, all faults, privacy,
+retirement, natural/stress/resource review and final UAT.
+
+Worker12 also keeps consumed-credit starvation progress per route. A healthy
+route's ACK cannot hide three seconds of missing ACKs on another route with
+continued current PCM. Quiet routes do not trigger that watchdog. Recovery
+rebinds the existing playback graph/media; no new capture authorization or
+transport heartbeat is introduced.

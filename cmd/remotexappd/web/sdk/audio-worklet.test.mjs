@@ -7,6 +7,21 @@ function worklet(name){const classes=new Map();class AudioWorkletProcessor{const
 function run(processor,input,channels=2){const output=Array.from({length:channels},()=>new Float32Array(128));processor.process(input,[output]);return output;}
 function frames(port,data){for(let i=0;i<3;i++)port.onmessage({data});}
 
+test('playback credits identify each consumed or removed frame and fence a reused slot',()=>{
+ const p=worklet('remotexapp-playback-v1');p.port.onmessage({data:{op:'reset',epoch:'current'}});
+ const packet=(routeEpoch,creditId,value)=>({op:'frame',epoch:'current',slot:1,routeEpoch,creditId,pcm:new Int16Array(1920).fill(value).buffer});
+ for(let id=1;id<=3;id++)p.port.onmessage({data:packet('old-route',id,1000)});
+ for(let n=0;n<8;n++)run(p,[]);
+ p.port.onmessage({data:{op:'remove',epoch:'current',slot:1,routeEpoch:'old-route'}});
+ assert.deepEqual(p.messages.filter(m=>m.type==='credit').map(m=>[m.epoch,m.slot,m.routeEpoch,m.creditId]),[
+  ['current',1,'old-route',1],['current',1,'old-route',2],['current',1,'old-route',3]]);
+ for(let id=1;id<=3;id++)p.port.onmessage({data:packet('new-route',id,2000)});
+ p.port.onmessage({data:{op:'remove',epoch:'current',slot:1,routeEpoch:'old-route'}});
+ assert.equal(p.streams.get(1).queue.length,3);assert.equal(run(p,[])[0][0],2000/32768);
+ p.port.onmessage({data:{op:'reset',epoch:'next'}});
+ p.port.onmessage({data:packet('old-route',4,1000)});assert.equal(p.streams.size,0,'legacy relay frames also respect the current global reset');
+});
+
 test('playback overflow preserves the partially rendered frame and drops one complete older packet',()=>{
  const p=worklet('remotexapp-playback-v1');
  const packet=n=>new Int16Array(1920).fill(n*1000);

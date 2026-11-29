@@ -1436,3 +1436,24 @@ domain and speaker-intent revision. Off, retirement, disconnect and rebinding
 discard pending old audio without replay into a new owner or domain. Reset and
 removal must reach a bound direct playback port. No new host action or wire
 version; model proof does not qualify real device timing or long stability.
+
+
+AUD-006 per-route playback credit refinement (2026-11-29): Worker12 admits at
+most eight outstanding frame IDs per runtime route and64 aggregate. A current
+playback reset epoch, route epoch and outstanding frame ID must match before
+one credit is released. Duplicate/future/retired ACKs cannot expand admission.
+Off, domain replacement, owner/rebind/reset and retirement fence old IDs and
+pending PCM. Preserve FIFO within each route while allowing another route to
+use its own credits. Keep the existing eight-frame aggregate unsent bound and
+monotonic200ms delivery-age cap; overload may still drop complete frames. This
+supersedes aggregate-only Worker11 admission and P26 global FIFO head blocking.
+Host intent APIs and backend PCM framing stay unchanged. SDK/Worker handshake12
+and a fresh Worker name require matching assets; hub registry10 remains valid.
+The paired real coordinator/Worklet burst regression and native/long/resource
+qualification are separate acceptance gates.
+
+Worker12 also keeps consumed-credit starvation progress per route. A healthy
+route's ACK cannot hide three seconds of missing ACKs on another route with
+continued current PCM. Quiet routes do not trigger that watchdog. Recovery
+rebinds the existing playback graph/media; no new capture authorization or
+transport heartbeat is introduced.

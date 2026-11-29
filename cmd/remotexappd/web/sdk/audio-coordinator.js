@@ -14,7 +14,7 @@ export class AudioCoordinator {
     this.timer = env.setInterval(()=>this._tick(),1000);
   }
   add(port) {
-    const peer = {port,id:this.env.crypto.randomUUID(),refs:new Map(),seen:Date.now(),ready:false,credits:8,creditLimit:8}; this.ports.set(port,peer);
+    const peer = {port,id:this.env.crypto.randomUUID(),refs:new Map(),playbackSlots:new Map(),seen:Date.now(),ready:false,credits:8,creditLimit:8}; this.ports.set(port,peer);
     port.onmessage = ({data}) => this.receive(peer,data); port.onmessageerror = () => this._enqueue(()=>this._remove(peer)); port.start();
   }
   _send(peer,value,transfer) { if (!this.ports.has(peer.port)) return; try { peer.port.postMessage(value,transfer || []); } catch { this._enqueue(()=>this._remove(peer)); } }
@@ -97,7 +97,7 @@ export class AudioCoordinator {
       }
       if (this.capture?.peer === peer && ![...peer.refs.values()].some(r=>r.micIntent)) this._stopCapture('microphone-owner-disabled');
     }
-    if (data.op === 'playback-credit') { if(!peer.playbackMedia){peer.credits = Math.min(peer.creditLimit,peer.credits+1);this._drainPlayback();} return; }
+    if (data.op === 'playback-credit') { if(!peer.playbackMedia)this._playbackCredit(peer,data); return; }
     if (data.op === 'microphone-frame') { this._mic(peer,data); return; }
     if (data.op === 'capture-delivery-ready') {
       const capture = this.capture;
@@ -235,9 +235,7 @@ export class AudioCoordinator {
     port.onmessage=({data})=>{
       if(peer.playbackMedia!==media || this.player!==peer || !this.ports.has(peer.port))return;
       if(data?.type==='credit' && data.binding===binding && data.epoch===peer.playbackEpoch){
-        peer.credits=Math.min(peer.creditLimit,peer.credits+1);
-        peer.playbackStarvedAt=null;
-        this._drainPlayback();
+        this._playbackCredit(peer,data);
       }
     };
     port.onmessageerror=()=>{
@@ -248,22 +246,22 @@ export class AudioCoordinator {
   }
   _resetPlayback(peer) {
     if(this.player===peer)this.playbackPending.length=0;
+    peer.playbackSlots?.clear();
     peer.playbackStarvedAt=peer.playbackIngressAt=null;
     peer.playbackEpoch=this.env.crypto.randomUUID();peer.credits=peer.creditLimit;
     this._playback(peer,{type:'reset-playback'});
   }
   _playback(peer,message,transfer) {
     const media=peer.playbackMedia;
-    if(!media){this._send(peer,message,transfer);return;}
+    if(!media){this._send(peer,{...message,epoch:peer.playbackEpoch},transfer);return;}
     const op=message.type==='playback'?'frame':message.type==='remove-playback'?'remove':'reset';
-    try {media.port.postMessage({op,epoch:peer.playbackEpoch,slot:message.slot,pcm:message.pcm},transfer || []);}
+    try {media.port.postMessage({op,epoch:peer.playbackEpoch,slot:message.slot,routeEpoch:message.routeEpoch,creditId:message.creditId,pcm:message.pcm},transfer || []);}
     catch {this._failPlaybackMedia(peer);}
   }
   _muteSpeaker(route,reason = '') {
     route.speaker = false;
     route.reason = reason;
     this._forgetPlayback(route);
-    if (this.player) this._playback(this.player,{type:'remove-playback',slot:route.slot});
   }
   _interrupt(reason,allowCaptureRecovery = false) {
     if (this.connection || !this.lastDisconnect) this.lastDisconnect = {at:Date.now(),code:reason,httpStatus:null};
@@ -291,10 +289,10 @@ export class AudioCoordinator {
       const base = new URL(data.base);
       if (base.origin !== this.env.location.origin || base.search || base.hash || base.username || base.password) throw Error('Invalid audio service origin');
       if (this.base && this.base !== data.base) throw Error('Audio service scope differs');
-      if(data.workerProtocol!==11)throw Error('Unsupported audio Worker contract');
+      if(data.workerProtocol!==12)throw Error('Unsupported audio Worker contract');
       peer.binding=data.binding || null;
       peer.holdsSource=!!data.sourceLive;
-      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:11,workerId:this.workerId,binding:this._binding()};
+      this.base = data.base; this._broadcast(); return {protocol:'pcm-s16le-48k-v1',workerProtocol:12,workerId:this.workerId,binding:this._binding()};
     }
     if (data.op === 'dispose') return this._remove(peer);
     if (data.op === 'suspend') { if (this.connection) await this._sync(); return; }
@@ -506,7 +504,6 @@ export class AudioCoordinator {
         if (message.reason==='generation-retired') this._retireRoute(route);
         if (message.reason.startsWith('mic-')) {route.mic = false;route.micRetryAfter=Date.now()+5000;}
       }
-      if (!route.actualSpeaker && this.player) this._playback(this.player,{type:'remove-playback',slot:route.slot});
     }
     const pending = this.pending.get(message.request);
     if (pending) { this.pending.delete(message.request); this.env.clearTimeout(pending.timeout); message.type==='error' ? pending.reject(Error(message.reason)) : pending.resolve(message); }
@@ -547,6 +544,7 @@ export class AudioCoordinator {
       // An unavailable App domain is local to this route. Authentication and
       // shared-transport failures still propagate to the connection fence.
       route.mic = false; route.actualSpeaker = route.actualMic = false; route.reason = 'session-audio-unavailable';
+      this._forgetPlayback(route);
       route.micRetryAfter = Date.now()+5000;
       if (route.subscribed || route.applied) await this._control({op:'unsubscribe',slot:route.slot});
       route.subscribed = false; route.applied = ''; this._releaseCaptureIfUnused(); return;
@@ -600,20 +598,47 @@ export class AudioCoordinator {
   }
   _forgetPlayback(route) {
     this.playbackPending=this.playbackPending.filter(frame=>frame.route!==route);
+    const peer=this.player,state=peer?.playbackSlots?.get(route.slot);
+    if(state && state.route!==route)return;
+    if(state?.route===route){
+      peer.playbackSlots.delete(route.slot);
+      peer.credits=Math.min(peer.creditLimit,peer.credits+state.inflight.size);
+    }
+    if(peer)this._playback(peer,{type:'remove-playback',slot:route.slot,routeEpoch:state?.epoch});
+  }
+  _playbackSlot(peer,route) {
+    peer.playbackSlots ||= new Map();
+    let state=peer.playbackSlots.get(route.slot);
+    if(state && (state.route!==route || state.domain!==route.domain)){
+      this._forgetPlayback(state.route);state=null;
+    }
+    if(!state){
+      state={route,domain:route.domain,epoch:this.env.crypto.randomUUID(),next:0,inflight:new Set()};
+      peer.playbackSlots.set(route.slot,state);
+    }
+    return state;
+  }
+  _playbackCredit(peer,data) {
+    if(this.player!==peer || data.epoch!==peer.playbackEpoch)return;
+    const state=peer.playbackSlots?.get(data.slot);
+    if(!state || data.routeEpoch!==state.epoch || !Number.isSafeInteger(data.creditId) || !state.inflight.delete(data.creditId))return;
+    peer.credits=Math.min(peer.creditLimit,peer.credits+1);peer.playbackStarvedAt=null;state.starvedAt=null;
+    this._drainPlayback();
   }
   _drainPlayback() {
     const peer=this.player;
-    while(this.playbackPending.length){
-      const frame=this.playbackPending[0],route=frame.route;
+    for(let index=0;index<this.playbackPending.length;){
+      const frame=this.playbackPending[index],route=frame.route;
       if(!peer?.ready || !this.ports.has(peer.port) || frame.peer!==peer || frame.epoch!==peer.playbackEpoch || frame.connection!==this.connection ||
           !route.speaker || !route.actualSpeaker || route.retired || frame.domain!==route.domain ||
-          frame.revision!==route.speakerRevision || ![...this.routes.values()].includes(route)){
-        this.playbackPending.shift();continue;
+          frame.revision!==route.speakerRevision || peer.playbackSlots.get(route.slot)!==frame.credit || ![...this.routes.values()].includes(route)){
+        this.playbackPending.splice(index,1);continue;
       }
-      if(playbackTime(this.env)-frame.at>MAX_PLAYBACK_PENDING_MS){this.playbackPending.shift();this.dropped++;continue;}
-      if(peer.credits<1){peer.playbackStarvedAt ??= Date.now();return;}
-      this.playbackPending.shift();peer.credits--;
-      this._playback(peer,{type:'playback',slot:route.slot,pcm:frame.pcm},[frame.pcm]);
+      if(playbackTime(this.env)-frame.at>MAX_PLAYBACK_PENDING_MS){this.playbackPending.splice(index,1);this.dropped++;continue;}
+      if(peer.credits<1 || frame.credit.inflight.size>=8){peer.playbackStarvedAt ??= Date.now();frame.credit.starvedAt ??= Date.now();index++;continue;}
+      this.playbackPending.splice(index,1);peer.credits--;
+      const creditId=++frame.credit.next;frame.credit.inflight.add(creditId);
+      this._playback(peer,{type:'playback',slot:route.slot,routeEpoch:frame.credit.epoch,creditId,pcm:frame.pcm},[frame.pcm]);
     }
   }
   _speaker(data) {
@@ -629,7 +654,8 @@ export class AudioCoordinator {
     // FIFO through short ACK delays; sustained overload still drops whole PCM.
     this._drainPlayback();
     if(this.playbackPending.length===MAX_PLAYBACK_PENDING_FRAMES){this.playbackPending.shift();this.dropped++;}
-    this.playbackPending.push({at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,
+    const credit=this._playbackSlot(peer,route);credit.ingressAt=Date.now();
+    this.playbackPending.push({at:playbackTime(this.env),peer,epoch:peer.playbackEpoch,connection:this.connection,route,domain:route.domain,credit,
       revision:route.speakerRevision,pcm:silent?new ArrayBuffer(3840):data.slice(8)});
     this._drainPlayback();
   }
@@ -674,8 +700,8 @@ export class AudioCoordinator {
     const player=this.player;
     // A quiet source is not a failed channel. Require continued current PCM
     // and three seconds without consumed credits; no extra probe is sent.
-    if(player?.playbackMedia && player.ready && player.playbackStarvedAt!=null &&
-       now-player.playbackStarvedAt>=3000 && now-player.playbackIngressAt<=1000)this._failPlaybackMedia(player);
+    if(player?.playbackMedia && player.ready && [...player.playbackSlots.values()].some(state=>
+       state.starvedAt!=null && now-state.starvedAt>=3000 && now-state.ingressAt<=1000))this._failPlaybackMedia(player);
     if (this.tickPending) return;
     this.tickPending = true;
     this._enqueue(async()=>{

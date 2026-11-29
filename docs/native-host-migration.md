@@ -1030,3 +1030,21 @@ SDK method or wire-version change is required. Actual bound media ports receive
 reset/removal commands. See [audio contract](native-audio.md) and
 [P26](../tests/performance/native-playback-credit/README.md). This development
 change is not yet a qualified release or downstream adoption tuple.
+
+
+### Development #119: Worker12 route-credit isolation
+
+SDK0.38 development now selects Worker12 for playback-credit isolation. Use
+the matching served SDK, raw coordinator and Worklet together; reload documents
+using the development Worker11 candidate. The existing hub registry10 already
+keys each Worker generation separately. No host speaker/microphone method,
+consent policy or backend PCM framing changes. The SDK manages route epochs and
+frame IDs internally and retains requested intent through supported recovery.
+
+Each route has eight outstanding frame IDs,64 aggregate. Only a matching
+current ACK frees that exact frame once. Keep eight unsent stereo frames across
+routes, with per-route FIFO and independent draining; the monotonic200ms age
+cap and whole-frame overload policy still apply. Off, domain changes, owner
+replacement and retirement discard old sound. [P27](../tests/performance/native-audio-route-credit/README.md)
+proves the twelve-frame burst repair, while native/fault/resource/natural/stress
+and final UAT acceptance remain pending. This is not a published adoption tuple.

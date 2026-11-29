@@ -1243,3 +1243,11 @@ with20ms deferral in the virtual replay. Existing Worklet bounds remain; eight
 additional unsent frames/30,720 PCM bytes and a200ms delivery age cap add bounded
 buffering. Real default native/device, resource and long qualification remain
 pending; this is not an accepted baseline.
+
+
+Development [P27 route credits](../tests/performance/native-audio-route-credit/README.md)
+pairs actual coordinator and Worklet source. Three enabled routes formerly let
+one twelve-frame burst overflow its eight-frame receiver by four frames.
+Per-route admission retains four unsent and renders all twelve in order.
+Outstanding IDs are bounded8 per route/64 aggregate; unsent8/200ms stays bounded.
+Native, privacy/retirement, resources and natural/stress acceptance are pending.

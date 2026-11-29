@@ -11,7 +11,7 @@ function fixture() {
   f.messages=[];f.workerNames=[];f.binding={service:'service',scope:'scope',login:'login'};f.workerId=webcrypto.randomUUID();
   function newPort(){
     const port={start(){},close(){f.closedPorts++;},postMessage(m){
-      f.messages.push(m);if(m.request)queueMicrotask(()=>port.onmessage?.({data:{reply:m.request,value:m.op==='init'?{protocol:'pcm-s16le-48k-v1',workerProtocol:11,workerId:f.workerId,binding:f.binding}:{speaker:true}}}));
+      f.messages.push(m);if(m.request)queueMicrotask(()=>port.onmessage?.({data:{reply:m.request,value:m.op==='init'?{protocol:'pcm-s16le-48k-v1',workerProtocol:f.contractVersion??12,workerId:f.workerId,binding:f.binding}:{speaker:true}}}));
     }};
     return port;
   }
@@ -34,6 +34,25 @@ function fixture() {
   f.tick=()=>{for(const fn of f.intervals.values())fn();};
   return f;
 }
+
+test('legacy playback relay preserves frame-credit identity and reset/removal fences',async()=>{
+ const f=fixture(),relayed=[];try{
+  await f.audio.ready;f.audio.context={state:'running'};f.audio.playback={port:{postMessage:m=>relayed.push(m)}};
+  const identity={epoch:'connection-owner',slot:2,routeEpoch:'current-route',creditId:17};
+  const pcm=new ArrayBuffer(3840);f.audio._message({type:'playback',...identity,pcm});
+  assert.deepEqual(relayed.at(-1),{op:'frame',...identity,pcm});
+  f.audio._message({type:'remove-playback',...identity});assert.deepEqual(relayed.at(-1),{op:'remove',epoch:identity.epoch,slot:2,routeEpoch:identity.routeEpoch});
+  f.audio._message({type:'reset-playback',epoch:'next'});assert.deepEqual(relayed.at(-1),{op:'reset',epoch:'next'});
+  f.audio.context.state='suspended';f.audio._message({type:'playback',...identity,pcm});
+  assert.deepEqual(f.messages.findLast(m=>m.op==='playback-credit'),{op:'playback-credit',...identity});
+ }finally{f.audio.context=f.audio.playback=null;await f.audio.dispose();}
+});
+
+test('a previous audio Worker cannot satisfy the current SDK media contract',async()=>{
+ const f=fixture();f.contractVersion=11;
+ try{await assert.rejects(f.audio.ready,/Incompatible audio Worker assets/);assert.ok(f.workerNames[0].startsWith('remotexapp-audio-v12:'));assert.equal(f.stops,0);}
+ finally{await f.audio.dispose();}
+});
 
 test('public speaker and microphone failures detach graph-owned errors while retaining scalar diagnostics',async()=>{
  for(const kind of ['speaker','microphone']){

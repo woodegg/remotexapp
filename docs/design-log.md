@@ -6776,3 +6776,43 @@ hash-verified prior and current production source: twelve virtual packets,
 eight ACKs delayed until180ms, one old drop versus zero candidate drops and
 one20ms deferral. Model off/expiry/owner/epoch/route tests are separate from
 rebuilt default native, privacy/retirement, resource and natural/stress gates.
+
+
+## 2026-11-29 — Fence playback credits per route and frame (#119)
+
+A paired production coordinator/Worklet regression isolates an admission defect.
+With three enabled speakers and24 aggregate credits, a twelve-frame burst on
+one route is admitted to its eight-frame receiver and drops four complete
+frames. Another route's unused credits cannot enlarge that receiver. This is
+an independent model proof; observed native capture and rendering impairments
+are not all assigned to this mechanism.
+
+Supersede Worker11 aggregate-only admission with Worker12 per-route windows:
+at most eight outstanding frame IDs per route,64 aggregate. ACKs name the
+playback reset epoch, route epoch and exact frame ID. Delete an outstanding ID
+once to return one credit. Bound each set to eight entries; retain a scalar
+sequence and fresh epoch per current route. Off/domain/owner/rebind/reset and
+retirement discard pending sound and invalidate old credits. A slot reused on
+the same connection gets a fresh route epoch. Duplicate/future/stale ACKs
+cannot over-admit. Direct and parent fallback media preserve these fields.
+
+Keep at most eight unsent complete frames/30,720 PCM payload bytes and the
+monotonic200ms delivery-age cap. Drain FIFO within each route; skip a blocked
+route so another can use its own credits. This prospectively supersedes P26's
+global head-of-line draining; its single-route delayed-ACK result remains valid.
+Keep three-frame priming and Worklet capacity unchanged. True pressure still
+drops whole frames. No host intent API, capture consent, authorization or
+backend PCM-wire change. The new Worker12 name/handshake isolates old peers;
+hub registry10 already includes that name in its key and needs no schema change.
+
+[P27](../tests/performance/native-audio-route-credit/README.md) preserves all
+twelve burst frames in order. Targeted tests cover stale/duplicate credits,
+same-slot reuse, independent routes,64/8 bounds and legacy relay metadata.
+Rebuilt default/native faults, privacy/retirement, resource and natural/stress
+qualification remain required; a diagnostic pass is not release acceptance.
+
+Worker12 also keeps consumed-credit starvation progress per route. A healthy
+route's ACK cannot hide three seconds of missing ACKs on another route with
+continued current PCM. Quiet routes do not trigger that watchdog. Recovery
+rebinds the existing playback graph/media; no new capture authorization or
+transport heartbeat is introduced.

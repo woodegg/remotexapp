@@ -26,7 +26,10 @@ for(const [name,bytes] of [['immediate-drop',old],['bounded-pending',candidate]]
   for(let i=0;i<12;i++){
    now=10000+i*20;
    // The receiver consumes normally; eight ACKs are delayed until 180ms.
-   if(i===9)for(let n=0;n<8;n++)c.receive(peer,{op:'playback-credit'});
+   if(i===9)for(let n=0;n<8;n++){
+    const state=peer.playbackSlots?.get(1);
+    c.receive(peer,{op:'playback-credit',epoch:peer.playbackEpoch,slot:1,routeEpoch:state?.epoch,creditId:state?.inflight.values().next().value});
+   }
    const packet=new ArrayBuffer(3848);new Uint8Array(packet).set([1,1,1,0]);new Int16Array(packet,8).fill(i);
    c._speaker(packet);maxPending=Math.max(maxPending,c.playbackPending?.length || 0);
   }

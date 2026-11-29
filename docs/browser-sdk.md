@@ -853,3 +853,13 @@ Both transports use the same reliable native clipboard control path. Rich data
 does not change UDP ports or audio routing. This is development source; exact
 artifact qualification and consolidated human UAT remain pending. See the
 [rich clipboard contract](native-rich-clipboard.md).
+
+
+Development #119 playback-credit refinement uses SDK0.38 / Worker12 with matching
+served coordinator and Worklet modules. The SDK supplies per-route epochs and
+frame IDs automatically; hosts continue expressing speaker/microphone intent.
+Reload development Worker11 documents during an upgrade. Backend PCM framing
+and the hub registry10 schema are unchanged. See the current
+[audio contract](native-audio.md#development-per-route-playback-admission-119-worker12)
+and [migration guide](native-host-migration.md). Model evidence does not accept
+the new artifact's native, resource or long-duration behavior.

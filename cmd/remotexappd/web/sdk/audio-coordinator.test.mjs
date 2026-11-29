@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {AudioCoordinator} from './audio-coordinator.js';
 const turn=()=>new Promise(resolve=>setImmediate(resolve));
 function fixture(){
@@ -27,17 +29,123 @@ function fixture(){
   const port={start(){},close(){},postMessage(m){messages.push(m);if(m.reply){const p=pending.get(m.reply);pending.delete(m.reply);m.error?p.reject(Error(m.error)):p.resolve(m.value);}else if(m.type==='capture-delivery'&&m.delivery&&port.allowDelivery!==false){queueMicrotask(()=>port.onmessage({data:{op:'capture-delivery-ready',token:m.token,delivery:m.delivery}}));}else if(m.type==='capture'&&port.allowCapture!==false){queueMicrotask(()=>{port.onmessage({data:{op:'capture-ready',token:m.token}});if(port.endAfterCapture)port.onmessage({data:{op:'capture-failed',token:m.token,reason:'microphone-device-ended'}});});}}};
   f.coordinator.add(port);
   const request=(op,extra={})=>new Promise((resolve,reject)=>{const request=String(++next);pending.set(request,{resolve,reject});port.onmessage({data:{op,request,...extra}});});
-  const send=(op,extra={})=>port.onmessage({data:{op,...extra}});
+  const send=(op,extra={})=>{
+   if(op==='playback-credit'){
+    const peer=f.coordinator.ports.get(port),slot=extra.slot??1,state=peer?.playbackSlots.get(slot);
+    extra={epoch:peer?.playbackEpoch,slot,routeEpoch:state?.epoch,creditId:state?.inflight.values().next().value,...extra};
+   }
+   port.onmessage({data:{op,...extra}});
+  };
   return {port,messages,request,send,state:()=>messages.findLast(m=>m.type==='state')};
  };
  f.cleanup=()=>f.coordinator._retire('test-finished');
  return f;
 }
-async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:11});}
+async function ready(peer){await peer.request('init',{base:'https://audio.test',workerProtocol:12});}
 async function acquire(peer,ref,runtime='app'){await peer.request('acquire',{ref,runtime,generation:1});}
 function speakerPacket(value,slot=1){
  const packet=new ArrayBuffer(3848);new Uint8Array(packet).set([1,1,slot,0]);new Int16Array(packet,8).fill(value);return packet;
 }
+
+test('one speaker cannot borrow another route credits and overflow its actual Worklet',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);for(let i=1;i<=3;i++){await acquire(a,String(i),'app-'+i);await a.request('speaker',{ref:String(i),enabled:true});}
+  const classes=new Map(),acks=[];
+  class AudioWorkletProcessor{constructor(){this.port={postMessage(){}};}}
+  vm.runInNewContext(readFileSync(new URL('./audio-worklet.js',import.meta.url),'utf8'),{AudioWorkletProcessor,registerProcessor:(n,C)=>classes.set(n,C),Float32Array,Int16Array,ArrayBuffer,Math,Map});
+  const p=new(classes.get('remotexapp-playback-v1'))();
+  const receiver={start(){},close(){},postMessage(m){acks.push(m);}};
+  p.port.onmessage({data:{op:'media-bind',binding:'actual-worklet',port:receiver}});
+  const sender={start(){},close(){},postMessage(m){receiver.onmessage({data:m});}};
+  a.send('playback-media',{binding:'actual-worklet',port:sender});a.send('playback-ready',{ready:true});await f.coordinator.serial;
+  for(let i=1;i<=12;i++)f.coordinator._speaker(speakerPacket(i*1000));
+  assert.equal(p.dropped,0,'unused credits on silent routes do not enlarge this eight-frame queue');
+  assert.equal(p.streams.get(1).queue.length,8);assert.equal(f.coordinator.playbackPending.length,4);
+  let rendered=0;
+  for(let quantum=0;quantum<90;quantum++){
+   const out=[new Float32Array(128),new Float32Array(128)];p.process([],[out]);
+   for(const value of out[0])assert.equal(value,(1+Math.floor(rendered++/960))*1000/32768);
+   for(const ack of acks.splice(0))sender.onmessage({data:ack});
+  }
+  assert.equal(rendered,12*960);assert.equal(p.dropped,0);assert.equal(f.coordinator.dropped,0);assert.equal(f.coordinator.playbackPending.length,0);
+ }finally{f.cleanup();}
+});
+
+test('duplicate, future and wrong-route credits cannot admit extra speaker frames',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=0;i<9;i++)f.coordinator._speaker(speakerPacket(1));
+  const sent=a.messages.find(m=>m.type==='playback'),ack={epoch:sent.epoch,slot:sent.slot,routeEpoch:sent.routeEpoch,creditId:sent.creditId};
+  a.send('playback-credit',ack);assert.equal(a.messages.filter(m=>m.type==='playback').length,9);
+  a.send('playback-credit',ack);a.send('playback-credit',{...ack,creditId:999});a.send('playback-credit',{...ack,slot:8});
+  f.coordinator._speaker(speakerPacket(2));
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,9);assert.equal(f.coordinator.playbackPending.length,1);
+  assert.equal(f.coordinator.player.playbackSlots.get(1).inflight.size,8);
+ }finally{f.cleanup();}
+});
+
+test('reusing a slot after off cannot accept its old route credits on the same connection',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a','app-a');await acquire(a,'b','app-b');a.send('playback-ready',{ready:true});
+  for(const ref of ['a','b'])await a.request('speaker',{ref,enabled:true});
+  for(let i=0;i<8;i++)f.coordinator._speaker(speakerPacket(1));const old=a.messages.findLast(m=>m.type==='playback');
+  await a.request('speaker',{ref:'a',enabled:false});await a.request('speaker',{ref:'a',enabled:true});
+  for(let i=0;i<9;i++)f.coordinator._speaker(speakerPacket(2));const current=a.messages.findLast(m=>m.type==='playback');
+  assert.equal(current.epoch,old.epoch);assert.notEqual(current.routeEpoch,old.routeEpoch);assert.equal(f.sockets.length,1);
+  a.send('playback-credit',{epoch:old.epoch,slot:old.slot,routeEpoch:old.routeEpoch,creditId:old.creditId});
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,16);assert.equal(f.coordinator.playbackPending.length,1);
+  a.send('playback-credit',{epoch:current.epoch,slot:current.slot,routeEpoch:current.routeEpoch,creditId:current.creditId});
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,17);assert.equal(f.coordinator.playbackPending.length,0);
+ }finally{f.cleanup();}
+});
+
+test('a route awaiting its own credit does not block another speaker',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a','app-a');await acquire(a,'b','app-b');a.send('playback-ready',{ready:true});
+  for(const ref of ['a','b'])await a.request('speaker',{ref,enabled:true});
+  for(let i=0;i<9;i++)f.coordinator._speaker(speakerPacket(i,1));
+  f.coordinator._speaker(speakerPacket(20,2));
+  assert.equal(f.coordinator.playbackPending.length,1);const last=a.messages.findLast(m=>m.type==='playback');
+  assert.equal(last.slot,2);assert.equal(new Int16Array(last.pcm)[0],20);
+ }finally{f.cleanup();}
+});
+
+test('eight independent speaker windows retain at most64 in-flight and eight unsent frames',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);a.send('playback-ready',{ready:true});
+  for(let slot=1;slot<=8;slot++){await acquire(a,String(slot),'app-'+slot);await a.request('speaker',{ref:String(slot),enabled:true});}
+  for(let slot=1;slot<=8;slot++)for(let n=0;n<9;n++)f.coordinator._speaker(speakerPacket(n,slot));
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,64);assert.equal(f.coordinator.player.credits,0);
+  assert.equal(f.coordinator.playbackPending.length,8);assert.equal(f.coordinator.dropped,0);
+  assert.deepEqual([...f.coordinator.player.playbackSlots.values()].map(s=>s.inflight.size),Array(8).fill(8));
+  f.cleanup();assert.equal(f.coordinator.playbackPending.length,0);assert.equal(f.coordinator.player.playbackSlots.size,0);
+ }finally{f.cleanup();}
+});
+
+test('a previous Worker contract cannot join the per-route credit generation',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await assert.rejects(a.request('init',{base:'https://audio.test',workerProtocol:11}),/Unsupported audio Worker contract/);
+  assert.equal(f.sockets.length,0);assert.equal(f.coordinator.capture,null);
+ }finally{f.cleanup();}
+});
+
+for(const continued of [true,false])test(`another route credits cannot mask a ${continued?'busy failed':'quiet'} playback stream`,async t=>{
+ t.mock.timers.enable({apis:['Date'],now:10000});
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a','app-a');await acquire(a,'b','app-b');
+  const media={sent:[],start(){},close(){},postMessage(m){this.sent.push(m);}};
+  a.send('playback-media',{binding:'bound',port:media});a.send('playback-ready',{ready:true});
+  for(const ref of ['a','b'])await a.request('speaker',{ref,enabled:true});
+  for(let n=0;n<9;n++)f.coordinator._speaker(speakerPacket(n,1));
+  for(let n=0;n<3;n++){
+   t.mock.timers.tick(1000);if(continued)f.coordinator._speaker(speakerPacket(n,1));
+   f.coordinator._speaker(speakerPacket(n,2));const sent=media.sent.findLast(m=>m.op==='frame' && m.slot===2);
+   media.onmessage({data:{type:'credit',binding:'bound',epoch:sent.epoch,slot:sent.slot,routeEpoch:sent.routeEpoch,creditId:sent.creditId}});
+  }
+  f.coordinator._tick();await f.coordinator.serial;
+  assert.equal(a.messages.some(m=>m.type==='playback-media-failed'),continued);
+ }finally{f.cleanup();}
+});
 
 test('a delayed consumed-credit ACK retains the next speaker frame in FIFO order',async()=>{
  const f=fixture();try{
@@ -139,7 +247,7 @@ test('transient disconnect retains a valid source while all requested routes awa
 test('every audio API supplies the canonical Manager namespace without host configuration',async()=>{
  for(const base of ['https://audio.test','https://audio.test/left','https://audio.test/right']){
   const f=fixture();try{
-   const peer=f.peer();await peer.request('init',{base,workerProtocol:11});
+   const peer=f.peer();await peer.request('init',{base,workerProtocol:12});
    await acquire(peer,'ref');
    await peer.request('speaker',{ref:'ref',enabled:true});
    assert.equal(f.coordinator.context.namespace,base);
@@ -595,8 +703,8 @@ test('playback credits cover each enabled speaker without starving multiplexed b
   assert.equal(a.messages.filter(m=>m.type==='playback').length,10,'a 100 ms burst per speaker fits its own bounded queue');
   assert.equal(f.coordinator.dropped,0);
   const packet=new ArrayBuffer(3848);new Uint8Array(packet).set([1,1,2,0]);for(let i=0;i<100;i++)f.coordinator._speaker(packet);
-  assert.equal(a.messages.filter(m=>m.type==='playback').length,16,'two speakers have a bounded aggregate budget');
-  await a.request('speaker',{ref:'a',enabled:false});for(let i=0;i<100;i++)a.send('playback-credit');
+  assert.equal(a.messages.filter(m=>m.type==='playback').length,13,'the busy speaker cannot use the other speaker remaining three credits');
+  await a.request('speaker',{ref:'a',enabled:false});for(let i=0;i<100;i++)a.send('playback-credit',{slot:2});
   const peer=[...f.coordinator.ports.values()][0];assert.equal(peer.credits,8,'removed speaker cannot retain extra credits');
  }finally{f.cleanup();}
 });
@@ -721,7 +829,8 @@ test('a bound playback media port delivers and returns current credits without t
   const peer=f.coordinator.player;assert.equal(peer.credits,0);
   a.send('playback-credit');assert.equal(peer.credits,0);
   media.onmessage({data:{type:'credit',binding:'media-a',epoch:'stale'}});assert.equal(peer.credits,0);
-  media.onmessage({data:{type:'credit',binding:'media-a',epoch}});assert.equal(peer.credits,1);
+  const delivered=media.sent.findLast(m=>m.op==='frame');
+  media.onmessage({data:{type:'credit',binding:'media-a',epoch,slot:delivered.slot,routeEpoch:delivered.routeEpoch,creditId:delivered.creditId}});assert.equal(peer.credits,1);
   f.coordinator._speaker(frame());assert.equal(media.sent.filter(m=>m.op==='frame').length,9);
   await a.request('speaker',{ref:'a',enabled:false});assert.ok(media.sent.some(m=>m.op==='remove'&&m.slot===route.slot));
  }finally{f.cleanup();}
@@ -734,10 +843,12 @@ test('replaced playback ports and old reset credits cannot change the current bu
   const old=make();a.send('playback-media',{binding:'old',port:old});a.send('playback-ready',{ready:true});await a.request('speaker',{ref:'a',enabled:true});
   const oldCallback=old.onmessage,oldEpoch=old.sent.findLast(m=>m.op==='reset').epoch,next=make();
   a.send('playback-media',{binding:'next',port:next});assert.equal(old.closed,true);
-  const peer=f.coordinator.player;peer.credits=0;
+  for(let i=0;i<8;i++)f.coordinator._speaker(speakerPacket(1));
+  const peer=f.coordinator.player;assert.equal(peer.credits,0);
   oldCallback({data:{type:'credit',binding:'old',epoch:oldEpoch}});assert.equal(peer.credits,0);
   next.onmessage({data:{type:'credit',binding:'next',epoch:oldEpoch}});assert.equal(peer.credits,0);
-  const epoch=next.sent.findLast(m=>m.op==='reset').epoch;next.onmessage({data:{type:'credit',binding:'next',epoch}});assert.equal(peer.credits,1);
+  const delivered=next.sent.findLast(m=>m.op==='frame'),epoch=next.sent.findLast(m=>m.op==='reset').epoch;
+  next.onmessage({data:{type:'credit',binding:'next',epoch,slot:delivered.slot,routeEpoch:delivered.routeEpoch,creditId:delivered.creditId}});assert.equal(peer.credits,1);
   a.send('dispose');await f.coordinator.serial;assert.equal(next.closed,true);
  }finally{f.cleanup();}
 });

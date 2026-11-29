@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Isolate playback admission to eight outstanding frame IDs per runtime route,
+  64 aggregate, so one speaker cannot borrow a quiet route's queue space.
+  Fence credits by playback/route epochs and consume each frame ID once.
+  Keep eight unsent frames in total and drain independent routes fairly.
+  SDK/Worker media contract advances to12; use matching served assets and
+  reload development Worker11 documents. Host intent methods and server PCM
+  framing stay unchanged. Paired production-code replay repairs four lost
+  burst frames; rebuilt default/native and long qualification remain pending.
+
 - Retain up to eight unsent speaker frames through delayed playback-credit
   acknowledgments instead of immediately discarding valid PCM. Keep existing
   Worklet/in-flight bounds; discard oldest unsent frames on sustained overload

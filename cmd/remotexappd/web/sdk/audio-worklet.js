@@ -31,22 +31,35 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     const media=this.media;this.media=null;
     if(media){media.port.onmessage=media.port.onmessageerror=null;media.port.close();}
   }
-  _credit() {
-    if(this.media)this.media.port.postMessage({type:'credit',binding:this.media.binding,epoch:this.mediaEpoch});
-    else this.port.postMessage({type:'credit'});
+  _credit(slot,routeEpoch,creditId) {
+    const credit={type:'credit',epoch:this.mediaEpoch,slot,routeEpoch,creditId};
+    if(this.media)this.media.port.postMessage({...credit,binding:this.media.binding});
+    else this.port.postMessage(credit);
   }
   _message(data) {
-    if (data.op === 'reset') { for (const stream of this.streams.values()) for (const _ of stream.queue) this._credit(); this.streams.clear(); return; }
-    if (data.op === 'remove') { const s = this.streams.get(data.slot); if (s) for (const _ of s.queue) this._credit(); this.streams.delete(data.slot); return; }
-    if (data.op !== 'frame' || !(data.pcm instanceof ArrayBuffer) || data.pcm.byteLength !== 3840 || data.slot < 1 || data.slot > 8) return;
+    if (data.op === 'reset') { for (const [slot,stream] of this.streams) for (const frame of stream.queue) this._credit(slot,stream.routeEpoch,frame.creditId); this.streams.clear();this.mediaEpoch=data.epoch; return; }
+    if(data.epoch!==undefined && data.epoch!==this.mediaEpoch)return;
+    if (data.op === 'remove') {
+      const s=this.streams.get(data.slot);
+      if(s && (data.routeEpoch===undefined || data.routeEpoch===s.routeEpoch)){
+        for(const frame of s.queue)this._credit(data.slot,s.routeEpoch,frame.creditId);
+        this.streams.delete(data.slot);
+      }
+      return;
+    }
+    if (data.op !== 'frame' || !(data.pcm instanceof ArrayBuffer) || data.pcm.byteLength !== 3840 || !Number.isInteger(data.slot) || data.slot < 1 || data.slot > 8) return;
     let stream = this.streams.get(data.slot);
-    if (!stream) { stream = {queue:[], offset:0,started:false,rebuffering:false}; this.streams.set(data.slot,stream); }
+    if(stream && stream.routeEpoch!==data.routeEpoch){
+      for(const frame of stream.queue)this._credit(data.slot,stream.routeEpoch,frame.creditId);
+      this.streams.delete(data.slot);stream=null;
+    }
+    if (!stream) { stream = {queue:[],routeEpoch:data.routeEpoch,offset:0,started:false,rebuffering:false}; this.streams.set(data.slot,stream); }
     if (stream.queue.length >= 8) {
       // Finish the current packet before skipping an older complete packet.
       // Dropping a partly rendered head splices PCM at an arbitrary quantum.
-      stream.queue.splice(stream.offset>0?1:0,1); this.dropped++; this._credit();
+      const [discarded]=stream.queue.splice(stream.offset>0?1:0,1); this.dropped++; this._credit(data.slot,stream.routeEpoch,discarded.creditId);
     }
-    stream.queue.push(new Int16Array(data.pcm));
+    stream.queue.push({samples:new Int16Array(data.pcm),creditId:data.creditId});
   }
   process(_inputs, outputs) {
     if (this.disposed) {
@@ -56,7 +69,7 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     }
     const out = outputs[0]; if (!out?.length) return true;
     for (const channel of out) channel.fill(0);
-    for (const stream of this.streams.values()) {
+    for (const [slot,stream] of this.streams) {
       // Packets carry 20 ms while render quanta carry 128 samples. Starting on the
       // first packet turns ordinary arrival jitter into gaps/phase splices.
       // Prime 60 ms per stream (40 ms lookahead), including after starvation;
@@ -68,9 +81,9 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
       let missed = false;
       for (let i=0;i<out[0].length;i++) {
         const frame = stream.queue[0]; if (!frame) { missed = true; break; }
-        out[0][i] += frame[stream.offset*2]/32768;
-        if (out[1]) out[1][i] += frame[stream.offset*2+1]/32768;
-        if (++stream.offset === 960) { stream.queue.shift(); stream.offset = 0; this._credit(); }
+        out[0][i] += frame.samples[stream.offset*2]/32768;
+        if (out[1]) out[1][i] += frame.samples[stream.offset*2+1]/32768;
+        if (++stream.offset === 960) { stream.queue.shift(); stream.offset = 0; this._credit(slot,stream.routeEpoch,frame.creditId); }
       }
       if (missed) { this.underruns++;stream.started=false;stream.rebuffering=true; }
     }

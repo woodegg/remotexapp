@@ -1024,3 +1024,33 @@ per-route credits, retained order and epoch/off/privacy fences. Paired actual
 source replay preserves one otherwise-lost sound frame in each of two cases;
 it is not rebuilt default/native, resource or long qualification. All-sound
 pressure still drops whole frames. Microphone quality remains separate.
+
+## Native input first-loss diagnosis (2026-11-29)
+
+The [bounded current-candidate controls](../tests/native-audio/results-native-input-fifo-controls-20261129.json)
+capture actual Chromium input bridge FIFO overruns while the native microphone
+reference remains pristine. The Worker receives an already-impaired signal,
+without coordinator microphone drops or WebSocket backlog. This establishes
+one loss boundary; it does not establish every overrun trigger or attribute
+all speaker failures to the microphone path.
+
+Source matching the measured browser revision selects a realtime Worklet
+thread for the outermost frame and a semi-realtime thread for child frames.
+See Chromium's [thread selection](https://chromium.googlesource.com/chromium/src/+/0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e/third_party/blink/renderer/modules/webaudio/audio_worklet_messaging_proxy.cc).
+The actual parent-constructor counterfactual changes that thread class but
+still fails microphone quality. It also lacks the child realm's closed/stuck
+native graph destruction boundary. It is not an adopted replacement design.
+
+Actual48kHz capture also fails. Unconnecting a capture output changes its
+render clock, consistent with Chromium's
+[automatic pull selection](https://chromium.googlesource.com/chromium/src/+/0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e/third_party/blink/renderer/modules/webaudio/audio_worklet_handler.cc)
+and [silence-clock policy](https://chromium.googlesource.com/chromium/src/+/0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e/third_party/blink/renderer/modules/webaudio/realtime_audio_destination_handler.cc),
+but does not pass the original gates. Creation-time zero-output capture has
+one passing critical mic window; speaker output still fails and the broader
+fault trace contains an input FIFO overrun. A partial window cannot certify
+that design or the whole fault interval.
+
+No production graph, sample-rate, buffer, wire or authority policy changes are
+accepted from these observations. Continue tracing the first loss independently
+for capture and playback, retain the failed controls, and require repaired
+default-artifact audio, retirement, full fault, natural and stress evidence.

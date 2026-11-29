@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "failed-audio-quality-root-investigation-incomplete",
+  "releaseQualified": false,
+  "productSourceCommit": "72af491f9db28831ae4fa050b6892c0a158849b7",
+  "sdkVersion": "0.38.0",
+  "workerProtocol": 12,
+  "method": {
+    "browser": "Chrome/158.0.8127.88",
+    "browserSourceRevision": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "headed": true,
+    "sandboxEnabled": true,
+    "syntheticSourcesOnly": true,
+    "templates": 3,
+    "documents": 2,
+    "viewers": 3,
+    "sameStrictAudioAndAuthorityGates": true,
+    "sourceCoherentEnergyMinimumExclusive": 0.99,
+    "outputCoherentEnergyMinimumExclusive": 0.8,
+    "outputRMSRelativeMinimumInclusive": 0.85,
+    "intervalGC": false,
+    "nativeTracing": true,
+    "boundedMicWorkerObserver": true,
+    "nativeTraceMaximumMiB": 24,
+    "rawAudioInPublicEvidence": false,
+    "productCodeChangedByTheseControls": false
+  },
+  "controls": [
+    {
+      "case": "default-child-graph",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gate",
+      "completedFaultRounds": 0,
+      "acknowledgedIntegrationOperations": 12,
+      "actor": "playback",
+      "actualStallMilliseconds": 3500,
+      "criticalWindowsInsideActualFault": true,
+      "inputReferenceCoherentEnergy": 0.9999999993708564,
+      "speakerReferenceCoherentEnergy": 0.9999999993708567,
+      "observedMicrophoneCoherentEnergy": 0.5372628883668298,
+      "observedSpeakerCoherentEnergy": 0.047959512535415395,
+      "nativeInputFIFOFullEventsInActualStalls": 4,
+      "nativeWorkletThreadKinds": [
+        "Semi-Realtime AudioWorklet thread"
+      ],
+      "traceDataLoss": false,
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "cc722451238044131b9cdb3b67b07ed2d17045522fe4e00a97a3b4e5a97c01e0"
+    },
+    {
+      "case": "parent-native-constructors",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gate",
+      "completedFaultRounds": 0,
+      "acknowledgedIntegrationOperations": 12,
+      "actor": "capture",
+      "actualStallMilliseconds": 3501,
+      "criticalWindowsInsideActualFault": true,
+      "inputReferenceCoherentEnergy": 0.9999999993708567,
+      "speakerReferenceCoherentEnergy": 0.9999999993708564,
+      "observedMicrophoneCoherentEnergy": 0.1837061790332897,
+      "observedSpeakerCoherentEnergy": 0.9999999724101325,
+      "nativeInputFIFOFullEventsInActualStalls": 1,
+      "nativeWorkletThreadKinds": [
+        "Realtime AudioWorklet thread"
+      ],
+      "traceDataLoss": false,
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "db9d82ef1a8a937a5a3155fa5137fce6bd105673a78ebf8ee2decd54baa0910e"
+    },
+    {
+      "case": "actual-48000-capture",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gate",
+      "completedFaultRounds": 0,
+      "acknowledgedIntegrationOperations": 12,
+      "actor": "capture",
+      "actualStallMilliseconds": 3500,
+      "criticalWindowsInsideActualFault": true,
+      "inputReferenceCoherentEnergy": 0.9999999993708567,
+      "speakerReferenceCoherentEnergy": 0.9999999993708574,
+      "observedMicrophoneCoherentEnergy": 0.35779578500428016,
+      "observedSpeakerCoherentEnergy": 0.994706729098558,
+      "nativeInputFIFOFullEventsInActualStalls": 3,
+      "nativeWorkletThreadKinds": [
+        "Semi-Realtime AudioWorklet thread"
+      ],
+      "traceDataLoss": false,
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "9170bcc8fa91e9fbedb23b300ba79c11dd12bfc3e76e3b43f7738974e8a523a8"
+    },
+    {
+      "case": "late-unconnected-capture",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gate",
+      "completedFaultRounds": 0,
+      "acknowledgedIntegrationOperations": 12,
+      "actor": "capture",
+      "actualStallMilliseconds": 3500,
+      "criticalWindowsInsideActualFault": true,
+      "inputReferenceCoherentEnergy": 0.9999999993708574,
+      "speakerReferenceCoherentEnergy": 0.9999999993708574,
+      "observedMicrophoneCoherentEnergy": 0.6189734457549855,
+      "observedSpeakerCoherentEnergy": 0.4809031606890344,
+      "nativeInputFIFOFullEventsInActualStalls": 2,
+      "nativeWorkletThreadKinds": [
+        "Semi-Realtime AudioWorklet thread"
+      ],
+      "traceDataLoss": false,
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "6dc74650beac302daf99b90984c88d6292cd7f9756da68ae474818ed5cc2ea47"
+    },
+    {
+      "case": "zero-output-capture-from-creation",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gate",
+      "completedFaultRounds": 0,
+      "acknowledgedIntegrationOperations": 12,
+      "actor": "capture",
+      "actualStallMilliseconds": 3500,
+      "criticalWindowsInsideActualFault": true,
+      "inputReferenceCoherentEnergy": 0.9999999993708565,
+      "speakerReferenceCoherentEnergy": 0.9999999993708564,
+      "observedMicrophoneCoherentEnergy": 0.9999999430507359,
+      "observedSpeakerCoherentEnergy": 0.5740586725722647,
+      "nativeInputFIFOFullEventsInActualStalls": 1,
+      "nativeWorkletThreadKinds": [
+        "Semi-Realtime AudioWorklet thread"
+      ],
+      "traceDataLoss": false,
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "2c40a277be1cc895d7655e723991afde75ea7b55160313eb8d32cbe05768d32f"
+    }
+  ],
+  "findings": [
+    "A pristine native input reference and valid clock/binding windows accompany input FIFO overrun events before the Worker. At least one impaired mic stream is already distorted on Worker arrival, without coordinator drops or WebSocket backlog.",
+    "Matching browser source selects realtime versus semi-realtime Worklet threads by outermost-frame ownership. Actual top-level constructors select realtime, but mic quality still fails. This is not a sufficient repair.",
+    "Both actual capture and Context48000 still fail; a sample-rate constraint alone is not a sufficient repair.",
+    "Late disconnect changes capture rendering from the software silence clock to AudioOutputDevice, but does not pass the original gates.",
+    "Creation-time zero-output capture has a passing critical mic window, but fails speaker output and still has an input FIFO full event elsewhere in the actual stall trace. It is not a complete capture or duplex repair."
+  ],
+  "limitations": [
+    "These are separate bounded diagnostic experiments, not a statistical comparison or a full24-class pass.",
+    "No standalone intervention is accepted for product adoption. Native disposal of a parent-owned closed or stuck graph remains a separate requirement.",
+    "The current artifact has not started or qualified its natural8h/no-interval-GC or separate90min/1000operation stress.",
+    "Physical microphone, OS-sleep and additional browser-platform qualification remain separate."
+  ],
+  "next": "Trace current-candidate speaker intake/delivery/render boundaries and correlate native input production/consumption clocks; repeat matched controls before a product repair."
+}

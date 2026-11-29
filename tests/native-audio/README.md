@@ -745,3 +745,17 @@ measured initial-delay tradeoff; see pending
 [P22](../performance/native-audio-jitter/README.md). Repaired immutable browser
 proof remains required. This does not assign all previously observed downstream
 output impairments to the same cause.
+
+The [native input FIFO controls](results-native-input-fifo-controls-20261129.json)
+bind later diagnosis to the current Worker12 candidate. Matching Chromium
+source and native traces identify input bridge overruns before the Worker;
+the mic stream is already impaired on arrival, without coordinator drops or
+WSS backlog. This finding does not establish the trigger for every overrun.
+Top-level native constructors actually select realtime Worklet threads but
+still fail microphone quality. Actual capture at48kHz also fails. Late
+unconnecting the capture output changes the render clock but still fails.
+Creation-time zero-output capture passes one critical microphone window but
+fails speaker output and still has an input FIFO overrun in the fault trace.
+None of these controls is an accepted product repair. Preserve the original
+quality, authority, cleanup and long-duration gates; do not infer a fix from
+a thread name, requested sample rate or passing subsection of a fault.

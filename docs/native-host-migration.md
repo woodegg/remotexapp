@@ -822,3 +822,18 @@ owners explicitly rather than transferring old microphone authority to a new URL
 Qualification must show fresh playback/microphone data across two Managers,
 renewal continuity and independent logout/retirement. Final release/UAT remains
 pending under #119; no downstream deployment is implied by this document.
+
+### Application observation uncertainty (SDK 0.38 development)
+
+The Manager can return `applicationStatus.state: unavailable` when its status
+read/validation is temporarily unavailable or belongs to another generation.
+It describes observation, not an App exit. The SDK retains the current runtime
+owner and clipboard/speaker/microphone intent, then observes recovery; no host
+retry/reacquire loop or repeated enable call is needed. Render this state as
+unknown/unavailable metadata, rather than application failure or readiness.
+The Manager's bounded diagnostic code contains no failed filesystem path.
+Drivers keep their existing writable state set; they must not publish
+`unavailable` themselves. Actual current errors/exits, account change, logout,
+access rejection and runtime-generation replacement retain their existing
+retirement behavior. Adopt the paired Core and SDK assets; this remains part of
+the incomplete development qualification, not a downstream release acceptance.

@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Report unreadable, malformed or stale-generation application status as the
+  Manager-only `unavailable` observation instead of synthesizing a terminal App
+  error. SDK runtime observation retains that state without retiring the live
+  generation or its clipboard/audio intent. Actual current driver errors and
+  lifecycle/account/generation retirement remain terminal.
+
 - Partition native audio cookies and scope/principal correlation by the SDK's
   canonical public Manager base. Identical internal container paths and listen
   ports no longer cause independent Managers to overwrite each other's browser

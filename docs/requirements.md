@@ -1354,3 +1354,17 @@ reservation budgets from handling the new contract. No host configuration or
 new login header is required. Legacy empty-namespace requests retain their API;
 complete multi-Manager isolation requires the matched new Core/SDK, not a mixed
 pair. Prove cross-Manager fresh media and independent shutdown before qualification.
+
+AUD-006 runtime-observation refinement (2026-11-28): failed status-file reads,
+malformed/invalid details and a stale driver generation must not synthesize an
+authoritative application failure and permanently cancel live integration intent.
+Expose a Manager-only `applicationStatus.state: unavailable` projection with the
+current runtime generation and bounded diagnostics; never write it as a driver
+status or broadcast failed private paths/details. SDK coordination preserves and
+retries observation while retaining the live runtime owner. Actual current
+driver errors/exits, account/logout/access rejection and runtime generation
+retirement remain fenced. Verify actual descriptor exhaustion, a live App and
+unchanged generation, observed unavailable/recovered status, restored limits,
+fresh duplex data and clipboard continuity without host re-enable before
+qualifying this boundary. Controller expiry and interrupted cleanup are separate
+preflights; neither alone establishes product recovery.

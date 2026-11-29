@@ -10,7 +10,7 @@ export interface RemoteCursorEvent {
 }
 
 export interface RemoteXApplicationStatus {
-	generation:number; revision:number; state:'stopped'|'starting'|'loading'|'ready'|'error'|'exited';
+	generation:number; revision:number; state:'stopped'|'starting'|'loading'|'ready'|'error'|'exited'|'unavailable';
 	updatedAt:string; lastReadyAt?:string; summary?:string; details?:Record<string,unknown>; error?:string;
 }
 

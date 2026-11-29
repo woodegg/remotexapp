@@ -6340,3 +6340,32 @@ remain distinct owners rather than silently transferring microphone permission.
 Service/model tests cover shared-origin paths, ports, live renewals, namespace
 forgery/missing cookie/replay/account change and restart. Actual cross-Manager
 fresh-media/native/long qualification remains required before adoption.
+
+## 2026-11-28 — Do not turn status observation failure into App retirement
+
+A real soft-FD exhaustion control fails recovery on the immutable namespace pair.
+The Manager preserves both live Apps and their generations, but every browser
+runtime handle is invalidated, releasing all audio and clipboard intent. A
+separate actual keepalive HTTP control captures the chain: before/during/after
+status is ready/error/ready with the same running runtime generation. The middle
+error is synthesized solely because the status file cannot be opened. SDK
+coordination treats `applicationStatus.state: error` as terminal. Eighteen actual
+allocation-failure log entries and the original failed test remain preserved;
+restoring OS limits alone cannot recover deleted user intent.
+
+Supersede the earlier synthetic-error projection for unavailable application
+observations. Core emits a Manager-only `unavailable` status for unreadable,
+malformed/invalid or generation-mismatched driver status. Keep the current runtime
+generation and bounded diagnostic codes, omitting invalid payload/private paths.
+This state is never a writable/persisted driver status. SDK snapshots carry it
+without converting it into runtime retirement; subsequent valid observation
+restores metadata under the same owner. No host recovery loop, auth exception,
+new capture permission or replacement runtime is introduced. Actual current
+App error/exit, runtime stop/replacement and access/identity revocation remain
+terminal. Existing stopped legacy and cached missing-file behavior is unchanged.
+
+Five desired regression cases fail on the baseline and the current driver-error
+control passes. The SDK model additionally requires unavailable metadata to
+survive sanitized observation, then recover before a genuine current error still
+invalidates. The exact repaired artifact must repeat the real pressure/fresh-data
+and cleanup proof; model passage does not close resource, long or final UAT gates.

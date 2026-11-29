@@ -79,6 +79,53 @@ the owner still existing, current access and the target runtime still matching.
 | Connected but silent / wrong audio | App uses the wrong Pulse endpoint, mute/volume/output-device choice, app emits no PCM, browser sink/graph issue | Trace App→Pulse monitor→server PCM→Worker→Worklet→output, and the reverse mic path. Fresh tone/readback distinguishes transport health from actual delivery; hardware/acoustic checks remain separate. |
 | Host/SDK intent lost or misrendered | Released handle reused, host sends off during reconnect, wrong runtime binding, checked switch mistaken for actual activity | Compare requested/actual/required-action and handle lifetime. Do not infer misuse or a server defect from UI alone; capture the transition sequence. |
 
+## Development disposition for the same 24 classes
+
+The table above preserves the SDK0.37 baseline. The following is the locked
+SDK0.38/Worker11 recovery target, not a completed class-by-class acceptance.
+A live owner, current authenticated access, the same runtime generation and
+current requested intent remain prerequisites. Automatic recovery may use a
+new capture only when browser permission is already granted and the current
+participating owner remains eligible; it must not produce repeated prompts.
+Fresh data and actual retirement remain separate from requested flags.
+
+| ID | Class | Development disposition and boundary |
+| --- | --- | --- |
+| 1 | Audio WSS loss | Reauthorize the connection/routes and reconcile current intent; discard obsolete PCM and retain an eligible live source. |
+| 2 | HTTP/renewal failure | Single-flight transient retry. Off remains locally fenced; an off committed before its old Worker port retires does not fail because that port lost its reply. |
+| 3 | Invalid/expired grant | Get fresh authority only for a still-current authorized binding. Never reuse old grants or delivery fences. |
+| 4 | Handshake/ACK failure | Bound waiting and fence uncertain delivery. Retry transient transport; incompatible assets/protocol stay actionable failures. |
+| 5 | Long outage | Recover eligible live-runtime intent without a twelve-second consent reset. A grant deadline or configured App vacancy retirement still applies; never resurrect a stopped App. |
+| 6 | Manager restart | Treat service epoch as transport authority replacement. Preserve same-principal/current-runtime intent and reuse a still-valid capture when possible. |
+| 7 | Display-only reconnect | Leave healthy audio connection/source unchanged. Native renewal retries preserve a healthy Viewer within its last confirmed absolute grant window; failed requests never extend authority. |
+| 8 | Worker exit | Rebind interests and restore eligible media. Genuine replacement must not consume a lifetime constructor budget; explicit off stays off. |
+| 9 | Worker hang/init failure | Watchdog, bounded probes and retry distinguish lost agent from permanently bad assets. Unknown agents cannot cause unlimited constructors. |
+| 10 | Background/suspension | Ordinary hidden audio remains healthy. Freeze fences its source; an already participating eligible owner may take over. Resume reconciles intent without page reload. |
+| 11 | Playback blocked | Resume/rebuild an eligible previously unlocked graph; expose action-required when actual browser policy still blocks it. |
+| 12 | Permission/device loss | Fence immediately and retain applicable intent. Retry only after permission/device eligibility returns; denied/prompt permission cannot be bypassed. |
+| 13 | Mic owner loss | Retire the old source lease and allow an already participating authorized owner to recover. No simultaneous sources or unsolicited fresh-tab capture. |
+| 14 | Scope/writer contention | Preserve intent and retry after legitimate release. No silent takeover of an active foreign writer; explicit takeover remains separate. |
+| 15 | One domain unavailable | Retry that route while healthy peers continue; retain a valid source through temporary route ineligibility. |
+| 16 | Domain replaced | Refresh domain/writer/delivery authority for the same live runtime, then resume selected routes; stale PCM stays fenced. |
+| 17 | Runtime retired | Terminal for the old interests. Explicit host launch/acquire is required for a new runtime; no automatic App resurrection. |
+| 18 | Access/identity rejected | Fence old authority. Same-principal restored access can permit fresh reconciliation; observed account change/logout retires old intent. |
+| 19 | Bad capability/deployment | Honest bounded failure before capture. Correct assets/capability/configuration; retry cannot manufacture unsupported APIs. |
+| 20 | Capacity/resource failure | Bound work and preserve healthy peers. Retry available capacity after release/restoration; provisioning or persistent resource denial remains actionable. |
+| 21 | Backpressure/scheduling | Bounded queues/drop obsolete PCM; preserve a healthy shared mux. Measure actual fresh data through stalls rather than connected counters. |
+| 22 | Incomplete retirement | Synchronous delivery fence plus bounded joined teardown; detach native ownership from retained public receipts/errors. Uncertain teardown is reported, not accepted. |
+| 23 | Silent/wrong audio | Measure the correct fresh per-App source/output, trace the failed layer and recover eligible SDK graph/transport faults. App mute/sink choice and physical hardware remain distinct. |
+| 24 | Intent lost/misrendered | SDK reconciles desired state while host renders requested/effective/pending/action-required. Late work cannot undo off/logout/retirement; host chrome is downstream-owned. |
+
+The [valid native grant-window control](../tests/kasm-native/results-valid-native-lease-window-20261129.json)
+and [committed-off compound control](../tests/native-audio/results-committed-off-worker-loss-20261129.json)
+provide current finite evidence. The first compound positive attempt failed a
+premature canvas assertion; the same-product follow-up observes automatic
+three-Viewer recovery24.38seconds after audio returned. Preserve that failed
+attempt and await display independently: audio readiness is not display readiness.
+A24-injection mixed attempt is not a bijection with this24-class inventory.
+Complete current evidence/disposition audit, natural eight-hour and separate
+90-minute/1000-operation stress/resource review remain required before final UAT.
+
 ## Reproduce epoch faults
 
 The deterministic coordinator/SDK tests run without touching a deployed service:

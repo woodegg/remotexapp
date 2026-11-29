@@ -352,3 +352,10 @@ WSS protocol. Queues remain capped at eight frames per speaker and 64 aggregate
 credits. Off/reset/retirement still discard media. See the pending
 [P22 measurement](../tests/performance/native-audio-jitter/README.md) for the
 initial-delay tradeoff and separate immutable/browser/long-run gates.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.

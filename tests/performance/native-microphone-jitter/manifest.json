@@ -1,0 +1,15 @@
+{
+  "experiment": "P25",
+  "status": "pending-default-native-and-long-qualification",
+  "primaryVariable": "Immediate reading versus three complete frames of priming; both controls use the same eight-frame queue and arrival timeline.",
+  "candidateSourceSHA256": "d0f9fbd330ddb4ea0ea395d4e3312814c9f889dd0a67fd39da1cc81c899adcf7",
+  "benchmarkSourceSHA256": "7621e30d7156be382bdc32ec96fadcf4a3a070cbdcab95f83c858ac5ca9b0156",
+  "harnessSHA256": "fe8bf75d36851d2cb706eedc4740a99722ce66b3379f8d57827bd3e0821d27b8",
+  "resultSHA256": "3b1ee9836049beac4c46aea17b3bff1c0589018b86fe62a1d4dead445b2145fd",
+  "qualifiedScope": "deterministic complete-frame arrival replay and focused admission regressions only",
+  "remaining": [
+    "Default rebuilt native duplex and faults",
+    "Native retirement and privacy",
+    "Natural eight hours, separate stress, resources and final UAT"
+  ]
+}

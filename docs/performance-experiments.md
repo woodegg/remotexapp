@@ -1227,3 +1227,10 @@ and Errors through final native retirement (one bootstrap/port, two Documents,
 nine audio classes zero). These independent attempts qualify the demonstrated
 ownership repair; long-duration/process-resource and final-candidate gates
 remain open. See P20's additive result and manifest; earlier failures remain.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.

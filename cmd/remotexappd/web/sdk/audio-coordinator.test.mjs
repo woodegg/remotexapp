@@ -360,7 +360,7 @@ test('speaker delivery is bounded by credits and capture respects websocket pres
   const packet=new ArrayBuffer(3848);const view=new Uint8Array(packet);view.set([1,1,1,0]);
   for(let i=0;i<100;i++)f.coordinator._speaker(packet);assert.equal(a.messages.filter(m=>m.type==='playback').length,8);assert.equal(f.coordinator.dropped,92);
   a.send('playback-credit');f.coordinator._speaker(packet);assert.equal(a.messages.filter(m=>m.type==='playback').length,9);
-  await a.request('microphone',{ref:'a',enabled:true});const token=f.coordinator.capture.token;f.sockets.at(-1).bufferedAmount=10000;
+  await a.request('microphone',{ref:'a',enabled:true});const token=f.coordinator.capture.token;f.sockets.at(-1).bufferedAmount=1<<20;
   const before=f.sockets.at(-1).sent.length;a.send('microphone-frame',{token,delivery:f.coordinator.capture.delivery,pcm:new ArrayBuffer(1920)});assert.equal(f.sockets.at(-1).sent.length,before);
   f.sockets.at(-1).bufferedAmount=0;a.send('microphone-frame',{token,delivery:f.coordinator.capture.delivery,pcm:new ArrayBuffer(1920)});assert.equal(f.sockets.at(-1).sent.at(-1).byteLength,8);
   a.send('playback-ready',{ready:false});await f.coordinator.serial;assert.equal(a.state().playbackBlocked,true);
@@ -679,5 +679,37 @@ test('capture media requires current owner/token/delivery ACK and does not refre
   assert.equal(f.sockets[0].sent.filter(m=>m instanceof ArrayBuffer).length,before+1);assert.equal(capture.peer.seen,seen);
   const late=media.onmessage;await a.request('microphone',{ref:'a',enabled:false});assert.equal(media.closed,true);
   late({data:{type:'delivery-ready',binding:'capture-a',token:capture.token,delivery}});assert.equal(f.coordinator.capture,null);
+ }finally{f.cleanup();}
+});
+
+test('one eight-frame microphone credit batch crosses a temporarily buffered socket without loss',async()=>{
+ const f=fixture();try{
+  const a=f.peer();await ready(a);await acquire(a,'a');await a.request('microphone',{ref:'a',enabled:true});
+  const capture=f.coordinator.capture,socket=f.sockets.at(-1),send=socket.send.bind(socket),before=socket.sent.length;
+  socket.send=data=>{send(data);if(data instanceof ArrayBuffer)socket.bufferedAmount+=data.byteLength;};
+  const frame=n=>{const pcm=new ArrayBuffer(1920);new Uint8Array(pcm)[0]=n;return pcm;};
+  for(let n=1;n<=8;n++)a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:frame(n)});
+  let packets=socket.sent.slice(before).filter(v=>v instanceof ArrayBuffer);
+  assert.equal(packets.length,8,'a valid capture credit batch is not a slow network');
+  assert.deepEqual(packets.map(v=>new Uint8Array(v)[8]),[1,2,3,4,5,6,7,8]);
+  assert.equal(socket.bufferedAmount,8*1928,'the header belongs to the wire budget');
+  a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:frame(9)});
+  assert.equal(socket.sent.length,before+8,'true overload stays bounded');
+  assert.equal(f.coordinator.capture,capture,'backpressure preserves a healthy granted source');
+  assert.equal(socket.readyState,1);
+  socket.bufferedAmount=0;a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:frame(10)});
+  packets=socket.sent.slice(before).filter(v=>v instanceof ArrayBuffer);
+  assert.equal(new Uint8Array(packets.at(-1))[8],10,'fresh PCM resumes after draining');
+  socket.bufferedAmount=8*1928-8;
+  a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:new ArrayBuffer(1920)});
+  assert.equal(socket.sent.at(-1).byteLength,8,'compact silence uses its actual wire size');
+  const full=socket.sent.length;
+  a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:new ArrayBuffer(1920)});
+  assert.equal(socket.sent.length,full,'the exact byte boundary is inclusive, with no extra header');
+  await a.request('microphone',{ref:'a',enabled:false});
+  const off=socket.sent.length;socket.bufferedAmount=0;
+  a.send('microphone-frame',{token:capture.token,delivery:capture.delivery,pcm:frame(11)});
+  assert.equal(socket.sent.length,off,'draining cannot replay capture after explicit off');
+  assert.equal(f.coordinator.capture,null);
  }finally{f.cleanup();}
 });

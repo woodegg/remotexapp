@@ -1,5 +1,7 @@
 // One coordinator per canonical Manager origin/base, browser storage partition
 // and worker protocol. A server-issued cookie binds the current login epoch.
+// One authorized capture-credit batch, including each full PCM packet header.
+const MAX_MIC_PENDING_BYTES = 8 * (8 + 1920);
 export class AudioCoordinator {
   constructor(env = globalThis) {
     this.env = env; this.ports = new Map(); this.routes = new Map(); this.pending = new Map(); this.serial = Promise.resolve(); this.client = env.crypto.randomUUID();
@@ -611,9 +613,11 @@ export class AudioCoordinator {
     }
     if (capture?.peer!==peer || !capture.delivering || capture.token!==message.token || !capture.delivery || capture.delivery!==message.delivery ||
         !(message.pcm instanceof ArrayBuffer) || message.pcm.byteLength!==1920 || ![...this.routes.values()].some(r=>r.mic && r.actualMic)) return;
-    if (this.socket?.readyState!==1 || this.socket.bufferedAmount>3840) { this.dropped++; return; }
+    if (this.socket?.readyState!==1) { this.dropped++; return; }
     const pcm = new Uint8Array(message.pcm); const silent = pcm.every(v=>v===0);
-    const buffer = new ArrayBuffer(silent?8:1928); const view = new DataView(buffer);
+    const bytes=silent?8:1928;
+    if(this.socket.bufferedAmount+bytes>MAX_MIC_PENDING_BYTES){this.dropped++;return;}
+    const buffer = new ArrayBuffer(bytes); const view = new DataView(buffer);
     view.setUint8(0,1); view.setUint8(1,2); view.setUint8(3,silent?1:0); view.setUint32(4,++this.sequence,true); if (!silent) new Uint8Array(buffer,8).set(pcm);
     this.socket.send(buffer); this.sent += buffer.byteLength;
   }

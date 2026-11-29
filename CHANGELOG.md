@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Buffer native microphone playout until three complete 20 ms frames are ready,
+  and re-prime after starvation. Retain eight queued frames with drop-oldest
+  overload behavior and request 60 ms native writer latency. Admit one authorized
+  eight-frame capture batch into the browser WebSocket byte budget, including
+  packet headers and compact silence. Explicit off, authorization and retirement
+  still fence media. Deterministic regressions pass; default native and long-run
+  qualification remain pending.
+
 - Keep a bounded, metadata-fenced cache for advisory Core version descriptions.
   Status polling no longer rehashes unchanged Kasm payloads on every instance.
   Detect file/inode/change-time, supported Core symlink and tree changes; retain

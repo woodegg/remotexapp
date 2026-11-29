@@ -515,3 +515,10 @@ The additional initial delay is 29.3–64.0 ms in these cases, with the same
 eight-frame queue cap. Actual repaired output, downstream device behavior and
 long-run resources remain unqualified; these are model measurements rather
 than browser/WAN latency or memory-saving claims.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.

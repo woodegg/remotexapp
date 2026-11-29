@@ -158,3 +158,10 @@ activation decision: launch/upgrade/recovery retain their verification entry
 points, current pins stay unchanged and filesystem repair invalidates a cached
 rejection. Portable and rebuilt native query-cost controls are recorded;
 full fault/resource/long-run qualification remains pending.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.

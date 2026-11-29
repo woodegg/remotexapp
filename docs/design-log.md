@@ -6721,3 +6721,30 @@ fixture descriptions and reuse an obsolete same-size/mtime replacement digest.
 Repaired filesystem/race controls pass. Portable read-cost comparison, rebuilt
 native before/after measurement and full fault/resource/long-run qualification
 are recorded separately; no short result is final release acceptance.
+
+
+## 2026-11-29 — Bound microphone burst admission and prime native playout
+
+Refs #119, AUD-003/AUD-006 and
+[P25](../tests/performance/native-microphone-jitter/README.md).
+Content-free native tracing observes inserted silence and queue drops during
+an impaired microphone readback window with coherent source audio. Separately,
+a browser pressure control rejects legal capture batches after two full frames.
+Those particular observed browser rejections occurred outside the impaired
+window; they are not its root-cause proof. Multiple scheduling/output failures
+remain distinct until default rebuilt end-to-end controls pass.
+
+Supersede only the five-frame immediate microphone writer policy: keep eight
+complete frames, wait for three before playout and re-prime after real starvation.
+Retain 20 ms pacing, drop-oldest overload, copied PCM and immediate cancel/retirement.
+Request 60 ms native playback latency instead of a 20 ms buffer with no headroom for
+the 20 ms writer. These are distinct changes; the P25 control isolates only priming
+at identical eight-frame capacity. It removes an interior gap while delaying
+initial output60ms in that replay. Native total delay/quality remains unqualified.
+
+Align browser admission with one authorized eight-frame capture-credit batch:
+15,424 pending microphone wire bytes, counting headers and compact silence
+before sending. Pressure neither replaces a healthy source nor resets the shared
+socket. Explicit off and fresh route/delivery fences remain authoritative. No
+host API, durable state, protocol version or capture permission change. Model
+passes do not qualify native freeze/device/overload, resources or long runs.

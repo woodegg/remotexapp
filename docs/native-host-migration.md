@@ -515,7 +515,7 @@ See [architecture and tests](integration-intent-recovery.md).
 The 0.17.5 audio burst fix ([#102](https://github.com/woodegg/remotexapp/issues/102))
 removes the server's binary arrival-rate disconnect. A network backlog of valid
 microphone frames no longer closes every speaker/mic route on the shared WSS.
-The existing five-frame microphone queue drops old PCM. Keep using served SDK
+The 0.17.5 five-frame microphone queue drops old PCM. Keep using served SDK
 0.35.0, the same intent APIs and the pinned Kasm component; no new host option,
 port mapping, heartbeat or queue setting is required. Qualification binds this
 fix to a new exact candidate, not the earlier 0.17.5 candidate. Verify continuous
@@ -1004,3 +1004,15 @@ timer, toggle sequence or reconnect to implement this buffering. An accepted
 speaker request or route state alone is still not proof of acoustic output.
 The [pending P22 record](../tests/performance/native-audio-jitter/README.md)
 separates measured arrival replay from repaired immutable and long-run proof.
+
+
+### Development microphone jitter refinement
+
+The next candidate expands the native microphone queue to eight complete 20 ms
+frames, primes three before playout/restart and requests 60 ms native writer
+latency. The served SDK admits one eight-frame capture batch including wire
+headers. This is internal bounded scheduling; hosts retain the same intent API,
+current grants and explicit off semantics. Do not add reconnect/re-enable loops
+or change capture permissions. True overload may still drop PCM. Default native,
+long-run/resource and final UAT qualification remain pending; see
+[the audio contract](native-audio.md#bounded-microphone-jitter-buffering-development).

@@ -238,8 +238,9 @@ single mic upstream uses slot 0 and server routing to authorized targets. Full
 payloads are 3840 / 1920 bytes. Digital zero frames use only the header. Invalid
 versions, sizes, slots and sequences are rejected. Valid microphone packets can
 arrive together after transport buffering; their arrival rate does not close
-the shared connection. The Pulse writer retains at most five queued frames
-(100 ms), dropping the oldest under pressure. Packet read bounds and the
+the shared connection. The released Pulse writer retains at most five queued frames
+(100 ms), dropping the oldest under pressure. The development microphone policy
+below supersedes that bound for the next candidate. Packet read bounds and the
 independent control-message limit remain in place.
 
 The development server reserves sixteen additional entries for control replies
@@ -398,3 +399,21 @@ state events to observe effective routes and recovery. A live-port rejection,
 journal failure, newer intent, released handle or disposed controller is not
 covered by this exception. Hosts retain one desired on/off state and do not
 add an off retry loop or restore on after a failed reply.
+
+
+### Bounded microphone jitter buffering (development)
+
+The browser admits one eight-frame capture-credit batch, at most 15,424 pending
+wire bytes including headers. Exact digital silence costs eight bytes. Genuine
+pressure drops fresh PCM while preserving the healthy granted source/socket;
+network drain never restores an explicitly disabled route.
+
+The native writer holds at most eight complete 20 ms frames (160ms queued PCM),
+primes three before starting and re-primes after starvation. This adds about40ms
+lookahead at steady arrival cadence; the deterministic burst control starts at
+60ms. It requests 60 ms native Pulse latency instead of20ms to leave scheduling
+headroom. Requested Pulse latency is not a guarantee of physical latency, and
+true overload can still discard the oldest complete packet. No stale audio is
+replayed after off, revocation or retirement. Host intent and wire APIs do not
+change. See [P25](../tests/performance/native-microphone-jitter/README.md) for the
+single-variable model control and its pending default native qualification.

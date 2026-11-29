@@ -18,6 +18,28 @@ const SpeakerBytes = Samples * 2 * 2
 const MicBytes = Samples * 2
 const HeaderBytes = 8
 
+const microphoneQueueFrames = 8
+const microphonePrimeFrames = 3
+
+type microphonePlayout struct{ primed bool }
+
+func (p *microphonePlayout) next(input <-chan []byte) []byte {
+	// Keep forty milliseconds of lookahead for ordered twenty-millisecond
+	// capture packets. Re-prime after starvation instead of alternating a late
+	// packet with synthetic silence. Digital-zero packets remain valid input.
+	if !p.primed && len(input) < microphonePrimeFrames {
+		return nil
+	}
+	p.primed = true
+	select {
+	case data := <-input:
+		return data
+	default:
+		p.primed = false
+		return nil
+	}
+}
+
 // Packet v1: version, kind (1 speaker/2 mic), slot, silence flag, uint32 sequence
 // followed by a complete PCM16LE frame, or no payload for exact digital silence.
 func Packet(kind, slot byte, seq uint32, pcm []byte) []byte {
@@ -145,7 +167,10 @@ func OpenReader(record Record, onFrame func([]byte)) (*Stream, error) {
 
 func OpenWriter(record Record) (*Stream, error) {
 	ctx, cancel := context.WithCancel(context.Background())
-	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=20", "--device="+MicrophoneSink)
+	// A twenty-millisecond native buffer has no scheduling headroom for a
+	// twenty-millisecond writer. Request three frames while retaining bounded
+	// FIFO admission and immediate cancellation on off/retirement.
+	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=60", "--device="+MicrophoneSink)
 	cmd.Env = Environment(record, os.Environ())
 	cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGTERM}
 	input, err := cmd.StdinPipe()
@@ -153,7 +178,7 @@ func OpenWriter(record Record) (*Stream, error) {
 		cancel()
 		return nil, err
 	}
-	s := &Stream{cancel: cancel, done: make(chan struct{}), input: make(chan []byte, 5)}
+	s := &Stream{cancel: cancel, done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
 	if err = cmd.Start(); err != nil {
 		cancel()
 		_ = input.Close()
@@ -169,15 +194,15 @@ func OpenWriter(record Record) (*Stream, error) {
 		timer := time.NewTicker(20 * time.Millisecond)
 		defer timer.Stop()
 		silence := make([]byte, MicBytes)
+		playout := microphonePlayout{}
 		for {
 			var data []byte
 			select {
 			case <-ctx.Done():
 				return
 			case <-timer.C:
-				select {
-				case data = <-s.input:
-				default:
+				data = playout.next(s.input)
+				if data == nil {
 					data = silence
 				}
 			}

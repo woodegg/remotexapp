@@ -45,7 +45,7 @@ func TestPCMProtocolBoundsSilenceAndSequence(t *testing.T) {
 	}
 }
 func TestMicQueueBoundedAndOldestDropped(t *testing.T) {
-	s := &Stream{done: make(chan struct{}), input: make(chan []byte, 5)}
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
 	for i := 0; i < 2390; i++ {
 		frame := make([]byte, MicBytes)
 		frame[0] = byte(i)
@@ -54,10 +54,10 @@ func TestMicQueueBoundedAndOldestDropped(t *testing.T) {
 		}
 		frame[0] = 255
 	}
-	if len(s.input) != 5 || s.Dropped.Load() != 2385 {
+	if len(s.input) != microphoneQueueFrames || s.Dropped.Load() != uint64(2390-microphoneQueueFrames) {
 		t.Fatal("queue grew or drops uncounted")
 	}
-	for i := 2385; i < 2390; i++ {
+	for i := 2390 - microphoneQueueFrames; i < 2390; i++ {
 		if frame := <-s.input; frame[0] != byte(i) {
 			t.Fatal("retained stale/aliased PCM")
 		}
@@ -65,5 +65,153 @@ func TestMicQueueBoundedAndOldestDropped(t *testing.T) {
 	close(s.done)
 	if s.Push(make([]byte, MicBytes)) || s.Push([]byte{0}) {
 		t.Fatal("closed/invalid mic accepted")
+	}
+}
+
+// Measure deterministic complete-frame delivery, not physical timer precision.
+// Both controls retain the same eight-frame queue and arrivals; only priming
+// differs. Native Pulse latency and SDK admission have separate controls.
+func BenchmarkMicrophoneJitter(b *testing.B) {
+	for _, prime := range []bool{false, true} {
+		name := "immediate"
+		if prime {
+			name = "three-frame-prime"
+		}
+		b.Run(name, func(b *testing.B) {
+			var gaps, first, dropped, output int
+			for n := 0; n < b.N; n++ {
+				s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+				p := microphonePlayout{}
+				started := false
+				for tick := 0; tick < 40; tick++ {
+					if tick%4 == 0 || tick%4 == 3 {
+						for i := 0; i < 2; i++ {
+							s.Push(make([]byte, MicBytes))
+						}
+					}
+					var frame []byte
+					if prime {
+						frame = p.next(s.input)
+					} else {
+						select {
+						case frame = <-s.input:
+						default:
+						}
+					}
+					if frame == nil {
+						if started {
+							gaps++
+						}
+					} else {
+						output++
+						if !started {
+							first += tick * 20
+							started = true
+						}
+					}
+				}
+				dropped += int(s.Dropped.Load())
+			}
+			b.ReportMetric(float64(gaps)/float64(b.N), "interior-gaps/op")
+			b.ReportMetric(float64(first)/float64(b.N), "startup-ms/op")
+			b.ReportMetric(float64(dropped)/float64(b.N), "dropped-frames/op")
+			b.ReportMetric(float64(output)/float64(b.N), "output-frames/op")
+		})
+	}
+}
+
+func TestMicrophonePlayoutRetainsOneCaptureCreditBatch(t *testing.T) {
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+	// The capture Worklet may deliver all eight already authorized frames together.
+	for i := 0; i < 8; i++ {
+		frame := make([]byte, MicBytes)
+		frame[0] = byte(i + 1)
+		if !s.Push(frame) {
+			t.Fatal("valid credit batch rejected")
+		}
+		frame[0] = 255
+	}
+	if s.Dropped.Load() != 0 {
+		t.Fatalf("one capture-credit batch lost %d frames", s.Dropped.Load())
+	}
+	p := microphonePlayout{}
+	for i := 0; i < 8; i++ {
+		got := p.next(s.input)
+		if len(got) != MicBytes || got[0] != byte(i+1) {
+			t.Fatalf("frame %d changed, reordered or lost", i)
+		}
+	}
+}
+
+func TestMicrophonePlayoutPrimesAndReprimesCompleteFrames(t *testing.T) {
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+	p := microphonePlayout{}
+	for cycle := 0; cycle < 2; cycle++ {
+		for i := 0; i < 2; i++ {
+			frame := make([]byte, MicBytes)
+			frame[0] = byte(i + 1)
+			s.Push(frame)
+			if got := p.next(s.input); got != nil {
+				t.Fatalf("cycle%d consumed PCM before three-frame prime", cycle)
+			}
+		}
+		if len(s.input) != 2 {
+			t.Fatal("priming discarded retained audio")
+		}
+		frame := make([]byte, MicBytes)
+		frame[0] = 3
+		s.Push(frame)
+		for i := 1; i <= 3; i++ {
+			got := p.next(s.input)
+			if len(got) != MicBytes || got[0] != byte(i) {
+				t.Fatal("prime changed FIFO bytes")
+			}
+		}
+		if p.next(s.input) != nil {
+			t.Fatal("starvation must produce silence and require a new prime")
+		}
+	}
+	// Digital silence is a valid frame; it must not restart priming.
+	for i := 0; i < 3; i++ {
+		s.Push(make([]byte, MicBytes))
+	}
+	for i := 0; i < 3; i++ {
+		if got := p.next(s.input); len(got) != MicBytes {
+			t.Fatal("digital silence is not missing input")
+		}
+	}
+}
+
+func TestMicrophonePlayoutAbsorbsTwoFrameBatchesWithOneLateTick(t *testing.T) {
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+	p := microphonePlayout{}
+	nextFrame := 0
+	started := false
+	output := 0
+	// All frames are ordered. A two-frame batch can be a tick late without loss.
+	for tick := 0; tick < 40; tick++ {
+		if tick%4 == 0 || tick%4 == 3 {
+			for n := 0; n < 2; n++ {
+				frame := make([]byte, MicBytes)
+				frame[0] = byte(nextFrame + 1)
+				s.Push(frame)
+				nextFrame++
+			}
+		}
+		got := p.next(s.input)
+		if got == nil {
+			if started {
+				t.Fatalf("jitter inserted silence at tick%d", tick)
+			}
+			continue
+		}
+		started = true
+		output++
+		if got[0] != byte(output) {
+			t.Fatalf("jitter lost phase/order at frame%d", output)
+		}
+	}
+	if !started || output < 30 || s.Dropped.Load() != 0 {
+		t.Fatal("bounded ordinary burst did not sustain PCM")
 	}
 }

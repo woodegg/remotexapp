@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-11-29T04:27:13.596505+00:00",
-  "status": "reproduced-native-delayed-baseline-replay-with-portable-repair",
+  "status": "passed-scoped-real-delayed-baseline-no-history-replay",
   "releaseQualified": false,
   "scope": "Actual immutable Core/default SDK/Kasm, two real Viewers/one Mousepad. Standard X11 source delays its data4s, with ownership metadata arriving before focus/local baseline. No browserAPI/SDK/RFB override. Not a historical app attribution or complete artifact qualification.",
   "baseline": {
@@ -35,8 +35,56 @@
     "sdkPolicySHA256": "291c243a00f1a253c647f29cd5574c3d5fb15de63dc4a97249d9035dcae4e4ff"
   },
   "remaining": [
-    "Actual repaired immutable same-controller native control",
     "Current combined24/native/resources/natural8h/separate90min1000operations",
     "Exact final candidate/adoption/workbench and one human UAT"
-  ]
+  ],
+  "actualRepair": {
+    "sourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+    "coreSHA256": "2d6c14b8103db74d985d3dab3aaedb2ddb8e76450532453b128a64f72e34a961",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "sameControllerAsActualNegative": true,
+    "checks": [
+      {
+        "name": "immutable-current-default-bundle-two-Viewers-preflight",
+        "status": "passed"
+      },
+      {
+        "name": "actual-new-baseline-observes-owner-revision-before-delayed-payload",
+        "status": "passed"
+      },
+      {
+        "name": "preexisting-selection-late-payload-never-replays-over-new-local-baseline",
+        "status": "passed"
+      },
+      {
+        "name": "fresh-post-baseline-copy-still-synchronizes-with-healthy-peer",
+        "status": "passed"
+      },
+      {
+        "name": "owners-retired-and-all-sockets-closed",
+        "status": "passed"
+      }
+    ],
+    "localBaselineBytes": 50,
+    "localAfterDelayedPayloadBytes": 50,
+    "remoteAndPeerBytes": 49,
+    "localBaselinePreserved": true,
+    "phaseAfterOldPayload": "watching",
+    "profileRemoved": true,
+    "rawResultSHA256": "a64ff7ab3931b6c09a2608b8b5ea7a99765685499aa0cb26e29405626b337f56",
+    "independentAuditSHA256": "fd1c6520e89b5ad7efd46521debc989c9e816f957d384d757f29df631fb96646",
+    "verifiedCorePrograms": 4,
+    "verifiedComponentFiles": 86,
+    "servedSDKFilesVerified": 4,
+    "allOwnedAppsStopped": true,
+    "sockets": 0,
+    "hostedCIRun": 46225015142,
+    "hostedCIConclusion": "success",
+    "defaultSDKBundle": {
+      "loaderSHA256": "0489496902c48b73a74d1e70701081443e5cd6bcd495109ee122ec62428433fd",
+      "bundleSHA256": "962e8da741a4daf1b324be03b4e8062d7247d761f73e025eaf412e77011cb207",
+      "bundleBytes": 227872,
+      "sdkAsset": "sdk-SOP5LGHW.js"
+    }
+  }
 }

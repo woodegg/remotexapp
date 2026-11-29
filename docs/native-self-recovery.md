@@ -947,3 +947,12 @@ already captured by that baseline. New revisions still deliver, including A-B-A;
 there is no permanent payload echo cache or additional host protocol. Strict
 regressions cover replay and false conflict, but actual repaired-artifact and
 remaining full qualification are separate gates.
+
+
+The same delayed-source controller now passes five checks on the repaired
+immutable Core/default SDK with the native component unchanged. Its50-byte
+local baseline stays intact after49-byte old content reaches both native Viewer
+caches, then a genuinely fresh remote copy synchronizes normally without replacing
+the healthy peer. Four programs, 86 native members, four served SDK files and
+full App/socket/helper/profile cleanup are independently verified. This closes
+the scoped baseline replay defect, not the remaining mixed/long resource gates.

@@ -962,3 +962,36 @@ state/events; an intent cancellation receipt is not physical delivery proof.
 Live-port rejection, journal failures, newer intent and released/disposed
 handles retain their existing error and retirement boundaries. Exact immutable
 compound recovery and long-duration qualification remain prerequisites for UAT.
+
+### SDK0.38 development adoption: intent and fault disposition
+
+The [same24-class disposition table](native-audio-faults.md#development-disposition-for-the-same-24-classes)
+prospectively supersedes the SDK0.37 manual-resume baseline for the development
+pair. It distinguishes automatic eligible recovery from genuine permission,
+capability, access and lifecycle boundaries. It is not a formal release tuple
+or a claim that every physical-device/platform scenario has been qualified.
+
+Keep a live Host/Session and its audio interest across transient failures. Prepare
+`session.audio()` when the Session is ready, then send `setSpeaker()` and
+`setMicrophone()` from user intent. Render the current snapshot from `audiochange`
+and `getAudioState()`: route `requested`, `actualSpeaker`/`actualMic`, pending
+recovery and genuine action-required are different observations. A committed off
+receipt can precede final Worker delivery observation; reflect current state
+instead of restoring on because an obsolete RPC reply was lost.
+
+The SDK/Core own fresh grants, service/domain/Worker reconciliation and permitted
+source reuse or reacquisition. Same live-generation recovery needs no additional
+login header and no host retry/keepalive loop. Ingress continues to own access.
+Observed account change/logout and runtime retirement fence old intent. A new
+App launch remains an explicit host decision; an SDK reconnect cannot resurrect
+an App already stopped by its configured vacancy policy.
+
+Audio and display converge independently. After an outage, show each current
+state until fresh media and Viewer readiness arrive; an audio connection alone
+cannot certify either audible output or a restored display. The
+[current finite mixed proof](../tests/native-audio/results-current-mixed-preflight-20261129.json)
+records24injections/480acknowledged operations and actual retirement/cleanup on
+its exact development artifact. Final collector/harness, natural eight-hour,
+separate90-minute/1000-operation stress/resource review and one final human UAT
+remain required; choose a published exact Core/SDK/Worker/component tuple when
+that release becomes available.

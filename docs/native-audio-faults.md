@@ -237,6 +237,24 @@ no writer while the enabled peer stays fresh. Clipboard and final App/socket/
 profile cleanup pass. This establishes these finite cases on Worker11; it does
 not complete all24 classes, long resources, stress, physical media or final UAT.
 
+## Current Worker11 boundary controls
+
+[Four separate current-pair controls](../tests/native-audio/results-current-worker11-boundaries-20261129.json)
+qualify bounded bad-module/noACK handling and retained errors (eleven checks),
+nine actual prepared Apps with twelve retained quota rejections and healthy
+media (five checks), two independent profiles with real writer release/handoff/
+takeover and source fencing (eight checks), and a caller-retained failed speaker
+Promise/Error after actual Worklet HTTP503 (one check). Each passes native object
+retirement and an independent immutable artifact/bundle/App/process/profile audit.
+
+The speaker-error control retains the original caller objects unchanged; no
+scalar counterfactual replacement is used in its positive. Fault assets are
+isolated to the owned test origin, and both temporary fault edges are cleared
+and stopped. The initial quota startup with a wrong copied certificate-pin path
+created no App and is excluded. These complete attempts supplement the older
+Worker10 records without rewriting them. They are not natural/stress acceptance
+or a concatenated whole24-class proof.
+
 ## Bounded descriptor pressure and transient observation
 
 [The real FD/source control](../tests/native-audio/results-fd-observation-source-20261128.json)

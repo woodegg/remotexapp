@@ -6567,3 +6567,30 @@ existing automatic-download capability; they cannot claim this ordering proof.
 No host retry, UI API or native protocol change is required. Strict RED cases
 cover both replay over an unchanged baseline and false conflict with a fresh
 local copy. Actual repaired native and remaining combined/long gates are required.
+
+## 2026-11-29 — Preserve valid native authority and committed off (#119)
+
+An actual 45-second HTTP-control outage on immutable2cbb keeps existing WSS
+traffic possible, but the selected SDK closes its Viewer with lease-unavailable
+at19.883seconds. The initial grant is90seconds and both Viewers were freshly
+connected. The fixed-count transient retries end before granted authority does.
+Supersede the earlier fixed retry-count decision with single-flight delays of
+1,2,5 and capped10seconds clipped to the last confirmed absolute grant deadline.
+Only successful renewal advances that deadline. Preserve immediate access
+rejection,410 fresh authorization, actual expiry, generation and cancellation
+fences. Neither server grant TTL nor App vacancy policy changes.
+
+A separate real Manager-stop/Worker-exit/mic-off compound control on the same
+immutable product commits microphone off, then rejects the host operation with
+audio-worker-unresponsive when the old Worker is detected lost. Extend the
+existing committed-off cancellation guard across this asynchronous boundary:
+accept only the still-current disabled journal epoch/operation on a live handle
+whose attempted port retired. A live-port error, failed journal write, newer
+intent, release or disposal remains excluded. This acknowledges desired-state
+cancellation, not physical media delivery. Actual route/source state and fresh
+recovery must still be measured. No automatic on replay or new host API is added.
+
+Portable RED/green evidence and actual immutable positives are distinct gates.
+Preserve failed compound evidence and the lifecycle retirement policy; require
+same-controller positive, complete mixed injection and long resource review
+before final UAT. See native-self-recovery.md for the qualification boundary.

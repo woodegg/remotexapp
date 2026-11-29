@@ -983,3 +983,21 @@ It covers grant expiry/replay, account/runtime/domain/generation fences, quota,
 backpressure and canonical namespace/optional-login boundaries. Its domains are
 synthetic handler fixtures; actual browser/Pulse and long resource evidence are
 separate requirements.
+
+## Valid-grant and committed-off follow-up (2026-11-29)
+
+Two additional roots were reproduced on immutable2cbb. A45-second control-only
+outage prematurely closes a still-authorized native channel at19.883seconds.
+A separate Manager-stop/Worker-exit/mic-off compound control commits off but
+returns audio-worker-unresponsive from the obsolete pending RPC. The SDK repair
+uses the existing absolute grant window, and recognizes only same-current
+committed off after its attempted port retires. It does not extend authority,
+relax App retirement or mask live-port semantic errors.
+
+The focused Viewer suite passes91tests and audio/recovery suite passes96tests.
+These are portable checks; the actual repaired immutable positives, complete
+mixed fault preflight, independent90-minute/1000-operation stress and natural
+eight-hour review remain pending. Baseline evidence is preserved in
+[valid lease window](../tests/kasm-native/results-valid-native-lease-window-20261129.json)
+and [committed off](../tests/native-audio/results-committed-off-worker-loss-20261129.json).
+Neither result is release or UAT acceptance.

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T05:32:23.591979+00:00",
+  "status": "actual-baseline-reproduced-portable-repair-passed-actual-repair-pending",
+  "releaseQualified": false,
+  "baseline": {
+    "sourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+    "grantLifetimeSeconds": 90,
+    "newControlRequestsBlockedSeconds": 45.04002327402122,
+    "firstSelectedPrematureCloseSeconds": 19.8828596,
+    "disconnectCode": "lease-unavailable",
+    "httpStatus": 503,
+    "observations": 173,
+    "profileRemoved": true,
+    "rawResultSHA256": "17fc06a3b99e810a39a1c34676f1bb19db8df8adba50163368d5704a5d5d4af8"
+  },
+  "portableRepair": {
+    "strictREDTests": 2,
+    "nativeClientTestsPassed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "9c88ad63844c7749adbf0ef92b33b7dfd9a3ca8ecf9986c657ac7daa0f187634"
+  },
+  "remaining": [
+    "Same actual controller on newly built immutable repair",
+    "Complete mixed/24-class disposition/resource/long gates",
+    "Final candidate and one human UAT"
+  ]
+}

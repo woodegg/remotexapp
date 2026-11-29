@@ -238,7 +238,10 @@ consent-reset descriptions below apply to earlier SDK versions.
 The recovery development pair incorporates the SDK 0.31.1 fix, applying the
 configured bounded native reconnect policy to transient
 lease-renewal failures as well as display disconnects. A renewal HTTP request
-has a ten-second deadline. Each retry obtains a fresh authenticated descriptor
+has a ten-second deadline. A transient renewal failure keeps a healthy channel within its last confirmed
+absolute grant window, with single-flight delays of 1, 2, 5 and capped 10 seconds,
+clipped to actual expiry. A failed request never extends that window. On expiry,
+a lost channel or HTTP 410, reconnect obtains a fresh authenticated descriptor
 and grant for the same running App generation/component; it never reuses an
 expired token, restarts the App or replays input/actions. The server retains its
 20-second renewal schedule and 90-second grant lifetime.
@@ -948,3 +951,14 @@ outage and audio-only outage separately, checking actual runtime state and stop
 reason rather than treating both as a stuck audio connection. Do not extend an
 idle policy inside an audio retry loop or count an explicit replacement as
 automatic recovery of the retired runtime.
+
+### Recovery follow-up: committed off receipt
+
+The development SDK completes speaker/microphone off from its current committed
+journal epoch if the attempted Worker port retires before replying. Hosts need
+no retry loop for this race and must not restore on because an obsolete RPC was
+lost. Continue displaying requested, pending and effective state from SDK audio
+state/events; an intent cancellation receipt is not physical delivery proof.
+Live-port rejection, journal failures, newer intent and released/disposed
+handles retain their existing error and retirement boundaries. Exact immutable
+compound recovery and long-duration qualification remain prerequisites for UAT.

@@ -213,8 +213,11 @@ before deciding whether to retain existing Viewers or bind new ones to handles.
 Keepalive defaults **off**. It delays the template's idle action without a
 Viewer connection; it does not launch an App, override Stop, or survive a
 runtime generation change. Status polling and WebSocket Ping do not renew it.
-Transient renewal errors retry twice within the confirmed lease window while
-the display socket remains healthy. Terminal authorization or generation
+Native Viewer grant renewal retries transient errors at 1, 2, 5 and then
+10-second intervals while its display remains healthy and the last confirmed
+absolute grant deadline has not passed. Clip the next retry to that deadline;
+failed HTTP requests never extend authority. This concerns the native Viewer
+grant, independently of the optional App idle lease described here. Terminal authorization or generation
 errors immediately fence the Viewer. Native Viewer WebSocket Pings keep the
 browser-facing transport active independently. The latest disconnection and
 observed recovery time are included in Viewer statistics.

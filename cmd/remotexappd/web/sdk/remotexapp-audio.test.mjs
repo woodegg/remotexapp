@@ -198,6 +198,75 @@ test('worker rebind never crosses an observed principal change or missing previo
 });
 
 
+for(const kind of ['speaker','microphone']) test(`committed ${kind} off survives Worker loss while its RPC is pending`,async()=>{
+  const f=fixture();
+  try {
+    const interest=await f.audio.acquire({id:'app',sessionGeneration:1});
+    f.audio._preparePlayback=async()=>{};f.audio._context=async()=>({});
+    await interest.setSpeaker(true);await interest.setMicrophone(true);
+    const original=f.audio._set.bind(f.audio);let fail;
+    f.audio._set=(value,type,options)=>type===kind&&!options.enabled?new Promise((resolve,reject)=>{fail=reject;}):original(value,type,options);
+    const pending=(kind==='speaker'?interest.setSpeaker(false):interest.setMicrophone(false)).then(value=>({value}),error=>({error}));
+    while(!fail)await turn();
+    assert.equal(f.audio.journal.read('app',1,kind).enabled,false);const oldPort=f.audio.port;
+    f.audio._fail('audio-worker-unresponsive');fail(Object.assign(Error('audio-worker-unresponsive'),{code:'audio-worker-unresponsive'}));
+    const result=await pending;assert.equal(result.error,undefined,'an already-committed cancellation is not a failed intent when its old Worker disappears');
+    assert.notEqual(f.audio.port,oldPort);assert.equal(result.value.requested[kind],false);
+    assert.equal(f.audio._wanted(interest,kind),false);assert.equal(interest.released,false);
+    assert.equal(f.audio.journal.read('app',1,kind).enabled,false);
+    await f.audio.rebind;assert(!f.messages.some(m=>m.op===kind&&m.automatic&&m.enabled));
+  } finally {await f.audio.dispose();}
+});
+
+test('a live Worker rejection of off remains an error and does not roll back the request',async()=>{
+  const f=fixture();
+  try {
+    const interest=await f.audio.acquire({id:'app',sessionGeneration:1});f.audio._context=async()=>({});await interest.setMicrophone(true);
+    const port=f.audio.port;f.audio._set=async()=>{throw Object.assign(Error('controlled-live-rejection'),{code:'controlled-live-rejection'});};
+    await assert.rejects(interest.setMicrophone(false),{code:'controlled-live-rejection'});
+    assert.equal(f.audio.port,port);assert.equal(f.audio.journal.read('app',1,'microphone').enabled,false);
+  } finally {await f.audio.dispose();}
+});
+
+test('committed off also survives Worker loss during readiness before its set RPC',async()=>{
+  const f=fixture();
+  try {
+    const interest=await f.audio.acquire({id:'app',sessionGeneration:1});f.audio._context=async()=>({});await interest.setMicrophone(true);
+    f.audio._ensureWorker=async()=>{f.audio._closeWorker('audio-worker-unresponsive');throw Object.assign(Error('audio-worker-unresponsive'),{code:'audio-worker-unresponsive'});};
+    const result=await interest.setMicrophone(false);
+    assert.equal(result.requested.microphone,false);assert.equal(f.audio.journal.read('app',1,'microphone').enabled,false);
+  } finally {await f.audio.dispose();}
+});
+
+for(const boundary of ['newer-local-on','newer-shared-on','release','dispose']) test(`lost off RPC cannot claim success across ${boundary}`,async()=>{
+  const f=fixture();let other;
+  try {
+    const interest=await f.audio.acquire({id:'app',sessionGeneration:1});f.audio._preparePlayback=async()=>{};f.audio._context=async()=>({});
+    await interest.setSpeaker(true);await interest.setMicrophone(true);
+    const original=f.audio._set.bind(f.audio);let fail;
+    f.audio._set=(value,kind,options)=>kind==='microphone'&&!options.enabled?new Promise((resolve,reject)=>{fail=reject;}):original(value,kind,options);
+    const pending=interest.setMicrophone(false).then(value=>({value}),error=>({error}));while(!fail)await turn();
+    if(boundary==='release')await interest.release();
+    if(boundary==='dispose')await f.audio.dispose();
+    if(boundary==='newer-shared-on'){other=new AudioIntentJournal(f.env,'https://audio.test');await other.publish('app',1,'microphone',true);}
+    if(!f.audio.closed)f.audio._fail('audio-worker-unresponsive');
+    if(boundary==='newer-local-on')await interest.setMicrophone(true);
+    fail(Object.assign(Error('audio-worker-unresponsive'),{code:'audio-worker-unresponsive'}));
+    const result=await pending;assert(result.error,'the retired off operation must not acknowledge a different current intent or owner');
+    if(boundary==='newer-local-on')assert.equal(f.audio._wanted(interest,'microphone'),true);
+    if(boundary==='newer-local-on'||boundary==='newer-shared-on')assert.equal(f.audio.journal.read('app',1,'microphone').enabled,true);
+  } finally {if(other)await other.dispose();await f.audio.dispose();}
+});
+
+test('Worker loss cannot turn a failed off journal write into an accepted cancellation',async()=>{
+  const f=fixture();
+  try {
+    const interest=await f.audio.acquire({id:'app',sessionGeneration:1});f.audio._context=async()=>({});await interest.setMicrophone(true);
+    f.audio.journal.publish=async()=>{f.audio._closeWorker('audio-worker-unresponsive');throw Object.assign(Error('controlled-journal-failure'),{code:'controlled-journal-failure'});};
+    await assert.rejects(interest.setMicrophone(false),{code:'controlled-journal-failure'});
+  } finally {await f.audio.dispose();}
+});
+
 test('worker termination without a login header replays owned speaker/mic intent while retaining its source',async()=>{
   const f=fixture();
   try {

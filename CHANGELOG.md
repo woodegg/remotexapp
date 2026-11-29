@@ -11,6 +11,18 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Preserve a healthy native Viewer during transient grant-renewal failures until
+  its last confirmed absolute grant deadline. Retry at 1, 2, 5 and then at most
+  10-second intervals, clipping to that deadline; only a successful renewal
+  extends authority. Expiry, HTTP 410, explicit access rejection and cancellation
+  retain their existing fresh-authorization or terminal boundaries.
+
+- Treat speaker/microphone off as committed when its shared intent journal is
+  already disabled but the obsolete Worker port disappears before its reply.
+  Do not surface that lost reply as a failed off operation. Live-port rejection,
+  journal failure, a newer intent and retired handles remain errors/fences;
+  current media delivery is still reported by audio state/events.
+
 - Ignore a delayed native clipboard snapshot whose selection revision was already
   captured by the new local baseline. Payload discovery can finish after focus
   returns; its late arrival must not replay a copy made while inactive or create

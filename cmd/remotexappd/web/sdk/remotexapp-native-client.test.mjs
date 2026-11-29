@@ -276,7 +276,7 @@ test('TURN requires authorized relay credentials and displays only painted UDP',
   }
 });
 test('lease network failure reconnects with a new grant and unchanged App identity', async t => {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({udp:true, controls:true, reconnect:{maxAttempts:2,delays:[1]}});
   t.after(() => f.viewer.dispose());
   f.state.state = 'ready';
@@ -310,10 +310,10 @@ test('lease network failure reconnects with a new grant and unchanged App identi
 
 const settleLease = () => new Promise(resolve => setImmediate(resolve));
 async function exhaustRenewal(t) {
-  for (const delay of [20000,1000,2000]) { t.mock.timers.tick(delay); await settleLease(); }
+  for (const delay of [20000,70000]) { t.mock.timers.tick(delay); await settleLease(); }
 }
 async function leaseFailure(t, cause, reconnect = {maxAttempts:2,delays:[1]}) {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({udp:true, controls:true, clipboard:true, reconnect});
   t.after(() => f.viewer.dispose());
   f.state.state = 'ready';
@@ -339,8 +339,25 @@ test('transient lease service errors use bounded reconnect', async t => {
   });
 });
 
+for (const kind of ['network','service']) test(`a still-valid native channel survives repeated ${kind} renewal failures`, async t => {
+  t.mock.timers.enable({apis:['Date','setTimeout']});
+  const f=fixture({reconnect:true,controls:true,clipboard:true});t.after(()=>f.viewer.dispose());
+  const request=f.viewer.manager.request;let failures=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease')){failures++;throw kind==='network'?new TypeError('offline'):Object.assign(Error('unavailable'),{status:503});}
+    return request(path,options);
+  };
+  await f.viewer.connect('app');f.viewer.enableClipboard(true);
+  const display=f.display,epoch=f.viewer.getStats().connectionEpoch;
+  for(const ms of [20000,1000,2000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(failures,3);assert.equal(Date.now(),23000);
+  assert.equal(f.viewer.state,'ready','temporary renewal failure must not discard the still-valid90s authorization');
+  assert.equal(display.closed,0);assert.equal(f.viewer.getStats().connectionEpoch,epoch);
+  assert.equal(f.viewer.clipboardEnabled,true);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
 test('one transient renewal failure keeps the grant, Viewer epoch and clipboard consent', async t => {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({reconnect:true,clipboard:true,udp:true});
   t.after(()=>f.viewer.dispose());
   const request=f.viewer.manager.request;
@@ -362,6 +379,54 @@ test('one transient renewal failure keeps the grant, Viewer epoch and clipboard 
   assert.equal(f.viewer.getStats().lastDisconnect,undefined);
   assert.equal(f.viewer.clipboardEnabled,true);
   assert.equal(display.closed,0);
+});
+
+test('renewal retries preserve the original deadline and retire exactly at expiry', async t => {
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503}));
+  t.mock.timers.tick(20000);await settleLease();
+  t.mock.timers.tick(69999);await settleLease();
+  assert.equal(Date.now(),89999);assert.equal(f.viewer.state,'ready');assert.equal(f.old.closed,0);
+  assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+  t.mock.timers.tick(1);await settleLease();
+  assert.equal(Date.now(),90000);assert.equal(f.old.closed,1);assert.equal(f.viewer.state,'reconnecting');
+  assert.equal(f.viewer.getStats().lastDisconnect.code,'lease-unavailable');
+});
+
+test('successful renewal after several failures keeps the channel past the original deadline', async t => {
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503})),request=f.viewer.manager.request;
+  let attempts=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease')){if(++attempts<4)throw Object.assign(Error('unavailable'),{status:503});return {status:'ok'};}
+    return request(path,options);
+  };
+  const epoch=f.viewer.getStats().connectionEpoch;
+  for(const ms of [20000,1000,2000,5000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(attempts,4);assert.equal(f.old.closed,0);assert.equal(f.viewer.state,'ready');
+  t.mock.timers.tick(62000);await settleLease();
+  assert.equal(Date.now(),90000);assert.equal(f.viewer.state,'ready');assert.equal(f.old.closed,0);
+  assert.equal(f.viewer.getStats().connectionEpoch,epoch);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
+for(const status of [401,403,409]) test(`temporary renewal retries do not defer a later ${status} rejection`,async t=>{
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503})),request=f.viewer.manager.request;
+  let attempts=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease'))throw Object.assign(Error('rejected'),{status:++attempts<3?503:status});
+    return request(path,options);
+  };
+  for(const ms of [20000,1000,2000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(Date.now(),23000);assert.equal(f.viewer.state,'failed');assert.equal(f.old.closed,1);
+  assert.equal(f.viewer.getStats().code,'grant-expired');assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
+for(const action of ['disconnect','dispose','release']) test(`explicit ${action} cancels a renewal retry inside the valid window`,async t=>{
+  const f=await leaseFailure(t,new TypeError('offline'));
+  const runtime=new EventTarget();Object.assign(runtime,{manager:f.viewer.manager,state:'tracking',instanceId:'app',sessionGeneration:3});f.viewer.bindRuntime(runtime);
+  t.mock.timers.tick(20000);await settleLease();assert.equal(f.viewer.state,'ready');
+  if(action==='release'){runtime.state='released';runtime.dispatchEvent(new Event('release'));}else f.viewer[action]();
+  t.mock.timers.tick(180000);await settleLease();
+  assert.equal(f.old.closed,1);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+  assert.equal(f.viewer._grantTimer,null);assert.equal(f.viewer._reconnect.timer,null);
 });
 
 test('lease authorization, revocation and generation rejection never obtain another grant', async t => {

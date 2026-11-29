@@ -224,7 +224,7 @@ export class RemoteXAppNativeClient extends EventTarget {
         if (epoch === this._epoch) this.dispatchEvent(new CustomEvent('transportchange', {detail:this.getStats()}));
       });
       if (grant) display.addEventListener('connect', () => {
-        const delays = [1000,2000];
+        const delays = [1000,2000,5000,10000];
         let failures = 0;
         const schedule = delay => { this._grantTimer = setTimeout(renew,delay); };
         const renew = async () => {
@@ -246,9 +246,13 @@ export class RemoteXAppNativeClient extends EventTarget {
             // Gone confirms this credential cannot be renewed. Reauthorize a
             // fresh channel instead of retrying the retired lease.
             const gone = (cause?.status || cause?.cause?.status) === 410;
-            const delay = gone ? undefined : delays[failures++];
-            if (temporary && delay !== undefined && Date.now()+delay < expiresAt) {
-              schedule(delay);
+            const delay = gone ? undefined : delays[Math.min(failures++,delays.length-1)];
+            const remaining = expiresAt-Date.now();
+            // A transient control failure does not revoke the existing grant.
+            // Keep its healthy channel, but never retry beyond actual expiry or
+            // renew the local deadline without a successful server response.
+            if (temporary && delay !== undefined && remaining > 0) {
+              schedule(Math.min(delay,remaining));
               return;
             }
             const code = temporary ? 'lease-unavailable' : 'grant-expired';

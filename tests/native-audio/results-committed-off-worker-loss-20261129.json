@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T05:32:23.592873+00:00",
+  "status": "actual-compound-race-reproduced-portable-repair-passed-actual-repair-pending",
+  "releaseQualified": false,
+  "baseline": {
+    "sourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+    "faultPrefix": [
+      "speaker-only-off",
+      "fd-pressure",
+      "compound-manager-worker-off"
+    ],
+    "realTemplates": [
+      "mousepad",
+      "edge",
+      "kwrite"
+    ],
+    "documents": 2,
+    "viewers": 3,
+    "microphoneOffJournaled": true,
+    "offRPCError": "audio-worker-unresponsive",
+    "actualPostRestartMediaProof": false,
+    "rawResultSHA256": "aa5fcb6c87900863576e7def0f6e8a349b4108a972859d443fbd1ba159ef341a",
+    "controllerSHA256": "96b6744470672c2d0a2c048c833dc78896b742c93c3036ee427903ead1741083",
+    "cleanupCompleted": true
+  },
+  "portableRepair": {
+    "strictREDTests": 2,
+    "audioAndRecoveryTestsPassed": 96,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "31c25530cc40ecc85ebb7f1e8bb6242b97b35ba3d312193d11c6c9c98fc6b57a",
+    "negativeGuards": [
+      "live-port rejection",
+      "failed journal write",
+      "newer local/shared on",
+      "release",
+      "dispose"
+    ]
+  },
+  "remaining": [
+    "Same actual compound controller on immutable repair, fresh B/C media and quiet A",
+    "Complete mixed/24-class disposition/resource/long gates",
+    "Final candidate and one human UAT"
+  ]
+}

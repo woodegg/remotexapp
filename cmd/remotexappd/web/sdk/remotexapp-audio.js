@@ -304,6 +304,7 @@ export class RemoteXAppAudio extends EventTarget {
     const allowed=()=>!interest.released && !this.closed && this._wanted(interest,kind) && interest.operations[kind]===revision;
     const preparing = enabled ? (kind==='speaker'?this._preparePlayback({gesture,allowed}):this._context({gesture})) : Promise.resolve();
     preparing.catch(error=>{if(allowed() && !this.graphReason)this._graphFault(contextCode(error) || 'audio-context-unavailable');});
+    let attemptedPort;
     try {
       const state = await this.journal.publish(interest.runtime,interest.generation,kind,enabled);
       if(interest.released || this.closed)throw Error('Audio context retired');
@@ -319,16 +320,30 @@ export class RemoteXAppAudio extends EventTarget {
       // dead/rebinding Worker must not turn that cancellation into a failure or
       // require another Worker merely to cancel an integration.
       if(!enabled && (!this.port || this.rebind))return this._inactive(interest);
+      attemptedPort=this.port;
       await Promise.all([preparing,this._ensureWorker()]);
       if(interest.released || this.closed)throw Error('Audio context retired');
       if (interest.operations[kind]!==revision) return this._inactive(interest);
       const current = this.journal.read(interest.runtime,interest.generation,kind);
       if (!current.available || current.enabled!==enabled || current.epoch!==state.epoch || (enabled && !current.participating)) return this._inactive(interest);
       const port = this.port;
+      if(port)attemptedPort=port;
       const value = await this._set(interest,kind,{enabled,intent:current,takeover:!!takeover});
       if(interest.released || this.closed)throw Error('Audio context retired');
       if(this.port!==port || interest.operations[kind]!==revision)return this._inactive(interest);
       interest.applied[kind]={port,epoch:current.epoch,enabled};return value;
+    } catch(error) {
+      // The Worker can disappear after the early cancellation guard. Its lost
+      // reply cannot undo an off already fenced and committed to the journal.
+      // A live-port rejection, newer intent or retired handle still fails.
+      if(!enabled && attemptedPort && this.port!==attemptedPort && !this.closed &&
+        !interest.released && interest.operations[kind]===revision && !this._wanted(interest,kind)) {
+        const current=this.journal.read(interest.runtime,interest.generation,kind);
+        if(current.available && !current.enabled && current.epoch===interest.stamps[kind]?.epoch) {
+          this._emit();return this._inactive(interest);
+        }
+      }
+      throw error;
     } finally {
       for (const i of this._locals(interest)) if (i.operations[kind]===revision) i.pending[kind]=false;
       if (kind==='microphone' && interest.operations[kind]===revision) interest.promptCapture=false;

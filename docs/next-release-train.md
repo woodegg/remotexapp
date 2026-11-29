@@ -174,3 +174,16 @@ Run focused checks and `make check`, then qualify the exact immutable candidate
 and record human UAT. [Release policy](release-policy.md) and
 [release process](release-process.md) govern publication. A feature proposal or
 publication does not authorize an operator's deployment or runtime restart.
+
+### #119 valid-grant and committed-off follow-up (2026-11-29)
+
+Lock retry lifetime to the last confirmed native grant deadline, retaining a
+healthy channel across temporary control-plane failure without extending its
+authority. Lock committed off against an obsolete Worker RPC failure while
+preserving newer intent, lifecycle and live-port error fences. Require the same
+real 45-second control-outage baseline/positive, Manager-stop plus Worker-exit
+plus mic-off baseline/positive, complete mixed fault preflight, independent
+90-minute/1000-operation stress and natural eight-hour resource review. A
+longer all-network fault must exceed the actual authorization and configured
+vacancy windows before asserting default App retirement. Do not change the
+lifecycle policy or count explicit fresh App launch as automatic recovery.

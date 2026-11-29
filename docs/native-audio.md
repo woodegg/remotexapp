@@ -356,3 +356,15 @@ intent, permission and route grants. Merely clearing the local token/epoch can
 leave a disabled track behind a coordinator that still reports effective mic.
 Timer lateness alone does not require a new device request; off, revoked access,
 ended sources and actual document suspension retain their separate boundaries.
+
+### Committed off and Worker loss (development)
+
+An off operation first commits the current speaker/microphone intent to the
+shared journal and fences its local route/source. If its old Worker port then
+retires while the RPC is pending, the SDK may finish the operation from that
+same committed off epoch. An obsolete reply cannot undo the cancellation. This
+receipt does not certify physical media delivery; use `getAudioState()` and
+state events to observe effective routes and recovery. A live-port rejection,
+journal failure, newer intent, released handle or disposed controller is not
+covered by this exception. Hosts retain one desired on/off state and do not
+add an off retry loop or restore on after a failed reply.

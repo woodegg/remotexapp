@@ -11,6 +11,8 @@ int main() {
   assert(!output.begin(true, first));
   output.changed(); // A
   assert(output.begin(true, first) && output.waiting && !output.dirty);
+  const auto deadlineStart=output.started;
+  assert(output.remainingMs()>0 && output.remainingMs()<=120000 && !output.expired());
   assert(!std::memcmp(first, "rx-clip-delivered:0000000000000001", sizeof(first)));
   output.changed(); // B
   output.changed(); // A again: latest pending snapshot must still be delivered.
@@ -22,6 +24,7 @@ int main() {
   next[sizeof(first)-1]='A';
   assert(!output.acknowledge(next, sizeof(next))); // noncanonical
   assert(output.waiting && output.dirty);
+  assert(output.started==deadlineStart); // changes/invalid ACKs never extend it
   assert(output.acknowledge(first, sizeof(first)) && !output.waiting && output.dirty);
   assert(!output.acknowledge(first, sizeof(first))); // duplicate
   assert(output.begin(true, next) && output.waiting && !output.dirty);
@@ -40,4 +43,14 @@ int main() {
   assert(output.begin(false, nullptr)); // legacy mode has no sequence
   assert(!NativeClipboardOutput::owned("rx-clip:A", 9));
   assert(!NativeClipboardOutput::owned("rx-rtt:1", 8));
+  NativeClipboardOutput lost;
+  assert(!lost.expired() && lost.remainingMs()==0);
+  lost.changed();assert(lost.begin(true, first));
+  const auto lostStart=lost.started;
+  lost.changed();lost.discardPending();
+  assert(lost.waiting && lost.started==lostStart);
+  // Advance the actual helper clock state, never shorten the production timer.
+  lost.started-=std::chrono::milliseconds(120001);
+  assert(lost.expired() && lost.remainingMs()==0);
+  assert(!lost.acknowledge(first,sizeof(first)) && lost.waiting); // late receipt
 }

@@ -30,7 +30,9 @@ buffer that grows only when needed. Unlike merely setting descriptor output to
 nonblocking, it also removes the stream's buffer-overrun wait. Clipboard output
 reserves a complete framed message and permits one in-flight snapshot plus the
 latest pending cache. A standard RFB Fence request after the body supplies the
-delivery receipt; the paired browser already echoes it. Receipt credit never
+delivery receipt; the paired browser already echoes it. An absolute monotonic
+120-second deadline retires only a receiver with missing credit; new selections
+and invalid receipts cannot extend it. Receipt credit never
 deduplicates equal content or changes destination revision/CAS admission. This
 does not change the public SDK API or protocol identifier, but it requires a
 new immutable component. Actual slow-recipient, healthy-peer and resource

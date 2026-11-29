@@ -893,3 +893,12 @@ remain in effect. The 64 MiB output-buffer ceiling is not an expanded clipboard
 limit. Exact new-component repeated slow-recipient and combined/long resource
 qualification remains pending; this development note is not a release or
 migration acceptance record.
+
+
+Delivery credit has an absolute 120-second receipt deadline in the development
+follow-up. A receiver that fails to acknowledge cannot leave later clipboard
+content waiting indefinitely: Core/SDK treat its native connection retirement
+through ordinary authorized recovery. Hosts must keep their existing requested
+intent and must not replay clipboard history or add deadline timers. The bound
+is internal to the native connection; healthy Viewers and audio remain separate.
+Actual final-artifact deadline and long-duration qualification is required.

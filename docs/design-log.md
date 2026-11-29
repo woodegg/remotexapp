@@ -6494,3 +6494,25 @@ No new host loop, public SDK option, authentication state, custom browser
 operation or protocol-ID change is needed. Build a new immutable native pair;
 never rewrite an existing pin. Focused sanitizer success is not actual-product,
 remaining fault, resource or long-duration acceptance.
+
+
+## 2026-11-28 — Expire stalled clipboard delivery credit (#119)
+
+The actual immutable output repair passes all ten nonreader cycles/80 exact
+healthy-peer copies and real lease/principal boundaries. A separate fault-only
+control drops exactly one selected standard Fence receipt, restores the stock
+sender immediately and forwards all other calls. The selected Viewer stays
+ready, X11 and the other Viewer remain healthy, but new clipboard content stays
+pending for the complete ten-second observation. The source has no delivery
+credit deadline. A bounded payload alone is not self-recovery from missing ACK.
+
+Supersede indefinite credit wait with an absolute 120-second monotonic deadline
+starting when a snapshot is framed. Leave room for slow large transfers while
+bounding a declared Fence receiver that never acknowledges. New selections,
+invalid/stale/future receipts and cache invalidation do not extend the deadline.
+Only the exact timely current receipt stops it; a late receipt cannot revive
+expired credit. On expiry close only that native connection, using the existing
+SDK same-owner/current-generation fresh-authorization path. Do not resend the
+old snapshot or change requested clipboard intent, authentication or healthy
+peers. A real post-repair fault must wait the production deadline, prove renewed
+fresh copy and complete cleanup; unit clock advancement is separate evidence.

@@ -9,7 +9,7 @@
     "third_party/kasm/patches/0029-server-clipboard-ordering.patch": "d49df2369546d1fa19b52473d084de616cfe395426456fdd14783ab19b8599d0",
     "cmd/remotexappd/web/sdk/native-clipboard.js": "871f69ff07da2ac9928d27d8c2343d358bf29a0ba52fddebfe2eb400d76aa86a",
     "third_party/kasm/patches/0030-server-nonblocking-clipboard.patch": "e67b07227824b82ba24d560447a1b667a2663b8bab87855affdb0160bfb09e48",
-    "third_party/kasm/patches/0032-server-nonblocking-clipboard-output.patch": "8d528dc72f3b5aac57f5232acfffdd2fce9c0ecb154fe9f47d738801b58568b6"
+    "third_party/kasm/patches/0032-server-nonblocking-clipboard-output.patch": "a1b3aca85abf5f15b7f8a6c5e072c24a7a4084f1c69186c936a03b49e48fb24a"
   },
   "resultSHA256": "8b00cd8a0cc86a0c9a30c75670ff795d3776766eba6ac50a5cb1f373a005e9b0",
   "unchanged": [

@@ -38,3 +38,8 @@ repaired run versus about 8.3 seconds in the failing baseline. These finite
 functional/responsiveness observations are not allocation, long-duration or
 complete P21 performance acceptance. A separately missing delivery receipt is
 an additional required failure boundary; normal receipts do not qualify it.
+
+The separate single-missing-receipt native control reproduces selected clipboard
+stagnation with a still-ready Viewer and healthy peer/X11. The development
+follow-up adds an absolute120-second credit deadline. Its exact patched source
+is pinned below; actual deadline and complete resource acceptance remain pending.

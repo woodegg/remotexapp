@@ -863,3 +863,14 @@ terminal principal denial. Independent binary/component/served-SDK and complete
 cleanup checks pass. This closes that scoped repeated-backlog case. A missing
 delivery receipt and the remaining combined, compatibility, resource and
 long-duration gates still require separate evidence.
+
+
+The single-missing-receipt control also reproduces a live selected Viewer whose
+clipboard cannot progress while X11 and its healthy peer still receive new
+content. The delivery-credit follow-up adds a monotonic absolute 120-second
+receipt deadline. Further selections and invalid acknowledgements cannot renew
+it. Expiry closes only that native Viewer; the existing SDK must obtain fresh
+current authority and resume eligible intent without replaying old content.
+Actual repaired-artifact testing must wait this production deadline and verify
+fresh data, source preservation and healthy-peer continuity. That real deadline
+control and remaining combined/long/resource gates are still pending.

@@ -889,3 +889,22 @@ also passes all 15 checks: ten cycles/80 exact large healthy-peer copies, fresh
 automatic copy and source preservation after every cycle, actual retired lease410,
 terminal principal denial and complete independently audited cleanup. These
 finite controls qualify neither complete24 nor natural/stress resource acceptance.
+
+
+## Browser clipboard read invalidation and quarantine (development)
+
+An actual old-pin interoperability control delivers new clipboard content to
+both native Viewers, but the selected SDK remains conflicted after Chrome says
+its ClipboardItem data changed during getType. Automatic observation now treats
+that read-only InvalidStateError as a transient snapshot failure, emitting the
+content-free clipboard-read-changed phase and taking a fresh normal observation.
+Requested directions, current access, focus, consent and revision guards remain.
+
+A read-only timeout also preserves the one pending browser call until it really
+settles; no overlapping replacement or unbounded reader construction is allowed.
+After settlement the SDK rebaselines under current eligible intent without
+replaying the expired result. Explicit off cancels recovery, while permission
+failure, true concurrent-content conflict and uncertain writes retain their
+existing boundaries. Manual transfer/paste remains an explicit source choice;
+a busy or uncertain manual action is not automatically replayed. Model red/green
+proof is separate from actual repaired-artifact and final qualification.

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Resume automatic clipboard observation after Chrome invalidates a read
+  snapshot (`InvalidStateError`), instead of permanently latching a content
+  conflict. A read-only timeout retains its single-flight quarantine until the
+  underlying browser call settles, then acquires a fresh baseline. Explicit off,
+  permission denial, manual paste and uncertain writes keep their existing
+  fences; no stale result or write is replayed.
+
 - Keep the native X11 event loop responsive when a Viewer stops receiving large
   clipboard snapshots. Native output now uses an opt-in, bounded nonblocking
   buffer. Fence-capable clients allow one in-flight clipboard snapshot and the

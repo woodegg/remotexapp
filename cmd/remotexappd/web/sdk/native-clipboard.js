@@ -204,12 +204,12 @@ export class NativeClipboard {
     let settled;
     const operation = {done:new Promise(resolve => { settled = resolve; })};
     this.busy = operation;
-    let startedWrite = false, timedOut = false;
+    let startedWrite = false, timedOut = false, reading = false;
     let timer, expires;
     const deadline = ms => { clearTimeout(timer); expires = Date.now() + ms; timer = setTimeout(() => {
       timedOut = true;
       if (revision === this.revision) {
-        this.retire(); this.conflict = true;
+        this.retire(); this.conflict = startedWrite || paste;
         this.emit(startedWrite ? 'clipboard-uncertain' : 'clipboard-timeout');
       }
     }, ms); };
@@ -225,7 +225,9 @@ export class NativeClipboard {
         current();
         if (!lock) { if (paste) throw this.fail('clipboard-busy'); return; }
         const display = this.client._display, observedRevision = display.clipboardRevision;
+        reading = true;
         const text = await readClipboard(this.client.capabilities, {allowLocalOnly:!paste});
+        reading = false;
         current();
         let remote = this.remote;
         const remoteRevision = this.remoteRevision;
@@ -284,6 +286,21 @@ export class NativeClipboard {
       });
     } catch (error) {
       if (revision === this.revision) {
+        const invalidatedRead = reading && error.name === 'InvalidStateError';
+        if (!paste && !startedWrite && (error.code === 'clipboard-timeout' ||
+            invalidatedRead && Date.now() >= expires)) {
+          this.retire(); this.conflict = false;
+          this.emit('clipboard-timeout');
+          return;
+        }
+        // ClipboardItem data can change between read() and getType(). No
+        // mutation occurred: observe a fresh snapshot on the next normal cycle.
+        // Explicit paste and uncertain writes still require a fresh user choice.
+        if (!paste && !startedWrite && invalidatedRead &&
+            !timedOut && Date.now() < expires) {
+          this.emit('clipboard-read-changed');
+          return;
+        }
         if (!paste || error.code !== 'clipboard-size') this.conflict = true;
         if (error.name === 'NotAllowedError') this.permissions[error.clipboardStage || (startedWrite ? 'write' : 'read')] = 'denied';
         this.emit(error.code === 'clipboard-conflict' ? 'clipboard-conflict' : startedWrite ? 'clipboard-uncertain' : (typeof error.code === 'string' ? error.code : error.name === 'NotAllowedError' ? 'clipboard-denied' : 'clipboard-unavailable'));
@@ -293,7 +310,10 @@ export class NativeClipboard {
       clearTimeout(timer);
       if (this.busy === operation) this.busy = null;
       settled();
-      if (!timedOut) this.schedule();
+      // busy fences the actual browser call until it settles, even after its
+      // deadline. Only current eligible intent can start a fresh observation;
+      // true conflicts and uncertain/manual writes remain fenced by schedule.
+      this.schedule();
     }
   }
   paste() {

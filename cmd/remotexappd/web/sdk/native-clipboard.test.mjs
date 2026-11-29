@@ -62,6 +62,48 @@ test('native bidirectional sync, echo suppression and payload-free snapshots',as
   assert.equal(JSON.stringify(c.events).includes('中文'),false);assert.equal(JSON.stringify(c.events).includes('远端'),false);
 });
 
+for (const conditional of [true,false]) test(`automatic snapshot invalidation resumes fresh data with conditional=${conditional}`,async t=>{
+  const f=fixture(t),c=f.create();c.capabilities.clipboardConditional=conditional;
+  await f.start(c);const s=c.clipboard,read=f.nav.clipboard.readText;
+  let invalidated=false;
+  f.nav.clipboard.readText=async()=>{
+    if(!invalidated){invalidated=true;throw new DOMException('Clipboard data has changed','InvalidStateError');}
+    return read();
+  };
+  s.offer('fresh remote while browser snapshot changes');
+  await s.sync();
+  assert.equal(s.conflict,false,'a read-only invalid snapshot must not latch a content conflict');
+  assert.equal(s.phase,'clipboard-read-changed');assert.deepEqual(c.sent,[]);assert.deepEqual(f.io.writes,[]);
+  await s.sync();assert.equal(f.io.text,'fresh remote while browser snapshot changes');
+  assert.deepEqual(s.snapshot().requested,{toRemote:'auto',toLocal:'auto'});
+  f.io.text='fresh local after recovery';await s.sync();
+  assert.deepEqual(c.sent,conditional?['fresh local after recovery']:[]);
+});
+
+test('snapshot invalidation after a local write remains uncertain and is never replayed',async t=>{
+  const f=fixture(t),c=await f.start(),s=c.clipboard;
+  f.nav.clipboard.writeText=async text=>{f.io.writes.push(text);f.io.text=text;throw new DOMException('Clipboard data has changed','InvalidStateError');};
+  s.offer('one attempted remote write');await s.sync();
+  assert.equal(s.phase,'clipboard-uncertain');assert.equal(s.conflict,true);
+  await s.sync();await s.sync();assert.deepEqual(f.io.writes,['one attempted remote write']);assert.deepEqual(c.sent,[]);
+});
+
+test('manual paste snapshot invalidation requires a fresh explicit action',async t=>{
+  const f=fixture(t),c=await f.start();
+  f.nav.clipboard.readText=async()=>{throw new DOMException('Clipboard data has changed','InvalidStateError');};
+  await assert.rejects(c.clipboard.paste(),{name:'InvalidStateError'});
+  assert.equal(c.clipboard.conflict,true);assert.deepEqual(c.sent,[]);assert.deepEqual(f.io.writes,[]);
+});
+
+test('off fences a stale snapshot invalidation without restarting automatic observation',async t=>{
+  const f=fixture(t),c=await f.start(),read=deferred();f.nav.clipboard.readText=()=>read.promise;
+  const pending=c.clipboard.sync();await turn();await c.clipboard.configure({toRemote:'off',toLocal:'off'});
+  read.reject(new DOMException('Clipboard data has changed','InvalidStateError'));await pending;
+  assert.deepEqual(c.clipboard.snapshot().requested,{toRemote:'off',toLocal:'off'});
+  assert.equal(c.clipboard.timer,null);assert.deepEqual(c.sent,[]);assert.deepEqual(f.io.writes,[]);
+  assert(!c.events.some(e=>e.phase==='clipboard-read-changed'));
+});
+
 test('an unannounced remote owner change during local read cannot be overwritten by automatic upload',async t=>{
   const f=fixture(t),c=await f.start(),s=c.clipboard,read=deferred();
   f.nav.clipboard.readText=()=>read.promise;
@@ -103,11 +145,51 @@ test('off during native admission fences a late accepted revision without resurr
   assert.deepEqual(s.snapshot().requested,{toRemote:'off',toLocal:'off'});assert.deepEqual(c.sent,[]);
 });
 
-test('elapsed browser read cannot upload after a clock gap even before its timer callback runs',async t=>{
+for(const invalidated of [false,true]) test(`elapsed browser read cannot upload after a clock gap before its timer callback, invalidated=${invalidated}`,async t=>{
   let clock=Date.now();t.mock.method(Date,'now',()=>clock);
   const f=fixture(t),c=await f.start(),read=deferred();f.nav.clipboard.readText=()=>read.promise;
-  const pending=c.clipboard.sync();await turn();clock+=6000;read.resolve('expired source');await pending;
+  const pending=c.clipboard.sync();await turn();clock+=6000;
+  if(invalidated)read.reject(new DOMException('Clipboard data has changed','InvalidStateError'));else read.resolve('expired source');
+  await pending;
   assert.deepEqual(c.sent,[]);assert.equal(c.clipboard.phase,'clipboard-timeout');
+  assert.equal(c.clipboard.conflict,false,'a completed read timeout is not an uncertain write');
+  f.nav.clipboard.readText=async()=>f.io.text;f.io.text='current clipboard after suspension';
+  await c.clipboard.sync();assert.deepEqual(c.sent,[]);
+  f.io.text='fresh copy after recovered observation';await c.clipboard.sync();
+  assert.deepEqual(c.sent,['fresh copy after recovered observation']);
+});
+
+for(const turnOff of [false,true]) test(`timed-out browser read stays quarantined until settlement and respects off=${turnOff}`,async t=>{
+  const f=fixture(t),c=await f.start(),read=deferred(),nativeTimer=globalThis.setTimeout;
+  let expire,reads=0;
+  t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>{
+    if(ms===5000){expire=()=>fn(...args);return -1;}
+    return nativeTimer(fn,ms,...args);
+  });
+  f.nav.clipboard.readText=()=>{reads++;return read.promise;};
+  const pending=c.clipboard.sync();await turn();assert.equal(reads,1);expire();
+  assert.equal(c.clipboard.phase,'clipboard-timeout');assert.equal(c.clipboard.conflict,false);
+  await c.clipboard.sync();assert.equal(reads,1,'an unretired browser read must not be overlapped');
+  if(turnOff)await c.clipboard.configure({toRemote:'off',toLocal:'off'});
+  f.nav.clipboard.readText=async()=>{reads++;return f.io.text;};read.resolve('expired result');await pending;
+  assert.deepEqual(c.sent,[]);assert.deepEqual(f.io.writes,[]);
+  if(turnOff){assert.equal(reads,1);assert.equal(c.clipboard.timer,null);return;}
+  f.io.text='fresh baseline after old call settled';await c.clipboard.sync();assert.deepEqual(c.sent,[]);
+  f.io.text='fresh new local choice';await c.clipboard.sync();assert.deepEqual(c.sent,['fresh new local choice']);
+});
+
+test('timed-out browser write stays uncertain after its underlying call settles',async t=>{
+  const f=fixture(t),c=await f.start(),write=deferred(),nativeTimer=globalThis.setTimeout;
+  let expire;
+  t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>{
+    if(ms===5000){expire=()=>fn(...args);return -1;}
+    return nativeTimer(fn,ms,...args);
+  });
+  f.nav.clipboard.writeText=text=>{f.io.writes.push(text);return write.promise;};
+  c.clipboard.offer('one uncertain remote choice');const pending=c.clipboard.sync();await turn();expire();
+  assert.equal(c.clipboard.conflict,true);assert.equal(c.clipboard.phase,'clipboard-uncertain');
+  write.resolve();await pending;await c.clipboard.sync();
+  assert.equal(c.clipboard.timer,null);assert.deepEqual(f.io.writes,['one uncertain remote choice']);assert.deepEqual(c.sent,[]);
 });
 
 test('freeze retires clipboard work and resume rebaselines only the still-focused Viewer',async t=>{

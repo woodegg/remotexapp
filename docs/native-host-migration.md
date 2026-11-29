@@ -902,3 +902,22 @@ through ordinary authorized recovery. Hosts must keep their existing requested
 intent and must not replay clipboard history or add deadline timers. The bound
 is internal to the native connection; healthy Viewers and audio remain separate.
 Actual final-artifact deadline and long-duration qualification is required.
+
+
+### Automatic clipboard observation failures (development SDK 0.38)
+
+The SDK owns recovery from a browser-invalidated automatic read snapshot and
+from a read-only timeout after the quarantined call settles. Hosts keep the
+requested directions and render current phase, such as clipboard-read-changed
+or clipboard-timeout; they do not disable the integration or run a retry loop.
+Fresh observation still needs current permission/focus and an eligible Viewer.
+Expired data is not pasted or replayed. True content conflicts and uncertain
+writes retain explicit source-choice requirements.
+
+Manual clipboard methods require a fresh user gesture. A clipboard-busy result
+means an earlier operation is still pending, not that the integration was turned
+off. Render that result and permit a new explicit action after settlement; do
+not automatically replay a failed or uncertain manual transfer. Returning focus
+starts a fresh baseline, and offers from that acquisition interval are not replayed.
+The implementation and finite regressions are in development; exact current/old
+component and complete combined/long artifact qualification remains required.

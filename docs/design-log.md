@@ -6516,3 +6516,32 @@ SDK same-owner/current-generation fresh-authorization path. Do not resend the
 old snapshot or change requested clipboard intent, authentication or healthy
 peers. A real post-repair fault must wait the production deadline, prove renewed
 fresh copy and complete cleanup; unit clock advancement is separate evidence.
+
+
+## 2026-11-28 — Recover invalidated and expired clipboard observations (#119)
+
+Actual immutable old-component fallback controls reproduce a selected Viewer
+whose native cache and healthy peer both receive the exact39-byte new source,
+while the local browser retains33bytes. Clipboard intent is still auto/auto but
+the SDK is latched in clipboard-unavailable/conflict. Two ordinary controls
+fail without a debugger. A separate caught-exception observer immediately resumes
+execution and records Chrome InvalidStateError from ClipboardItem.getType:
+Clipboard data has changed. The native transport delivered correctly; a browser
+snapshot invalidated during asynchronous acquisition is not a destination conflict. A separate browser-only counterfactual, with no active SDK clipboard or Viewer, reproduces the same getType invalidation after native Clipboard API writes and preserves the new current value.
+
+Supersede the generic permanent-conflict treatment for this read-only failure.
+Track read stage, retain requested intent and retry a fresh normal observation
+only when no write or explicit paste began and current lifetime/budget checks
+allow it. Preserve pending valid remote offers and the existing baseline. Do not
+parse localized error messages or automatically replay a manual source choice.
+
+A read-only deadline must also discard its stale result without trapping a live
+eligible integration forever. Keep the existing busy slot until the actual
+browser call settles; timeout does not permit concurrent replacement reads.
+Then schedule current intent, acquiring a fresh baseline instead of sending the
+expired result. Off/blur/dispose/new-generation guards still decide eligibility.
+An uncertain write or explicit paste timeout stays conflicted and is not replayed.
+Clock-gap checks cover both fulfilled and invalidated late reads before the timer
+callback runs. This is SDK observation policy, not a native wire or host API
+change; actual repaired current/legacy pairs and combined/long qualification
+remain required before final UAT.

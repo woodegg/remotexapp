@@ -156,4 +156,5 @@ Development [P24 version descriptions](../tests/performance/native-version-descr
 reuse at most64 metadata-fenced advisory identities. A description is not an
 activation decision: launch/upgrade/recovery retain their verification entry
 points, current pins stay unchanged and filesystem repair invalidates a cached
-rejection. Rebuilt native and full qualification remain pending.
+rejection. Portable and rebuilt native query-cost controls are recorded;
+full fault/resource/long-run qualification remains pending.

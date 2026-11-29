@@ -16,7 +16,8 @@ implementation; move them to a version section when publishing a release.
   Detect file/inode/change-time, supported Core symlink and tree changes; retain
   strict activation/upgrade/recovery validation. Rejected descriptions refresh
   after repair. Strengthen helper digest invalidation for preserved-size/time
-  replacement. Native cost and full release qualification remain pending.
+  replacement. Native query-cost controls are measured; full release
+  qualification remains pending.
 
 - On native playback queue overflow, finish the current partially rendered
   packet and discard one older complete queued packet. Preserve the eight-frame

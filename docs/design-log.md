@@ -5768,3 +5768,23 @@ Qualify actual backing-store/RFB retirement independently from Worker/audio
 counts, and retain failed or partial resource observations. This decision
 does not attribute or repair the separate no-SDK native clipboard readback
 failure in #111.
+
+
+## 2026-11-30 — Resolve Firefox's declared executable at the App boundary
+
+Issue #124 adds FFX-008 under APP-001. Firefox App 3.0.1 declares a named
+`firefox-esr` executable dependency but starts a fixed `/usr/bin` path. A valid
+administrator-provisioned executable elsewhere on the runtime PATH therefore
+passes dependency discovery and still cannot launch. App 3.0.2 resolves that
+same named dependency once per session before starting children, then executes
+the quoted result with literal arguments. The selected runtime account and its
+administrator-controlled PATH remain the executable trust boundary; this adds
+no client-selectable executable path or Manager-wide resolver.
+
+Ship and qualify a separate immutable Firefox App package. Preserve loopback
+BiDi readiness, native IME preferences, shared profile, browser flags and
+shutdown behavior. Catalog reload remains a Manager restart, and existing
+runtimes retain their pinned App version. Core/SDK and unrelated App packages
+are not rebuilt for this fix. Driver process regressions demonstrate the old
+failure and corrected PATH-with-spaces and missing-executable behavior; real
+Viewer, BiDi/action, profile reuse and retirement remain target-like gates.

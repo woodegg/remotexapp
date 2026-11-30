@@ -9,6 +9,11 @@ set -eu
 : "${REMOTEXAPP_CORE_DRIVER_DIR:?}"
 : "${HOME:?}"
 
+firefox_bin=$(command -v firefox-esr) || {
+  printf '%s\n' 'Firefox ESR executable is unavailable on PATH' >&2
+  exit 1
+}
+
 umask 077
 profile_dir="$HOME/.mozilla/firefox-remote"
 mkdir -p "$REMOTEXAPP_RUNTIME" "$profile_dir"
@@ -102,7 +107,7 @@ EOF
 # Firefox supports this runtime override; keep the input focus contract stable.
 MOZ_APP_REMOTINGNAME=firefox-esr \
 MOZ_CRASHREPORTER_DISABLE=1 MOZ_ENABLE_WAYLAND=0 \
-  /usr/bin/firefox-esr \
+  "$firefox_bin" \
     --no-remote \
     --new-instance \
     --profile "$profile_dir" \

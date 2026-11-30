@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Request 200 ms native microphone writer latency instead of 100 ms. The
+  earlier target negotiated only about 50 ms of prebuffer in a measured Pulse
+  control, allowing a 100 ms native-reader stall to insert silence despite
+  continuous Go output. Keep the Go FIFO, deadline clock, SDK and capture
+  authority unchanged. Native delay can increase; this is a request, not a
+  hardware guarantee. P35 records the isolated regression and qualification
+  limits; rebuilt platform, complete-browser, resource and long gates remain
+  pending.
+
 - Reserve one short, private application-control Unix socket in new Core
   runtime pins. LightView App Package 1.0.15 uses that endpoint for launch,
   actions, Viewer hooks and shutdown instead of deriving it from a possibly

@@ -193,10 +193,13 @@ func OpenReader(record Record, onFrame func([]byte)) (*Stream, error) {
 
 func OpenWriter(record Record) (*Stream, error) {
 	ctx, cancel := context.WithCancel(context.Background())
-	// Reserve native scheduling headroom as well as the bounded Go FIFO. Pulse
-	// chooses its actual buffer; the request adds latency but lets short writer
-	// pauses recover without draining the native stream before catch-up runs.
-	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=100", "--device="+MicrophoneSink)
+	// Reserve native scheduling headroom independently of the Go delivery FIFO.
+	// Pulse splits the target across sink and stream buffering: a 100 ms target
+	// negotiated only about 50 ms of prebuffer in the native pause controls.
+	// Request 200 ms to cover the tested 100 ms reader stall. Negotiated and
+	// physical latency remain platform-dependent; cancellation still kills the
+	// owned child instead of draining stale microphone audio.
+	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=200", "--device="+MicrophoneSink)
 	cmd.Env = Environment(record, os.Environ())
 	cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGTERM}
 	input, err := cmd.StdinPipe()

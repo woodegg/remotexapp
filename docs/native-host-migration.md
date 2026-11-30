@@ -1026,7 +1026,7 @@ separates measured arrival replay from repaired immutable and long-run proof.
 The next candidate retains twelve complete 20 ms microphone frames and primes
 six before playout/restart, superseding the earlier eight/three policy. The
 Go FIFO retains at most23,040PCM payload bytes; the media lookahead rises from
-40 to100ms behind the first emitted frame. It still requests100ms native
+40 to100ms behind the first emitted frame. It now requests200ms native
 writer latency and catches up at most eight writes per wake independently of
 queue capacity. Actual startup/total delay depends on scheduling and Pulse. The served SDK admits one eight-frame capture batch including wire
 headers. This is internal bounded scheduling; hosts retain the same intent API,
@@ -1071,9 +1071,11 @@ and final UAT acceptance remain pending. This is not a published adoption tuple.
 ### Development #119: native writer scheduling recovery
 
 Core counts elapsed20ms deadlines even when timer receives coalesce, catching
-up at most eight frames and leaving no old replay debt. It requests100ms native
-Pulse buffering, superseding60ms; actual hardware latency is not guaranteed.
-The40ms higher request is a latency tradeoff, not a new SDK option. Hosts keep
+up at most eight frames and leaving no old replay debt. The later
+[P35 native reserve](../tests/performance/native-microphone-prebuffer/README.md)
+requests200ms native Pulse latency, superseding the earlier100ms request.
+The request is not a negotiated prebuffer or guaranteed hardware delay; native
+latency can increase. This is not a new SDK option. Hosts keep
 the same speaker/mic intent APIs and add no polling/reconnect/capture logic.
 Worker12, current SDK pairing, grants and off/retirement fences stay unchanged.
 [P34](../tests/performance/native-microphone-reservoir/README.md) separately

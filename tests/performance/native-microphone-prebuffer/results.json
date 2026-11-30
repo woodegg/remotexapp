@@ -1,0 +1,215 @@
+{
+  "experiment": "P35",
+  "status": "pending-complete-product-platform-and-long-qualification",
+  "outcome": "scoped-native-pair-passed",
+  "scope": "Actual production-source native reader pauses only; no SDK, Manager, WAN, physical-device or duration qualification.",
+  "pulseVersion": "pulseaudio 16.1",
+  "baselineRef": "2e4a6fa9a48be167a36b1ec72fb9ea247693c7a3",
+  "cases": [
+    {
+      "label": "reference",
+      "sourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+      "helperSHA256": "bcdd45e8f47be8021728f3911c184c5dd9f51902c569b86e948243a7dc4eec45",
+      "returnCode": 1,
+      "status": "failed-native-quality",
+      "rows": [
+        {
+          "paused": false,
+          "requestedPauseMs": 0,
+          "observedPauseSeconds": [],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708564
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708567
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        },
+        {
+          "paused": true,
+          "requestedPauseMs": 100,
+          "observedPauseSeconds": [
+            0.10031557083129883
+          ],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708572
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11468.997265560642,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.26128447385408793
+          },
+          "microphoneLongestExactZeroFrames": 1920,
+          "qualityPassed": false,
+          "queueDrops": 0
+        },
+        {
+          "paused": false,
+          "requestedPauseMs": 0,
+          "observedPauseSeconds": [],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708567
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708572
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        },
+        {
+          "paused": true,
+          "requestedPauseMs": 100,
+          "observedPauseSeconds": [
+            0.10022926330566406
+          ],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708574
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11497.468784624582,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.24970250070826172
+          },
+          "microphoneLongestExactZeroFrames": 1449,
+          "qualityPassed": false,
+          "queueDrops": 0
+        }
+      ],
+      "ownedResourcesCleaned": true
+    },
+    {
+      "label": "candidate",
+      "sourceSHA256": "787f57e1839a009a11099d73820ea136f90ffa8ccbbaa4e3d912bc828c47cd0e",
+      "helperSHA256": "2f5e4a4fd12a5e8b967af9b02a98a1be661a86187f0e68b19af53f78b508934e",
+      "returnCode": 0,
+      "status": "passed-scoped-native-control",
+      "rows": [
+        {
+          "paused": false,
+          "requestedPauseMs": 0,
+          "observedPauseSeconds": [],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708576
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708564
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        },
+        {
+          "paused": true,
+          "requestedPauseMs": 100,
+          "observedPauseSeconds": [
+            0.10025787353515625
+          ],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708572
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708567
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        },
+        {
+          "paused": false,
+          "requestedPauseMs": 0,
+          "observedPauseSeconds": [],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708574
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708564
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        },
+        {
+          "paused": true,
+          "requestedPauseMs": 100,
+          "observedPauseSeconds": [
+            0.1002650260925293
+          ],
+          "source": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708569
+          },
+          "microphone": {
+            "frames": 96000,
+            "peak": 16384,
+            "rms": 11585.236610110733,
+            "expectedHz": 811,
+            "markerEnergyFraction": 0.9999999993708569
+          },
+          "microphoneLongestExactZeroFrames": 1,
+          "qualityPassed": true,
+          "queueDrops": 0
+        }
+      ],
+      "ownedResourcesCleaned": true
+    }
+  ],
+  "harnessSHA256": "5e1b0c9d15c20ebb7598a1562916ab4c1ed4eafa7a5221e3711cbd5ba5ab41b0"
+}

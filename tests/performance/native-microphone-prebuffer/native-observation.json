@@ -1,0 +1,566 @@
+{
+  "experiment": "P35",
+  "status": "scoped-native-controls-not-complete-product-qualification",
+  "sourcePauseControls": [
+    {
+      "label": "source-pause-r1",
+      "seconds": 40.650534868240356,
+      "scope": "Local Pulse16.1 synthetic source-pause parameter experiment; all cases verbose, ordered not randomized; no product change or production qualification. Source pins recorded during run, not a prequalified immutable candidate.",
+      "configurations": [
+        {
+          "label": "default100",
+          "timingRows": 466,
+          "maxSourceLatenessMs": 97.723981,
+          "maxSourceWriteMs": 0.023362,
+          "pacatUnderruns": 2,
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=6720, prebuf=4802, minreq=1920"
+          ]
+        },
+        {
+          "label": "process20-latency100",
+          "timingRows": 467,
+          "maxSourceLatenessMs": 80.724601,
+          "maxSourceWriteMs": 0.058136,
+          "pacatUnderruns": 2,
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=6720, prebuf=4802, minreq=1920"
+          ]
+        },
+        {
+          "label": "process5-latency100",
+          "timingRows": 467,
+          "maxSourceLatenessMs": 88.140819,
+          "maxSourceWriteMs": 0.054261,
+          "pacatUnderruns": 2,
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=5280, prebuf=4802, minreq=480"
+          ]
+        },
+        {
+          "label": "process20-latency200",
+          "timingRows": 466,
+          "maxSourceLatenessMs": 81.427708,
+          "maxSourceWriteMs": 0.061788,
+          "pacatUnderruns": 0,
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=14400, prebuf=12482, minreq=1920"
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "label": "default100-pause0",
+          "sourcePauseMs": 0,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693718,
+          "speakerPure": true
+        },
+        {
+          "label": "default100-pause40",
+          "sourcePauseMs": 40,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693589,
+          "speakerPure": true
+        },
+        {
+          "label": "default100-pause60",
+          "sourcePauseMs": 60,
+          "micZeroFrames": 960,
+          "micFraction": 0.6944103956079539,
+          "speakerPure": true
+        },
+        {
+          "label": "default100-pause100",
+          "sourcePauseMs": 100,
+          "micZeroFrames": 1920,
+          "micFraction": 0.2612320444124678,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency100-pause0",
+          "sourcePauseMs": 0,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693718,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency100-pause40",
+          "sourcePauseMs": 40,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693589,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency100-pause60",
+          "sourcePauseMs": 60,
+          "micZeroFrames": 960,
+          "micFraction": 0.6944103956079539,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency100-pause100",
+          "sourcePauseMs": 100,
+          "micZeroFrames": 960,
+          "micFraction": 0.6783968323310761,
+          "speakerPure": true
+        },
+        {
+          "label": "process5-latency100-pause0",
+          "sourcePauseMs": 0,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693881,
+          "speakerPure": true
+        },
+        {
+          "label": "process5-latency100-pause40",
+          "sourcePauseMs": 40,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693718,
+          "speakerPure": true
+        },
+        {
+          "label": "process5-latency100-pause60",
+          "sourcePauseMs": 60,
+          "micZeroFrames": 960,
+          "micFraction": 0.6944103956079539,
+          "speakerPure": true
+        },
+        {
+          "label": "process5-latency100-pause100",
+          "sourcePauseMs": 100,
+          "micZeroFrames": 1329,
+          "micFraction": 0.24116784802448024,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency200-pause0",
+          "sourcePauseMs": 0,
+          "micZeroFrames": 1,
+          "micFraction": 0.999999999369379,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency200-pause40",
+          "sourcePauseMs": 40,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693665,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency200-pause60",
+          "sourcePauseMs": 60,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693588,
+          "speakerPure": true
+        },
+        {
+          "label": "process20-latency200-pause100",
+          "sourcePauseMs": 100,
+          "micZeroFrames": 1,
+          "micFraction": 0.9999999993693718,
+          "speakerPure": true
+        }
+      ]
+    },
+    {
+      "label": "source-pause-r2",
+      "seconds": 40.82438135147095,
+      "scope": "Reverse config order, 200 repeated, no explicit process-time; ordered source0/40/60/100ms pauses; short synthetic native experiment not product qualification.",
+      "configurations": [
+        {
+          "label": "first-default200",
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=14400, prebuf=12482, minreq=1920"
+          ],
+          "underrunMentions": 0
+        },
+        {
+          "label": "default150",
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=9600, prebuf=7682, minreq=1920"
+          ],
+          "underrunMentions": 0
+        },
+        {
+          "label": "late-default100",
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=6720, prebuf=4802, minreq=1920"
+          ],
+          "underrunMentions": 2
+        },
+        {
+          "label": "repeat-default200",
+          "bufferMetrics": [
+            "Buffer metrics: maxlength=4194304, tlength=14400, prebuf=12482, minreq=1920"
+          ],
+          "underrunMentions": 0
+        }
+      ],
+      "windows": [
+        {
+          "label": "first-default200-pause0",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.999999999369379,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "first-default200-pause40",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693588,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "first-default200-pause60",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693881,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "first-default200-pause100",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693718,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "default150-pause0",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693665,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "default150-pause40",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693881,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "default150-pause60",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693718,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "default150-pause100",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693589,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "late-default100-pause0",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693718,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "late-default100-pause40",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693589,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "late-default100-pause60",
+          "mic": {
+            "zeroRuns": [
+              {
+                "startFrame": 23040,
+                "frames": 960
+              }
+            ],
+            "fraction": 0.6944103956079539,
+            "longestZeroFrames": 960,
+            "rms": 11526.71644549495
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "late-default100-pause100",
+          "mic": {
+            "zeroRuns": [
+              {
+                "startFrame": 24960,
+                "frames": 960
+              }
+            ],
+            "fraction": 0.6783968323310761,
+            "longestZeroFrames": 960,
+            "rms": 11526.71644549495
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "repeat-default200-pause0",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693807,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "repeat-default200-pause40",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.999999999369379,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "repeat-default200-pause60",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693665,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        },
+        {
+          "label": "repeat-default200-pause100",
+          "mic": {
+            "zeroRuns": [],
+            "fraction": 0.9999999993693588,
+            "longestZeroFrames": 1,
+            "rms": 11585.23652390547
+          },
+          "speakerPure": true
+        }
+      ]
+    }
+  ],
+  "actualGoPipeControls": [
+    {
+      "label": "original100",
+      "sourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+      "inputQueueDropped": 0,
+      "inputZeroRunsAfterWarmup": [],
+      "traceBytes": 986450,
+      "traceTerminalObserved": false,
+      "traceOpenTail": null,
+      "windows": [
+        {
+          "pauseMs": 0,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993756996,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693633,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 40,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993756864,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693591,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 60,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993757102,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693608,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 100,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.999999999375686,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [
+                {
+                  "startFrame": 24000,
+                  "frames": 1920
+                }
+              ],
+              "fraction": 0.26125458129500573,
+              "longestZeroFrames": 1920,
+              "rms": 11468.834782956828
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": [
+            {
+              "zeroFrames": 1920,
+              "contiguousPairMatchesInActualStdin": 10,
+              "samplePositions": [
+                34304,
+                82304,
+                130304,
+                178304
+              ]
+            }
+          ]
+        }
+      ],
+      "ownedResourcesCleaned": true
+    },
+    {
+      "label": "private-counterfactual200",
+      "sourceSHA256": "81e32a7d4843cfae218ed0e705d8a472891d7b7de6d8c4d0e80cca63d2becc09",
+      "inputQueueDropped": 0,
+      "inputZeroRunsAfterWarmup": [],
+      "traceBytes": 986880,
+      "traceTerminalObserved": false,
+      "traceOpenTail": null,
+      "windows": [
+        {
+          "pauseMs": 0,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993757049,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693689,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 40,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993756881,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.999999999369385,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 60,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993756706,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693452,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        },
+        {
+          "pauseMs": 100,
+          "captures": {
+            "speaker": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993757049,
+              "longestZeroFrames": 1,
+              "rms": 11585.236610110733
+            },
+            "mic": {
+              "zeroRuns": [],
+              "fraction": 0.9999999993693476,
+              "longestZeroFrames": 1,
+              "rms": 11585.23652390547
+            }
+          },
+          "continuousInputMatchesAcrossNativeGaps": []
+        }
+      ],
+      "ownedResourcesCleaned": true
+    }
+  ],
+  "limitations": [
+    "All local source-pause controls use verbose pacat; configurations are ordered, not randomized.",
+    "Reader-stdin trace is bounded completed-read evidence, not full shutdown/EOF.",
+    "Private counterfactual changes only the native target; rebuilt actual source is measured separately in results.json.",
+    "These observations do not establish every natural microphone or speaker cause."
+  ]
+}

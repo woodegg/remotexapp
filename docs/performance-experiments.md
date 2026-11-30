@@ -1331,3 +1331,16 @@ controls on three Linux environments support the chosen startup/storage
 tradeoff. These helpers are not the rebuilt complete product. Payload storage
 and startup latency increase; browser input loss, exact default/fault/resource/
 long/UAT gates remain pending. This is outside the completed register above.
+
+## P35: Effective native microphone scheduling reserve
+
+Development [P35](../tests/performance/native-microphone-prebuffer/README.md)
+supersedes only the earlier 100ms native latency request with200ms. A native
+reader-stall control reproduces silence after continuous actual Go output;
+the native target is split across stream/sink buffering, rather than being
+guaranteed prebuffer. Keep Go capacity/prime/deadlines, SDK/capture authority,
+media and immediate off/retirement unchanged. Greater native delay is a
+tradeoff, not a hardware promise. Scoped actual-source tests and native
+parameter controls do not qualify the rebuilt complete product or establish
+every historical audio gap. Platform, fault, resources, independent natural/
+stress and final UAT remain pending, outside the completed register above.

@@ -130,6 +130,11 @@ headers/toolchain. On Debian/Ubuntu the dynamic gateway build needs
 `libx11-dev`, `libxtst-dev` and `libxdo-dev` for standard linker names accepted
 by cgo. Runtime hosts still need only the corresponding runtime libraries.
 Go modules are recorded in `go.mod` / `go.sum`.
+Publication candidates use the pinned Ubuntu 24.04 / x86-64 baseline builder;
+`GOAMD64=v1` alone cannot constrain native CGO startup objects. Packaging and
+downloaded-candidate verification use Python 3 to inspect the ELF required ISA
+of every core binary. See the [release process](release-process.md); building
+locally on a newer distribution does not establish release portability.
 Live validation additionally uses tools such as Xvfb, `xclip`, a test browser,
 and Playwright for the dedicated prompt UI check. These become required when
 running their respective tests; **production clipboard transfer does not use

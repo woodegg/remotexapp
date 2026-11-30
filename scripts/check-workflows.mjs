@@ -17,6 +17,9 @@ for (const name of workflowFiles) {
 }
 
 const candidate = readFileSync(`${workflowDir}/candidate.yml`, 'utf8');
+if (!/^    runs-on: ubuntu-24\.04$/m.test(candidate) || !/^      GOAMD64: v1$/m.test(candidate)) {
+  throw new Error('candidate.yml must pin the Ubuntu 24.04 / amd64 v1 publication baseline');
+}
 for (const required of ['make release-ci', 'candidate-evidence.json', 'verify-release-candidate.sh', 'release-candidate-${{ github.sha }}']) {
   if (!candidate.includes(required)) throw new Error(`candidate.yml is missing ${required}`);
 }

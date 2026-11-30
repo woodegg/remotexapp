@@ -7121,3 +7121,23 @@ complete artifact. A source-pause mechanism and its parameter counterfactual
 do not establish all historical microphone/speaker causes. Rebuilt default,
 platform, fault/privacy/retirement, resource, independent natural/stress and
 final UAT gates remain open; no audio threshold is relaxed.
+
+## 2026-11-30 — Pin the native publication build baseline (#122)
+
+Supersede the floating `ubuntu-latest` choice only for the publication
+candidate builder with Ubuntu 24.04 and explicit GOAMD64=v1. Newer-host
+verification remains useful and continues separately. A hosted candidate's
+CGO gateway failed to start on a baseline CPU, although its Go metadata said
+v1: the linked ELF required-ISA note also demanded v2/v3. The exact earlier
+gateway declared only baseline. Keep that failed archive and actual startup
+failure; a passing hosted release gate was insufficient portability evidence.
+
+Check all four packaged executables' native ELF required ISA during both
+packaging and downloaded-candidate verification, retaining commit, clean
+source and toolchain checks. Reject higher or unknown required bits and
+malformed metadata. Do not reject an optional used-ISA hint as a requirement.
+These checks complement the baseline build environment and target-like
+execution; they cannot prove arbitrary unmarked instructions or every
+dependency ABI. No SDK, media, identity or recovery semantics change. Rebuild
+one new immutable candidate and qualify actual Viewer workflows on baseline
+and newer hosts before resuming complete fault/resource/long acceptance.

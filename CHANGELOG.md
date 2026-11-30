@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Pin the Linux amd64 publication builder to Ubuntu 24.04 and Go's v1 CPU
+  baseline. Check the required native ELF ISA in all four packaged binaries
+  during packaging and downloaded-candidate verification. A newer floating
+  builder linked v3 C startup objects into the CGO gateway despite GOAMD64=v1,
+  preventing startup on a baseline target. Keep ordinary newer-host CI and
+  target-like qualification; no runtime or SDK API changes (#122).
+
 - Request 200 ms native microphone writer latency instead of 100 ms. The
   earlier target negotiated only about 50 ms of prebuffer in a measured Pulse
   control, allowing a 100 ms native-reader stall to insert silence despite

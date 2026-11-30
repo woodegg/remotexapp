@@ -15,6 +15,9 @@ node scripts/check-release.mjs
 for binary in remotexappd novnc-input remotexapp-status remotexapp-operator-helper; do
   [[ -x "bin/$binary" ]] || { echo "missing bin/$binary; run make build" >&2; exit 1; }
 done
+if [[ "$goos" == linux && "$goarch" == amd64 ]]; then
+  python3 scripts/check-linux-amd64-baseline.py bin/remotexappd bin/novnc-input bin/remotexapp-status bin/remotexapp-operator-helper
+fi
 
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
@@ -25,6 +28,7 @@ cp -a apps components configs deploy drivers "$root/"
 install -m 0755 scripts/install-system.sh scripts/install-app.sh scripts/install-shipped-apps.sh scripts/manage-app.sh scripts/package-app.sh scripts/preflight.sh scripts/preflight-standalone.sh scripts/select-system-release.sh scripts/stage-system-release.sh scripts/verify-release-candidate.sh "$root/scripts/"
 install -m 0644 scripts/check-evidence.mjs scripts/evidence-lib.mjs scripts/verify-candidate-evidence.mjs "$root/scripts/"
 install -m 0644 scripts/check-ubuntu-host.py "$root/scripts/"
+install -m 0644 scripts/check-linux-amd64-baseline.py "$root/scripts/"
 for app_source in apps/*; do
   [[ -d "$app_source" ]] || continue
   scripts/package-app.sh "$app_source" "$root/app-packages" >/dev/null

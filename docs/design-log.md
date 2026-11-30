@@ -5788,3 +5788,12 @@ runtimes retain their pinned App version. Core/SDK and unrelated App packages
 are not rebuilt for this fix. Driver process regressions demonstrate the old
 failure and corrected PATH-with-spaces and missing-executable behavior; real
 Viewer, BiDi/action, profile reuse and retirement remain target-like gates.
+
+
+The independent Firefox App 3.0.2 archive was subsequently exercised alongside
+the unchanged Core development candidate: real Viewer/BiDi/openUrl/shared
+reuse, persistent state across two distinct graceful stop/recreate launches,
+and native cleanup passed. The owned state marker was removed. Hosted CI
+passed all portable checks. Issue #124 retains this App-scoped evidence;
+overall Core/SDK stress, natural-duration, resource and release qualification
+remain separate and are not implied by this App result.

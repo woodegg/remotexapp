@@ -396,7 +396,10 @@ are unavailable, never fabricated zeroes.
 On Ubuntu, install `x11-utils` so the Manager can use `xdpyinfo` for display
 readiness. For the LightView template on Ubuntu 26.04, provision the
 distribution-specific LightView v0.1.13 host binary and verify its checksum.
-The RemoteXApp App Package is `lightview@1.0.13`. See
+Earlier candidates used `lightview@1.0.13`. The development train selects
+`lightview@1.0.15` with the matching Core capability described
+[above](#development-lightview-socket-capability); do not upgrade the package
+alone on an older Core. See
 [host dependencies and LightView](dependencies.md#must-have-when-the-corresponding-app-is-installed)
 and [Ubuntu preparation](dependencies.md#ubuntu-2404--2604-preparation).
 

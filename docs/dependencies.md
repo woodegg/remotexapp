@@ -90,9 +90,14 @@ For Ubuntu 26.04 x86_64, select `lightview-0.1.13-ubuntu26.04-x86_64.tar.gz`
 and its SHA-256 file from the
 [LightView v0.1.13 release](https://github.com/woodegg/lightview/releases/tag/v0.1.13).
 Verify the checksum and follow the upstream install steps for that archive.
-The Ubuntu 24.04 binary uses a different runtime ABI. The RemoteXApp App
-Package is `lightview@1.0.13`. Run the Ubuntu host check below as the
-RemoteXApp runtime user, then open the App in a Viewer.
+The Ubuntu 24.04 binary uses a different runtime ABI. Earlier candidates used
+`lightview@1.0.13`; the current development train selects `lightview@1.0.15`
+with the matching Core's short application-socket capability. Select the
+qualified Core/App pair; the LightView host binary version is independent of
+the App Package version. See the
+[development capability boundary](host-app-package-migration.md#development-capability-short-application-control-socket).
+Run the Ubuntu host check below as the RemoteXApp runtime user, then open the
+App in a Viewer.
 
 A host missing the
 GStreamer bad/libav plugins can load YouTube while the player reports that it

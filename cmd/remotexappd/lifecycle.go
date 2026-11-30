@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -245,11 +246,24 @@ func (m *manager) createConflict(class classConfig, request createRequest) (*ins
 
 func (m *manager) allocateRuntimeRequest(class classConfig, pinned *instance) (int, int, int, int, map[string]allocatedResource, error) {
 	if pinned == nil {
-		display, rfbPort, gatewayPort, controlPort, err := m.allocateRuntime(class)
+		// Allocate fixed requirements before dynamic choices. Include this
+		// request's ports: the runtime is not yet in the ownership table.
+		var fixedPorts []int
+		if class.Server.DisplayMode == "fixed" {
+			fixedPorts = append(fixedPorts, class.Server.RFBPort, class.Server.GatewayPort)
+		}
+		if class.Control.Protocol != "" && class.Control.Port > 0 {
+			fixedPorts = append(fixedPorts, class.Control.Port)
+		}
+		resources, err := m.allocateNamedResources(class.Ports, fixedPorts...)
 		if err != nil {
 			return 0, 0, 0, 0, nil, err
 		}
-		resources, err := m.allocateNamedResources(class.Ports)
+		reserved := make([]int, 0, len(resources))
+		for _, resource := range resources {
+			reserved = append(reserved, resource.Port)
+		}
+		display, rfbPort, gatewayPort, controlPort, err := m.allocateRuntime(class, reserved...)
 		return display, rfbPort, gatewayPort, controlPort, resources, err
 	}
 	display, err := strconv.Atoi(strings.TrimPrefix(pinned.Display, ":"))
@@ -264,6 +278,9 @@ func (m *manager) allocateRuntimeRequest(class classConfig, pinned *instance) (i
 	if err != nil {
 		return 0, 0, 0, 0, nil, fmt.Errorf("pinned gateway allocation: %w", err)
 	}
+	if rfbPort == gatewayPort {
+		return 0, 0, 0, 0, nil, errors.New("pinned RFB and gateway allocations overlap")
+	}
 	if class.Server.DisplayMode == "fixed" && (display != class.Server.Display || rfbPort != class.Server.RFBPort || gatewayPort != class.Server.GatewayPort) {
 		return 0, 0, 0, 0, nil, errors.New("pinned fixed display allocation does not match the locked template")
 	}
@@ -273,7 +290,7 @@ func (m *manager) allocateRuntimeRequest(class classConfig, pinned *instance) (i
 	controlPort := 0
 	if class.Control.Protocol != "" {
 		controlPort = pinned.ControlPort
-		if controlPort < 1024 || controlPort > 65535 || pinned.ControlAddress != class.Control.Address || m.controlPortBusyExcept(controlPort, pinned.ID) {
+		if controlPort < 1024 || controlPort > 65535 || controlPort == rfbPort || controlPort == gatewayPort || pinned.ControlAddress != class.Control.Address || m.controlPortBusyExcept(controlPort, pinned.ID) {
 			return 0, 0, 0, 0, nil, errors.New("pinned control allocation is invalid or busy")
 		}
 	} else if pinned.ControlPort != 0 || pinned.ControlAddress != "" {
@@ -283,7 +300,7 @@ func (m *manager) allocateRuntimeRequest(class classConfig, pinned *instance) (i
 		return 0, 0, 0, 0, nil, errors.New("pinned App resource allocation does not match the locked template")
 	}
 	resources := make(map[string]allocatedResource, len(pinned.Resources))
-	seen := make(map[int]bool, len(pinned.Resources)+1)
+	seen := map[int]bool{rfbPort: true, gatewayPort: true}
 	if controlPort != 0 {
 		seen[controlPort] = true
 	}
@@ -411,13 +428,16 @@ func (m *manager) updateManagedAfterRuntimeRestart(managedID string, runtime *in
 	}
 }
 
-func (m *manager) allocateRuntime(class classConfig) (int, int, int, int, error) {
-	controlPort, err := m.allocateControlPort(class.Control)
+func (m *manager) allocateRuntime(class classConfig, reserved ...int) (int, int, int, int, error) {
+	controlPort, err := m.allocateControlPort(class.Control, reserved...)
 	if err != nil {
 		return 0, 0, 0, 0, err
 	}
+	conflicts := func(port int) bool {
+		return slices.Contains(reserved, port) || controlPort > 0 && controlPort == port
+	}
 	if class.Server.DisplayMode == "fixed" {
-		if m.runtimeBusy(class.Server.Display, class.Server.RFBPort, class.Server.GatewayPort) {
+		if class.Server.RFBPort == class.Server.GatewayPort || conflicts(class.Server.RFBPort) || conflicts(class.Server.GatewayPort) || m.runtimeBusy(class.Server.Display, class.Server.RFBPort, class.Server.GatewayPort) {
 			return 0, 0, 0, 0, fmt.Errorf("display :%d or its configured ports are already in use", class.Server.Display)
 		}
 		return class.Server.Display, class.Server.RFBPort, class.Server.GatewayPort, controlPort, nil
@@ -427,19 +447,19 @@ func (m *manager) allocateRuntime(class classConfig) (int, int, int, int, error)
 		// range. Outbound connections can otherwise claim a free port during
 		// server startup, after the allocation probe has already succeeded.
 		rfbPort, gatewayPort := 5900+display, 22000+display
-		if !m.runtimeBusy(display, rfbPort, gatewayPort) {
+		if !conflicts(rfbPort) && !conflicts(gatewayPort) && !m.runtimeBusy(display, rfbPort, gatewayPort) {
 			return display, rfbPort, gatewayPort, controlPort, nil
 		}
 	}
 	return 0, 0, 0, 0, errors.New("no free dynamic X11 display is available")
 }
 
-func (m *manager) allocateControlPort(control controlClassConfig) (int, error) {
+func (m *manager) allocateControlPort(control controlClassConfig, reserved ...int) (int, error) {
 	if control.Protocol == "" {
 		return 0, nil
 	}
 	if control.Port > 0 {
-		if m.controlPortBusy(control.Port) {
+		if slices.Contains(reserved, control.Port) || m.controlPortBusy(control.Port) {
 			return 0, fmt.Errorf("configured control port %d is already in use", control.Port)
 		}
 		return control.Port, nil
@@ -448,14 +468,14 @@ func (m *manager) allocateControlPort(control controlClassConfig) (int, error) {
 	// connections cannot claim the selected loopback listener between create
 	// and first session attachment.
 	for port := 21000; port <= 21999; port++ {
-		if !m.controlPortBusy(port) {
+		if !slices.Contains(reserved, port) && !m.controlPortBusy(port) {
 			return port, nil
 		}
 	}
 	return 0, errors.New("no free application control port is available")
 }
 
-func (m *manager) allocateNamedResources(definitions map[string]portClassConfig) (map[string]allocatedResource, error) {
+func (m *manager) allocateNamedResources(definitions map[string]portClassConfig, reserved ...int) (map[string]allocatedResource, error) {
 	if definitions == nil {
 		return nil, nil
 	}
@@ -468,7 +488,12 @@ func (m *manager) allocateNamedResources(definitions map[string]portClassConfig)
 	}
 	sort.Strings(names)
 	resources := make(map[string]allocatedResource, len(names))
-	selected := make(map[int]bool, len(names))
+	selected := make(map[int]bool, len(names)+len(reserved))
+	for _, port := range reserved {
+		selected[port] = true
+	}
+	// Honor every fixed declaration before assigning any dynamic resource,
+	// irrespective of the order of resource names in the manifest.
 	for _, name := range names {
 		definition := definitions[name]
 		port := definition.Port
@@ -476,21 +501,47 @@ func (m *manager) allocateNamedResources(definitions map[string]portClassConfig)
 			if selected[port] || m.controlPortBusy(port) {
 				return nil, fmt.Errorf("configured App Package port %s=%d is already in use", name, port)
 			}
-		} else {
-			for candidate := 21000; candidate <= 21999; candidate++ {
-				if !selected[candidate] && !m.controlPortBusy(candidate) {
-					port = candidate
-					break
-				}
+			selected[port] = true
+			resources[name] = allocatedResource{Kind: definition.Kind, Address: "127.0.0.1", Port: port}
+		}
+	}
+	for _, name := range names {
+		definition := definitions[name]
+		if definition.Port > 0 {
+			continue
+		}
+		port := 0
+		for candidate := 21000; candidate <= 21999; candidate++ {
+			if !selected[candidate] && !m.controlPortBusy(candidate) {
+				port = candidate
+				break
 			}
-			if port == 0 {
-				return nil, fmt.Errorf("no free loopback TCP port is available for resource %q", name)
-			}
+		}
+		if port == 0 {
+			return nil, fmt.Errorf("no free loopback TCP port is available for resource %q", name)
 		}
 		selected[port] = true
 		resources[name] = allocatedResource{Kind: definition.Kind, Address: "127.0.0.1", Port: port}
 	}
 	return resources, nil
+}
+
+// Server, App and legacy control endpoints share the same loopback TCP
+// namespace, even before their session-owned listeners have started.
+func reservesLoopbackTCPPort(item *instance, port int) bool {
+	if port <= 0 {
+		return false
+	}
+	address := net.JoinHostPort("127.0.0.1", strconv.Itoa(port))
+	if item.RFBAddr == address || item.GatewayAddr == address || item.ControlPort == port {
+		return true
+	}
+	for _, resource := range item.Resources {
+		if resource.Kind == "loopback-tcp" && resource.Port == port {
+			return true
+		}
+	}
+	return false
 }
 
 func (m *manager) controlPortBusy(port int) bool {
@@ -504,15 +555,8 @@ func (m *manager) controlPortBusyExcept(port int, ignoredRuntimeID string) bool 
 		if id == ignoredRuntimeID {
 			continue
 		}
-		if item.State != "stopped" && item.State != "failed" {
-			if item.ControlPort == port {
-				return true
-			}
-			for _, resource := range item.Resources {
-				if resource.Kind == "loopback-tcp" && resource.Port == port {
-					return true
-				}
-			}
+		if item.State != "stopped" && item.State != "failed" && reservesLoopbackTCPPort(item, port) {
+			return true
 		}
 	}
 	if ignoredRuntimeID != "" {
@@ -529,14 +573,12 @@ func (m *manager) runtimeBusyExcept(display, rfbPort, gatewayPort int, ignoredRu
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	requestedDisplay := ":" + strconv.Itoa(display)
-	requestedRFB := net.JoinHostPort("127.0.0.1", strconv.Itoa(rfbPort))
-	requestedGateway := net.JoinHostPort("127.0.0.1", strconv.Itoa(gatewayPort))
 	for id, item := range m.instances {
 		if id == ignoredRuntimeID {
 			continue
 		}
 		if item.State != "stopped" && item.State != "failed" &&
-			(item.Display == requestedDisplay || item.RFBAddr == requestedRFB || item.GatewayAddr == requestedGateway) {
+			(item.Display == requestedDisplay || reservesLoopbackTCPPort(item, rfbPort) || reservesLoopbackTCPPort(item, gatewayPort)) {
 			return true
 		}
 	}

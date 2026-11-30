@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Reserve loopback TCP endpoints consistently across Core listeners, named App
+  resources and legacy controls, including active sessions whose listeners
+  have not started. Honor fixed requirements before dynamic choices within
+  one create request; reject impossible fixed overlaps and invalid pinned
+  overlaps without moving existing endpoints. This completes the gateway
+  allocation repair for custom templates. Production-manager regressions
+  reproduce the old collisions; changed-artifact qualification remains pending.
+
 - Check Core RFB/gateway ports with a reusable bind, rejecting non-listening
   client sockets while preserving reusable TIME_WAIT restarts. New dynamic
   gateways use loopback ports 22010–22099 instead of 39010–39099, avoiding

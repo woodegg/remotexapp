@@ -807,6 +807,18 @@ multiple Managers require coherent deployment allocation. The real old-artifact
 collision and kernel regressions are scoped evidence; full changed-artifact
 fault, natural/stress, resource and final UAT qualification remain pending.
 
+RTM-017 / APP-004 reservation refinement (2026-11-30, #119 development): the
+same loopback TCP namespace covers RFB, gateway, legacy control and named App
+resources. Respect other active runtimes' allocations even before their
+session-owned listeners bind. Within a new request, honor all fixed endpoint
+requirements before choosing dynamic resources, control and display ports;
+reject unsatisfiable fixed overlaps without launch side effects. Dynamic
+choices may move only during fresh allocation. Pinned recovery must retain
+valid endpoints and reject overlapping metadata, never silently remap it.
+Kernel bindability and normal driver readiness remain additional checks.
+Focused production-manager regressions are separate from rebuilt native,
+combined fault/resource/long qualification and final UAT.
+
 | ID | Requirement | Status | Evidence |
 | --- | --- | --- | --- |
 | DRV-001 | Each template declares one semantic version for its server/session/helper bundle. | accepted | Catalog tests and production API evidence |

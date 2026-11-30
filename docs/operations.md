@@ -371,6 +371,12 @@ coordinate fixed allocations across Managers. Bind checks do not reserve ports;
 normal startup readiness still governs success. Changed-artifact qualification
 is pending; this paragraph does not identify a published release.
 
+Core also reserves these endpoints against named App resources and legacy
+controls before their listeners start. New allocations honor fixed requirements
+before choosing dynamic ports and reject fixed overlaps. Custom App consumers
+must use the returned `resources` endpoints rather than infer port numbers;
+existing valid pinned endpoints retain their allocation during recovery.
+
 For a checkout-local development installation, retain the existing workflow:
 
 ```bash

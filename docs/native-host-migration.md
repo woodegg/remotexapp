@@ -1086,3 +1086,10 @@ mapping, UDP or audio API change is required. A customized kernel ephemeral
 range or multiple Managers still requires coherent server allocation. Startup
 readiness fails closed on later races; an uncertain create is never replayed.
 Full rebuilt fault/resource/long qualification remains pending.
+
+For custom templates, Core accounts for named resources, legacy controls and
+its own listener reservations together, including listeners deferred until
+attachment. Fixed requirements take precedence over new dynamic allocations;
+unsatisfiable fixed overlaps fail before launch. Use returned `resources`
+endpoints rather than assuming a numeric port. This changes no host SDK method
+and does not remap existing valid pinned allocations.

@@ -7001,3 +7001,33 @@ coherent deployment allocation and authoritative startup readiness. No new SDK,
 Worker, audio/clipboard protocol, public route or automatic launch replay is
 introduced. Full rebuilt native/fault/resource/natural/stress qualification and
 one final UAT remain required; the failed stress run stays failed.
+
+## 2026-11-30 — Reserve the entire per-runtime loopback TCP namespace (#119)
+
+Complete the [Core listener allocation decision](#2026-11-30--bindability-and-dynamic-core-listener-allocation-119)
+for custom App templates. A kernel bind probe cannot reveal an active runtime's
+session-owned port before that session binds it. Core, legacy control and App
+resources previously consulted separate ownership subsets. The current create
+request also is not yet present in the runtime table. Actual manager allocation
+regressions reproduce new gateway/custom-resource aliasing, an overlapping
+legacy control/resource, and collisions with unbound reservations in both
+directions. A mixed fixed/dynamic resource request can also be satisfiable but
+fail solely because a dynamic resource consumed the later fixed requirement.
+
+Consult one endpoint-ownership predicate for RFB, gateway, legacy control and
+named loopback TCP resources of other active runtimes. Within create, honor
+fixed Core/control requirements and every fixed named resource before choosing
+dynamic named resources, then choose a non-overlapping control/display/gateway
+allocation. All of this happens under the existing lifecycle serialization,
+before units or profiles launch. Conflicting fixed requirements fail closed;
+no arbitrary socket owner is stopped and no launch is replayed. Kernel bind
+probes and authoritative startup readiness remain separate requirements.
+
+Recovery/adoption retains valid pinned endpoints. Reject overlapping pinned
+endpoint metadata instead of silently remapping it. Preserve strict fresh App
+bind checks, reusable pinned/Core checks, stopped-runtime reuse and scope
+isolation. This is an internal allocation correction, not another resource kind,
+App-protocol recognition, manifest/SDK/Worker/media version or public route.
+The current immutable candidate's running test remains untouched; model/native,
+complete faults, resource and independent natural/stress qualification of the
+follow-up source are still required before final UAT.

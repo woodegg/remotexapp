@@ -18,6 +18,14 @@ implementation; move them to a version section when publishing a release.
   preventing startup on a baseline target. Keep ordinary newer-host CI and
   target-like qualification; no runtime or SDK API changes (#122).
 
+- Prime the existing eight-frame speaker window before playback and after
+  starvation, retaining independent routes and unchanged queue/credit/age
+  bounds. Real coordinator replay reproduces native render-batch starvation
+  with three frames and preserves ordered PCM with eight. This adds about
+  100ms of lookahead relative to the earlier development policy. P36 records
+  the bounded regression and separate unresolved native input/output gaps;
+  complete immutable fault/resource/long/UAT qualification remains pending.
+
 - Request 200 ms native microphone writer latency instead of 100 ms. The
   earlier target negotiated only about 50 ms of prebuffer in a measured Pulse
   control, allowing a 100 ms native-reader stall to insert silence despite
@@ -150,7 +158,8 @@ implementation; move them to a version section when publishing a release.
   Control-only overload still closes the connection. Real-browser and long-run
   qualification of this change remain pending.
 
-- Prime three 20 ms frames per speaker before playback and after queue starvation.
+- Earlier P22 development policy (superseded by P36 above) primed three20ms
+  frames per speaker before playback and after queue starvation.
   Ordinary ordered-frame arrival jitter must not repeatedly start an empty
   renderer and splice gaps into complete PCM. This adds about 40 ms lookahead;
   the eight-frame per-speaker queue and 64 aggregate credits stay bounded.

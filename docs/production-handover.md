@@ -232,3 +232,11 @@ Browsers select buffering; native delay and memory can increase. Two fresh
 constructor-proxy controls and the factory regression pass, but exact rebuilt
 default, fault/resource/long and final UAT qualification remain pending. This
 is not a new host API, published tuple or completed performance experiment.
+
+Development [P36 speaker reserve](../tests/performance/native-playback-render-batches/README.md)
+supersedes only P22 priming/re-priming with the existing eight-frame window.
+It addresses native batched rendering through real per-route credits, with
+about100ms extra nominal lookahead and unchanged queue/age/privacy fences.
+Model success does not qualify native input/output or default complete assets;
+retain the original failed observations and require new native, platform,
+full24, resource, natural/stress and final UAT evidence.

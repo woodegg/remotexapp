@@ -26,10 +26,13 @@ full fault/resource and release qualification are not complete. Twenty actual
 silent exits now pass a scoped headed SDK control; see the self-recovery plan
 for the separate resource observation and remaining graph defects.
 
-This development SDK primes three 20 ms frames independently for each speaker
-before playback and after starvation. The short lookahead adds about 40 ms to
-immediate first-packet rendering and absorbs ordinary arrival jitter without
-repeated gaps. The queue cap remains eight frames per speaker, with at most64
+This development SDK primes eight 20 ms frames independently for each speaker
+before playback and after starvation. This reserves the existing160ms credit
+window for native render batches, adding about140ms of lookahead relative to
+immediate rendering and100ms relative to the earlier three-frame policy.
+[P36](../tests/performance/native-playback-render-batches/README.md) supersedes
+that priming policy; its credit-aware regression preserves ordered PCM, while
+separate native input/output and immutable/long qualification remain open. The queue cap remains eight frames per speaker, with at most64
 aggregate playback credits. Waiting does not acknowledge unconsumed frames;
 explicit off, media reset and retirement discard the queue. Other speakers
 continue while one route re-primes. This is separate from microphone capture,

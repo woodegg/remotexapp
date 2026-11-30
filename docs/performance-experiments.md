@@ -1344,3 +1344,15 @@ tradeoff, not a hardware promise. Scoped actual-source tests and native
 parameter controls do not qualify the rebuilt complete product or establish
 every historical audio gap. Platform, fault, resources, independent natural/
 stress and final UAT remain pending, outside the completed register above.
+
+## P36: Speaker reserve for native render batches
+
+Development [P36](../tests/performance/native-playback-render-batches/README.md)
+supersedes three-frame priming with the full existing eight-frame credit
+window. Recorded native render batches with actual coordinator credits fail
+before repair and preserve complete ordered PCM after it, without enlarging
+queues or changing microphone/off/epoch authority. Additional100ms nominal
+lookahead and native resource/latency effects are explicit. Browser-only
+controls still retain a downstream gap and are not default-product proof.
+All immutable native/fault/resource/long/UAT gates remain pending; this is
+outside the completed experiment register.

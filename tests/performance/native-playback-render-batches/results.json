@@ -1,0 +1,51 @@
+{
+  "experiment": "P36",
+  "outcome": "pending",
+  "status": "Credit-aware render-batch regression passes; rebuilt immutable native/fault/resource/long qualification remains pending.",
+  "scope": "Relative Worklet media-task release times used as controlled upstream availability. Real coordinator per-route credits and processor, with ACK delivery outside synchronous render batches; not original network-ingress replay or live browser proof.",
+  "baselineCommit": "343f8d80297e79bab2971c3f95ec429603ae08b2",
+  "baselineSourceSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
+  "candidateSourceSHA256": "b2d70823c62e04cc351e367bfc9388c4dd8636a4b98664dc65b530d1edef5838",
+  "fixtureSHA256": "7698ce6d52c82a898a0c7c75e61b7e5294654942b54e7d18dbc1312ca86420fe",
+  "harnessSHA256": "b8d030a12bb5fb467fc9516c5ccf8f7e80ccb78163b0117f2924134a7e389d21",
+  "replayHelperSHA256": "8ee3d957a2cb5e30c07f59e0a1653650ea4b72ceb4a080360be2017b6feccacb",
+  "coordinatorFixtureSHA256": "2bd7242df463fb9f8e5b75098d1082a26e5303afa17fe96a3c2cf62cdf4b2d07",
+  "coordinatorSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
+  "before": {
+    "steadySamples": 284160,
+    "zeroSamples": 3840,
+    "orderedSamples": false,
+    "firstMismatch": 134400,
+    "workletDrops": 0,
+    "coordinatorDrops": 0,
+    "maxQueue": 8,
+    "maxPending": 0,
+    "maxInflight": 8,
+    "firstOutputAtMilliseconds": 55
+  },
+  "after": {
+    "steadySamples": 284160,
+    "zeroSamples": 0,
+    "orderedSamples": true,
+    "firstMismatch": -1,
+    "workletDrops": 0,
+    "coordinatorDrops": 0,
+    "maxQueue": 8,
+    "maxPending": 5,
+    "maxInflight": 8,
+    "firstOutputAtMilliseconds": 175
+  },
+  "nominalPrimeMilliseconds": {
+    "before": 60,
+    "after": 160
+  },
+  "nominalAdditionalLookaheadMilliseconds": 100,
+  "limits": [
+    "Eight queued/in-flight frames per route and64 aggregate credits unchanged",
+    "Eight unsent frames/200ms age bound unchanged",
+    "Microphone source/PCM/authority and explicit-off/epoch fences unchanged",
+    "Additional startup/re-prime delay and native memory/physical latency require exact-artifact measurement",
+    "Native input/output gaps are separate and remain unresolved; earlier failed trials remain failed",
+    "No immutable full24/new90min/natural8h/resource/UAT acceptance"
+  ]
+}

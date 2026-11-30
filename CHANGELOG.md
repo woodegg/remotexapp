@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Request 200 ms native microphone writer latency instead of 100 ms. The
+  earlier target negotiated only about 50 ms of prebuffer in a measured Pulse
+  control, allowing a 100 ms native-reader stall to insert silence despite
+  continuous Go output. Keep the Go FIFO, deadline clock, SDK and capture
+  authority unchanged. Native delay can increase; this is a request, not a
+  hardware guarantee. P35 records the isolated regression and qualification
+  limits; rebuilt platform, complete-browser, resource and long gates remain
+  pending.
+
 - Retain twelve complete microphone frames and prime six, reserving delivery
   jitter separately from the unchanged eight-write deadline catch-up limit.
   Ordered capture batches no longer insert silence or overflow in the

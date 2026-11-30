@@ -7066,3 +7066,25 @@ natural8h and finalUAT remain pending. Separate native browser input FIFO loss
 and the unreproduced remainder of a past output gap remain unresolved. Preserve
 the historical P25/P32 result/manifests and explicit8/3 benchmark references;
 this entry supersedes their buffer defaults, not their scoped observations.
+
+## 2026-11-30 — Reserve native microphone prebuffer independently (#119)
+
+Supersede only the 100ms native target in P32/P34 with a 200ms request.
+Keep twelve input frames, six-frame prime, elapsed deadlines and eight-write
+catch-up unchanged. A stopped native reader is a separate scheduling boundary
+from a stopped Go writer or delayed browser capture. The earlier 100ms target
+negotiated about 50ms of prebuffer in a measured Pulse control. Controlled
+reader stalls insert silence even though the actual Go output remains
+continuous and its input queue drops no frames. Changing only the native
+target repairs that scoped control; see [P35](../tests/performance/native-microphone-prebuffer/README.md).
+
+This is a Core native-child policy, not an SDK reconnect, capture-authorization
+or media-wire change. It adds native latency, whose actual negotiated and
+physical value is not guaranteed. Off and retirement cancel the child without
+draining old speech. No additional host retry loop is needed.
+
+Preserve failed controls and distinguish native-only observations from the
+complete artifact. A source-pause mechanism and its parameter counterfactual
+do not establish all historical microphone/speaker causes. Rebuilt default,
+platform, fault/privacy/retirement, resource, independent natural/stress and
+final UAT gates remain open; no audio threshold is relaxed.

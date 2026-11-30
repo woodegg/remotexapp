@@ -1073,3 +1073,22 @@ Browsers select buffering; native delay and memory can increase. Two fresh
 constructor-proxy controls and the factory regression pass, but exact rebuilt
 default, fault/resource/long and final UAT qualification remain pending. This
 is not a new host API, published tuple or completed performance experiment.
+
+## Effective native microphone reserve (2026-11-30)
+
+[P35](../tests/performance/native-microphone-prebuffer/README.md) supersedes
+only the earlier 100ms native latency request with 200ms. A controlled native
+reader stall reproduces silence while the frozen Go writer's post-warmup stdin
+is continuous and its input drop counter is zero. In a measured Pulse control,
+the 100ms target negotiated about 50ms of prebuffer; it was not 100ms of
+guaranteed scheduling reserve. The new target increases native buffering and
+can increase latency, without changing Go capacity/priming/deadlines, Worker12,
+SDK intent, grants or capture authority. Cancellation still kills the owned
+child rather than draining stale microphone audio.
+
+The native reader-stall regression is separate from a stopped Go helper and
+from browser input FIFO loss. No-SDK native controls also have short gaps;
+this does not establish the cause of every complete-product failure. Complete
+rebuilt artifact/platform, speaker and microphone, fault/resource/natural/stress
+qualification and one final UAT remain required. No result here qualifies a
+published tuple or makes a claim of zero loss through arbitrary suspension.

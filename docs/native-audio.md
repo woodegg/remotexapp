@@ -417,8 +417,14 @@ old queue; true overload still drops the oldest complete frame. Valid digital
 silence remains input. This adds startup latency; native buffering and hardware
 delay are not guaranteed. [P34](../tests/performance/native-microphone-reservoir/README.md)
 supersedes only the earlier queue/priming policy. The elapsed-deadline catch-up
-budget remains independently capped at eight writes, with unchanged100ms
-native Pulse latency request and immediate off/retirement cancellation.
+budget remains independently capped at eight writes. The later
+[P35 native reserve](../tests/performance/native-microphone-prebuffer/README.md)
+requests 200 ms of native Pulse latency instead of 100 ms. A total latency
+request is not the negotiated prebuffer: the measured earlier target left
+about 50 ms before playback. This adds native buffering/latency to cover the
+tested 100 ms reader stall; actual negotiation remains platform-dependent.
+Off/retirement still cancels the owned writer immediately instead of draining
+stale speech. Host intent APIs and SDK/capture authority do not change.
 
 
 ### Development playback credit buffering (#119)

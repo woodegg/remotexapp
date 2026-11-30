@@ -66,3 +66,8 @@ rebuilt default browser duplex, all faults/privacy/retirement/resources,
 natural eight hours, separate 90 minutes/1000 operations and final UAT remain
 required. Historical P25/P32 results stay scoped to their recorded 8/3
 reference policies; their benchmark references are explicitly preserved.
+
+The later [P35 native reserve](../native-microphone-prebuffer/README.md)
+supersedes only the 100ms native target with a200ms request. P34's capacity,
+prime and catch-up choices remain; its original native measurements and
+source hashes above retain their historical scope.

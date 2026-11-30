@@ -72,3 +72,8 @@ three-prime policy; they do not measure current priming. P32 still uses the
 current production deadline clock. Use [P34](../native-microphone-reservoir/README.md)
 for the current delivery-reservoir regression. Reproducing these historical
 references does not qualify the new complete artifact.
+
+P35 later supersedes only the 100ms native target with a200ms request, using
+an independently fenced native-reader stall rather than this experiment's Go
+helper pause. See [effective native reserve](../native-microphone-prebuffer/README.md).
+P32's recorded source and observations retain their historical scope.

@@ -130,6 +130,9 @@ func contentRevision(v any) string {
 }
 func identifyCore(c runtimeComponents) (*coreIdentity, error) {
 	hashes := map[string]string{}
+	if c.ApplicationSocket {
+		hashes["application-socket"] = applicationSocketName
+	}
 	paths := map[string]string{"gateway": c.GatewayBinary, "status": c.StatusBinary}
 	if displayProvider(c) == "kasm" {
 		if err := validateDisplayComponents(c, true); err != nil {

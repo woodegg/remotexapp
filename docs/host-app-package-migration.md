@@ -172,3 +172,25 @@ provides a specialized adapter or Agent workflow for it.
 
 These checks define APP-013 acceptance for a breaking integration. Compatible
 updates need only the affected regression scope and their exact dependency lock.
+
+
+## Development capability: short application-control socket
+
+The Core 0.17.6 development candidate reserves one flat `application.sock`
+under its private socket runtime, recorded in the runtime's component pins.
+V1 packages receive the absolute `REMOTEXAPP_APPLICATION_SOCKET` value in
+session/server environments, actions, Viewer hooks and shutdown. A package
+may require a nonempty value before starting; old runtime pins receive an
+empty value and retain their prior endpoint ownership. LightView App Package
+1.0.14 is the first consumer. Package PID/policy files still belong in the
+ordinary runtime directory.
+
+Core cleans this endpoint only after its owned units have stopped, including
+abnormal exit; unrecognized files still prevent final directory retirement.
+The protected connection descriptor continues to carry the actual endpoint.
+Hosts must use that descriptor and never construct the path or proxy the
+socket. No SDK adaptation or new application protocol is needed. Adopt the
+qualified matching Core/App pair and explicitly create or upgrade runtimes;
+Manager restart alone preserves old pins. Older Core versions cannot adopt
+new capability-bearing manifests. Before rollback, retire the new runtimes
+using the matching Core; do not strip capability fields from snapshots.

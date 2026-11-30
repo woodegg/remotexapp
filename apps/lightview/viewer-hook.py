@@ -137,7 +137,7 @@ def main():
         pid = int(source.read().strip(), 10)
     if pid <= 1:
         raise ValueError("invalid LightView PID")
-    socket_path = os.path.join(runtime, "lightview", "control.sock")
+    socket_path = os.environ["REMOTEXAPP_APPLICATION_SOCKET"]
     if sys.argv[1] == "attach":
         attach(state, socket_path, pid, generation)
     else:

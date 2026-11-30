@@ -2,7 +2,7 @@
   "apiVersion": "remotexapp/v1",
   "id": "lightview",
   "name": "LightView",
-  "driverVersion": "1.0.13",
+  "driverVersion": "1.0.14",
   "singleton": true,
   "profileRef": "default",
   "runMode": "shared",
@@ -22,7 +22,7 @@
   "driver": {
     "config": {
       "protocol": "lightview-json-v1",
-      "socketRelativePath": "lightview/control.sock"
+      "socketRelativePath": "application.sock"
     }
   },
   "overrides": {

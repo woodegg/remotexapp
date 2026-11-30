@@ -2,6 +2,8 @@
 set -eu
 
 : "${REMOTEXAPP_RUNTIME:?}"
+: "${REMOTEXAPP_SOCKET_RUNTIME:?}"
+: "${REMOTEXAPP_APPLICATION_SOCKET:?Core application socket capability is required}"
 : "${REMOTEXAPP_PARAMETERS:?}"
 : "${REMOTEXAPP_STATUS_PATH:?}"
 : "${REMOTEXAPP_DRIVER_CONFIG:?}"
@@ -13,10 +15,11 @@ script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 [ "${REMOTEXAPP_SESSION_SERVICES:-}" = core-v1 ] || { echo "Core session services required" >&2; exit 1; }
 . "$REMOTEXAPP_CORE_DRIVER_DIR/session-status.sh"
 
-socket_relative=$(/usr/bin/jq -er '.socketRelativePath | select(. == "lightview/control.sock")' "$REMOTEXAPP_DRIVER_CONFIG")
+socket_relative=$(/usr/bin/jq -er '.socketRelativePath | select(. == "application.sock")' "$REMOTEXAPP_DRIVER_CONFIG")
 protocol=$(/usr/bin/jq -er '.protocol | select(. == "lightview-json-v1")' "$REMOTEXAPP_DRIVER_CONFIG")
-control_dir="$REMOTEXAPP_RUNTIME/lightview"
-control_socket="$REMOTEXAPP_RUNTIME/$socket_relative"
+control_dir="$REMOTEXAPP_SOCKET_RUNTIME"
+control_socket="$REMOTEXAPP_APPLICATION_SOCKET"
+[ "$control_socket" = "$control_dir/$socket_relative" ] || { echo "Invalid Core application socket" >&2; exit 1; }
 profile_dir="$HOME/.local/share/remotexapp/lightview/default"
 mkdir -p "$control_dir" "$profile_dir"
 chmod 700 "$control_dir" "$profile_dir"

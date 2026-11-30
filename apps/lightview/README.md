@@ -1,6 +1,6 @@
 # LightView App Package
 
-LightView 1.0.13 is a shared singleton browser package with persistent profile
+LightView 1.0.14 is a shared singleton browser package with persistent profile
 `default`. It starts on first Viewer attach, uses a dynamic 1280×720, depth-16,
 5 FPS display with client resize, and stops the complete runtime after six
 detached hours while preserving website data.
@@ -27,6 +27,15 @@ Since 1.0.13, Viewer transition hooks wake the engine before the first Viewer
 connects and inhibit native idle hibernation while a Viewer is attached. The
 last detach restores the previous idle interval; Manager adoption reconciles
 that policy. These hooks require Core 0.14.1 or later.
+
+Since 1.0.14, the package requires the Core 0.17.6 development capability
+`REMOTEXAPP_APPLICATION_SOCKET`. Launch, actions, Viewer hooks and graceful
+shutdown use this Core-reserved short Unix socket, so a long state directory
+does not exceed the socket path limit. Core also retires the reserved endpoint
+after a crash, once the owned units have stopped. PID and Viewer-policy files
+remain in the ordinary runtime directory. Use the matching qualified Core
+release; older runtime pins do not gain the capability through adoption.
+Existing 1.0.13 package pins retain their original paths and behavior.
 
 Public status reports `launchLowMemory:true` only as a launch setting. It no
 longer advertises fixed live `lowMemory`, `memoryLimitMiB` or

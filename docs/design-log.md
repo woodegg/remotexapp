@@ -7066,3 +7066,26 @@ natural8h and finalUAT remain pending. Separate native browser input FIFO loss
 and the unreproduced remainder of a past output gap remain unresolved. Preserve
 the historical P25/P32 result/manifests and explicit8/3 benchmark references;
 this entry supersedes their buffer defaults, not their scoped observations.
+
+
+## 2026-11-30 — Reserve a pinned short application-control socket
+
+[Issue #120](https://github.com/woodegg/remotexapp/issues/120) and
+[LTV-014](requirements.md) supersede the socket-location part of LTV-003/004.
+A valid long state directory can exceed the Unix socket path limit when a
+package derives its control endpoint from `REMOTEXAPP_RUNTIME`. Core already
+owns a short, private per-runtime socket root. New component pins reserve the
+flat `application.sock` endpoint there and provide it as
+`REMOTEXAPP_APPLICATION_SOCKET` to V1 package processes, actions and hooks.
+The capability is part of Core identity. Older pins do not acquire it on
+adoption, and their inherited environment value is cleared. A new package
+requiring it fails before launch when it is unavailable.
+
+Core retires only this known endpoint after the owned unit has stopped. This
+also handles a killed package that cannot run its own cleanup. Unknown files
+still block final directory removal; there is no recursive deletion or
+LightView-specific Manager branch. The LightView 1.0.14 package keeps PID and
+Viewer-policy state under its ordinary runtime directory while all native
+control operations share the short endpoint. Older package snapshots and their
+socket locations remain immutable. The browser SDK and native JSON protocol
+are unchanged. Final real-artifact qualification is pending.

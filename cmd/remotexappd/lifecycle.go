@@ -1060,7 +1060,11 @@ func (m *manager) cleanupSessionComponent(item *instance) error {
 		}
 	}
 	if item.SocketRuntime != "" {
-		for _, name := range []string{"unicode.sock", "ibus.sock", "session-bus.sock"} {
+		names := []string{"unicode.sock", "ibus.sock", "session-bus.sock"}
+		if item.Components.ApplicationSocket {
+			names = append(names, applicationSocketName)
+		}
+		for _, name := range names {
 			if err := os.Remove(filepath.Join(item.SocketRuntime, name)); err != nil && !errors.Is(err, os.ErrNotExist) {
 				return fmt.Errorf("remove session socket %s: %w", name, err)
 			}
@@ -1362,7 +1366,11 @@ func (m *manager) stopUnits(item *instance) error {
 	// runtime-local endpoints after all owned units have stopped. The borrowed
 	// account bus is never in this directory and is never removed.
 	if item.SocketRuntime != "" {
-		for _, name := range []string{"unicode.sock", "ibus.sock", "session-bus.sock", "clipboard.sock"} {
+		names := []string{"unicode.sock", "ibus.sock", "session-bus.sock", "clipboard.sock"}
+		if item.Components.ApplicationSocket {
+			names = append(names, applicationSocketName)
+		}
+		for _, name := range names {
 			if err := os.Remove(filepath.Join(item.SocketRuntime, name)); err != nil && !errors.Is(err, os.ErrNotExist) {
 				return fmt.Errorf("remove runtime socket %s: %w", name, err)
 			}

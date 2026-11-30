@@ -350,3 +350,23 @@ LightView's existing real integration suite passed all six tests during this
 requirements review, including native socket protocol, profile locking,
 concurrency, load errors and crash stale-socket recovery. That establishes
 feasibility only; it is not RemoteXApp implementation or acceptance evidence.
+
+
+## Development follow-up: short application socket (1.0.14)
+
+[Issue #120](https://github.com/woodegg/remotexapp/issues/120) supersedes the
+runtime-derived socket location above. LightView 1.0.14 requires the matching
+Core's pinned application-socket capability and uses
+`REMOTEXAPP_APPLICATION_SOCKET`, the flat `application.sock` in
+`REMOTEXAPP_SOCKET_RUNTIME`. The Core root is private and short; application
+state-directory length no longer determines socket-address length. Launch,
+protected descriptors, openUrl, Viewer hooks and graceful quit use the same
+path. PID and saved hibernation-policy files remain under `REMOTEXAPP_RUNTIME`.
+Core removes its reserved endpoint after unit retirement even if the App was
+killed. It does not remove unknown sockets or recursively delete the root.
+
+Old pins remain immutable. An older Core or old runtime pin does not supply a
+usable capability, so starting the new package fails before launching the App.
+Adopt the matching new Core and explicitly create/upgrade the runtime. The
+LightView executable and JSON protocol do not change. Tests and development
+are not formal publication or target-host qualification.

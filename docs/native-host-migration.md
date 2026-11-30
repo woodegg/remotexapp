@@ -16,9 +16,21 @@ for new runtimes, select it explicitly. Existing runtimes keep their provider
 and component pins. See the
 [provider rollout instructions](operations.md#choose-the-display-provider).
 
+## Development LightView socket capability
+
+The development LightView App Package 1.0.14 requires the matching Core's
+pinned `REMOTEXAPP_APPLICATION_SOCKET` capability. It avoids long state-path
+Unix socket failures and permits Core-owned crash cleanup. The host SDK and
+LightView JSON protocol do not change: keep using generation-qualified
+`session.connections()` rather than constructing a path. Manager restart
+preserves old pins; explicitly create or upgrade a runtime to select the new
+capability and package. Adopt only the qualified pair. Before rolling Core
+back, retire new capability-bearing runtimes with the matching Core. See the
+[App Package capability boundary](host-app-package-migration.md#development-capability-short-application-control-socket).
+
 ## Choose the exact migration target
 
-The development target is Core 0.17.6 / SDK 0.38 / audio Worker 11 under
+The development target is Core 0.17.6 / SDK 0.38 / audio Worker 12 under
 [the systematic recovery plan](native-self-recovery.md). It is not yet a
 qualified release or final UAT candidate. Initial speaker/mic enables remain
 user actions; the host should keep the same live interest and render requested
@@ -28,7 +40,7 @@ authorization. Render `microphonePending` as setup/recovery, `actualMic` as
 acknowledged delivery readiness, and `microphoneActionRequired` as a browser
 block. `connection: 'blocked'` may instead mean current ingress access is needed;
 it does not request another mic permission prompt. Pin and reload SDK/Worker/
-worklet assets together; the v8 internal contract is incompatible with v6.
+worklet assets together; the Worker12 / hub10 internal contract requires its matching assets.
 Full candidate, fault and resource qualification remains required before adoption.
 
 SDK 0.38 development also reconciles suspended/closed Contexts and failed audio

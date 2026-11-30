@@ -163,6 +163,7 @@ type createRequest struct {
 }
 
 type runtimeComponents struct {
+	ApplicationSocket    bool            `json:"applicationSocket,omitempty"`
 	NativeAudio          string          `json:"nativeAudio,omitempty"`
 	NativeUDP            bool            `json:"nativeUDP,omitempty"`
 	UDPEndpoint          *udpLease       `json:"udpEndpoint,omitempty"`

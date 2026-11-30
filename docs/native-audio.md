@@ -408,21 +408,17 @@ wire bytes including headers. Exact digital silence costs eight bytes. Genuine
 pressure drops fresh PCM while preserving the healthy granted source/socket;
 network drain never restores an explicitly disabled route.
 
-The native writer holds at most eight complete 20 ms frames (160ms queued PCM),
-primes three before starting and re-primes after starvation. This adds about40ms
-lookahead at steady arrival cadence; the deterministic burst control starts at
-60ms. The later deadline repair requests100ms native Pulse latency instead of
-60ms. Count elapsed20ms deadlines from one monotonic origin, since timer
-notifications can coalesce. Catch up at most eight frames per wake, check
-cancellation between writes and account any older debt without replaying it.
-Requested Pulse latency is not a guarantee of physical latency, and
-true overload can still discard the oldest complete packet. No stale audio is
-replayed after off, revocation or retirement. Host intent and wire APIs do not
-change. See [P25](../tests/performance/native-microphone-jitter/README.md) for the
-single-variable priming control and [P32](../tests/performance/native-microphone-clock/README.md)
-for separate clock/headroom controls. Short native controls pass; complete
-browser, full fault and long qualification remain pending. A short native pause
-can now retain continuity in those controls, not through arbitrary suspension.
+The native writer holds at most twelve complete 20 ms frames (240 ms queued
+PCM, 23,040 payload bytes), primes six before starting and re-primes after
+starvation. Six admitted frames retain 100 ms behind the first emitted frame,
+versus 40 ms with the earlier three-frame policy. Increasing priming and
+capacity together covers the measured scheduling bursts without filling the
+old queue; true overload still drops the oldest complete frame. Valid digital
+silence remains input. This adds startup latency; native buffering and hardware
+delay are not guaranteed. [P34](../tests/performance/native-microphone-reservoir/README.md)
+supersedes only the earlier queue/priming policy. The elapsed-deadline catch-up
+budget remains independently capped at eight writes, with unchanged100ms
+native Pulse latency request and immediate off/retirement cancellation.
 
 
 ### Development playback credit buffering (#119)

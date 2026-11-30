@@ -11,6 +11,15 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Retain twelve complete microphone frames and prime six, reserving delivery
+  jitter separately from the unchanged eight-write deadline catch-up limit.
+  Ordered capture batches no longer insert silence or overflow in the
+  80-phase regression; matching-buffer native controls pass on three Linux
+  environments. The Go FIFO payload bound increases to23,040bytes and startup
+  latency rises. SDK/wire, grants, capture credits and off/retirement remain
+  unchanged. Exact rebuilt browser, native faults, resources and long-run
+  qualification remain pending; this does not fix separate browser input loss.
+
 - Reserve loopback TCP endpoints consistently across Core listeners, named App
   resources and legacy controls, including active sessions whose listeners
   have not started. Honor fixed requirements before dynamic choices within

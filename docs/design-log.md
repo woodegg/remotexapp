@@ -7031,3 +7031,38 @@ App-protocol recognition, manifest/SDK/Worker/media version or public route.
 The current immutable candidate's running test remains untouched; model/native,
 complete faults, resource and independent natural/stress qualification of the
 follow-up source are still required before final UAT.
+
+
+## 2026-11-30 — Separate microphone delivery reservoir from catch-up (#119)
+
+Supersede only P25's eight-frame capacity and three-frame prime. Ordered capture
+packets arrive in scheduling batches; correct deadline accounting does not
+supply data that has not arrived. In the same content-free400-frame trace,
+the prior production source fails all80 output-clock phases with inserted
+silence and whole-frame drops. Capacity-only, priming-only and bounded-wait
+controls do not jointly cover starvation and burst overflow. Native-clock-only
+and larger Context request controls also failed; retain these counterexamples.
+
+Use twelve complete input frames and prime six before reading/re-priming.
+Bound Go FIFO payload to23,040bytes, versus15,360. Retain100ms behind the first
+emitted frame instead of40ms; startup delay increases. Three-platform matching
+buffer-policy controls remove sampled gaps/drops in normal/captured timing
+trials, with lower startup and storage than16/10. This selects a bounded
+tradeoff for the observed scheduling envelope, not a universal jitter guarantee.
+No quality threshold is relaxed. See [P34](../tests/performance/native-microphone-reservoir/README.md).
+
+Keep P32's catch-up cap independently at eight writes, elapsed monotonic
+accounting and100ms native latency request. Do not enlarge catch-up when input
+capacity changes. Keep oldest-complete-frame dropping, copied PCM, valid
+silence and immediate cancellation; retain current SDK/Worker, frame protocol,
+capture credits, route-control reservations and authority/epoch/off fences.
+Hosts express the same intent and add no reconnect/capture/latency policy.
+
+The80-phase production regression and short native buffer-policy controls
+support this change. Native controls used explicitly patched prior source,
+not the new immutable complete product. Short exact-source native pause controls also pass on all three platforms.
+Further native faults, rebuilt browser duplex, all24 faults/privacy/retirement/resources, separate90min1000ops,
+natural8h and finalUAT remain pending. Separate native browser input FIFO loss
+and the unreproduced remainder of a past output gap remain unresolved. Preserve
+the historical P25/P32 result/manifests and explicit8/3 benchmark references;
+this entry supersedes their buffer defaults, not their scoped observations.

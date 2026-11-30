@@ -1318,3 +1318,16 @@ Browsers select buffering; native delay and memory can increase. Two fresh
 constructor-proxy controls and the factory regression pass, but exact rebuilt
 default, fault/resource/long and final UAT qualification remain pending. This
 is not a new host API, published tuple or completed performance experiment.
+
+
+## P34: Bounded microphone delivery reservoir
+
+Development [P34](../tests/performance/native-microphone-reservoir/README.md)
+separates input delivery-jitter capacity12/prime6 from the unchanged catch-up8
+and100ms native latency request. The prior8/3 source fails80clock phases in a
+content-free400-frame ordered-delivery replay; the current production policy
+emits every frame with no interior gap/drop. Matching buffer-policy native
+controls on three Linux environments support the chosen startup/storage
+tradeoff. These helpers are not the rebuilt complete product. Payload storage
+and startup latency increase; browser input loss, exact default/fault/resource/
+long/UAT gates remain pending. This is outside the completed register above.

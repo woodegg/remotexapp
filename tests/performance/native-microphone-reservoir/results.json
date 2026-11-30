@@ -1,0 +1,38 @@
+{
+  "experiment": "P34",
+  "outcome": "pending",
+  "status": "Production replay passes80phases; equivalent-bound short native controls support selection. Exact rebuilt full product, native faults, resources and long runs remain required.",
+  "primaryVariable": "Go FIFO8/prime3 versus FIFO12/prime6;20ms frame/deadline clock, catchup8 and native100ms request unchanged.",
+  "scope": "400ordered20ms frames using content-free relative delivery times at80virtual clock phases; before-first-input and post-stream silence excluded from interior gaps. No hardware timing claim.",
+  "cases": {
+    "legacy-eight-three": {
+      "delivered-frames/phase": 398.0,
+      "dropped-frames/phase": 1.988,
+      "maximum-interior-gap-frames": 3.0,
+      "minimum-interior-gap-frames": 2.0,
+      "phases/op": 80.0,
+      "startup-maximum-ms": 99.5,
+      "startup-minimum-ms": 79.75
+    },
+    "current-twelve-six": {
+      "delivered-frames/phase": 400.0,
+      "dropped-frames/phase": 0.0,
+      "maximum-interior-gap-frames": 0.0,
+      "minimum-interior-gap-frames": 0.0,
+      "phases/op": 80.0,
+      "startup-maximum-ms": 178.8,
+      "startup-minimum-ms": 159.0
+    }
+  },
+  "candidateSourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+  "regressionSHA256": "8c4b58ef49dde421c6a253c604c921b4e1aa0d03325089f4a0c224cc4d337d4a",
+  "benchmarkReferenceSHA256": "3dfa3bcc40b6a25b1c0971fc6ab400eb885c435de7f5b1055385d7d959e119b4",
+  "arrivalFixtureSHA256": "028c144b330f38f4fa94b595c573c300c19f17945059fd6faeebfc9d94da2c4b",
+  "harnessSHA256": "bac6843fdd8db51aba00e9c4ac9709ce6390864e5a6ba2ebb43a4e57134ab090",
+  "limits": [
+    "Go payload bound rises15,360to23,040bytes; allocated/native memory includes other overhead.",
+    "Six-frame admission retains100ms after the first emitted frame, versus40ms before; latency rises. Native buffering/hardware delay is not guaranteed.",
+    "Long suspension and sustained overload can still lose sound; off/retirement continues immediate cancellation, not backlog drain.",
+    "Does not repair separate Chromium input FIFO loss or qualify all24 faults/natural8h/separate90min1000ops/UAT."
+  ]
+}

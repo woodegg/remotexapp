@@ -47,3 +47,14 @@ socket or revive capture after explicit off. No lossless transport claim is made
 The experiment starts no service and changes no deployment. Rebuilt default
 native duplex, all fault classes, freeze/background, privacy, retirement,
 resources, natural eight hours, separate stress and final UAT remain required.
+
+
+### Later buffer policy and historical reproduction
+
+P34 supersedes the input capacity/prime defaults. The stored results and
+manifests above retain their original source hashes and measurement scope.
+Current benchmark references explicitly preserve the historical eight-capacity,
+three-prime policy; they do not measure current priming. P32 still uses the
+current production deadline clock. Use [P34](../native-microphone-reservoir/README.md)
+for the current delivery-reservoir regression. Reproducing these historical
+references does not qualify the new complete artifact.

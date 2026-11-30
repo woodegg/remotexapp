@@ -61,3 +61,14 @@ physical microphones, browser callbacks, full24 faults, privacy/retirement,
 resources, natural eight hours, independent stress or final UAT. Those remain
 required on a rebuilt immutable complete product. This pending experiment is
 outside the completed register.
+
+
+### Later buffer policy and historical reproduction
+
+P34 supersedes the input capacity/prime defaults. The stored results and
+manifests above retain their original source hashes and measurement scope.
+Current benchmark references explicitly preserve the historical eight-capacity,
+three-prime policy; they do not measure current priming. P32 still uses the
+current production deadline clock. Use [P34](../native-microphone-reservoir/README.md)
+for the current delivery-reservoir regression. Reproducing these historical
+references does not qualify the new complete artifact.

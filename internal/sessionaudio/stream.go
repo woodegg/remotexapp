@@ -18,8 +18,12 @@ const SpeakerBytes = Samples * 2 * 2
 const MicBytes = Samples * 2
 const HeaderBytes = 8
 
-const microphoneQueueFrames = 8
-const microphonePrimeFrames = 3
+// Reserve delivery jitter independently of the deadline catch-up budget.
+// Twelve complete frames bound the Go FIFO to 240 ms/23,040 PCM bytes. Six
+// admitted frames prime playout with 100 ms behind the first emitted frame.
+const microphoneQueueFrames = 12
+const microphonePrimeFrames = 6
+const microphoneCatchupFrames = 8
 
 const microphoneFramePeriod = 20 * time.Millisecond
 
@@ -33,9 +37,10 @@ func (c *microphoneClock) frames(now time.Time) int {
 	if due <= c.accounted {
 		return 0
 	}
-	frames := min(due-c.accounted, int64(microphoneQueueFrames))
+	frames := min(due-c.accounted, int64(microphoneCatchupFrames))
 	// Account the whole interval, including a long suspension. Catch up only
-	// within the existing FIFO bound, never replay an unbounded stale backlog.
+	// within the independent eight-frame budget, never replay an unbounded
+	// stale deadline backlog.
 	c.accounted = due
 	return int(frames)
 }
@@ -43,9 +48,11 @@ func (c *microphoneClock) frames(now time.Time) int {
 type microphonePlayout struct{ primed bool }
 
 func (p *microphonePlayout) next(input <-chan []byte) []byte {
-	// Keep forty milliseconds of lookahead for ordered twenty-millisecond
-	// capture packets. Re-prime after starvation instead of alternating a late
-	// packet with synthetic silence. Digital-zero packets remain valid input.
+	// Ordered capture packets may arrive in delayed scheduling batches. Wait
+	// for six complete frames before consuming the reservoir and re-prime after
+	// starvation. The larger bounded FIFO also reserves space for the following
+	// burst; increasing priming alone would otherwise make overflow more likely.
+	// Digital-zero packets remain valid input, not a reason to re-prime.
 	if !p.primed && len(input) < microphonePrimeFrames {
 		return nil
 	}

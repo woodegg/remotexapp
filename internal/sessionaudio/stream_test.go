@@ -19,8 +19,8 @@ func TestMicrophoneClockAccountsCoalescedTicksWithoutDrift(t *testing.T) {
 		{65 * time.Millisecond, 0}, // An old/coalesced notification cannot double-write.
 		{83 * time.Millisecond, 1},
 		{104 * time.Millisecond, 1},
-		{123 * time.Millisecond, 1},          // Fractional wake delays do not discard frame time.
-		{time.Second, microphoneQueueFrames}, // Bound catch-up after a long suspension.
+		{123 * time.Millisecond, 1}, // Fractional wake delays do not discard frame time.
+		{time.Second, 8},            // Catch-up stays eight even when input jitter capacity grows.
 		{time.Second, 0},
 		{1020 * time.Millisecond, 1}, // Do not carry an unbounded stale replay debt.
 	} {
@@ -35,7 +35,7 @@ func TestMicrophoneClockDelayedWakePreservesFIFOAndSilence(t *testing.T) {
 	clock := microphoneClock{origin: origin}
 	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
 	playout := microphonePlayout{}
-	for i := 1; i <= microphoneQueueFrames; i++ {
+	for i := 1; i <= 8; i++ {
 		frame := make([]byte, MicBytes)
 		frame[0] = byte(i)
 		s.Push(frame)
@@ -71,9 +71,9 @@ func BenchmarkMicrophoneClock(b *testing.B) {
 			for n := 0; n < b.N; n++ {
 				origin := time.Unix(100, 0)
 				clock := microphoneClock{origin: origin}
-				s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
-				playout := microphonePlayout{}
-				for i := 0; i < microphonePrimeFrames; i++ {
+				s := &Stream{done: make(chan struct{}), input: make(chan []byte, 8)}
+				playout := historicalThreeFramePlayout{}
+				for i := 0; i < 3; i++ {
 					s.Push(make([]byte, MicBytes))
 				}
 				for tick := 1; tick <= 300; tick++ {
@@ -176,8 +176,8 @@ func BenchmarkMicrophoneJitter(b *testing.B) {
 		b.Run(name, func(b *testing.B) {
 			var gaps, first, dropped, output int
 			for n := 0; n < b.N; n++ {
-				s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
-				p := microphonePlayout{}
+				s := &Stream{done: make(chan struct{}), input: make(chan []byte, 8)}
+				p := historicalThreeFramePlayout{}
 				started := false
 				for tick := 0; tick < 40; tick++ {
 					if tick%4 == 0 || tick%4 == 3 {
@@ -243,21 +243,21 @@ func TestMicrophonePlayoutPrimesAndReprimesCompleteFrames(t *testing.T) {
 	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
 	p := microphonePlayout{}
 	for cycle := 0; cycle < 2; cycle++ {
-		for i := 0; i < 2; i++ {
+		for i := 0; i < 5; i++ {
 			frame := make([]byte, MicBytes)
 			frame[0] = byte(i + 1)
 			s.Push(frame)
 			if got := p.next(s.input); got != nil {
-				t.Fatalf("cycle%d consumed PCM before three-frame prime", cycle)
+				t.Fatalf("cycle%d consumed PCM before six-frame prime", cycle)
 			}
 		}
-		if len(s.input) != 2 {
+		if len(s.input) != 5 {
 			t.Fatal("priming discarded retained audio")
 		}
 		frame := make([]byte, MicBytes)
-		frame[0] = 3
+		frame[0] = 6
 		s.Push(frame)
-		for i := 1; i <= 3; i++ {
+		for i := 1; i <= 6; i++ {
 			got := p.next(s.input)
 			if len(got) != MicBytes || got[0] != byte(i) {
 				t.Fatal("prime changed FIFO bytes")
@@ -268,10 +268,10 @@ func TestMicrophonePlayoutPrimesAndReprimesCompleteFrames(t *testing.T) {
 		}
 	}
 	// Digital silence is a valid frame; it must not restart priming.
-	for i := 0; i < 3; i++ {
+	for i := 0; i < 6; i++ {
 		s.Push(make([]byte, MicBytes))
 	}
-	for i := 0; i < 3; i++ {
+	for i := 0; i < 6; i++ {
 		if got := p.next(s.input); len(got) != MicBytes {
 			t.Fatal("digital silence is not missing input")
 		}
@@ -309,5 +309,49 @@ func TestMicrophonePlayoutAbsorbsTwoFrameBatchesWithOneLateTick(t *testing.T) {
 	}
 	if !started || output < 30 || s.Dropped.Load() != 0 {
 		t.Fatal("bounded ordinary burst did not sustain PCM")
+	}
+}
+
+// Preserve P25/P32's historical three-frame/eight-capacity reference controls.
+// Current delivery-jitter qualification uses TestMicrophoneOrderedCaptureArrivalBursts.
+// These benchmark policies are deliberately not the current writer defaults.
+type historicalThreeFramePlayout struct{ primed bool }
+
+func (p *historicalThreeFramePlayout) next(input <-chan []byte) []byte {
+	if !p.primed && len(input) < 3 {
+		return nil
+	}
+	p.primed = true
+	select {
+	case data := <-input:
+		return data
+	default:
+		p.primed = false
+		return nil
+	}
+}
+
+func TestMicrophoneCatchupBudgetIsIndependentOfJitterCapacity(t *testing.T) {
+	s := &Stream{done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
+	for i := 1; i <= 16; i++ {
+		frame := make([]byte, MicBytes)
+		frame[0] = byte(i)
+		s.Push(frame)
+	}
+	if len(s.input) != 12 || s.Dropped.Load() != 4 {
+		t.Fatalf("jitter queue must retain twelve newest complete frames: len=%d drops=%d", len(s.input), s.Dropped.Load())
+	}
+	c := microphoneClock{origin: time.Unix(0, 0)}
+	if got := c.frames(time.Unix(1, 0)); got != 8 {
+		t.Fatalf("one resumed wake may emit eight frames, got%d", got)
+	}
+	p := microphonePlayout{}
+	for i := 5; i <= 12; i++ {
+		if got := p.next(s.input); got == nil || got[0] != byte(i) {
+			t.Fatal("bounded catch-up changed FIFO")
+		}
+	}
+	if len(s.input) != 4 || c.frames(time.Unix(1, 0)) != 0 || c.frames(time.Unix(1, 20e6)) != 1 {
+		t.Fatal("catch-up changed retained input or accumulated stale deadline debt")
 	}
 }

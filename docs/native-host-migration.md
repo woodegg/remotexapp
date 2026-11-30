@@ -1008,9 +1008,12 @@ separates measured arrival replay from repaired immutable and long-run proof.
 
 ### Development microphone jitter refinement
 
-The next candidate expands the native microphone queue to eight complete 20 ms
-frames, primes three before playout/restart and now requests100ms native writer
-latency. The served SDK admits one eight-frame capture batch including wire
+The next candidate retains twelve complete 20 ms microphone frames and primes
+six before playout/restart, superseding the earlier eight/three policy. The
+Go FIFO retains at most23,040PCM payload bytes; the media lookahead rises from
+40 to100ms behind the first emitted frame. It still requests100ms native
+writer latency and catches up at most eight writes per wake independently of
+queue capacity. Actual startup/total delay depends on scheduling and Pulse. The served SDK admits one eight-frame capture batch including wire
 headers. This is internal bounded scheduling; hosts retain the same intent API,
 current grants and explicit off semantics. Do not add reconnect/re-enable loops
 or change capture permissions. True overload may still drop PCM. Default native,
@@ -1057,8 +1060,10 @@ up at most eight frames and leaving no old replay debt. It requests100ms native
 Pulse buffering, superseding60ms; actual hardware latency is not guaranteed.
 The40ms higher request is a latency tradeoff, not a new SDK option. Hosts keep
 the same speaker/mic intent APIs and add no polling/reconnect/capture logic.
-Worker12, current SDK pairing, grants, FIFO, priming and off/retirement fences
-stay unchanged. [P32](../tests/performance/native-microphone-clock/README.md)
+Worker12, current SDK pairing, grants and off/retirement fences stay unchanged.
+[P34](../tests/performance/native-microphone-reservoir/README.md) separately
+supersedes the earlier FIFO/priming policy while retaining the eight-write cap.
+[P32](../tests/performance/native-microphone-clock/README.md)
 records scoped native controls. Complete-product/fault/resource/long/UAT gates
 remain pending; there is no new published adoption tuple yet.
 

@@ -352,10 +352,10 @@ concurrency, load errors and crash stale-socket recovery. That establishes
 feasibility only; it is not RemoteXApp implementation or acceptance evidence.
 
 
-## Development follow-up: short application socket (1.0.14)
+## Development follow-up: short application socket (1.0.15)
 
 [Issue #120](https://github.com/woodegg/remotexapp/issues/120) supersedes the
-runtime-derived socket location above. LightView 1.0.14 requires the matching
+runtime-derived socket location above. LightView 1.0.15 requires the matching
 Core's pinned application-socket capability and uses
 `REMOTEXAPP_APPLICATION_SOCKET`, the flat `application.sock` in
 `REMOTEXAPP_SOCKET_RUNTIME`. The Core root is private and short; application
@@ -370,3 +370,9 @@ usable capability, so starting the new package fails before launching the App.
 Adopt the matching new Core and explicitly create/upgrade the runtime. The
 LightView executable and JSON protocol do not change. Tests and development
 are not formal publication or target-host qualification.
+
+The unpublished 1.0.14 candidate bound the short socket but omitted creation of
+the independent runtime policy directory needed by first-attach hooks. Version
+1.0.15 creates both private directories at launch. Its regression invokes the
+real Viewer hook's state-path validation after the real launcher binds the
+short socket below a long state root. Previous candidate bytes are retained.

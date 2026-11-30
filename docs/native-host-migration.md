@@ -18,7 +18,7 @@ and component pins. See the
 
 ## Development LightView socket capability
 
-The development LightView App Package 1.0.14 requires the matching Core's
+The development LightView App Package 1.0.15 requires the matching Core's
 pinned `REMOTEXAPP_APPLICATION_SOCKET` capability. It avoids long state-path
 Unix socket failures and permits Core-owned crash cleanup. The host SDK and
 LightView JSON protocol do not change: keep using generation-qualified

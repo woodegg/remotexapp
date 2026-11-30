@@ -182,7 +182,7 @@ V1 packages receive the absolute `REMOTEXAPP_APPLICATION_SOCKET` value in
 session/server environments, actions, Viewer hooks and shutdown. A package
 may require a nonempty value before starting; old runtime pins receive an
 empty value and retain their prior endpoint ownership. LightView App Package
-1.0.14 is the first consumer. Package PID/policy files still belong in the
+1.0.15 is the selected consumer; it supersedes the unpublished 1.0.14 candidate. Package PID/policy files still belong in the
 ordinary runtime directory.
 
 Core cleans this endpoint only after its owned units have stopped, including

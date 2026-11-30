@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ const control = readFileSync('apps/lightview/control.py', 'utf8');
 const action = readFileSync('apps/lightview/open-url.py', 'utf8');
 
 test('LightView owns the locked low-memory shared-browser contract', () => {
-  assert.deepEqual([manifest.id, manifest.name, manifest.driverVersion], ['lightview', 'LightView', '1.0.14']);
+  assert.deepEqual([manifest.id, manifest.name, manifest.driverVersion], ['lightview', 'LightView', '1.0.15']);
   assert.deepEqual([manifest.runMode, manifest.singleton, manifest.profileRef], ['shared', true, 'default']);
   assert.deepEqual(
     [manifest.server.displayMode, manifest.server.geometry, manifest.server.depth, manifest.server.frameRate, manifest.server.allowClientResize],
@@ -195,6 +195,11 @@ sys.exit(23)
     });
     assert.notEqual(result.code, 0, 'the fixture deliberately fails readiness after binding');
     assert.equal(readFileSync(join(root, 'bound'), 'utf8'), join(sockets, 'application.sock'));
+    const policy = spawnSync('/usr/bin/python3', ['-c',
+      'import importlib.util,sys;sys.path.insert(0,sys.argv[1]);s=importlib.util.spec_from_file_location("viewer_hook",sys.argv[1]+"/viewer-hook.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print(m.private_state_path(sys.argv[2]))',
+      resolve('apps/lightview'), runtime], { encoding:'utf8' });
+    assert.equal(policy.status, 0, policy.stderr);
+    assert.equal(policy.stdout.trim(), join(runtime, 'lightview/viewer-hibernate-policy.json'));
   } finally {
     rmSync(root, { recursive:true, force:true });
   }

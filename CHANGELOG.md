@@ -12,12 +12,14 @@ implementation; move them to a version section when publishing a release.
 ## Unreleased
 
 - Reserve one short, private application-control Unix socket in new Core
-  runtime pins. LightView App Package 1.0.14 uses that endpoint for launch,
+  runtime pins. LightView App Package 1.0.15 uses that endpoint for launch,
   actions, Viewer hooks and shutdown instead of deriving it from a possibly
   long state directory. Core removes only its reserved endpoint after the
   owned units stop, including crash cleanup; old pins keep their previous
   ownership. LightView itself, its JSON protocol and the browser SDK are
-  unchanged. Real candidate qualification remains pending (#120).
+  unchanged. Create the separate private Viewer-policy directory before first
+  attach. The unpublished 1.0.14 candidate is superseded by 1.0.15; real
+  candidate qualification remains pending (#120).
 
 - Retain twelve complete microphone frames and prime six, reserving delivery
   jitter separately from the unchanged eight-write deadline catch-up limit.

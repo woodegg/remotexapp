@@ -7089,3 +7089,14 @@ Viewer-policy state under its ordinary runtime directory while all native
 control operations share the short endpoint. Older package snapshots and their
 socket locations remain immutable. The browser SDK and native JSON protocol
 are unchanged. Final real-artifact qualification is pending.
+
+
+## 2026-11-30 — Keep Viewer policy storage independent of the socket directory
+
+The unpublished LightView 1.0.14 candidate for [#120](https://github.com/woodegg/remotexapp/issues/120)
+bound its short control socket but stopped creating the ordinary runtime
+`lightview` directory used by Viewer hibernation-policy state. The composed
+launcher/real-hook regression reproduces that first-attach failure. App Package
+1.0.15 supersedes that candidate and creates both private directories before
+launch. The pinned Core socket capability, cleanup rules and protocol above do
+not change. Do not replace the frozen 1.0.14 archive or installed seal in place.

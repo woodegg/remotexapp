@@ -2,7 +2,7 @@
   "apiVersion": "remotexapp/v1",
   "id": "lightview",
   "name": "LightView",
-  "driverVersion": "1.0.14",
+  "driverVersion": "1.0.15",
   "singleton": true,
   "profileRef": "default",
   "runMode": "shared",

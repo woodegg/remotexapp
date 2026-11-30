@@ -21,8 +21,9 @@ control_dir="$REMOTEXAPP_SOCKET_RUNTIME"
 control_socket="$REMOTEXAPP_APPLICATION_SOCKET"
 [ "$control_socket" = "$control_dir/$socket_relative" ] || { echo "Invalid Core application socket" >&2; exit 1; }
 profile_dir="$HOME/.local/share/remotexapp/lightview/default"
-mkdir -p "$control_dir" "$profile_dir"
-chmod 700 "$control_dir" "$profile_dir"
+state_dir="$REMOTEXAPP_RUNTIME/lightview"
+mkdir -p "$control_dir" "$profile_dir" "$state_dir"
+chmod 700 "$control_dir" "$profile_dir" "$state_dir"
 
 wm_pid=""
 lightview_pid=""

@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Check Core RFB/gateway ports with a reusable bind, rejecting non-listening
+  client sockets while preserving reusable TIME_WAIT restarts. New dynamic
+  gateways use loopback ports 22010–22099 instead of 39010–39099, avoiding
+  Linux's usual ephemeral-client range during startup. Pinned endpoints and
+  administrator-owned fixed allocations retain their original ports. A real
+  old-artifact collision and paired kernel regressions reproduce the defect;
+  rebuilt native, combined fault and long qualification remain pending.
+
 - Request 40 ms native callback headroom for initial and replacement SDK-owned
   audio contexts instead of `interactive`. Keep 48 kHz, realm ownership,
   queues, capture authorization and Worker12 unchanged. Browsers choose actual

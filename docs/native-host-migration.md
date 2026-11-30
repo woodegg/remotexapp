@@ -1074,3 +1074,15 @@ source authorization. Browsers choose actual buffering, so latency and native
 memory can increase. [P33](../tests/performance/native-audio-callback-headroom/README.md)
 records the tradeoff and diagnostic controls. Exact changed-source and long
 qualification remain pending; this is not a published adoption tuple.
+
+### Development #119: internal listener allocation
+
+New dynamic runtimes use loopback gateway ports 22010–22099, below Linux's usual
+ephemeral-client range. Core now checks reusable bindability rather than only
+whether a listener accepts a connection. Existing pinned endpoints and fixed
+site allocations keep their ports, including recovery/restart. SDK callers
+continue using the Manager's same-origin Viewer routes; no host retry, port
+mapping, UDP or audio API change is required. A customized kernel ephemeral
+range or multiple Managers still requires coherent server allocation. Startup
+readiness fails closed on later races; an uncertain create is never replayed.
+Full rebuilt fault/resource/long qualification remains pending.

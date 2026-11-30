@@ -6970,3 +6970,34 @@ latency observations increase in the controls, but physical and end-to-end
 latency are not qualified. No SDK PCM queue is enlarged. Rebuilt immutable
 native/default, all faults/boundaries/platforms/privacy/retirement/resources,
 natural eight hours, separate90min/1000ops and final UAT remain mandatory.
+
+## 2026-11-30 — Bindability and dynamic Core listener allocation (#119)
+
+Supersede the connect-only collision check for Core RFB/gateway allocation in
+[the 2026-08-29 decision](#2026-08-29--separate-gateway-liveness-from-package-port-bindability).
+Retain the distinction between Core reusable listeners and ordinary fresh App
+resources, and retain RTM-017 pinned App control recovery. A connected or merely
+bound client socket may not accept incoming connections but can still prevent
+our listener from binding. Test Core ports with `SO_REUSEADDR`, never
+`SO_REUSEPORT`; reusable TIME_WAIT remains valid. Do not kill an unknown socket
+owner, silently move pinned endpoints or weaken X11/runtime ownership checks.
+
+An independent stress run failed after fourteen completed rounds, during an
+explicit new Mousepad launch following a full-network partition. Logs prove
+that the surviving Edge recovered and the new gateway failed with address
+already in use. The original conflicting socket owner was not sampled, so its
+identity and timing are not inferred. A separate real old-artifact control
+holds a non-listening client socket on the selected gateway port: the old
+connect probe says free, the reusable bind refuses, and create fails with
+gateway-readiness timeout. The two new kernel regressions fail on old source.
+
+Move only new dynamic gateway defaults from `39000 + display` to
+`22000 + display`, below Linux's usual ephemeral-client range and outside the
+normal dynamic App-control pool. This avoids unrelated default ephemeral
+allocation in the gap between probe and startup. Preserve pinned and fixed
+endpoints. Bind probes are not reservations; custom kernel ephemeral ranges,
+concurrent independent Managers and arbitrary port claimants still require
+coherent deployment allocation and authoritative startup readiness. No new SDK,
+Worker, audio/clipboard protocol, public route or automatic launch replay is
+introduced. Full rebuilt native/fault/resource/natural/stress qualification and
+one final UAT remain required; the failed stress run stays failed.

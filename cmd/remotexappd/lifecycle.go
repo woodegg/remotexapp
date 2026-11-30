@@ -423,7 +423,10 @@ func (m *manager) allocateRuntime(class classConfig) (int, int, int, int, error)
 		return class.Server.Display, class.Server.RFBPort, class.Server.GatewayPort, controlPort, nil
 	}
 	for display := 10; display <= 99; display++ {
-		rfbPort, gatewayPort := 5900+display, 39000+display
+		// Keep new internal listeners below Linux's usual ephemeral-client
+		// range. Outbound connections can otherwise claim a free port during
+		// server startup, after the allocation probe has already succeeded.
+		rfbPort, gatewayPort := 5900+display, 22000+display
 		if !m.runtimeBusy(display, rfbPort, gatewayPort) {
 			return display, rfbPort, gatewayPort, controlPort, nil
 		}
@@ -537,7 +540,9 @@ func (m *manager) runtimeBusyExcept(display, rfbPort, gatewayPort int, ignoredRu
 			return true
 		}
 	}
-	return displayBusy(display, rfbPort) || loopbackListenerActive(gatewayPort)
+	// A connect-only probe misses bound non-listening/client sockets. Match
+	// the Core listeners' reusable bind while allowing reusable TIME_WAIT.
+	return displayBusy(display, rfbPort) || loopbackBindBusy(rfbPort, true) || loopbackBindBusy(gatewayPort, true)
 }
 
 func (m *manager) startServer(item *instance) error {

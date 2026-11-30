@@ -794,6 +794,19 @@ remains separately approved and is not authorized.
 | RTM-017 | Restart/recovery preserves pinned App control endpoints and uses a reusable loopback bind check so reusable TIME_WAIT sockets do not prevent restart. Fresh allocations retain strict plain-bind safety. Live listeners, non-reusable sockets and other runtime ownership still block recovery; normal driver readiness remains required. No arbitrary port replacement, protocol-specific Manager logic or SO_REUSEPORT is introduced. | accepted | [Exact candidate and local 1991 input/restart evidence](private-history.md); automated acceptance passed; [Human UAT accepted](private-history.md), 2026-09-08 |
 | RTM-018 | A terminal session-start failure is persisted with its generation and a fixed failure timestamp/deadline. Unattached anonymous `stop-instance` runtimes remain inspectable for two minutes by default, unaffected by reconnects or Manager adoption, then force-stop without running App graceful-shutdown hooks. Keep private 0600 non-sensitive tombstones after cleanup, at most 100; purge records older than seven days on the next failure write. Healthy-runtime vacancy and managed policy do not change. | implemented; release pending | Issue #9; fixed-deadline, persistence, adoption, cleanup and private-record regressions; focused race tests and isolated App E2E passed |
 
+RTM-017 Core-listener refinement (2026-11-30, #119 development): RFB and gateway
+allocation must also reject non-listening sockets that prevent the actual
+Core listener's `SO_REUSEADDR` bind. A connect probe alone does not establish
+bindability. Preserve reusable TIME_WAIT and all runtime ownership checks.
+New dynamic gateways use loopback `22000 + display` (22010–22099), below
+Linux's usual ephemeral-client range; pinned endpoints and administrator-owned
+fixed allocations are not remapped. A probe is not a reservation: startup
+readiness must still fail closed on a later collision, never terminate another
+socket owner or replay an uncertain launch. Custom kernel ephemeral ranges and
+multiple Managers require coherent deployment allocation. The real old-artifact
+collision and kernel regressions are scoped evidence; full changed-artifact
+fault, natural/stress, resource and final UAT qualification remain pending.
+
 | ID | Requirement | Status | Evidence |
 | --- | --- | --- | --- |
 | DRV-001 | Each template declares one semantic version for its server/session/helper bundle. | accepted | Catalog tests and production API evidence |

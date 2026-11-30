@@ -360,6 +360,17 @@ host with the default allocation because its display and internal ports are fixe
 For a separate approved Manager, configure a coherent nonconflicting
 administrator-owned site allocation before creating the runtime.
 
+Development #119 allocates new dynamic gateway listeners on loopback
+`22000 + display` (22010–22099), outside Linux's usual 32768–60999
+ephemeral-client range. These are private Core endpoints, not firewall, tunnel
+or SDK routes. Existing pinned endpoints and fixed site allocations retain
+their ports. Core checks reusable bindability, including non-listening client
+sockets, while allowing reusable TIME_WAIT. On hosts with a customized
+ephemeral range, keep internal server allocations outside that range and
+coordinate fixed allocations across Managers. Bind checks do not reserve ports;
+normal startup readiness still governs success. Changed-artifact qualification
+is pending; this paragraph does not identify a published release.
+
 For a checkout-local development installation, retain the existing workflow:
 
 ```bash

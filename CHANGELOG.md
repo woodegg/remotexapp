@@ -435,6 +435,11 @@ Target: `0.17.6`. SDK `0.38.0`.
   Scoped headed Chrome recovery/native retirement now passes; complete fault,
   policy, long-duration and immutable candidate qualification remain required.
 
+- Firefox App 3.0.2 launches its declared `firefox-esr` dependency from the
+  runtime `PATH`, supporting installations outside `/usr/bin`. A missing
+  executable fails before child processes start. This is an independent App
+  update; Core/SDK and existing runtime pins are unchanged.
+
 - Unregister the native display adapter's keyboard blur listener before
   removing its input. A browser-retained detached input must not keep retired
   RFB frame buffers alive. This repair requires a new immutable Kasm client

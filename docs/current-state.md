@@ -18,7 +18,7 @@ live deployment state; use the latest approved alignment evidence for that.
 | ID | Name | Driver version | Run mode | Singleton |
 |---|---|---:|---|---|
 | `edge` | Microsoft Edge | `2.0.4` | shared | yes |
-| `firefox-esr` | Firefox ESR | `3.0.1` | shared | yes |
+| `firefox-esr` | Firefox ESR | `3.0.2` | shared | yes |
 | `kate` | Kate | `2.0.1` | isolated | no |
 | `kwrite` | KWrite | `2.0.1` | isolated | no |
 | `libreoffice` | LibreOffice | `4.0.0` | isolated | no |

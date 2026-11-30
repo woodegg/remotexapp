@@ -7159,3 +7159,48 @@ and privacy are unchanged. Keep P22 and all prior source/native failures in
 scope: a later six-frame browser trial fails, and eight-frame aggregate passes
 still contain a downstream native gap. No claim of all audio causes repaired,
 changed-artifact/full24/resource/natural/stress/UAT acceptance follows here.
+
+## 2026-11-30 — Resolve Firefox's declared executable at the App boundary
+
+Issue #124 adds FFX-008 under APP-001. Firefox App 3.0.1 declares a named
+`firefox-esr` executable dependency but starts a fixed `/usr/bin` path. A valid
+administrator-provisioned executable elsewhere on the runtime PATH therefore
+passes dependency discovery and still cannot launch. App 3.0.2 resolves that
+same named dependency once per session before starting children, then executes
+the quoted result with literal arguments. The selected runtime account and its
+administrator-controlled PATH remain the executable trust boundary; this adds
+no client-selectable executable path or Manager-wide resolver.
+
+Ship and qualify a separate immutable Firefox App package. Preserve loopback
+BiDi readiness, native IME preferences, shared profile, browser flags and
+shutdown behavior. Catalog reload remains a Manager restart, and existing
+runtimes retain their pinned App version. Core/SDK and unrelated App packages
+are not rebuilt for this fix. Driver process regressions demonstrate the old
+failure and corrected PATH-with-spaces and missing-executable behavior; real
+Viewer, BiDi/action, profile reuse and retirement remain target-like gates.
+
+
+The independent Firefox App 3.0.2 archive was subsequently exercised alongside
+the unchanged Core development candidate: real Viewer/BiDi/openUrl/shared
+reuse, persistent state across two distinct graceful stop/recreate launches,
+and native cleanup passed. The owned state marker was removed. Hosted CI
+passed all portable checks. Issue #124 retains this App-scoped evidence;
+overall Core/SDK stress, natural-duration, resource and release qualification
+remain separate and are not implied by this App result.
+
+## 2026-11-30 — Compose the qualified App fixes before final recovery qualification
+
+The final recovery candidate under #119 must carry the same App packages that
+its eight-template qualification actually exercises. Include the independently
+scoped Firefox App 3.0.2 fix from #124 with the LightView 1.0.15, native recovery
+and speaker-reserve changes in one candidate source. This does not change the
+App resolver or the SDK integration-intent contract. Existing runtime pins are
+immutable; install and select the candidate packages only on vacant owned QA
+fixtures after active controllers and cleanup have ended.
+
+Earlier Core artifacts and the independent Firefox control retain their own
+scope. A new combined commit needs its own portable gate, immutable archive,
+actual package identities and target-like verification before final stress,
+natural duration or UAT. Do not attribute an independently installed App 3.0.2
+result to the older archive containing 3.0.1, or switch a running qualification
+controller to newly built source.

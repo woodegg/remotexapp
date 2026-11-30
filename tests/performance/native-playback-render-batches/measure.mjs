@@ -1,0 +1,20 @@
+// Actual coordinator/processor replay; no real-browser or acoustic claim.
+import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {replayCreditBatches} from '../../native-audio/playback-credit-replay.mjs';
+const baseline='343f8d80297e79bab2971c3f95ec429603ae08b2';
+const path='cmd/remotexappd/web/sdk/audio-worklet.js';
+const old=execFileSync('git',['show',baseline+':'+path],{encoding:'utf8'}),current=await readFile(path,'utf8');
+const fixturePath='tests/native-audio/fixtures/playback-render-batches.json';
+const fixture=await readFile(fixturePath),trace=JSON.parse(fixture);
+const hash=value=>createHash('sha256').update(value).digest('hex');
+const before=await replayCreditBatches(old,trace),after=await replayCreditBatches(current,trace);
+assert.equal(before.zeroSamples,3840);assert.equal(before.workletDrops,0);assert.equal(before.coordinatorDrops,0);
+assert.equal(after.zeroSamples,0);assert.equal(after.orderedSamples,true);
+assert.equal(after.workletDrops,0);assert.equal(after.coordinatorDrops,0);
+assert.ok(after.maxQueue<=8&&after.maxInflight<=8&&after.maxPending<=8);
+assert.equal(old.slice(old.indexOf('class RemoteXAppCapture')),current.slice(current.indexOf('class RemoteXAppCapture')));
+const result={experiment:'P36',outcome:'pending',status:'Credit-aware render-batch regression passes; rebuilt immutable native/fault/resource/long qualification remains pending.',scope:'Relative Worklet media-task release times used as controlled upstream availability. Real coordinator per-route credits and processor, with ACK delivery outside synchronous render batches; not original network-ingress replay or live browser proof.',baselineCommit:baseline,baselineSourceSHA256:hash(old),candidateSourceSHA256:hash(current),fixtureSHA256:hash(fixture),harnessSHA256:hash(await readFile(new URL(import.meta.url))),replayHelperSHA256:hash(await readFile('tests/native-audio/playback-credit-replay.mjs')),coordinatorFixtureSHA256:hash(await readFile('tests/native-audio/coordinator-fixture.mjs')),coordinatorSHA256:hash(await readFile('cmd/remotexappd/web/sdk/audio-coordinator.js')),before,after,nominalPrimeMilliseconds:{before:60,after:160},nominalAdditionalLookaheadMilliseconds:100,limits:['Eight queued/in-flight frames per route and64 aggregate credits unchanged','Eight unsent frames/200ms age bound unchanged','Microphone source/PCM/authority and explicit-off/epoch fences unchanged','Additional startup/re-prime delay and native memory/physical latency require exact-artifact measurement','Native input/output gaps are separate and remain unresolved; earlier failed trials remain failed','No immutable full24/new90min/natural8h/resource/UAT acceptance']};
+if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(result,null,2)+'\n');else console.log(JSON.stringify(result,null,2));

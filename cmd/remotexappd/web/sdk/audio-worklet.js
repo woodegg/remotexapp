@@ -76,10 +76,12 @@ class RemoteXAppPlayback extends AudioWorkletProcessor {
     for (const [slot,stream] of this.streams) {
       // Packets carry 20 ms while render quanta carry 128 samples. Starting on the
       // first packet turns ordinary arrival jitter into gaps/phase splices.
-      // Prime 60 ms per stream (40 ms lookahead), including after starvation;
-      // retain the existing eight-frame bound and independent speaker mixing.
+      // Native callbacks can batch many quanta before media-port tasks run.
+      // Prime the existing eight-frame credit window (160 ms, 140 ms lookahead)
+      // independently per stream, including after starvation. The coordinator
+      // holds later frames within its existing bounded, age-fenced unsent FIFO.
       if (!stream.started) {
-        if (stream.queue.length<3) { if(stream.rebuffering)this.underruns++; continue; }
+        if (stream.queue.length<8) { if(stream.rebuffering)this.underruns++; continue; }
         stream.started=true;stream.rebuffering=false;
       }
       let missed = false;

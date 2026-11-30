@@ -7088,3 +7088,21 @@ complete artifact. A source-pause mechanism and its parameter counterfactual
 do not establish all historical microphone/speaker causes. Rebuilt default,
 platform, fault/privacy/retirement, resource, independent natural/stress and
 final UAT gates remain open; no audio threshold is relaxed.
+
+## 2026-11-30 — Reserve the existing speaker credit window for render batches (#119)
+
+Supersede only P22's three-frame priming/re-priming default with eight20ms
+frames per speaker. Native callback batches can consume multiple quanta before
+media-port tasks run; the actual coordinator/processor replay inserts3,840
+silent samples with three frames and none with eight, with complete retained
+order and no queue or coordinator drops. Pending media must go through real
+per-route credits, preserving the existing eight-frame queue and64 aggregate
+in-flight cap, eight unsent frames/200ms and all authority/off/epoch fences.
+
+[P36](../tests/performance/native-playback-render-batches/README.md) records
+about100ms more startup/re-prime lookahead than P22, not guaranteed native or
+physical latency. Hosts keep the same intent API. Microphone capture, writer
+and privacy are unchanged. Keep P22 and all prior source/native failures in
+scope: a later six-frame browser trial fails, and eight-frame aggregate passes
+still contain a downstream native gap. No claim of all audio causes repaired,
+changed-artifact/full24/resource/natural/stress/UAT acceptance follows here.

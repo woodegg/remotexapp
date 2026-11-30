@@ -1092,3 +1092,15 @@ this does not establish the cause of every complete-product failure. Complete
 rebuilt artifact/platform, speaker and microphone, fault/resource/natural/stress
 qualification and one final UAT remain required. No result here qualifies a
 published tuple or makes a claim of zero loss through arbitrary suspension.
+
+## Speaker callback-batch reserve (development, 2026-11-30)
+
+[P36](../tests/performance/native-playback-render-batches/README.md) supersedes
+only P22's three-frame speaker prime with the existing eight-frame window.
+The actual coordinator retains its8-per-route/64 aggregate credit caps and
+8-frame/200ms unsent FIFO, and off/reset/retirement still discard immediately.
+Native render batches no longer insert silence in the credit-aware regression.
+This adds about100ms nominal lookahead versus P22; native memory, acoustic
+latency and the full changed-artifact qualification remain to be measured.
+No host retry/buffer loop, microphone authority or wire change is introduced.
+Separate browser input and downstream output counterexamples remain unresolved.

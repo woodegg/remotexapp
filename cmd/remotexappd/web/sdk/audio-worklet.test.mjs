@@ -5,40 +5,41 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('./audio-worklet.js',import.meta.url),'utf8');
 function worklet(name){const classes=new Map();class AudioWorkletProcessor{constructor(){this.messages=[];this.port={postMessage:m=>this.messages.push(m)};}}const context={AudioWorkletProcessor,registerProcessor:(name,Class)=>classes.set(name,Class),Float32Array,Int16Array,ArrayBuffer,Math,Map};vm.runInNewContext(source,context);return new(classes.get(name))();}
 function run(processor,input,channels=2){const output=Array.from({length:channels},()=>new Float32Array(128));processor.process(input,[output]);return output;}
-function frames(port,data){for(let i=0;i<3;i++)port.onmessage({data});}
+function frames(port,data){for(let i=0;i<8;i++)port.onmessage({data});}
 
 test('declared silence keeps its timed credits without reading or retaining PCM samples',()=>{
  const p=worklet('remotexapp-playback-v1');
- for(let id=1;id<=3;id++)p.port.onmessage({data:{op:'frame',slot:1,routeEpoch:'quiet',creditId:id,silent:true,pcm:new ArrayBuffer(3840)}});
+ for(let id=1;id<=8;id++)p.port.onmessage({data:{op:'frame',slot:1,routeEpoch:'quiet',creditId:id,silent:true,pcm:new ArrayBuffer(3840)}});
  let reads=0;
  for(const frame of p.streams.get(1).queue){
   if(frame.samples)frame.samples=new Proxy(frame.samples,{get(target,key){if(/^\d+$/.test(String(key)))reads++;return Reflect.get(target,key,target);}});
  }
- for(let block=0;block<22;block++)assert.ok(run(p,[]).every(c=>c.every(v=>v===0)));
- assert.equal(p.messages.filter(m=>m.type==='credit').length,2,'silence consumes its real duration before returning credit');
+ for(let block=0;block<59;block++)assert.ok(run(p,[]).every(c=>c.every(v=>v===0)));
+ assert.equal(p.messages.filter(m=>m.type==='credit').length,7,'silence consumes its real duration before returning credit');
  assert.equal(reads,0,'validated compact silence needs no per-sample mixing');
  assert.ok(p.streams.get(1).queue.every(frame=>frame.samples===null),'queued silence retains metadata rather than a PCM view');
  run(p,[]);
- assert.equal(p.messages.filter(m=>m.type==='credit').length,3);
- assert.equal(p.underruns,1);
+ assert.equal(p.messages.filter(m=>m.type==='credit').length,8);
+ assert.equal(p.underruns,0,'eight complete packets end on a quantum boundary');
+ run(p,[]);assert.equal(p.underruns,1);
 });
 
 test('compact silence followed by sound preserves the packet boundary and legacy PCM behavior',()=>{
  for(const hint of [true,undefined]){
   const p=worklet('remotexapp-playback-v1');
   p.port.onmessage({data:{op:'frame',slot:1,creditId:1,silent:hint,pcm:new ArrayBuffer(3840)}});
-  for(let id=2;id<=3;id++)p.port.onmessage({data:{op:'frame',slot:1,creditId:id,pcm:new Int16Array(1920).fill(8192).buffer}});
+  for(let id=2;id<=8;id++)p.port.onmessage({data:{op:'frame',slot:1,creditId:id,pcm:new Int16Array(1920).fill(8192).buffer}});
   let index=0;
-  for(let block=0;block<23;block++)for(const v of run(p,[])[0]){
-   assert.equal(v,index<960?0:index<2880 ? .25 : 0);index++;
+  for(let block=0;block<61;block++)for(const v of run(p,[])[0]){
+   assert.equal(v,index<960?0:index<7680 ? .25 : 0);index++;
   }
-  assert.equal(p.messages.filter(m=>m.type==='credit').length,3);
+  assert.equal(p.messages.filter(m=>m.type==='credit').length,8);
  }
 });
 
 test('packet-span rendering crosses silence and sound in a large mono quantum',()=>{
  const p=worklet('remotexapp-playback-v1');
- for(let id=1;id<=4;id++)p.port.onmessage({data:{op:'frame',slot:1,creditId:id,silent:id%2===1,pcm:new Int16Array(1920).fill(id%2===1?0:8192).buffer}});
+ for(let id=1;id<=8;id++)p.port.onmessage({data:{op:'frame',slot:1,creditId:id,silent:id%2===1,pcm:new Int16Array(1920).fill(id%2===1?0:8192).buffer}});
  const output=[new Float32Array(2048)];assert.equal(p.process([],[output]),true);
  for(let i=0;i<2048;i++)assert.equal(output[0][i],i>=960&&i<1920 ? .25 : 0);
  assert.equal(p.messages.filter(m=>m.type==='credit').length,2);
@@ -51,14 +52,14 @@ test('packet-span rendering crosses silence and sound in a large mono quantum',(
 test('playback credits identify each consumed or removed frame and fence a reused slot',()=>{
  const p=worklet('remotexapp-playback-v1');p.port.onmessage({data:{op:'reset',epoch:'current'}});
  const packet=(routeEpoch,creditId,value)=>({op:'frame',epoch:'current',slot:1,routeEpoch,creditId,pcm:new Int16Array(1920).fill(value).buffer});
- for(let id=1;id<=3;id++)p.port.onmessage({data:packet('old-route',id,1000)});
+ for(let id=1;id<=8;id++)p.port.onmessage({data:packet('old-route',id,1000)});
  for(let n=0;n<8;n++)run(p,[]);
  p.port.onmessage({data:{op:'remove',epoch:'current',slot:1,routeEpoch:'old-route'}});
  assert.deepEqual(p.messages.filter(m=>m.type==='credit').map(m=>[m.epoch,m.slot,m.routeEpoch,m.creditId]),[
-  ['current',1,'old-route',1],['current',1,'old-route',2],['current',1,'old-route',3]]);
- for(let id=1;id<=3;id++)p.port.onmessage({data:packet('new-route',id,2000)});
+  ...Array.from({length:8},(_,i)=>['current',1,'old-route',i+1])]);
+ for(let id=1;id<=8;id++)p.port.onmessage({data:packet('new-route',id,2000)});
  p.port.onmessage({data:{op:'remove',epoch:'current',slot:1,routeEpoch:'old-route'}});
- assert.equal(p.streams.get(1).queue.length,3);assert.equal(run(p,[])[0][0],2000/32768);
+ assert.equal(p.streams.get(1).queue.length,8);assert.equal(run(p,[])[0][0],2000/32768);
  p.port.onmessage({data:{op:'reset',epoch:'next'}});
  p.port.onmessage({data:packet('old-route',4,1000)});assert.equal(p.streams.size,0,'legacy relay frames also respect the current global reset');
 });
@@ -94,7 +95,7 @@ test('playback overflow before rendering still discards the oldest complete head
 test('playback preserves stereo samples, clips mixed streams and bounds queues',()=>{
  const p=worklet('remotexapp-playback-v1');const frame=new Int16Array(1920);for(let i=0;i<960;i++){frame[2*i]=16384;frame[2*i+1]=-8192;}
  frames(p.port,{op:'frame',slot:1,pcm:frame.buffer});const out=run(p,[]);assert.equal(out[0][0],.5);assert.equal(out[1][0],-.25);
- for(let i=0;i<100;i++)p.port.onmessage({data:{op:'frame',slot:1,pcm:frame.buffer}});assert.equal(p.streams.get(1).queue.length,8);assert.equal(p.dropped,95);
+ for(let i=0;i<100;i++)p.port.onmessage({data:{op:'frame',slot:1,pcm:frame.buffer}});assert.equal(p.streams.get(1).queue.length,8);assert.equal(p.dropped,100);
  for(let slot=2;slot<=8;slot++)frames(p.port,{op:'frame',slot,pcm:frame.buffer});const mixed=run(p,[]);assert.equal(mixed[0][0],1);assert.equal(mixed[1][0],-1);
  p.port.onmessage({data:{op:'reset'}});assert.equal(p.streams.size,0);assert.ok(run(p,[]).every(c=>c.every(v=>v===0)));
 });

@@ -996,9 +996,13 @@ separate90-minute/1000-operation stress/resource review and one final human UAT
 remain required; choose a published exact Core/SDK/Worker/component tuple when
 that release becomes available.
 
-Development speaker playback now collects three 20 ms frames independently for
+Development speaker playback now collects eight20ms frames independently for
 each App before initial playback or re-priming after starvation. This adds about
-40 ms lookahead at steady cadence while retaining the existing bounded queues.
+140ms lookahead at steady cadence,100ms more than the earlier development
+policy, while retaining the existing queue/credit/age bounds. The pending
+[P36 render-batch record](../tests/performance/native-playback-render-batches/README.md)
+supersedes P22 priming; native memory and end-to-end latency still need exact
+candidate measurement.
 The host keeps the same audio interest and sends intent once; do not add a host
 timer, toggle sequence or reconnect to implement this buffering. An accepted
 speaker request or route state alone is still not proof of acoustic output.

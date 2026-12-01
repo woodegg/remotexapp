@@ -7204,3 +7204,20 @@ actual package identities and target-like verification before final stress,
 natural duration or UAT. Do not attribute an independently installed App 3.0.2
 result to the older archive containing 3.0.1, or switch a running qualification
 controller to newly built source.
+
+## 2026-12-01 — Capture Host Workbench clipboard intent before focus
+
+Real mouse/keyboard selection in the reference Workbench reproduced a host
+control ordering defect: moving focus to the Viewer synchronously emitted
+clipboard state and rerendered the old dropdown values before the callback
+read them. The callback completed but submitted the previous modes. This is
+independent of native clipboard transport, conditional destination admission
+and A-B-A echo handling.
+
+Capture both selected modes before transferring focus, then submit that plain
+snapshot through the existing SDK method. SDK requested/effective state stays
+authoritative after the call; do not delay its events, bypass permissions or
+introduce a second intent journal. Real direction selection and explicit-off
+regressions complement actual clipboard transfer tests. This Workbench-only
+change does not replace the immutable Core/SDK/native artifacts already under
+long-duration qualification or extend their results to a different artifact.

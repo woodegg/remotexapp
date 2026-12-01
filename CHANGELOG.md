@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Preserve each clipboard direction selected in the Host Workbench before
+  focusing its Viewer. Synchronous focus/state rendering could restore the old
+  dropdown values before they reached the SDK, leaving automatic integration
+  off despite a successful operation record. Add real mouse/keyboard control
+  coverage; the SDK consent, clipboard data path and permission rules remain
+  unchanged (#119).
+
 - Pin the Linux amd64 publication builder to Ubuntu 24.04 and Go's v1 CPU
   baseline. Check the required native ELF ISA in all four packaged binaries
   during packaging and downloaded-candidate verification. A newer floating

@@ -924,6 +924,14 @@ Actual final-artifact deadline and long-duration qualification is required.
 
 ### Automatic clipboard observation failures (development SDK 0.38)
 
+Host controls must capture their selected `toRemote` and `toLocal` modes before
+calling `viewer.focus()`. Focusing can synchronously emit clipboard state and
+rerender those controls. Pass the captured choices to `configureClipboard`;
+render subsequent requested/effective state from the SDK. The reference Host
+Workbench includes this ordering repair. No extra consent store or clipboard
+retry mechanism belongs in the embedding host. Verify actual bidirectional
+copy/readback separately from the control's successful callback.
+
 The SDK owns recovery from a browser-invalidated automatic read snapshot and
 from a read-only timeout after the quarantined call settles. Hosts keep the
 requested directions and render current phase, such as clipboard-read-changed

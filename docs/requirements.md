@@ -328,6 +328,14 @@ no stale paste for text, HTML and PNG-plus-text. The assertions are now mandator
 offers and repeated cycles. Real Chrome/X11 old/new controls reproduce the
 original loss and validate the repair; final-candidate qualification is pending.
 
+KNC-007 control refinement (2026-12-01): snapshot both requested directions
+before transferring focus to the Viewer. Focus can synchronously render SDK
+state; that observation must not replace the user's pending dropdown choice.
+Exercise both directions and explicit off through real mouse/keyboard input,
+including after display restoration. Keep SDK permissions and actual clipboard
+delivery/readback as separate checks; a completed UI callback alone proves
+neither consent nor a successful transfer.
+
 ## Selected Core 0.15.0 — managed desktop self-recovery
 
 Accepted and released 2026-10-21 in Core 0.15.0 / SDK 0.30.0.

@@ -144,7 +144,10 @@ async function open(options){
   display.append(button('发送文字',()=>viewerCall(w,v=>{const receipt=v.sendText(text.value);notice(`已发送 ${receipt.count} 个字符；请检查应用内容。`);})),
     button('发送 Ctrl+S',()=>viewerCall(w,v=>v.sendKey('s',{modifiers:['Control']}))),button('发送 ←',()=>viewerCall(w,v=>v.sendKey('ArrowLeft'))));
   const clip=section(inspector,'剪贴板 · Clipboard');const modes=[['off','关闭'],['manual','手动'],['auto','自动']];
-  const applyClip=()=>viewerCall(w,v=>{v.focus();return v.configureClipboard({toRemote:toRemote.value,toLocal:toLocal.value});});
+  const applyClip=()=>viewerCall(w,v=>{
+    const requested={toRemote:toRemote.value,toLocal:toLocal.value};
+    v.focus();return v.configureClipboard(requested);
+  });
   const toRemote=select(clip,'本地 → 远端',modes,applyClip),toLocal=select(clip,'远端 → 本地',modes,applyClip);
   w.clipModes={toRemote,toLocal};
   clip.append(button('授权自动剪贴板',()=>viewerCall(w,v=>{v.focus();return v.requestClipboardPermission();})),

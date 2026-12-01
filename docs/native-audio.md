@@ -195,6 +195,17 @@ derives independent cookie names, and limits each cookie to its escaped public
 base path. The WebSocket's existing one-use grant selects its scope/namespace;
 no token or namespace credential is added to its URL.
 
+Deployment-owned ingress must retain these native audio cookies on both HTTP
+control and WebSocket upgrade requests. The `/rx` reference Edge accepts the
+legacy `rxa_audio_<12 hex>` name and the current name with an additional
+`_<32 hex>` namespace suffix. Preserve current cookies' `/rx` or `/rx/` path;
+do not widen them to `/` or forward them into another mounted Manager. The
+legacy cookie retains its original root path. Access/account cookies, signing
+material and arbitrary identity/address headers remain outside the App boundary.
+An ingress that allows only the legacy name can serve a Viewer successfully yet
+drop the audio context cookie, producing `audio scope rejected`. Updating that
+ingress filter does not require a Core/SDK rebuild or a new login header.
+
 This metadata partitions routes; it authenticates nobody. Trusted ingress,
 current principal/login, cookie, one-use grants and runtime/domain checks still
 apply. Restarting one Manager refreshes its service/scope and preserves its

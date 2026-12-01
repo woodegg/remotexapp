@@ -52,6 +52,10 @@ checksums and clean source identity come from the separate release assets
   Firefox ESR executable discovery and LightView's private control socket.
   The reference Host Workbench captures clipboard choices before focus, and
   its reference Edge forwards the current namespace-qualified audio cookie.
+- Firefox App 3.0.3 protects owned BiDi session cleanup against repeated
+  termination during cancellation or Manager death. Existing pinned Apps keep
+  their prior handler until supported recreation or upgrade; foreign control
+  sessions remain protected and ambiguous actions are never replayed.
 
 ## Adoption
 
@@ -100,7 +104,7 @@ eight-hour recording; private direct/real-TURN checks are not public WAN/NAT
 or UDP long-soak qualification. Physical devices, actual OS sleep, other CPU
 architectures and downstream host adoption retain their own evidence boundary.
 
-The shipped App packages are Edge 2.0.4, Firefox ESR 3.0.2, Kate 2.0.1,
+The shipped App packages are Edge 2.0.4, Firefox ESR 3.0.3, Kate 2.0.1,
 KWrite 2.0.1, LibreOffice 4.0.0, LightView 1.0.15, Mousepad 4.0.1 and XFCE
 user desktop 3.0.1. LightView's App version is separate from its upstream
 executable version.

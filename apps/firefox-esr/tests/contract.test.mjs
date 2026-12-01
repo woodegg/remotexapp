@@ -9,7 +9,7 @@ const manifest = JSON.parse(readFileSync('apps/firefox-esr/manifest.json'));
 const session = readFileSync('apps/firefox-esr/session.sh', 'utf8');
 
 test('Firefox owns its persistent WebDriver BiDi contract', () => {
-  assert.equal(manifest.driverVersion, '3.0.2');
+  assert.equal(manifest.driverVersion, '3.0.3');
   assert.deepEqual([manifest.runMode, manifest.singleton, manifest.profileRef], ['shared', true, 'default']);
   assert.deepEqual([manifest.server.geometry, manifest.server.depth, manifest.server.frameRate, manifest.server.allowClientResize], ['1280x720', 16, 5, true]);
   assert.deepEqual([manifest.session.activation, manifest.session.vacantTimeout, manifest.session.vacantAction], ['on-attach', '6h', 'stop-instance']);

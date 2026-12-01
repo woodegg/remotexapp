@@ -17,6 +17,10 @@ No additional changes recorded.
 
 Target: `0.17.6`. SDK `0.38.0`; audio Worker `12`, bootstrap registry `10`.
 
+- Firefox App 3.0.3 protects action cancellation cleanup from repeated SIGTERM
+  before unwinding, so a second termination cannot skip release of the handler's
+  own BiDi session. Foreign control sessions remain protected; no browser
+  restart or automatic action replay is added (#135).
 - Recover eligible integration intent across Manager epoch changes, transport
   and renewal failures, Worker/graph faults, device restoration and ownership
   handoff. Preserve explicit off, permissions, access and runtime retirement.

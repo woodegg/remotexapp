@@ -31,3 +31,9 @@ in the major API.
 Firefox permits one active BiDi session. Automation must send `session.end`
 and wait for success before closing its WebSocket. The endpoint can control
 pages, cookies, and browser state and must remain loopback-only.
+
+App 3.0.3 makes termination cleanup resistant to repeated SIGTERM: the first
+signal prevents further termination exceptions before unwinding into the
+handler's owned-session cleanup. Cancellation and Manager death may both signal
+the handler. Cleanup remains bounded and best effort for an unresponsive
+browser; it never takes over a foreign controller or restarts Firefox.

@@ -15,6 +15,7 @@ formal release, completed 24-class acceptance or final UAT acceptance.
 | Core archive SHA-256 | `93e47c2702986e8b8bd6e1ac5a413abc2ca58bcf92691604d63d4ce905cc85cc` |
 | Manager SHA-256 | `90bb075c41a1fc43b5b64d5c45ad11efd71dc771e6a776ffc1410f443b970927` |
 | Native component manifest SHA-256 | `727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4`; 86 files |
+| Reference Edge adapter | `fd36bffd84f8d4fac935e28f1d98eb27c29e47f9` / [#131](https://github.com/woodegg/remotexapp/pull/131); qualified separately from the frozen Core archive |
 | Audio Worklet SHA-256 | `b2d70823c62e04cc351e367bfc9388c4dd8636a4b98664dc65b530d1edef5838` |
 | Default SDK bundle SHA-256 | `151671da161769c5f9c434d99ef29357ae0fbe43adf3481282fa5f7525e6aff2` |
 | Build baseline | Ubuntu 24.04, Linux amd64, `GOAMD64=v1` |
@@ -43,6 +44,7 @@ signals, not a physical-device or entire-stream audio-quality measurement.
 | Current Worker hang / browser pause | Actual Worker busy loop replaced automatically; bounded whole-Chrome process-family suspension recovered; 48 PCM records independently checked | No caller re-enable/retry; not proof of physical OS sleep |
 | Default-processing hour, Ubuntu 26.04 | 3,600.076 s; visible and hidden phases each at least 1,800 s; nine preceding recovery cases, 30 natural four-second windows and 235 PCM records | Actual default AEC/noise suppression/gain control; periodic measurements |
 | Default-processing hour, separate Ubuntu 24.04 execution | 3,600.213 s; same phase/case/window requirements; 235 PCM records | Separate execution and cleanup; not concatenated with another attempt |
+| Current direct UDP and real coturn TURN | Twelve finite checks per mode: three simultaneous painted UDP Viewers on Mousepad and KWrite, native clipboard A→B→A, new WSS paint on fallback and return to UDP, retained audio connection and cleanup | Private protocol regression; not WAN/NAT, physical audio quality or long-duration qualification |
 
 The default-processing recovery cases cover a Viewer-only cut, audio WSS cut,
 actual Manager epoch replacement, closed graph, ordinary background operation,
@@ -93,8 +95,10 @@ The original natural eight-hour run remains in progress. Its visible-duplex,
 hidden-duplex, hidden-speaker-only and visible-all-off phases must finish
 naturally before independent raw, functional, transport, whole-resource,
 native-retirement and cleanup review. These long-running display checks use
-WSS; they do not qualify direct UDP or TURN. Current-pair direct UDP and real
-coturn relay paint, fallback and return checks remain a separate open gate.
+WSS; they do not extend the separate finite direct UDP or TURN checks to eight
+hours. Those protocol checks use a temporary documentation-range guest address
+for direct mode and a real private coturn relay for TURN. They verify the
+matched native pair's relay-only client behavior, not public NAT traversal.
 Final disposition of all 24 classes,
 the same-artifact/platform audit and final UAT readiness remain open. Running
 or reaching a duration is not acceptance. No merge, publication or downstream
@@ -108,6 +112,16 @@ verified-login-session header is not required for eligible recovery. Current
 access/runtime authority, explicit off, permission and ownership still apply.
 A fresh document starts off, and recovery does not reverse logout or resurrect
 a retired App.
+
+The reference Edge originally filtered out current namespace-qualified audio
+cookies: a real Viewer could paint while audio returned `audio scope rejected`.
+Its separately pinned adapter fix passes the prior failing HTTP proxy regression
+and the real browser checks above, without changing the Core/SDK/native bytes.
+Keep the native audio cookie's public mount path and exclude account/Access
+credentials. Check custom ingress forwarding when adopting the
+[audio namespace contract](../../docs/native-audio.md#automatic-public-manager-partition-sdk-038--worker-11-development).
+The protocol lane observes retained audio connection/activity; the fresh-PCM,
+quality and resource measurements retain their separate scope above.
 
 Use the [current development adoption section](../../docs/native-host-migration.md#sdk038-development-adoption-intent-and-fault-disposition)
 and [24-class disposition](../../docs/native-audio-faults.md#development-disposition-for-the-same-24-classes).

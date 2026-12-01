@@ -980,6 +980,11 @@ compound recovery and long-duration qualification remain prerequisites for UAT.
 
 ### SDK0.38 development adoption: intent and fault disposition
 
+The [assembled-candidate verification snapshot](../tests/native-audio/qualification-dc928fa.md)
+separates completed development evidence from remaining long-duration, resource
+and final-UAT gates. Its full commit and hashes identify the runtime; a shared
+Core version string alone does not select the repaired pair.
+
 The [same24-class disposition table](native-audio-faults.md#development-disposition-for-the-same-24-classes)
 prospectively supersedes the SDK0.37 manual-resume baseline for the development
 pair. It distinguishes automatic eligible recovery from genuine permission,

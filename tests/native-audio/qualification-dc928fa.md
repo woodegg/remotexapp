@@ -1,0 +1,114 @@
+# SDK 0.38 recovery candidate: qualification snapshot
+
+Snapshot: 2026-12-01 UTC. Development qualification is in progress under
+[#119](https://github.com/woodegg/remotexapp/issues/119), including the clipboard
+repair in [#117](https://github.com/woodegg/remotexapp/issues/117). This is not a
+formal release, completed 24-class acceptance or final UAT acceptance.
+
+## Exact runtime identity
+
+| Item | Value |
+| --- | --- |
+| Assembled source | `dc928fa95ed17135e3e9a59d1422e0907b2a5d55` / [#126](https://github.com/woodegg/remotexapp/pull/126) |
+| Core development version | 0.17.6; distinguish it from another build using the full commit and archive hash |
+| SDK / audio Worker / bootstrap registry | 0.38.0 / 12 / 10 |
+| Core archive SHA-256 | `93e47c2702986e8b8bd6e1ac5a413abc2ca58bcf92691604d63d4ce905cc85cc` |
+| Manager SHA-256 | `90bb075c41a1fc43b5b64d5c45ad11efd71dc771e6a776ffc1410f443b970927` |
+| Native component manifest SHA-256 | `727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4`; 86 files |
+| Audio Worklet SHA-256 | `b2d70823c62e04cc351e367bfc9388c4dd8636a4b98664dc65b530d1edef5838` |
+| Default SDK bundle SHA-256 | `151671da161769c5f9c434d99ef29357ae0fbe43adf3481282fa5f7525e6aff2` |
+| Build baseline | Ubuntu 24.04, Linux amd64, `GOAMD64=v1` |
+| App packages | Edge 2.0.4, Firefox ESR 3.0.2, Kate 2.0.1, KWrite 2.0.1, LibreOffice 4.0.0, LightView 1.0.15, Mousepad 4.0.1, XFCE user desktop 3.0.1 |
+
+The LightView App package version differs from its upstream executable version.
+Match the App archive as well as the executable and its distribution ABI.
+This documentation follow-up references the frozen runtime artifact. A rebuild
+from another commit needs its own qualification; the document's commit does not
+replace the runtime identity above.
+
+## Completed scoped verification
+
+Headed sandboxed Chrome, X11 and private synthetic Pulse devices exercised the
+actual served SDK, Core and pinned native pair. Private records bind program,
+asset, raw PCM, process identity and cleanup hashes. They contain synthetic
+signals, not a physical-device or entire-stream audio-quality measurement.
+
+| Scope | Actual result | Boundary |
+| --- | --- | --- |
+| Exact App admission | Eight actual App templates and two legacy TCP controls independently checked on each supported Ubuntu version | Does not accept every downstream host or custom App |
+| Ubuntu 24.04 pressure | 5,410.926 s; 52 rounds; 3,596 operations; 657 PCM records independently recomputed | Scoped functional/native cleanup and next-phase resource admission |
+| Ubuntu 26.04 pressure | 5,423.318 s; 53 rounds; 3,664 operations; 674 PCM records independently recomputed | Same scoped boundary; not global resource acceptance |
+| Fresh data after pressure faults | Each of 105 recovered occurrences precedes the next fault and has fresh three-App speaker/mic, three actual Viewers and bidirectional clipboard evidence | Injection names are not a bijection with the semantic 24-class inventory |
+| Native clipboard ordering | Pressure runs record 1,040 and 1,060 A→B→A cycles, plus rich and exact 10 MiB clipboard checks | Actual native ownership/readback; external clipboard writers remain a separate boundary |
+| Current Worker hang / browser pause | Actual Worker busy loop replaced automatically; bounded whole-Chrome process-family suspension recovered; 48 PCM records independently checked | No caller re-enable/retry; not proof of physical OS sleep |
+| Default-processing hour, Ubuntu 26.04 | 3,600.076 s; visible and hidden phases each at least 1,800 s; nine preceding recovery cases, 30 natural four-second windows and 235 PCM records | Actual default AEC/noise suppression/gain control; periodic measurements |
+| Default-processing hour, separate Ubuntu 24.04 execution | 3,600.213 s; same phase/case/window requirements; 235 PCM records | Separate execution and cleanup; not concatenated with another attempt |
+
+The default-processing recovery cases cover a Viewer-only cut, audio WSS cut,
+actual Manager epoch replacement, closed graph, ordinary background operation,
+permission restoration, document freeze/resume and explicit new intent after
+all-off. The initial baseline and explicit-off checks remain separate. No caller
+re-enable/retry is used to repair the eligible transient failures.
+
+Both hour runs independently verified nine native media object classes at zero
+after disposal in the live document. One document bootstrap Worker/port remains
+allowed. Original process identities, profiles, private Pulse roots, Apps,
+Viewers and sockets were checked clean. Natural interval timing finishes before
+the final retirement snapshot/GC; no forced interval GC is used.
+
+## Quality and resource observations remain explicit
+
+Each default-processing run contains 30 four-second natural windows: 120 seconds
+of captured PCM per channel. Each has native output near-zero spans in two of
+those windows. Observed maxima are approximately 23 and 46 ms. Summed near-zero
+spans occupy approximately 0.039% and 0.145% of the captured PCM respectively.
+Do not divide by the whole hour or double-count identical stereo spans to claim
+a whole-stream loss rate.
+
+All 39 measured source/pre-destination windows per run lack the declared
+near-zero spans. That does not prove every render deadline was met, distinguish
+every upstream phase discontinuity, or establish a universal cause. The original
+microphone criteria pass against the same granted stream after actual browser
+processing. The lowest natural speech-envelope correlation is approximately
+0.670 and the maximum missing-voiced-envelope observation is 80 ms; neither is
+a physical voice-quality score or proof that all audio samples were identical.
+Keep original coherent-tone diagnostics and strict failures unchanged. The two
+earlier long attempts stopped in their finite prelude and did not run a natural
+hour; the new measurements do not retrospectively pass them.
+
+Same-phase first/last five-minute comparisons show browser anonymous PSS median
+increases of approximately 2.5–4.5 MiB. Document DOM/listener medians remain
+109/116 and SwapPss is zero. Heap behavior and native cleanup are reviewed
+separately; these short observations do not establish an eight-hour memory
+slope, allocator cause or whole-product resource acceptance.
+
+See [recovery acceptance and audio quality](../../docs/native-audio-faults.md#recovery-acceptance-and-audio-quality)
+for the prospective functional/quality split. Observed short gaps stay recorded;
+recurring or sustained ordinary degradation requires review. No gap-free,
+physical-device, real OS-sleep or universal WAN guarantee is claimed here.
+
+## Remaining gates and host adoption
+
+The original natural eight-hour run remains in progress. Its visible-duplex,
+hidden-duplex, hidden-speaker-only and visible-all-off phases must finish
+naturally before independent raw, functional, transport, whole-resource,
+native-retirement and cleanup review. These long-running display checks use
+WSS; they do not qualify direct UDP or TURN. Current-pair direct UDP and real
+coturn relay paint, fallback and return checks remain a separate open gate.
+Final disposition of all 24 classes,
+the same-artifact/platform audit and final UAT readiness remain open. Running
+or reaching a duration is not acceptance. No merge, publication or downstream
+deployment is implied by this snapshot.
+
+Hosts retain current Session/audio interests, express user intent through the
+public SDK and render its requested/effective/pending/action-required state.
+The SDK owns eligible reconnect and reconciliation; the host adds no clipboard
+revision cache, audio retry loop or Worker-generation management. An extra
+verified-login-session header is not required for eligible recovery. Current
+access/runtime authority, explicit off, permission and ownership still apply.
+A fresh document starts off, and recovery does not reverse logout or resurrect
+a retired App.
+
+Use the [current development adoption section](../../docs/native-host-migration.md#sdk038-development-adoption-intent-and-fault-disposition)
+and [24-class disposition](../../docs/native-audio-faults.md#development-disposition-for-the-same-24-classes).
+Their historical numbered checkpoints retain their original artifact scope.

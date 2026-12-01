@@ -52,6 +52,10 @@ checksums and clean source identity come from the separate release assets
   Firefox ESR executable discovery and LightView's private control socket.
   The reference Host Workbench captures clipboard choices before focus, and
   its reference Edge forwards the current namespace-qualified audio cookie.
+- Firefox App 3.0.3 protects owned BiDi session cleanup against repeated
+  termination during cancellation or Manager death. Existing pinned Apps keep
+  their prior handler until supported recreation or upgrade; foreign control
+  sessions remain protected and ambiguous actions are never replayed.
 
 ## Adoption
 

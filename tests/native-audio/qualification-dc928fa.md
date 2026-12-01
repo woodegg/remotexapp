@@ -16,6 +16,7 @@ formal release, completed 24-class acceptance or final UAT acceptance.
 | Manager SHA-256 | `90bb075c41a1fc43b5b64d5c45ad11efd71dc771e6a776ffc1410f443b970927` |
 | Native component manifest SHA-256 | `727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4`; 86 files |
 | Reference Edge adapter | `fd36bffd84f8d4fac935e28f1d98eb27c29e47f9` / [#131](https://github.com/woodegg/remotexapp/pull/131); qualified separately from the frozen Core archive |
+| Reference host application module | `ada56b4cd335fd10f231153c9e8e688c28e9f2cc` / [#132](https://github.com/woodegg/remotexapp/pull/132); `host-workbench.mjs` SHA-256 `28b80e7d5e6c05057936ec158a2bd4fded7cce33dde62bb3b8c790268bf74545`, served separately without replacing the runtime |
 | Audio Worklet SHA-256 | `b2d70823c62e04cc351e367bfc9388c4dd8636a4b98664dc65b530d1edef5838` |
 | Default SDK bundle SHA-256 | `151671da161769c5f9c434d99ef29357ae0fbe43adf3481282fa5f7525e6aff2` |
 | Build baseline | Ubuntu 24.04, Linux amd64, `GOAMD64=v1` |
@@ -45,6 +46,7 @@ signals, not a physical-device or entire-stream audio-quality measurement.
 | Default-processing hour, Ubuntu 26.04 | 3,600.076 s; visible and hidden phases each at least 1,800 s; nine preceding recovery cases, 30 natural four-second windows and 235 PCM records | Actual default AEC/noise suppression/gain control; periodic measurements |
 | Default-processing hour, separate Ubuntu 24.04 execution | 3,600.213 s; same phase/case/window requirements; 235 PCM records | Separate execution and cleanup; not concatenated with another attempt |
 | Current direct UDP and real coturn TURN | Twelve finite checks per mode: three simultaneous painted UDP Viewers on Mousepad and KWrite, native clipboard A→B→A, new WSS paint on fallback and return to UDP, retained audio connection and cleanup | Private protocol regression; not WAN/NAT, physical audio quality or long-duration qualification |
+| Reference Host Workbench | Nine full workflow checks, all eight App templates, actual automatic local-to-remote and remote A→B→A clipboard readback | Separate pinned host application module; local finite checks, not a rebuilt-Core or duration claim |
 
 The default-processing recovery cases cover a Viewer-only cut, audio WSS cut,
 actual Manager epoch replacement, closed graph, ordinary background operation,
@@ -122,6 +124,17 @@ credentials. Check custom ingress forwarding when adopting the
 [audio namespace contract](../../docs/native-audio.md#automatic-public-manager-partition-sdk-038--worker-11-development).
 The protocol lane observes retained audio connection/activity; the fresh-PCM,
 quality and resource measurements retain their separate scope above.
+
+Real mouse/keyboard control testing also reproduced a reference Workbench bug:
+focusing the Viewer synchronously rendered old clipboard modes before its
+callback read the chosen dropdown values. The separately pinned host module
+captures both choices before focus and submits them through the existing SDK.
+The new regression fails against the original host module and passes after
+this ordering fix; actual native clipboard readback verifies the requested
+effect. Permissions, SDK consent and native ordering remain unchanged. Keep
+that host-module identity separate from the frozen Core archive: these results
+do not qualify a rebuilt Core or turn the ongoing eight-hour run into a test of
+a different binary.
 
 Use the [current development adoption section](../../docs/native-host-migration.md#sdk038-development-adoption-intent-and-fault-disposition)
 and [24-class disposition](../../docs/native-audio-faults.md#development-disposition-for-the-same-24-classes).

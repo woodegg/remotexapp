@@ -31,8 +31,11 @@ back, retire new capability-bearing runtimes with the matching Core. See the
 ## Choose the exact migration target
 
 The development target is Core 0.17.6 / SDK 0.38 / audio Worker 12 under
-[the systematic recovery plan](native-self-recovery.md). It is not yet a
-qualified release or final UAT candidate. Initial speaker/mic enables remain
+[the systematic recovery plan](native-self-recovery.md). It remains an unpublished
+development composition. The [exact-candidate snapshot](../tests/native-audio/qualification-dc928fa.md)
+records completed engineering measurements; engineering qualification, an
+activated final UAT environment and human acceptance are separate decisions.
+Initial speaker/mic enables remain
 user actions; the host should keep the same live interest and render requested
 state rather than resend enables after every connection event. The SDK journal
 orders shared off/on, and recovery uses current permission and fresh writer
@@ -981,8 +984,9 @@ compound recovery and long-duration qualification remain prerequisites for UAT.
 ### SDK0.38 development adoption: intent and fault disposition
 
 The [assembled-candidate verification snapshot](../tests/native-audio/qualification-dc928fa.md)
-separates completed development evidence from remaining long-duration, resource
-and final-UAT gates. Its full commit and hashes identify the runtime; a shared
+separates completed pressure, default-processing-hour and natural eight-hour
+evidence from qualification and final-UAT decisions. Its full commit and hashes
+identify the runtime; a shared
 Core version string alone does not select the repaired pair.
 
 The [same24-class disposition table](native-audio-faults.md#development-disposition-for-the-same-24-classes)

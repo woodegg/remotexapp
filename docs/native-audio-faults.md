@@ -4,7 +4,9 @@ The table preserves the Core 0.17.6 / SDK 0.37 baseline contract; development
 SDK 0.38 / Worker 12 prospectively supersedes selected manual-resume boundaries.
 It is not a claim that every failure has automatic recovery or that an incident's
 cause is known. The owner has selected the [self-recovery implementation](native-self-recovery.md)
-to supersede several current manual-resume boundaries; it is not yet qualified.
+to supersede several current manual-resume boundaries. Its
+[exact-candidate engineering snapshot](../tests/native-audio/qualification-dc928fa.md)
+records actual scopes and limits, separately from final UAT and formal release.
 See [audio ownership](native-audio.md) and
 [integration intent](integration-intent-recovery.md). Physical device faults,
 browser policies, ingress failures and SDK defects can produce the same silence.
@@ -21,7 +23,7 @@ fault/multi-document/native-resource qualification remains pending, including
 anonymous PSS growth observed in the short headed run. The Worker 7 failure
 is retained and does not become a successful fault-class audit.
 
-Development update under #119: the transport implementation has removed the
+Initial development checkpoint under #119 (historical scope): the transport implementation has removed the
 twelve-second forced source retirement described in the original inventory
 below. A still-live source with responsive owner and requested mic routes is
 retained with delivery fenced and its track disabled; fresh authorization and
@@ -82,7 +84,9 @@ the owner still existing, current access and the target runtime still matching.
 ## Development disposition for the same 24 classes
 
 The table above preserves the SDK0.37 baseline. The following is the locked
-SDK0.38/Worker12 recovery target, not a completed class-by-class acceptance.
+SDK0.38/Worker12 recovery target. This behavior table is not itself a
+class-by-class acceptance; engineering evidence and decisions bind the exact
+candidate in the linked snapshot and handoff.
 A live owner, current authenticated access, the same runtime generation and
 current requested intent remain prerequisites. Automatic recovery may use a
 new capture only when browser permission is already granted and the current
@@ -126,8 +130,10 @@ The [current finite mixed preflight](../tests/native-audio/results-current-mixed
 passes24injections/480acknowledged operations with actual media, rich/large
 clipboard, authority retirement and independent artifact/native/process cleanup.
 A24-injection mixed attempt is not a bijection with this24-class inventory.
-Complete current evidence/disposition audit, natural eight-hour and separate
-90-minute/1000-operation stress/resource review remain required before final UAT.
+Final UAT requires a current evidence/disposition audit, the natural eight-hour
+interval and separate 90-minute/1000-operation stress/resource review. The
+linked snapshot records the completed scopes; a single injection count or a
+historical checkpoint cannot substitute for that audit.
 
 ## Recovery acceptance and audio quality
 

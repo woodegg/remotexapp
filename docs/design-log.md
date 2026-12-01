@@ -7204,3 +7204,23 @@ actual package identities and target-like verification before final stress,
 natural duration or UAT. Do not attribute an independently installed App 3.0.2
 result to the older archive containing 3.0.1, or switch a running qualification
 controller to newly built source.
+
+
+## 2026-12-01 — Separate recovery acceptance from injected-fault audio continuity
+
+Under #119 the owner directed that a small transient gap during deliberate
+UI-thread blocking must not dominate or indefinitely block the entire recovery
+qualification. Separate these quality observations from permanent failure,
+intent loss, stale/unauthorized delivery, clipboard corruption and unbounded
+resource retention. Those functional and safety obligations remain hard gates.
+Natural recurrent or sustained audio degradation still needs review; this
+choice is not an arbitrary gap-duration waiver or a physical-quality claim.
+
+Preserve the original strict diagnostic results, thresholds, source references
+and capture clocks. Do not relabel a failed or early-aborted run as a pass or
+infer its unexecuted recovery checks. Future recovery lanes declare quality and
+invariant outcomes before execution. Finish the same scoped 24-class audit,
+combined stress, natural duration, native-resource and exact immutable candidate
+qualification before one final UAT. The current Worker12 target and SDK-owned
+recovery/authority architecture remain unchanged. See the acceptance refinement
+in [native audio faults](native-audio-faults.md#recovery-acceptance-and-audio-quality).

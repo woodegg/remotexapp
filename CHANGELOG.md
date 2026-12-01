@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Clarify recovery acceptance: eligible intent, fresh delivery, off/revocation,
+  clipboard integrity and bounded retirement remain hard gates. Record short
+  audio gaps under deliberate scheduling faults separately from permanent
+  failure, retaining original diagnostics and unexecuted checks. This does not
+  qualify the current candidate or claim gap-free physical audio (#119).
+
 - Pin the Linux amd64 publication builder to Ubuntu 24.04 and Go's v1 CPU
   baseline. Check the required native ELF ISA in all four packaged binaries
   during packaging and downloaded-candidate verification. A newer floating

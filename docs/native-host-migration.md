@@ -1001,6 +1001,22 @@ Observed account change/logout and runtime retirement fence old intent. A new
 App launch remains an explicit host decision; an SDK reconnect cannot resurrect
 an App already stopped by its configured vacancy policy.
 
+The host must not clear requested switches, send off, recreate the Host or
+request another device solely because of a transient connection event, an
+aggregate dropped-frame counter or a short gap during an injected scheduling
+fault. Keep rendering the current SDK snapshot. Genuine action-required,
+explicit off, access rejection and terminal runtime retirement remain distinct.
+The SDK owns eligible recovery; no application heartbeat, clipboard revision
+cache, audio-device retry loop or Worker-generation management is required.
+
+For qualification, separate functional recovery from fault-period audio quality.
+Preserve original strict diagnostic failures and verify the post-fault fresh
+media, clipboard ordering, correct routes and bounded retirement. A run that
+stopped early cannot prove later checks. Periodic captured windows divided by
+whole-run wall time are not a whole-stream loss measurement. Natural repeated
+or sustained impairment still needs investigation. See
+[recovery acceptance](native-audio-faults.md#recovery-acceptance-and-audio-quality).
+
 Audio and display converge independently. After an outage, show each current
 state until fresh media and Viewer readiness arrive; an audio connection alone
 cannot certify either audible output or a restored display. The

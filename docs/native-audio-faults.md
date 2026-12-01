@@ -1,10 +1,12 @@
 # Native audio faults and recovery
 
 The table preserves the Core 0.17.6 / SDK 0.37 baseline contract; development
-SDK 0.38 / Worker 11 prospectively supersedes selected manual-resume boundaries.
+SDK 0.38 / Worker 12 prospectively supersedes selected manual-resume boundaries.
 It is not a claim that every failure has automatic recovery or that an incident's
 cause is known. The owner has selected the [self-recovery implementation](native-self-recovery.md)
-to supersede several current manual-resume boundaries; it is not yet qualified.
+to supersede several current manual-resume boundaries. Its
+[exact-candidate engineering snapshot](../tests/native-audio/qualification-dc928fa.md)
+records actual scopes and limits, separately from final UAT and formal release.
 See [audio ownership](native-audio.md) and
 [integration intent](integration-intent-recovery.md). Physical device faults,
 browser policies, ingress failures and SDK defects can produce the same silence.
@@ -21,7 +23,7 @@ fault/multi-document/native-resource qualification remains pending, including
 anonymous PSS growth observed in the short headed run. The Worker 7 failure
 is retained and does not become a successful fault-class audit.
 
-Development update under #119: the transport implementation has removed the
+Initial development checkpoint under #119 (historical scope): the transport implementation has removed the
 twelve-second forced source retirement described in the original inventory
 below. A still-live source with responsive owner and requested mic routes is
 retained with delivery fenced and its track disabled; fresh authorization and
@@ -82,7 +84,9 @@ the owner still existing, current access and the target runtime still matching.
 ## Development disposition for the same 24 classes
 
 The table above preserves the SDK0.37 baseline. The following is the locked
-SDK0.38/Worker11 recovery target, not a completed class-by-class acceptance.
+SDK0.38/Worker12 recovery target. This behavior table is not itself a
+class-by-class acceptance; engineering evidence and decisions bind the exact
+candidate in the linked snapshot and handoff.
 A live owner, current authenticated access, the same runtime generation and
 current requested intent remain prerequisites. Automatic recovery may use a
 new capture only when browser permission is already granted and the current
@@ -126,8 +130,55 @@ The [current finite mixed preflight](../tests/native-audio/results-current-mixed
 passes24injections/480acknowledged operations with actual media, rich/large
 clipboard, authority retirement and independent artifact/native/process cleanup.
 A24-injection mixed attempt is not a bijection with this24-class inventory.
-Complete current evidence/disposition audit, natural eight-hour and separate
-90-minute/1000-operation stress/resource review remain required before final UAT.
+Final UAT requires a current evidence/disposition audit, the natural eight-hour
+interval and separate 90-minute/1000-operation stress/resource review. The
+linked snapshot records the completed scopes; a single injection count or a
+historical checkpoint cannot substitute for that audit.
+
+## Recovery acceptance and audio quality
+
+Treat recovery correctness, authority/resource safety and audio continuity as
+separate outcomes. A requested route that remains permanently silent, loses
+its eligible intent or needs a second caller enable after a transient fault is
+a functional failure. Off/revocation, runtime and principal fencing, correct
+routing, clipboard ordering and bounded native retirement remain mandatory.
+
+An isolated short audio gap during deliberate scheduler or UI-thread blocking
+is a quality observation; it alone does not establish a permanent recovery
+failure or block every other qualification step. Record its duration, count,
+source reference, capture-clock validity and actual post-fault fresh data.
+Repeated or sustained degradation during ordinary use still requires review.
+Do not infer a cause from gap length, a WebSocket close code or one aggregate
+`droppedFrames` counter. The browser and native audio stack are separate
+boundaries from the SDK's bounded PCM queues.
+
+Preserve original diagnostic thresholds and failures. An aborted strict
+continuity run cannot prove the recovery or later fault checks it never ran.
+A future recovery lane must declare its separate quality and invariant outcomes
+before launch. Sparse captured windows divided by whole-run wall time are not
+a measured whole-stream audio loss rate. Neither duration completion nor this
+classification accepts all 24 classes, resources, physical audio quality or an
+immutable release candidate.
+
+### Measure synthetic tone delivery without hiding gaps
+
+A whole-record coherent tone projection can fall sharply after a short native
+output gap changes phase, even when most of the correct tone still arrives.
+Keep that projection as a diagnostic. A prospective functional lane compares
+per-channel expected-tone energy against the actual source in independent
+100 ms sine/cosine windows, alongside signal level and total source-relative
+energy. Reject wrong-frequency output, silence, a failed stereo channel and
+sustained missing audio. Keep the original PCM unchanged and report exact
+near-zero spans separately, including source and pre-destination references.
+
+Measure microphone delivery against a reference taken from the same granted
+stream after the browser's actual AEC, noise suppression and automatic gain
+processing. Comparing that processed stream directly to the unprocessed test
+source can mistake intentional processing for transport loss. Preserve both
+comparisons with their different meanings. Short measurement windows do not
+establish continuous-stream quality or a whole-run loss percentage; ordinary
+repeated degradation and long-run resources still require separate review.
+A new measurement method never retroactively passes an aborted older run.
 
 ## Reproduce epoch faults
 

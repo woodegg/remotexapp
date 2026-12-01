@@ -7222,6 +7222,26 @@ regressions complement actual clipboard transfer tests. This Workbench-only
 change does not replace the immutable Core/SDK/native artifacts already under
 long-duration qualification or extend their results to a different artifact.
 
+
+## 2026-12-01 — Separate recovery acceptance from injected-fault audio continuity
+
+Under #119 the owner directed that a small transient gap during deliberate
+UI-thread blocking must not dominate or indefinitely block the entire recovery
+qualification. Separate these quality observations from permanent failure,
+intent loss, stale/unauthorized delivery, clipboard corruption and unbounded
+resource retention. Those functional and safety obligations remain hard gates.
+Natural recurrent or sustained audio degradation still needs review; this
+choice is not an arbitrary gap-duration waiver or a physical-quality claim.
+
+Preserve the original strict diagnostic results, thresholds, source references
+and capture clocks. Do not relabel a failed or early-aborted run as a pass or
+infer its unexecuted recovery checks. Future recovery lanes declare quality and
+invariant outcomes before execution. Finish the same scoped 24-class audit,
+combined stress, natural duration, native-resource and exact immutable candidate
+qualification before one final UAT. The current Worker12 target and SDK-owned
+recovery/authority architecture remain unchanged. See the acceptance refinement
+in [native audio faults](native-audio-faults.md#recovery-acceptance-and-audio-quality).
+
 ## 2026-12-01 — Preserve native audio namespaces at the reference Edge
 
 Current-pair qualification under #119 exposed a deployment adapter mismatch:

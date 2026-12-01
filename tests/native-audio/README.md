@@ -4,6 +4,12 @@ Issue [#45](https://github.com/woodegg/remotexapp/issues/45) owns full product
 integration. The owner requests one end-to-end human UAT after the complete
 integration, not separate manual gates for each implementation checkpoint.
 
+For SDK 0.38 development under #119, use the
+[exact assembled-candidate snapshot](qualification-dc928fa.md). It distinguishes
+the current pressure/default-processing-hour evidence, preserved failures and
+quality observations from remaining eight-hour/resource/final-UAT gates. The
+standalone candidate below retains its historical accepted scope.
+
 ## Qualified standalone candidate
 
 [Candidate 7926949 qualification](qualification-7926949.md) records 36 local real

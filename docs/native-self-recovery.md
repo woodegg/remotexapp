@@ -8,11 +8,20 @@ qualification, not separate acceptance of small implementation checkpoints.
 PR #118 now carries this implementation, superseding its initial test-only scope.
 This document is an implementation target and gate list, not a claim of passage.
 
+The [current assembled-candidate snapshot](../tests/native-audio/qualification-dc928fa.md)
+records the exact runtime identity, completed pressure/default-processing-hour
+and original eight-hour scopes, preserved quality observations, resource and
+continuity review, and separate qualification/UAT decisions.
+The chronological checkpoints below describe their original artifacts; their
+historical pending statements are not the current controller's running state.
+
 The current development pair uses audio Worker 12 and bootstrap registry 10.
 Earlier numbered checkpoints below describe their original scoped artifacts.
 The newer native Viewer lease-retirement repair at the end of this document
 changes the Core/SDK recovery classification without changing that Worker wire
-contract. Complete fault, resource and final-artifact qualification remains open.
+contract. Fault/resource qualification must bind the exact composition; final
+UAT readiness and owner acceptance must be recorded separately. Historical
+checkpoints below cannot substitute for those current decisions.
 
 Development checkpoint: SDK 0.38 / Worker 8 now connects the intent journal to
 the audio owner/coordinator. Integrated module models cover rebind with a live

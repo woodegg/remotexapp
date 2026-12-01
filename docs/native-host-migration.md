@@ -31,8 +31,11 @@ back, retire new capability-bearing runtimes with the matching Core. See the
 ## Choose the exact migration target
 
 The development target is Core 0.17.6 / SDK 0.38 / audio Worker 12 under
-[the systematic recovery plan](native-self-recovery.md). It is not yet a
-qualified release or final UAT candidate. Initial speaker/mic enables remain
+[the systematic recovery plan](native-self-recovery.md). It remains an unpublished
+development composition. The [exact-candidate snapshot](../tests/native-audio/qualification-dc928fa.md)
+records completed engineering measurements; engineering qualification, an
+activated final UAT environment and human acceptance are separate decisions.
+Initial speaker/mic enables remain
 user actions; the host should keep the same live interest and render requested
 state rather than resend enables after every connection event. The SDK journal
 orders shared off/on, and recovery uses current permission and fresh writer
@@ -988,6 +991,12 @@ compound recovery and long-duration qualification remain prerequisites for UAT.
 
 ### SDK0.38 development adoption: intent and fault disposition
 
+The [assembled-candidate verification snapshot](../tests/native-audio/qualification-dc928fa.md)
+separates completed pressure, default-processing-hour and natural eight-hour
+evidence from qualification and final-UAT decisions. Its full commit and hashes
+identify the runtime; a shared
+Core version string alone does not select the repaired pair.
+
 The [same24-class disposition table](native-audio-faults.md#development-disposition-for-the-same-24-classes)
 prospectively supersedes the SDK0.37 manual-resume baseline for the development
 pair. It distinguishes automatic eligible recovery from genuine permission,
@@ -1008,6 +1017,22 @@ login header and no host retry/keepalive loop. Ingress continues to own access.
 Observed account change/logout and runtime retirement fence old intent. A new
 App launch remains an explicit host decision; an SDK reconnect cannot resurrect
 an App already stopped by its configured vacancy policy.
+
+The host must not clear requested switches, send off, recreate the Host or
+request another device solely because of a transient connection event, an
+aggregate dropped-frame counter or a short gap during an injected scheduling
+fault. Keep rendering the current SDK snapshot. Genuine action-required,
+explicit off, access rejection and terminal runtime retirement remain distinct.
+The SDK owns eligible recovery; no application heartbeat, clipboard revision
+cache, audio-device retry loop or Worker-generation management is required.
+
+For qualification, separate functional recovery from fault-period audio quality.
+Preserve original strict diagnostic failures and verify the post-fault fresh
+media, clipboard ordering, correct routes and bounded retirement. A run that
+stopped early cannot prove later checks. Periodic captured windows divided by
+whole-run wall time are not a whole-stream loss measurement. Natural repeated
+or sustained impairment still needs investigation. See
+[recovery acceptance](native-audio-faults.md#recovery-acceptance-and-audio-quality).
 
 Audio and display converge independently. After an outage, show each current
 state until fresh media and Viewer readiness arrive; an audio connection alone

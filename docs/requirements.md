@@ -158,6 +158,20 @@ supersedes AUD-003's mandatory extra click after every expired/replaced capture,
 not its cancellation, access or generation fences. Implementation/qualification
 are incomplete; legacy evidence does not accept the new policy.
 
+AUD-006 acceptance refinement (2026-12-01): distinguish automatic recovery,
+authority/resource safety and continuity under injected overload. Preserve
+requested intent, correct fresh delivery, explicit-off and revocation fences,
+clipboard ordering and bounded retirement as hard acceptance obligations.
+Record an isolated short gap under a deliberate scheduling fault as a separate
+quality observation; do not use it alone to block unrelated qualification or
+claim permanent failure. Natural recurrent/sustained impairment still requires
+review. Keep original diagnostic failures and thresholds; unexecuted checks
+remain unverified. Future recovery lanes declare this split before execution,
+while full source/window/clock validity, fresh-data, long-duration and resource
+gates remain. See [fault acceptance](native-audio-faults.md#recovery-acceptance-and-audio-quality).
+The current development Worker12 refinement supersedes the historical Worker11
+media-admission details below; it does not change capture authorization.
+
 AUD-006 development Worker 11 separates playback and microphone media from the
 parent UI queue using separately bound Worker/Worklet MessageChannels. Keep
 permission, source/graph ownership and explicit cancellation in the document.

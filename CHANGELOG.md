@@ -18,6 +18,12 @@ implementation; move them to a version section when publishing a release.
   coverage; the SDK consent, clipboard data path and permission rules remain
   unchanged (#119).
 
+- Clarify recovery acceptance: eligible intent, fresh delivery, off/revocation,
+  clipboard integrity and bounded retirement remain hard gates. Record short
+  audio gaps under deliberate scheduling faults separately from permanent
+  failure, retaining original diagnostics and unexecuted checks. This does not
+  qualify the current candidate or claim gap-free physical audio (#119).
+
 - Update the deployment-owned `/rx` reference Edge to forward current
   namespace-qualified audio cookies and preserve their mounted cookie path.
   Its old legacy-only filter dropped the current SDK context cookie, causing

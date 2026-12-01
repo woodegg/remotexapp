@@ -18,6 +18,12 @@ implementation; move them to a version section when publishing a release.
   coverage; the SDK consent, clipboard data path and permission rules remain
   unchanged (#119).
 
+- Update the deployment-owned `/rx` reference Edge to forward current
+  namespace-qualified audio cookies and preserve their mounted cookie path.
+  Its old legacy-only filter dropped the current SDK context cookie, causing
+  audio scope rejection before connection. Keep account/Access cookies excluded;
+  no Core, SDK, native component or existing runtime change is required (#119).
+
 - Pin the Linux amd64 publication builder to Ubuntu 24.04 and Go's v1 CPU
   baseline. Check the required native ELF ISA in all four packaged binaries
   during packaging and downloaded-candidate verification. A newer floating

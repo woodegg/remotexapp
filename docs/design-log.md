@@ -7221,3 +7221,23 @@ introduce a second intent journal. Real direction selection and explicit-off
 regressions complement actual clipboard transfer tests. This Workbench-only
 change does not replace the immutable Core/SDK/native artifacts already under
 long-duration qualification or extend their results to a different artifact.
+
+## 2026-12-01 — Preserve native audio namespaces at the reference Edge
+
+Current-pair qualification under #119 exposed a deployment adapter mismatch:
+the `/rx` reference Edge retained only the legacy native audio cookie name.
+Current SDK namespace-qualified context cookies were discarded on the response
+and request paths. Viewer WSS readiness could therefore coexist with a rejected
+audio scope. A failing real HTTP proxy regression reproduces the missing cookie
+before changing the filter; this is distinct from the earlier QA-only omission
+of the SDK's hashed asset route.
+
+Accept only the existing name or its exact 32-hex namespace suffix, keep the
+current cookie's `/rx` or `/rx/` mount, and reject unrelated names/paths. Continue
+to exclude ingress account credentials and raw address headers. Legacy paired
+clients retain the root cookie rule. This supersedes the reference Edge's
+legacy-only cookie filter, not the Manager's accepted namespace design. It is an
+operator-side adapter change: the immutable Core/SDK/native artifact under long
+qualification stays unchanged. Bind subsequent browser evidence to the updated
+reference Edge's source/binary separately; no whole-candidate or UAT acceptance
+follows from the focused proxy regression.

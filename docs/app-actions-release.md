@@ -253,6 +253,20 @@ when an existing controller was already busy. This is best-effort bounded
 cleanup: an unresponsive browser or externally orphaned controller can still
 require operator recovery; never steal a session or silently restart the app.
 
+Firefox App 3.0.3 supersedes the cleanup signal policy above: ignore subsequent
+SIGTERM in the first termination handler, before raising the exception that
+unwinds into `finally`. Installing the policy only inside `finally` leaves a
+window where a second signal skips both `session.end` and socket closure.
+Manager cancellation and parent death can deliver repeated signals. The
+four-second Manager grace and forced cleanup remain unchanged; this does not
+guarantee cleanup of an unresponsive browser or a noncooperative process.
+
+The isolated action fixture exercises that window with a second real SIGTERM
+and retains foreign-session and session-creation-race checks. Its bounded
+admission helper may resubmit only the explicit `409 busy` rejection, which
+starts no handler. It records those rejections, never replays `control-busy` or
+`outcome-unknown`, and does not change the production SDK retry contract.
+
 HTTP body reads have a five-second deadline on the production HTTP transport
 and occur before acquiring the lifecycle lock. A slow upload must not block
 another runtime's stop/restart. Bounded schemas do not alone bound read time.

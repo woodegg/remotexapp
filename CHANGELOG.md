@@ -11,7 +11,10 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No additional changes recorded.
+- Firefox App 3.0.3 protects action cancellation cleanup from repeated SIGTERM
+  before unwinding, so a second termination cannot skip release of the handler's
+  own BiDi session. Foreign control sessions remain protected; no browser
+  restart or automatic action replay is added (#135).
 
 ## 0.17.6 — 2026-12-01
 

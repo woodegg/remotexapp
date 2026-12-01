@@ -35,3 +35,38 @@ with tempfile.TemporaryDirectory() as work:
  assert d['inputs']()[0]=='https://example.test'
 `],{stdio:'pipe'});
 });
+
+test('Firefox repeated termination during unwinding releases only its owned session',()=>{
+ execFileSync('/usr/bin/python3',['-B','-c',`
+import os,runpy,signal,sys
+sys.path.insert(0,'apps/firefox-esr')
+d=runpy.run_path('apps/firefox-esr/open-url.py')
+g=d['main'].__globals__
+events=[]
+class Socket:
+ def close(self): events.append('socket.closed')
+g['inputs']=lambda:('https://example.test',{'address':'127.0.0.1','port':23456},{'protocol':'webdriver-bidi'})
+g['connect']=lambda *args:(Socket(),object())
+def call(ws,ident,method,params):
+ events.append(method)
+ if method=='session.status': return {'ready':True}
+ if method=='session.new': os.kill(os.getpid(),signal.SIGTERM)
+ return {}
+g['call']=call
+# Inject a second real signal after the first starts unwinding, before the
+# finally block can install its own signal policy. No sleep or scheduling luck.
+lines=open('apps/firefox-esr/open-url.py').read().splitlines()
+cleanup=next(i+1 for i,line in enumerate(lines) if line=='        if attempted:')
+def interrupt(frame,event,arg):
+ if frame.f_code is d['main'].__code__ and event=='line' and frame.f_lineno==cleanup:
+  sys.settrace(None)
+  events.append('second.SIGTERM')
+  os.kill(os.getpid(),signal.SIGTERM)
+ return interrupt
+sys.settrace(interrupt)
+try: d['main']()
+except SystemExit: pass
+finally: sys.settrace(None)
+assert events==['session.status','session.new','second.SIGTERM','session.end','socket.closed'],events
+`],{stdio:'pipe'});
+});

@@ -100,7 +100,7 @@ eight-hour recording; private direct/real-TURN checks are not public WAN/NAT
 or UDP long-soak qualification. Physical devices, actual OS sleep, other CPU
 architectures and downstream host adoption retain their own evidence boundary.
 
-The shipped App packages are Edge 2.0.4, Firefox ESR 3.0.2, Kate 2.0.1,
+The shipped App packages are Edge 2.0.4, Firefox ESR 3.0.3, Kate 2.0.1,
 KWrite 2.0.1, LibreOffice 4.0.0, LightView 1.0.15, Mousepad 4.0.1 and XFCE
 user desktop 3.0.1. LightView's App version is separate from its upstream
 executable version.

@@ -7293,3 +7293,28 @@ build-policy correction, not permission to patch already qualified binaries or
 reinterpret the earlier UAT as acceptance of new bytes. Rebuild, inspect and
 qualify the new component and final candidate before publication. Keep all source
 and upstream patch identities, protocol and recovery/clipboard contracts intact.
+
+## 2026-12-01 — Protect Firefox action cleanup before signal unwinding (#135)
+
+Final archive qualification exposed intermittent Firefox control-session
+readiness failures after Manager SIGKILL, alongside a separate defined action
+admission `busy` rejection. Signal-only tracing on an isolated real browser
+observed multiple SIGTERM deliveries to one handler during Manager death.
+A deterministic Python signal control reproduces the old unwind window:
+a second SIGTERM before `finally` prevents both owned `session.end` and socket
+closure. Successful diagnostic retries alone do not establish why every prior
+intermittent failure occurred; retain their original failed results.
+
+Firefox App 3.0.3 ignores further SIGTERM at entry to the first termination
+handler, before raising its cancellation exception. This supersedes the policy
+that first protected cleanup inside `finally`; ownership, browser lifetime,
+Manager grace and ambiguous-result rules remain unchanged. No browser-specific
+Manager broker, foreign-session takeover or automatic action replay is added.
+Unit and real-browser repeated-termination controls qualify the repair, with
+fresh final-archive/platform qualification still required before publication.
+
+The live fixture may explicitly resubmit only a bounded pre-execution `busy`
+rejection and records the count. It preserves all negative assertions and never
+replays `control-busy`, transport failures or unknown outcomes. This is fixture
+coordination with the documented short lifecycle admission lock, not a new SDK
+retry policy or permission to declare an ambiguous mutation successful.

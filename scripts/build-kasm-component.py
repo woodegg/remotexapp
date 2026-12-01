@@ -11,6 +11,7 @@ import json
 import os
 import platform as host_platform
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import tarfile
@@ -53,6 +54,22 @@ def selected_patches(transport):
     return [p for p in sorted((COMPONENT / 'patches').glob('*.patch')) if transport == 'udp' or 'optional-udp' not in p.name]
 
 
+def source_path_flags(work):
+    # __FILE__/assert strings survive --strip-debug. Normalize them at compile
+    # time as well as debug paths; never edit a qualified binary afterwards.
+    return ['-ffile-prefix-map=' + str(work.resolve()) + '=/usr/src/remotexapp-kasm']
+
+
+def native_build_environment(work):
+    result = dict(os.environ)
+    flags = shlex.join(source_path_flags(work))
+    for name in ['CFLAGS', 'CXXFLAGS']:
+        # Autoconf uses these defaults only when the variables are unset.
+        # Supplying just the map would otherwise silently disable -O2.
+        result[name] = ' '.join(filter(None, [result.get(name, '-g -O2'), flags]))
+    return result
+
+
 def build(inputs, work, platform='ubuntu', transport='wss'):
     work.mkdir(parents=True, exist_ok=False)
     server, client = work / 'server', work / 'client'
@@ -62,7 +79,13 @@ def build(inputs, work, platform='ubuntu', transport='wss'):
     for patch in selected_patches(transport):
         target = server if patch.name.startswith('000') or '-server-' in patch.name else client
         run(['patch', '--batch', '-p1', '-i', str(patch)], target)
-    cmake_options = ['-DCMAKE_POLICY_VERSION_MINIMUM=3.5', '-DENABLE_PAM=OFF'] if platform == 'alpine' else []
+    flags = shlex.join(source_path_flags(work))
+    native_env = native_build_environment(work)
+    # CMake's RelWithDebInfo already supplies its optimization/debug defaults.
+    cmake_options = ['-DCMAKE_C_FLAGS=' + ' '.join(filter(None, [os.environ.get('CFLAGS', ''), flags])),
+                     '-DCMAKE_CXX_FLAGS=' + ' '.join(filter(None, [os.environ.get('CXXFLAGS', ''), flags]))]
+    if platform == 'alpine':
+        cmake_options += ['-DCMAKE_POLICY_VERSION_MINIMUM=3.5', '-DENABLE_PAM=OFF']
     run(['cmake', '.', '-DBUILD_VIEWER=OFF', '-DENABLE_GNUTLS=OFF',
          '-DCMAKE_BUILD_TYPE=RelWithDebInfo', *cmake_options], server)
     run(['make', '-j4'], server)
@@ -75,7 +98,8 @@ def build(inputs, work, platform='ubuntu', transport='wss'):
          '--disable-xvfb', '--disable-xwin', '--enable-glx', '--prefix=/opt/kasmweb',
          '--with-default-font-path=/usr/share/fonts/X11/misc,built-ins',
          '--without-dtrace', '--with-sha1=libcrypto', '--with-xkb-bin-directory=/usr/bin',
-         '--with-xkb-output=/var/lib/xkb', '--with-xkb-path=/usr/share/X11/xkb'], xorg)
+         '--with-xkb-output=/var/lib/xkb', '--with-xkb-path=/usr/share/X11/xkb'], xorg,
+        env=native_env)
     # Only the standalone Xvnc binary is shipped. Alpine's static codec
     # archives are not PIC and cannot build the unused Xorg loadable module.
     module_options = ['libvnc_la_LTLIBRARIES='] if platform == 'alpine' else []
@@ -148,6 +172,7 @@ def package(inputs, work, output, platform='ubuntu', transport='wss'):
               'linkage':'dynamic; target runtime libraries required',
               'archives':INPUTS, 'patches':patches, 'runtimeLibraryPackages':packages,
               'clientDependencies':{'pako':'2.1.0'}, 'clientBuilder':{'esbuild':'0.20.1'},
+              'nativeSourcePathPolicy':'compiler file-prefix-map to /usr/src/remotexapp-kasm',
               'transport':transport,
               'nativeTestCompiler':{
                   'command':os.environ.get('KASM_TEST_CXX', 'c++'),

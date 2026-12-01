@@ -3,7 +3,19 @@
 Source identity is maintained in [current-state.md](current-state.md). Earlier
 candidate labels are historical. Deployment is owned by each target's operator.
 
-## Core 0.17.6 / SDK 0.36.0 — audio resource retirement
+## Selected Core 0.17.6 / SDK 0.38.0 — integration recovery
+
+The owner accepted the assembled SDK 0.38 composition and requested formal
+publication on 2026-12-01. This includes #117/#119 automatic recovery and
+clipboard ordering, #120 LightView control sockets, #122 baseline-amd64 builds,
+#124 Firefox executable discovery, and the qualified reference Edge/Workbench
+fixes. See the [release/adoption guide](native-0.17.6-release.md) and
+[frozen engineering snapshot](../tests/native-audio/qualification-dc928fa.md).
+Qualification Issue #106 owns the exact final post-merge archive, its human
+acceptance and unchanged-byte publication; earlier candidate hashes cannot
+substitute for it. The entries below are the chronological origins of this train.
+
+## Earlier Core 0.17.6 / SDK 0.36.0 target — audio resource retirement
 
 The owner locked [Issue #104](https://github.com/woodegg/remotexapp/issues/104)
 for reproduction, implementation, regression and project-owned UAT on

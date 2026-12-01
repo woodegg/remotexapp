@@ -11,6 +11,40 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+No additional changes recorded.
+
+## 0.17.6 — 2026-12-01
+
+Target: `0.17.6`. SDK `0.38.0`; audio Worker `12`, bootstrap registry `10`.
+
+- Recover eligible integration intent across Manager epoch changes, transport
+  and renewal failures, Worker/graph faults, device restoration and ownership
+  handoff. Preserve explicit off, permissions, access and runtime retirement.
+- Repair clipboard A→B→A delivery, stale uploads/snapshots and invalid browser
+  reads; support bounded X11 INCR Append and responsive native clipboard I/O.
+  Clipboard-v4 fixes require the matching new immutable Kasm component.
+- Improve bounded audio scheduling/credit/queue behavior and native retirement,
+  including retained handles/errors and cross-document ownership. Buffering
+  can increase latency; no universal gap-free or physical-device claim.
+- Normalize native compiler source paths before packaging so stripped assertion
+  strings do not disclose private builder directories. Rebuild and qualify the
+  matching native component rather than editing an accepted binary (#133).
+- Correct endpoint reservations, baseline-amd64 publication, Firefox ESR PATH
+  resolution, LightView control sockets, reference Edge audio-cookie handling
+  and Host Workbench clipboard controls.
+- Include the migration/recovery contracts and scoped combined fault, pressure,
+  natural-duration and resource evidence. See the
+  [release/adoption guide](docs/native-0.17.6-release.md) for the final
+  exact-candidate publication boundary and retained observations.
+
+### Historical implementation checkpoints
+
+The entries below retain their original development status and qualification
+limits. A historical “pending” statement is not a current deployment or release
+status; the selected final archive and acceptance are recorded under
+[release qualification #106](https://github.com/woodegg/remotexapp/issues/106).
+
+
 - Preserve each clipboard direction selected in the Host Workbench before
   focusing its Viewer. Synchronous focus/state rendering could restore the old
   dropdown values before they reached the SDK, leaving automatic integration

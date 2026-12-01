@@ -1,5 +1,14 @@
 # Embedding-host migration to RemoteXApp 0.17
 
+The selected recovery release is **Core 0.17.6 / SDK 0.38.0 / Worker 12**.
+Start with the [0.17.6 release and adoption boundary](native-0.17.6-release.md).
+It supersedes the older development-readiness labels below for that selected
+pair; chronological mechanism/experiment sections keep their original status.
+The final archive identity, acceptance and publication are recorded under
+[#106](https://github.com/woodegg/remotexapp/issues/106), separately from the
+accepted assembled-candidate inputs. Upgrade the matching Core/SDK/native pair;
+a Core-only change does not replace existing runtime component pins.
+
 Use this guide to move a host application from the Core 0.15 legacy SDK or a
 Core 0.16 native integration to the **Core 0.17 series**. For the
 Core 0.17.3 / SDK 0.34.0 appearance update, see

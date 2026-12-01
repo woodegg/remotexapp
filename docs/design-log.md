@@ -7261,3 +7261,35 @@ operator-side adapter change: the immutable Core/SDK/native artifact under long
 qualification stays unchanged. Bind subsequent browser evidence to the updated
 reference Edge's source/binary separately; no whole-candidate or UAT acceptance
 follows from the focused proxy regression.
+
+## 2026-12-01 — Integrate the accepted recovery composition for publication
+
+The owner accepted the assembled Core0.17.6/SDK0.38/native-v4 composition and
+its independently served reference Edge/Host fixes, then requested formal
+release. Integrate those source changes and adoption records through the release
+PR; keep the accepted development archives and original diagnostics immutable.
+The Core package now embeds the accepted fixed Host module rather than relying
+on a private UAT overlay. That is a packaging/source composition change, not
+permission to reuse the earlier archive's VCS or human-acceptance identity.
+
+Build and qualify the exact final post-merge archive and bind its own acceptance
+before tagging. Keep runtime/SDK/native file equivalence and original scoped
+long/pressure evidence separate from final-archive verification. Publication
+promotes the hosted artifact without rebuilding and does not deploy downstream
+or change sandbox environments. See [release/adoption](native-0.17.6-release.md).
+
+## 2026-12-01 — Normalize native source paths before public packaging
+
+Publication inspection under #133 found absolute private builder paths in the
+accepted development Xkasmvnc's assertion/source strings despite debug stripping.
+Preserve that failed inspection and the earlier component identity. Apply GCC/
+Clang file-prefix mapping to both CMake C/C++ and Xorg configure C/C++ builds,
+using the stable public source root `/usr/src/remotexapp-kasm`. Corresponding
+source/provenance records describe the policy without recording private paths.
+
+Real C/C++ compiler controls reproduce the old disclosure and produce identical
+normalized binaries from two distinct space-containing build roots. This is a
+build-policy correction, not permission to patch already qualified binaries or
+reinterpret the earlier UAT as acceptance of new bytes. Rebuild, inspect and
+qualify the new component and final candidate before publication. Keep all source
+and upstream patch identities, protocol and recovery/clipboard contracts intact.

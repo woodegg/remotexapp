@@ -1,0 +1,71 @@
+{
+  "experiment": "P24",
+  "outcome": "pending",
+  "status": "Warm metadata-fenced descriptions avoid repeated component payload reads; native query controls are recorded separately and full product qualification remains pending.",
+  "primaryVariable": "Strict verification for every advisory description versus a bounded metadata-fenced description cache; activation validation remains strict.",
+  "scope": "Thirty warm operations per case over the same synthetic4MiB Kasm bundle. File reads are process rchar counters, not physical disk bandwidth. No audio, workload scaling or long-run slope inferred.",
+  "baselineSourceCommit": "603eb9afb8fe52a50c8415a3c336ec605055727c",
+  "baselineFunction": "versionFor (strict, still used outside advisory status)",
+  "candidateFunction": "manager.descriptionVersionFor",
+  "candidateSourcesSHA256": {
+    "cmd/remotexappd/version_description.go": "61dce28d5035ccfc1c122a0ef4c1ae51b99cd7fca6667c5e4e6fd61810975f4a",
+    "cmd/remotexappd/upgrade.go": "f3f9e3537977bacf29e93abc838ea02bbeb4577d7b8c7f77e22b9def7a99cd11",
+    "cmd/remotexappd/managed.go": "8ecc286a5990e2b6cedd1fc9fd7926348dc962572989584495266074c1a7ed5e",
+    "cmd/remotexappd/model.go": "bba1d5833b4e6da83c002b45790fda77385cb0577633370072afdb278cb30aa1"
+  },
+  "harnessSHA256": "e1677321d5d82d44c6107ea0ac92417d7d3930ba8a020603b7f1d543c9067a81",
+  "benchmarkSourceSHA256": "3a4529fb808e5a8089f67a6d77200262d88d5a3e30f224fb09d2c108818df7f9",
+  "fixturePayloadBytes": 4194304,
+  "cases": {
+    "verify-every-description": {
+      "operations": 30,
+      "ns/op": 11540149.0,
+      "read-B/op": 4195239.0,
+      "B/op": 228500.0,
+      "allocs/op": 328.0
+    },
+    "metadata-fenced-description": {
+      "operations": 30,
+      "ns/op": 215250.0,
+      "read-B/op": 4.033,
+      "B/op": 28376.0,
+      "allocs/op": 348.0
+    }
+  },
+  "nativeAfter": {
+    "experiment": "P24",
+    "sourceCommit": "c86b7c6af0a3de40fa2d35ba2d1f3334f2c4314f",
+    "scope": "Nine newly created and stopped synthetic runtimes; old baseline runtime identifiers were removed on ordinary Manager restart. Same3templates/count/component/pagecache workload, not identical runtime IDs. No audio running. No sole cause claim.",
+    "instanceCount": 9,
+    "componentPayloadBytes": 14524308,
+    "componentFiles": 86,
+    "cases": {
+      "/api/version": {
+        "samples": 3,
+        "medianWallSeconds": 0.008582213000408956,
+        "medianCPUSeconds": 0.0,
+        "medianReadCharacterBytes": 179,
+        "physicalReadBytes": 0
+      },
+      "instance": {
+        "samples": 3,
+        "medianWallSeconds": 0.012665981999816722,
+        "medianCPUSeconds": 0.01,
+        "medianReadCharacterBytes": 203,
+        "physicalReadBytes": 0
+      },
+      "/api/instances": {
+        "samples": 3,
+        "medianWallSeconds": 0.03271974500057695,
+        "medianCPUSeconds": 0.04,
+        "medianReadCharacterBytes": 181,
+        "physicalReadBytes": 0
+      }
+    }
+  },
+  "limits": [
+    "Native before/after controls use nine equivalent stopped synthetic runtimes, not identical runtime IDs; separate media repairs in the candidate are inactive in this workload.",
+    "No sole-cause claim for audio/render/transport failures.",
+    "Separate native fault, resource, natural/stress and final UAT gates remain."
+  ]
+}

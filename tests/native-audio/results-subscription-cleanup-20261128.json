@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-served-sdk-subscription-cleanup",
+  "releaseQualified": false,
+  "source": {
+    "baseProductCommit": "fa6fec9d080774c9c9500af0f0fee96e684e96d8",
+    "repairSourceSHA256": {
+      "cmd/remotexappd/web/sdk/audio-coordinator.js": "d2c7d52313acf417cd1dd2ad824f3bb52d582e24104264131963958b775bc505",
+      "cmd/remotexappd/web/sdk/audio-coordinator.test.mjs": "44d57339563f2a23a256bc5ba58fd730e66a589b209d693be8c2d475f81afb7b",
+      "cmd/remotexappd/native_audio_test.go": "4f1fa2409c8f1b4d1897ad41f680435c3784faf0f9b1ffcb822a1141bdded1df",
+      "tests/native-audio/browser-integration.mjs": "dea8cbf7e6f62034f1e9282d961a931fd6cf11dd79430aa2cc86e1c87fcd63b0"
+    },
+    "scope": "Current development SDK files served by the repository test-only Go/Pulse fixture. Source hashes remained unchanged throughout final attempt. This is not an immutable Core/full Manager/native retirement qualification."
+  },
+  "reproduction": {
+    "beforeRepair": "Explicit microphone off for A while B remains requested; source-owner retirement clears applied cache, no unsubscribe reaches server for A, B automatically recaptures and sends PCM to both retained server writers.",
+    "requestedAndEffectiveAOff": true,
+    "serverWritersImmediatelyAfterOff": 1,
+    "serverWritersAfterPeerRecovery": 2,
+    "oldActualControlTraceWithoutCredentials": [
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": true,
+        "mic": false
+      },
+      {
+        "op": "subscribe",
+        "slot": 2,
+        "speaker": true,
+        "mic": false
+      },
+      {
+        "op": "unsubscribe",
+        "slot": 1
+      },
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": false,
+        "mic": true
+      },
+      {
+        "op": "subscribe",
+        "slot": 2,
+        "speaker": true,
+        "mic": true
+      },
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": true,
+        "mic": true
+      },
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": true,
+        "mic": false
+      },
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": true,
+        "mic": true
+      },
+      {
+        "op": "subscribe",
+        "slot": 1,
+        "speaker": false,
+        "mic": true
+      },
+      {
+        "op": "subscribe",
+        "slot": 2,
+        "speaker": true,
+        "mic": false
+      },
+      {
+        "op": "subscribe",
+        "slot": 2,
+        "speaker": true,
+        "mic": true
+      }
+    ],
+    "disabledAInitialWindows": [
+      {
+        "amplitude": 1604.8281460430587,
+        "offsetSeconds": 0,
+        "rms": 2533.541020242222
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.1,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.2,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.3,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.4,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.5,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.6,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.7,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.8,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.9,
+        "rms": 0
+      },
+      {
+        "amplitude": 5070.2875061973045,
+        "offsetSeconds": 1,
+        "rms": 5018.292054615461
+      },
+      {
+        "amplitude": 7999.472618709475,
+        "offsetSeconds": 1.1,
+        "rms": 5656.481352285182
+      },
+      {
+        "amplitude": 7999.472888824359,
+        "offsetSeconds": 1.2,
+        "rms": 5656.481543290258
+      },
+      {
+        "amplitude": 7999.474004838411,
+        "offsetSeconds": 1.3,
+        "rms": 5656.482332429169
+      },
+      {
+        "amplitude": 7999.471762359342,
+        "offsetSeconds": 1.4,
+        "rms": 5656.480746766638
+      },
+      {
+        "amplitude": 7999.472654386817,
+        "offsetSeconds": 1.5,
+        "rms": 5656.481377495937
+      },
+      {
+        "amplitude": 7999.4735773880875,
+        "offsetSeconds": 1.6,
+        "rms": 5656.4820301579675
+      },
+      {
+        "amplitude": 7999.47411335863,
+        "offsetSeconds": 1.7,
+        "rms": 5656.482409111102
+      },
+      {
+        "amplitude": 7999.472024456141,
+        "offsetSeconds": 1.8,
+        "rms": 5656.480932136606
+      }
+    ],
+    "disabledALaterWindows": [
+      {
+        "amplitude": 7999.473243079049,
+        "offsetSeconds": 0,
+        "rms": 5656.4817937588205
+      },
+      {
+        "amplitude": 7999.472334442305,
+        "offsetSeconds": 0.1,
+        "rms": 5656.481151262093
+      },
+      {
+        "amplitude": 7999.472948523893,
+        "offsetSeconds": 0.2,
+        "rms": 5656.481585480059
+      },
+      {
+        "amplitude": 7999.473243079049,
+        "offsetSeconds": 0.3,
+        "rms": 5656.4817937588205
+      },
+      {
+        "amplitude": 7999.472334442305,
+        "offsetSeconds": 0.4,
+        "rms": 5656.481151262093
+      },
+      {
+        "amplitude": 7999.473224043773,
+        "offsetSeconds": 0.5,
+        "rms": 5656.481780315541
+      },
+      {
+        "amplitude": 7999.473071263212,
+        "offsetSeconds": 0.6,
+        "rms": 5656.481672272085
+      },
+      {
+        "amplitude": 7999.473197704886,
+        "offsetSeconds": 0.7,
+        "rms": 5656.481761660688
+      },
+      {
+        "amplitude": 7999.47264056993,
+        "offsetSeconds": 0.8,
+        "rms": 5656.4813677173315
+      },
+      {
+        "amplitude": 7999.4730662183465,
+        "offsetSeconds": 0.9,
+        "rms": 5656.481668681072
+      },
+      {
+        "amplitude": 7999.472876244598,
+        "offsetSeconds": 1,
+        "rms": 5656.481534358763
+      },
+      {
+        "amplitude": 5559.770381517724,
+        "offsetSeconds": 1.1,
+        "rms": 5218.823290064214
+      },
+      {
+        "amplitude": 3267.964598626359,
+        "offsetSeconds": 1.2,
+        "rms": 5209.712814781637
+      },
+      {
+        "amplitude": 4319.777386352564,
+        "offsetSeconds": 1.3,
+        "rms": 5060.756554895391
+      },
+      {
+        "amplitude": 4779.55555551345,
+        "offsetSeconds": 1.4,
+        "rms": 5062.5808754651025
+      },
+      {
+        "amplitude": 7999.4724495692335,
+        "offsetSeconds": 1.5,
+        "rms": 5656.481232713644
+      },
+      {
+        "amplitude": 7999.470441480605,
+        "offsetSeconds": 1.6,
+        "rms": 5656.479812789929
+      },
+      {
+        "amplitude": 7999.471887749279,
+        "offsetSeconds": 1.7,
+        "rms": 5656.480835473884
+      },
+      {
+        "amplitude": 7999.4721869891155,
+        "offsetSeconds": 1.8,
+        "rms": 5656.481047049039
+      }
+    ],
+    "actualPrivatePulseWriterSurvived": true
+  },
+  "repair": {
+    "invariant": "Track a possibly applied server subscription independently of the applied configuration cache. Preserve cleanup through capture loss, explicit off, unavailable domain and failed unsubscribe; clear on ACK or connection retirement.",
+    "publicAPIOrWireChange": false,
+    "focusedCoordinatorTestsPassed": 38,
+    "newRegressions": [
+      "capture owner off with peer recovery",
+      "device loss followed by off with healthy speaker",
+      "unsubscribe failure retains cleanup for retry",
+      "unavailable domain after source cache invalidation"
+    ]
+  },
+  "finalBrowserAttempt": {
+    "passed": true,
+    "checks": [
+      "acquiring three interests opens no audio channel",
+      "no audio device before explicit action",
+      "first speaker creates one WSS",
+      "two sessions and three tabs reuse one WSS",
+      "exactly one playback owner",
+      "fifty same-page owners reuse one document hub without capture or Context creation",
+      "retiring transient owners preserves the other tabs shared audio channel",
+      "remote 440 Hz reaches actual browser playback graph",
+      "second session 660 Hz reaches shared playback graph",
+      "same-session off is shared across tabs",
+      "turning off A preserves B and shared channel",
+      "880 Hz synthetic browser mic is read back in selected remote session",
+      "unselected session mic stays silent",
+      "multi-target mic uses exactly one capture",
+      "multi-target remote readback works",
+      "one unavailable domain preserves the shared connection and other mic target",
+      "unavailable domain does not interrupt the other speaker",
+      "domain recovery restores requested mic with the existing capture",
+      "disabling A mic preserves B mic",
+      "other browser profile sees explicit writer conflict",
+      "rejected writer opens no microphone",
+      "explicit takeover revokes previous target writer",
+      "still-requested previous source is fenced without a device reopen",
+      "owner closure restores the original profile mic intent",
+      "all audio off releases WSS/readers/writers",
+      "revoking active microphone permission retires writer and preserves speaker",
+      "granted permission automatically restores still-requested microphone",
+      "permission denial is explicit and opens no audio WSS",
+      "late permission after cancellation releases tracks",
+      "audio domain replacement obtains current writer authority automatically",
+      "replacement domain produces real playback",
+      "closing playback owner hands off once to an unlocked tab",
+      "last session reference releases its speaker and channel",
+      "silent exit creates one distinct native Worker target",
+      "silent SharedWorker exit restores both intents without a fresh capture",
+      "the same live handle recovers both effects without another enable call",
+      "replacement worker restores real speaker playback",
+      "automatic mic recovery on the same handle restores real readback",
+      "server retirement of final App closes shared channel and microphone",
+      "browser exceptions absent"
+    ],
+    "offAWindows": [
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.1,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.2,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.3,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.4,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.5,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.6,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.7,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.8,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 0.9,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.1,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.2,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.3,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.4,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.5,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.6,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.7,
+        "rms": 0
+      },
+      {
+        "amplitude": 0,
+        "offsetSeconds": 1.8,
+        "rms": 0
+      }
+    ],
+    "activeBMaximumAmplitude": 7999.473507944714,
+    "workerFreshPlaybackWindows": [
+      0,
+      0.04336927056785595,
+      0.17776674541224613,
+      0.08877704156027269,
+      0.10254641832220578,
+      0.1399623088781567,
+      0.18113188438848102,
+      0.1830856173455251,
+      0.18308561817416089,
+      0.18308561724648878,
+      0.18308561831720935,
+      0.18130446472158557,
+      0.15697694527502257,
+      0.08907830400657758,
+      0.09112382794824703,
+      0.13581210993828835,
+      0.1790844531526553,
+      0.1464821294195125
+    ],
+    "cleanup": {
+      "connections": 0,
+      "readers": 0,
+      "writers": 0
+    },
+    "nativeReplacementAndNewConnectionRequired": true
+  },
+  "qualificationSeparation": {
+    "earlierFirstRepairAttempt": "PASS40 independently on interim repair; no concatenation with final40.",
+    "prematureRecoveryMeasurementFailures": "Two earlier attempts accepted unchanged old connected flags immediately after self.close and measured before recovery. Requiring a changed connection ID and distinct native Worker target fixes the test wait; fresh PCM thresholds remain unchanged.",
+    "excludedSetupAttempts": "Invalid WAV, omitted fixture runtime, missing diagnostic import and collapsed nested console observations are preserved privately and excluded from qualification.",
+    "limits": [
+      "Synthetic headless Chrome/Pulse and test-only runtime resolver, not physical input/output quality, full App supervision, WAN, platform matrix or long-duration resources.",
+      "No final exact-artifact native multi-document, natural8h, independent90min1000mixedstress, production release or humanUAT acceptance.",
+      "Prior fa6 fifty-owner/native resource evidence binds the prior product; it cannot qualify this new implementation."
+    ]
+  },
+  "privateEvidenceSHA256": {
+    "run-r7/results.json": "9a0004acedd2c6fd105efd579a0a78e9247427cfe4ed11ca716a2c5bb055da0d",
+    "worker-trace-r7.json": "991ca872194340bc1c9e00771b2ef62e520f4e5111b0776a9078cd176a23bff1",
+    "pulse-samples-r7.jsonl": "aff5f6cc2fae9f51a5360a7aa1be6c40fd3d8e8e1f5301f5d0fe32611a0d308f",
+    "run-r4/results.json": "d31636df31d08b546b83ffe5cee9e170ff531518f17ab23fe2d134f6236a36e8",
+    "run-r10/results.json": "733c510d0fc13c65f9ea372e4ff35465a5884594be5a1fb3705626b86e1fa5ca",
+    "run-r11/results.json": "b073d325d152c632b9b0b9ece449b7467d1024e220e8799eed93a10005f367ba",
+    "off-subscription-red.log": "552dab46a4ea81dddfb942c26071f7d4ff32dcfc7087062abd64cc41f8f8c5a2",
+    "unavailable-subscription-red.log": "5a9d7ac47903e5f5a9708748430bb0ddfcf85ed12e8dc490ae8e21170ffa8707",
+    "off-subscription-green-final.log": "b7d786e782d058040876cfd0342214e16fb99cf80cd5e99468aa1877ee1fcf90",
+    "fullCheck": "8f48bbcccc530ee6dd48f675dde5fca80d3dbca42f6b1b2165cf9bdddf5e6719",
+    "coverage": "1e2bcb252a2a6a7359df629d302394f528773112d18b98eaa1a621452e280dd9",
+    "evidenceChecks": "faa25c2a7f0756072f3007a451a672af1642b29c4166afed169a73e9b88c15bd"
+  },
+  "gates": {
+    "fullCheckPassed": true,
+    "coveragePassed": true,
+    "sdkCoverage": {
+      "lines": 92.52,
+      "branches": 86.13,
+      "functions": 88.23
+    },
+    "privateTmpMountNamespace": true,
+    "sourceTestsRunNonRoot": true,
+    "publicSensitiveEvidencePerformanceChecksPassed": true
+  }
+}

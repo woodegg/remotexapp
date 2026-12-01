@@ -6,6 +6,16 @@ Use [Issues, PRs and Milestones](development-workflow.md) to track requirements,
 review and release acceptance. Build candidates from the exact post-merge
 commit; a passing PR test merge is not the publication identity.
 
+The Linux amd64 publication builder is pinned to Ubuntu 24.04 with
+`GOAMD64=v1`; ordinary CI may exercise newer distributions. The CGO gateway
+also links native C startup objects, so Go's CPU setting alone does not make
+the whole executable portable. Packaging and candidate verification check all
+four ELF required-ISA notes and reject a requirement above x86-64 baseline.
+This complements actual gateway/Viewer execution on baseline and newer test
+hosts. It does not certify unmarked instructions, every dependency ABI, or
+hardware that has not been tested. A failed portability candidate requires a
+new immutable build and fresh qualification, never a binary replaced in place.
+
 ## Prepare
 
 1. Update `VERSION`, the `Unreleased` target in `CHANGELOG.md`, and SDK or

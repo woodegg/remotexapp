@@ -9,8 +9,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -21,11 +23,16 @@ const audioLease = 30 * time.Second
 const audioMaxRoutes = 8
 const audioMaxScopes = 64
 const audioGrantPrefix = "remotexapp-audio."
+const audioPCMQueueLimit = 8
+
+// Reconfiguration can emit removal plus replacement state for every route.
+const audioControlQueueReserve = 2 * audioMaxRoutes
 
 var errAudioGenerationRetired = errors.New("audio runtime generation retired")
 
 type audioScope struct {
 	id, principal, login, client string
+	namespace                    string
 	seen                         time.Time
 	connection                   *audioConnection
 }
@@ -62,20 +69,28 @@ type audioConnection struct {
 	expires     time.Time
 	routes      map[byte]*audioRoute
 	output      chan audioOutput
+	queuedPCM   atomic.Int32
 	done        chan struct{}
 	once        sync.Once
 	sequence    uint32
 	hasSequence bool
 	dropped     uint64
 }
+
+func newAudioConnection(service *audioService, scope *audioScope) *audioConnection {
+	return &audioConnection{service: service, scope: scope, id: audioToken(), expires: time.Now().Add(audioLease),
+		routes: map[byte]*audioRoute{}, output: make(chan audioOutput, audioPCMQueueLimit+audioControlQueueReserve), done: make(chan struct{})}
+}
+
 type audioService struct {
-	closed     bool
-	mu         sync.Mutex
-	id, cookie string
-	scopes     map[[32]byte]*audioScope
-	grants     map[[32]byte]*audioGrant
-	hubs       map[string]*audioHub
-	resolve    func(string, int64) (sessionaudio.Record, error)
+	closed            bool
+	mu                sync.Mutex
+	id, cookie        string
+	identityNamespace [32]byte
+	scopes            map[[32]byte]*audioScope
+	grants            map[[32]byte]*audioGrant
+	hubs              map[string]*audioHub
+	resolve           func(string, int64) (sessionaudio.Record, error)
 }
 
 func audioToken() string {
@@ -87,7 +102,7 @@ func audioToken() string {
 }
 func newAudioService(cookieIdentity string, resolve func(string, int64) (sessionaudio.Record, error)) *audioService {
 	hash := sha256.Sum256([]byte(cookieIdentity))
-	return &audioService{id: audioToken(), cookie: fmt.Sprintf("rxa_audio_%x", hash[:6]), scopes: map[[32]byte]*audioScope{}, grants: map[[32]byte]*audioGrant{}, hubs: map[string]*audioHub{}, resolve: resolve}
+	return &audioService{id: audioToken(), cookie: fmt.Sprintf("rxa_audio_%x", hash[:6]), identityNamespace: hash, scopes: map[[32]byte]*audioScope{}, grants: map[[32]byte]*audioGrant{}, hubs: map[string]*audioHub{}, resolve: resolve}
 }
 func (m *manager) audioService() *audioService {
 	m.audioOnce.Do(func() { m.audio = newAudioService(m.cfg.stateDir+"\n"+m.cfg.listen, m.resolveAudioDomain) })
@@ -101,6 +116,11 @@ func (m *manager) resolveAudioDomain(id string, generation int64) (sessionaudio.
 	defer m.lifecycleMu.Unlock()
 	item := m.get(id)
 	if item == nil || item.SessionGeneration != generation {
+		return sessionaudio.Record{}, errAudioGenerationRetired
+	}
+	// Stopped records retain their old generation until a later explicit start.
+	// That retained metadata is not a temporarily unavailable audio domain.
+	if item.State == "stopped" || item.State == "stopping" || item.SessionState == "stopped" || item.SessionState == "stopping" {
 		return sessionaudio.Record{}, errAudioGenerationRetired
 	}
 	if !isKasm(item) || item.Components.NativeAudio != sessionaudio.Protocol || item.SessionState != "running" || (item.State != "ready" && item.State != "server-ready") {
@@ -134,8 +154,52 @@ func (a *audioService) loginBinding(r *http.Request) string {
 	return loginBinding(r, a.cookie)
 }
 
-func (a *audioService) scopeLocked(r *http.Request) *audioScope {
-	cookie, err := r.Cookie(a.cookie)
+// Correlate the existing ingress principal across cookie and service epochs.
+// This is not a credential or a login-session identifier. In development mode
+// it identifies only that Manager's configured development trust domain.
+func (a *audioService) principalBinding(r *http.Request, namespace string) string {
+	hash := sha256.New()
+	hash.Write(a.identityNamespace[:])
+	if namespace != "" {
+		hash.Write([]byte("\x00audio-namespace-v1\x00" + namespace))
+	}
+	hash.Write([]byte("\x00audio-principal-v1\x00"))
+	hash.Write([]byte(grantIdentity(r)))
+	return hex.EncodeToString(hash.Sum(nil))
+}
+
+// The public Manager base partitions browser cookies even when independent
+// containers share internal paths/listen addresses. It is not authentication.
+func audioNamespacePath(namespace string) (string, error) {
+	if namespace == "" {
+		return "/", nil // Legacy paired clients retain their original selector.
+	}
+	u, err := url.Parse(namespace)
+	if err != nil || len(namespace) > 2048 || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" || u.User != nil || u.Opaque != "" || u.RawQuery != "" || u.ForceQuery || strings.Contains(namespace, "#") {
+		return "", errors.New("invalid audio namespace")
+	}
+	for _, c := range u.Path {
+		if c < 32 || c == 127 || c == ';' || c == '\\' {
+			return "", errors.New("invalid audio namespace path")
+		}
+	}
+	path := u.EscapedPath()
+	if path == "" {
+		path = "/"
+	}
+	return path, nil
+}
+
+func (a *audioService) cookieName(namespace string) string {
+	if namespace == "" {
+		return a.cookie
+	}
+	hash := sha256.Sum256([]byte(namespace))
+	return fmt.Sprintf("%s_%x", a.cookie, hash[:16])
+}
+
+func (a *audioService) scopeLocked(r *http.Request, namespace string) *audioScope {
+	cookie, err := r.Cookie(a.cookieName(namespace))
 	if err != nil {
 		return nil
 	}
@@ -144,7 +208,7 @@ func (a *audioService) scopeLocked(r *http.Request) *audioScope {
 		return nil
 	}
 	scope := a.scopes[key]
-	if scope == nil || scope.principal != grantIdentity(r) || scope.login != a.loginBinding(r) {
+	if scope == nil || scope.namespace != namespace || scope.principal != grantIdentity(r) || scope.login != a.loginBinding(r) {
 		return nil
 	}
 	return scope
@@ -164,7 +228,35 @@ func (a *audioService) pruneLocked() {
 	}
 }
 
+// A forgotten browser cookie must not consume a scope for twenty-four hours
+// under pressure. Never evict a live channel or a pending one-use grant.
+func (a *audioService) makeScopeRoomLocked() bool {
+	if len(a.scopes) < audioMaxScopes {
+		return true
+	}
+	protected := make(map[*audioScope]bool, len(a.grants))
+	for _, grant := range a.grants {
+		protected[grant.scope] = true
+	}
+	var oldest *audioScope
+	var oldestKey [32]byte
+	for key, scope := range a.scopes {
+		if scope.connection != nil || protected[scope] {
+			continue
+		}
+		if oldest == nil || scope.seen.Before(oldest.seen) || (scope.seen.Equal(oldest.seen) && scope.id < oldest.id) {
+			oldest, oldestKey = scope, key
+		}
+	}
+	if oldest == nil {
+		return false
+	}
+	delete(a.scopes, oldestKey)
+	return true
+}
+
 type audioRequest struct {
+	Namespace  string `json:"namespace,omitempty"`
 	Scope      string `json:"scope"`
 	Client     string `json:"client"`
 	Connection string `json:"connection"`
@@ -189,6 +281,12 @@ func (a *audioService) serve(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 400, "invalid audio request")
 		return
 	}
+	cookiePath, err := audioNamespacePath(req.Namespace)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid audio namespace")
+		return
+	}
+	cookieName := a.cookieName(req.Namespace)
 	// Resolve outside audio.mu: lifecycle fencing acquires lifecycleMu first.
 	var record sessionaudio.Record
 	if action == "route" {
@@ -210,31 +308,31 @@ func (a *audioService) serve(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 503, "audio service is draining")
 		return
 	}
-	scope := a.scopeLocked(r)
+	scope := a.scopeLocked(r, req.Namespace)
 	if action == "context" {
 		if scope == nil {
 			// If the authentication principal changed, retire the old cookie epoch.
-			if cookie, err := r.Cookie(a.cookie); err == nil {
+			if cookie, err := r.Cookie(cookieName); err == nil {
 				key, _ := grantKey(cookie.Value)
-				if old := a.scopes[key]; old != nil {
+				if old := a.scopes[key]; old != nil && old.namespace == req.Namespace {
 					if old.connection != nil {
 						old.connection.closeLocked("account-changed")
 					}
 					delete(a.scopes, key)
 				}
 			}
-			if len(a.scopes) >= audioMaxScopes {
+			if !a.makeScopeRoomLocked() {
 				writeError(w, 429, "audio scope capacity reached")
 				return
 			}
 			token := audioToken()
 			key, _ := grantKey(token)
-			scope = &audioScope{id: audioToken(), principal: grantIdentity(r), login: a.loginBinding(r), seen: time.Now()}
+			scope = &audioScope{id: audioToken(), namespace: req.Namespace, principal: grantIdentity(r), login: a.loginBinding(r), seen: time.Now()}
 			a.scopes[key] = scope
-			http.SetCookie(w, &http.Cookie{Name: a.cookie, Value: token, Path: "/", HttpOnly: true, Secure: r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https"), SameSite: http.SameSiteStrictMode})
+			http.SetCookie(w, &http.Cookie{Name: cookieName, Value: token, Path: cookiePath, HttpOnly: true, Secure: r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https"), SameSite: http.SameSiteStrictMode})
 		}
 		scope.seen = time.Now()
-		writeJSON(w, 200, map[string]any{"service": a.id, "scope": scope.id, "login": scope.login, "protocol": sessionaudio.Protocol, "maxRoutes": audioMaxRoutes, "renewAfterMs": 10000, "expiresInMs": audioLease.Milliseconds()})
+		writeJSON(w, 200, map[string]any{"namespace": scope.namespace, "service": a.id, "scope": scope.id, "principal": a.principalBinding(r, scope.namespace), "login": scope.login, "protocol": sessionaudio.Protocol, "maxRoutes": audioMaxRoutes, "renewAfterMs": 10000, "expiresInMs": audioLease.Milliseconds()})
 		return
 	}
 	if scope == nil || req.Scope != scope.id {
@@ -257,7 +355,7 @@ func (a *audioService) serve(w http.ResponseWriter, r *http.Request) {
 				delete(a.grants, key)
 			}
 		}
-		http.SetCookie(w, &http.Cookie{Name: a.cookie, Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteStrictMode})
+		http.SetCookie(w, &http.Cookie{Name: cookieName, Path: cookiePath, MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteStrictMode})
 		writeJSON(w, 200, map[string]bool{"ok": true})
 	case "grant":
 		if !validRequestID(req.Client) || len(req.Client) > 64 {
@@ -322,8 +420,11 @@ func (a *audioService) upgrade(w http.ResponseWriter, r *http.Request) {
 	}
 	key, valid := grantKey(strings.TrimPrefix(protocol, audioGrantPrefix))
 	a.mu.Lock()
-	scope := a.scopeLocked(r)
 	g := a.grants[key]
+	var scope *audioScope
+	if g != nil {
+		scope = a.scopeLocked(r, g.scope.namespace)
+	}
 	if a.closed || !valid || g == nil || scope == nil || g.scope != scope || g.runtime != "" || !time.Now().Before(g.expires) || scope.connection != nil {
 		a.mu.Unlock()
 		writeError(w, 403, "audio grant rejected")
@@ -331,7 +432,7 @@ func (a *audioService) upgrade(w http.ResponseWriter, r *http.Request) {
 	}
 	delete(a.grants, key)
 	// Reserve before upgrade so two simultaneous handshakes cannot own one scope.
-	c := &audioConnection{service: a, scope: scope, id: audioToken(), expires: time.Now().Add(audioLease), routes: map[byte]*audioRoute{}, output: make(chan audioOutput, 8), done: make(chan struct{})}
+	c := newAudioConnection(a, scope)
 	scope.connection = c
 	up := websocket.Upgrader{ReadBufferSize: 4096, WriteBufferSize: 4096, CheckOrigin: sameOrigin, Subprotocols: []string{protocol}}
 	socket, err := up.Upgrade(w, r, nil)
@@ -392,9 +493,18 @@ func (c *audioConnection) sendJSON(value any) {
 	}
 }
 func (c *audioConnection) sendPCM(data []byte) {
+	// Reserve space for control replies without moving them ahead of older PCM.
+	// A shared full PCM/control queue otherwise closes the entire connection on
+	// an ordinary route acknowledgment. Keep the existing eight-PCM-frame cap.
+	if c.queuedPCM.Add(1) > audioPCMQueueLimit {
+		c.queuedPCM.Add(-1)
+		c.dropped++
+		return
+	}
 	select {
 	case c.output <- audioOutput{websocket.BinaryMessage, data}:
 	default:
+		c.queuedPCM.Add(-1)
 		c.dropped++
 	}
 }
@@ -406,6 +516,9 @@ func (c *audioConnection) writeLoop() {
 		case <-c.done:
 			return
 		case out := <-c.output:
+			if out.kind == websocket.BinaryMessage {
+				c.queuedPCM.Add(-1)
+			}
 			_ = c.socket.SetWriteDeadline(time.Now().Add(3 * time.Second))
 			if c.socket.WriteMessage(out.kind, out.data) != nil {
 				c.socket.Close()

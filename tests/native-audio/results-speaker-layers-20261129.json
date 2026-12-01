@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-11-29",
+  "status": "diagnostic-layer-separation-root-cause-incomplete",
+  "releaseQualified": false,
+  "artifact": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "coreSHA256": "a98fac31468b6c3ce3dd475cd9c861e136ed2191c8e34f0262c570fad151750b",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "sdkBundleSHA256": "84d9df89935f1bee6fd4db08447002c86bd0bf93280c68355e0c97726f952ebb"
+  },
+  "scope": "Owned headed Chrome, private synthetic Pulse devices, immutable default SDK/Core/Kasm. Diagnostic only, not natural-duration, stress, all-class or release qualification. Runtime identifiers and raw synthetic PCM stay outside Git.",
+  "preservedFailures": [
+    {
+      "attempt": "final-collector mixed preflight",
+      "completedFaultRounds": 19,
+      "acknowledgedIntegrationOperations": 396,
+      "stage": "Initial speaker baseline, before UI-stall injection",
+      "speakerCoherentEnergy": 0.6746170503644612,
+      "rawSignalAvailable": false,
+      "disposition": "Failed; root not established by this sample. Independent artifact/native/process/profile cleanup passed."
+    },
+    {
+      "attempt": "first raw speaker diagnostic",
+      "stage": "Playback owner UI-stall window, after an eligible baseline",
+      "actualUIStallMilliseconds": 3500,
+      "speakerCoherentEnergy": 0.720352370295078,
+      "microphoneCoherentEnergy": 0.9127184108701897,
+      "parallelRemoteSpeakerMonitorCoherentEnergy": 0.9999999979224781,
+      "maximumLocalNearZeroRunMilliseconds": 25.291666666666668,
+      "rawResultSHA256": "9a68067648d6520ff28d5f2dc3f1074b1b9376cec9842339dd5cb54e0345b8b7",
+      "disposition": "Failed; raw signal and primary assertion preserved, independent artifact/native/process/profile cleanup passed."
+    }
+  ],
+  "nativeControl": {
+    "caseCount": 16,
+    "actualUIStalls": 8,
+    "stallMilliseconds": 3500,
+    "recordedWindows": 32,
+    "persistentWindowSeconds": 2,
+    "shortLivedWindowSeconds": 1.5,
+    "minimumCoherentEnergy": 0.9999999714746938,
+    "generatedToneHz": 1711,
+    "sampleRate": 48000,
+    "realGrantedMicrophoneInHalfTheCases": true,
+    "captureCreditsUseDirectWorkerPort": true,
+    "sdkLoaded": false,
+    "concurrentThreeViewerLoad": false,
+    "profileRemoved": true,
+    "pageErrors": [],
+    "producerError": null,
+    "disposition": "Passed scoped native and recorder-crossover control; not a matched-load SDK causal proof.",
+    "rawResultSHA256": "41e9b7eff022ebc4a251b544f6f1018612b8fe0256bfcd7669ce448dd7e325f8",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "passiveRenderControl": {
+    "sdkAndProductionWorkletBytesUnchanged": true,
+    "apps": 3,
+    "documents": 2,
+    "viewers": 3,
+    "additionalObserver": "Bounded16-second native render/capture tap with silent output and direct collector port; diagnostic observer can perturb scheduling.",
+    "sdkNativeRenderTapCoherentEnergyAfterSettling": "Each1-second speaker window from seconds4 through15 is approximately1.0 in the first arm; second arm is complete after its initial tone onset.",
+    "earlyImpairedLocalToRenderTapCorrelations": [
+      0.9966047121291959,
+      0.9997236553480229,
+      0.9982673043008382
+    ],
+    "secondArmImpairedInitialLocalCoherentEnergy": 0.25134485092897174,
+    "secondArmImpairedInitialLocalBestRenderTapCorrelation": 0.50134,
+    "strictDuringStallOutputCoherentEnergy": [
+      0.9999999697894052,
+      0.9941982380143038
+    ],
+    "strictDuringStallMicrophoneCoherentEnergy": [
+      0.9999999391711093,
+      0.9999999391754867
+    ],
+    "disposition": "Passed scoped diagnostic after completed baseline. Distinct impairment stages remain unresolved; this later pass does not waive prior failures.",
+    "rawResultSHA256": "83ab829da43bdcb67defb8629cf3df85f8c5bc0ab4a8a7effc54491fad3ced3c",
+    "independentAudit": {
+      "corePrograms": 4,
+      "nativeComponentFiles": 86,
+      "servedSDKSourceFiles": 5,
+      "defaultBundleVerified": true,
+      "allOwnedAppsStopped": true,
+      "viewerAndAudioSocketsRemaining": 0,
+      "exactProfileProcessesRemaining": 0,
+      "dedicatedUIDRuntimeProcessesRemaining": 0,
+      "observerEndpointOriginalBytesRestored": true
+    }
+  },
+  "excludedSetupAttempt": "A separate passive-tap attempt was blocked by the strict fixture CSP before installation or UI-stall sampling. Its failed record and independent cleanup are retained. A same-origin diagnostic asset corrected only the observer setup.",
+  "conclusions": [
+    "Whole-window coherent energy must not be reported as packet loss or missing-audio percentage.",
+    "Actual short gaps exist; a pure detector change is not a proven repair.",
+    "Some early final-output impairments match data already at the playback render node. Upstream frame arrival versus queue starvation has not yet been separated; aggregate underruns across three routes are not per-route proof.",
+    "Another impaired local window has no corresponding impaired render-tap signal, so the downstream output boundary requires separate investigation.",
+    "The next causal control keeps the actual SDK context, routes, capture, device and concurrent workload while selecting native versus SDK audible gain. Identity-aligned input-frame tracing remains separate."
+  ],
+  "remaining": [
+    "Prove and repair relevant upstream/input-queue and downstream output causes without weakening original gates.",
+    "Repeat exact final uninstrumented fault and natural-phase preflights.",
+    "Complete natural8h and independent90min/1000 acknowledged-operation stress intervals, then native/process/resource review.",
+    "Complete the24-class disposition audit, exact immutable candidate qualification and one final human UAT."
+  ],
+  "collectorTimingCorrection": {
+    "recordedDate": "2026-11-29",
+    "status": "historical-remote-monitor-alignment-not-proven",
+    "problem": "The controller submitted a producer, blocking UI-stall observer and three recorders to four executor slots. The remote speaker recorder was queued behind another task.",
+    "consequence": "The historical parallelRemoteSpeakerMonitorCoherentEnergy field describes its recorded signal, but that window is not a simultaneous source reference for the failing local window. It cannot assign the fault to the downstream boundary.",
+    "counterfactual": {
+      "fourSlotsStartAllFiveTasks": false,
+      "fiveSlotsStartAllFiveTasks": true
+    },
+    "repairEquipmentScope": "A private persistent native probe confirms pacat connection before PCM, prepares and continuously drains recorder streams before fault injection, and records actual first/last byte receipt times. It uses existing owned stdio and no network listener. Four native equipment controls pass, including a five-second source-start delay that defeats fixed-sleep readbacks. Product and repaired immutable browser qualification remain separate.",
+    "originalFailuresRetained": true,
+    "waveformFormulaAndThresholdsChanged": false
+  }
+}

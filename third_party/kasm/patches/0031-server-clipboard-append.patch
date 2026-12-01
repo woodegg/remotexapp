@@ -1,0 +1,27 @@
+--- a/unix/xserver/hw/vnc/vncSelection.c
++++ b/unix/xserver/hw/vnc/vncSelection.c
+@@ -720,10 +720,23 @@
+   if (!snapshot.window || stuff->window != snapshot.window->drawable.id) return origProcChangeProperty(client);
+   /* Bound this private requestor's allocation before Xorg copies the property. */
+   if (client != snapshot.client || !vncSnapshotCurrent() || stuff->property != snapshot.target ||
+-      stuff->mode != PropModeReplace || (snapshot.target == xaTARGETS && (stuff->format != 32 || stuff->nUnits > 256)) || (stuff->format != 8 && stuff->format != 32) ||
++      (stuff->mode != PropModeReplace && stuff->mode != PropModeAppend) || (snapshot.target == xaTARGETS && (stuff->format != 32 || stuff->nUnits > 256)) || (stuff->format != 8 && stuff->format != 32) ||
+       stuff->nUnits > (NATIVE_CLIPBOARD_LIMIT + 1) / (stuff->format / 8)) {
+     vncSnapshotCancel();
+     return BadValue;
++  }
++  /* ICCCM INCR owners may Append after the requestor deletes each chunk.
++     Bound the complete resulting property before Xorg allocates it, including
++     ordinary owners that assemble one property with several Append requests. */
++  if (stuff->mode == PropModeAppend) {
++    PropertyPtr previous;
++    const unsigned maxUnits = snapshot.target == xaTARGETS ? 256 :
++      (NATIVE_CLIPBOARD_LIMIT + 1) / (stuff->format / 8);
++    if (dixLookupProperty(&previous, snapshot.window, snapshot.target, serverClient, DixReadAccess) == Success &&
++        (previous->format != stuff->format || previous->size > maxUnits - stuff->nUnits)) {
++      vncSnapshotCancel();
++      return BadValue;
++    }
+   }
+   int result = origProcChangeProperty(client);
+   if (result != Success) { vncSnapshotCancel(); return result; }

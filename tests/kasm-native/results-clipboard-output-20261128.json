@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T02:58:48.405503+00:00",
+  "status": "passed-scoped-ten-cycle-native-output-and-gone-lease-recovery",
+  "releaseQualified": false,
+  "scope": "Complete scoped 15-check actual headed Chrome/default SDK/Kasm/X11 control; two Viewers/one Mousepad, ten bounded40s nonreader cycles, eight independent synthetic10MiB sources per cycle. Exact healthy-peer payloads, fresh automatic copy after recovery, actual retired lease410, real ingress-principal denial and cleanup. No SDK override or RFB method replacement in this positive control.",
+  "artifact": {
+    "sourceCommit": "e907494217444892517f54ef5eff06c32964b45c",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "coreSHA256": "5dd4c49d1a731f632337cadfe016a814bf5992a0f5b77c6c0aa7a87810c40655",
+    "programSHA256": {
+      "remotexappd": "5dd4c49d1a731f632337cadfe016a814bf5992a0f5b77c6c0aa7a87810c40655",
+      "novnc-input": "a66f335b84015e575d41ed9b28eec20ea3cd813c505eb9b8113fbf5dc9133bb5",
+      "remotexapp-status": "e2632ec65680e68e22d860e6114d84bb1921268e5aa6398621248b552542e0cf",
+      "remotexapp-operator-helper": "58a618bbb4b7c3c12ceacede2a4d21da2476f10bfae4ce24dab8f9501a582d2d"
+    },
+    "componentManifestSHA256": "7e7266e2480b5670ec41f888c509626a855f51a15635041fedf6f63adcdabb38",
+    "componentFilesVerified": 86,
+    "protocol": "kasm-routed-udp-clipboard-v4",
+    "actualTransport": "wss",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "baseline": {
+    "sourceCommit": "5371f794ecc1b7e69d248f27ea37973fbc381401",
+    "componentManifestSHA256": "b1e81672ebcba8f683921a696b78cbfd7e3beec7e0d1e6928db3f0c0994a1877",
+    "status": "failed-healthy-peer-new-source-after-one-successful-cycle",
+    "root": "Actual native descriptor buffer overrun waits despite nonblocking mode; low-overhead kernel sampling independently locates main-thread socket write-ready waits.",
+    "persistentX11Roundtrips": {
+      "samples": 548,
+      "medianSeconds": 0.0002057329984381795,
+      "p99Seconds": 0.10673276497982442,
+      "maxSeconds": 8.260245214914903
+    }
+  },
+  "checks": [
+    {
+      "name": "immutable-default-bundle-two-Viewer-and-negative-selector-preflight",
+      "status": "passed"
+    },
+    {
+      "name": "unthrottled-10MiB-INCR-positive-control-exact-browser-readback",
+      "status": "passed"
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 0,
+      "seconds": 42.95885419845581,
+      "freshSeconds": 0.5933427810668945
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 1,
+      "seconds": 42.9798378944397,
+      "freshSeconds": 0.5930156707763672
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 2,
+      "seconds": 42.41523480415344,
+      "freshSeconds": 0.023479700088500977
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 3,
+      "seconds": 42.68033957481384,
+      "freshSeconds": 0.5933492183685303
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 4,
+      "seconds": 42.02586483955383,
+      "freshSeconds": 0.029813051223754883
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 5,
+      "seconds": 42.56609845161438,
+      "freshSeconds": 0.03475689888000488
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 6,
+      "seconds": 41.92397952079773,
+      "freshSeconds": 0.04325675964355469
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 7,
+      "seconds": 41.96474623680115,
+      "freshSeconds": 0.06375241279602051
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 8,
+      "seconds": 42.30906915664673,
+      "freshSeconds": 0.05212879180908203
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 9,
+      "seconds": 41.908103704452515,
+      "freshSeconds": 0.05446219444274902
+    },
+    {
+      "name": "actual-retired-lease410-followed-by-SDK-owned-new-authorized-grants",
+      "status": "passed",
+      "goneResponses": 1
+    },
+    {
+      "name": "actual-known-grant-principal-denial-stops-both-Viewers-without-new-authorization",
+      "status": "passed",
+      "additionalGrants": 0
+    },
+    {
+      "name": "owners-retired-and-all-sockets-closed",
+      "status": "passed"
+    }
+  ],
+  "largeSources": 80,
+  "bytesPerLargeSource": 10485760,
+  "cycles": 10,
+  "actualRetiredLease410": 1,
+  "newGrantsAfterPrincipalChange": 0,
+  "persistentX11Roundtrips": {
+    "samples": 4686,
+    "medianSeconds": 0.00019640044774860144,
+    "p99Seconds": 0.0032938559306785464,
+    "maxSeconds": 0.08393328299280256
+  },
+  "nativeComponentBuild": {
+    "freshImmutableRecipe": true,
+    "testsPassed": 91,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "appliedDescriptorSanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "independentAudit": {
+    "coreProgramsVerified": 4,
+    "componentFilesVerified": 86,
+    "servedSDKModulesVerified": 4,
+    "allOwnedAppsStopped": true,
+    "viewerAudioSockets": 0,
+    "ownedHelpersRemaining": 0,
+    "ownedChromeProfilesRemaining": 0,
+    "profileRemoved": true
+  },
+  "excludedAttempts": [
+    {
+      "attempt": 1,
+      "reason": "Exact-owned-prefix probe preflight rejected copied old prefix before data/fault checks. Corrected matching new probe; product/assertions unchanged."
+    },
+    {
+      "attempt": 2,
+      "reason": "Eight healthy-peer copies passed and actual upstream cut returned204, then fixture incorrectly parsed no-content as JSON. Corrected and preflighted actual fixture helper200/204 handling; product/assertions unchanged."
+    }
+  ],
+  "remaining": [
+    "Single missing delivery-receipt failure/recovery boundary, not exercised by this positive control",
+    "Remaining old-component and combined fault boundaries",
+    "Natural8h and independent>=90min/>=1000operation stress/resource/native review",
+    "Exact final candidate and final human UAT"
+  ],
+  "missingReceiptBaseline": {
+    "status": "reproduced-scoped-missing-clipboard-receipt-stall",
+    "sameArtifact": true,
+    "fault": "One selected browser standard Fence receipt suppressed; stock sender restored synchronously, all other calls/arguments forwarded. This is a fault injection, not the normal positive control.",
+    "checks": 4,
+    "blockedObservationSeconds": 10,
+    "observations": 22,
+    "healthyViewerAndX11": true,
+    "peerNewContentExact": true,
+    "selectedViewerReadyButClipboardStale": true,
+    "automaticRecoveryObserved": false,
+    "sourceFinding": "Connection-local delivery credit has no deadline in this artifact. New data remains pending until its outstanding receipt arrives.",
+    "profileRemoved": true,
+    "independentArtifactAndCleanupAuditPassed": true
+  }
+}

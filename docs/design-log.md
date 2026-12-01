@@ -5768,3 +5768,1528 @@ Qualify actual backing-store/RFB retirement independently from Worker/audio
 counts, and retain failed or partial resource observations. This decision
 does not attribute or repair the separate no-SDK native clipboard readback
 failure in #111.
+
+
+## 2026-11-28 — Reconcile live integration intent through recoverable faults
+
+The owner selected systematic repairs and one complete UAT after qualification
+in [#119](https://github.com/woodegg/remotexapp/issues/119). The
+[self-recovery plan](native-self-recovery.md) prospectively supersedes the
+2026-11-24 rule that every ended mic capture needs another click. Under a live
+participating owner, current granted browser permission and fresh runtime
+access, SDK recovery may reacquire a device without prompting. Off/logout,
+permission revocation and identity/runtime fences still stop old delivery.
+
+Use shared switch epochs and bounded owner participation metadata to prevent a
+stale page resurrecting audio after another tab's off/on or Worker replacement.
+This metadata is not a grant, content, device fingerprint or persisted capture
+permission. A fresh document starts off. Bounded retry, proper native retirement
+and separate eight-hour natural/ninety-minute combination-stress gates are
+required; implementation is not qualified merely by the policy change.
+
+For #117, remove uploaded-payload equality as a permanent remote-offer veto.
+A new remote A after B is valid even when A was uploaded before. Current local
+value/baseline comparison handles no-op echoes and concurrent local conflicts.
+Development unit and real Chrome/X11 old/new controls pass; final-candidate
+qualification remains outstanding. Kasm already fences stale X11 snapshot owners
+and revisions; no second legacy clipboard path is introduced by this repair.
+
+## 2026-11-28 — Separate native-cookie refresh from ingress-principal replacement
+
+Under #119, a same-service native-cookie scope change must not permanently
+discard valid audio intent merely because the browser forgot that cookie.
+Add an opaque principal correlation to the context/Worker binding, derived
+from the existing authenticated request principal and stable Manager namespace.
+Fresh cookie scopes and service epochs can then reconcile under the same
+observed principal. Changed or lost previously observed principal/login bindings
+still retire old interests, including across service restart. Older servers
+without correlation retain conservative same-service scope-change behavior.
+
+This supersedes only the scope-equality inference in the earlier recovery
+contract. It does not create an authentication credential or a new required
+login header, distinguish a new login of the same account, or infer an identity
+that ingress never supplied. Explicit host logout and fresh request/grant
+authorization remain necessary. Development-mode correlation describes its
+configured trust domain, not a Cloudflare account.
+
+Repeated forgotten cookies can otherwise strand new contexts at the 64-scope
+cap for twenty-four hours. At capacity evict the least recently used inactive
+scope with no unexpired grant; protect every active channel and reservation.
+Exhaustion of genuinely reserved capacity remains a quota error. Focused
+backend/SDK tests cover scope refresh, principal isolation, old-server fallback,
+grant rejection and pressure boundaries; end-to-end and full self-recovery
+qualification remain separate gates.
+
+## 2026-11-28 — Keep source lifetime independent from a disconnected transport lease
+
+The twelve-second capture retirement rule is superseded for an already live
+source whose owner remains responsive and mic targets stay requested. An audio
+WSS/service interruption fences delivery and disables the source track; it does
+not by itself invalidate that device or require a new permission operation.
+Fresh connection/runtime authorization and a new delivery nonce permit reuse.
+Do not replay old PCM. Explicit off/logout, owner loss, failed authorization and
+genuinely ended capture retain their own fences; this transport repair does not
+authorize a replacement device or a new Worker owner by itself.
+
+The [real transport control](../tests/native-audio/results-retained-source-20261128.json)
+checks the source/processor identity and actual speaker/mic data across a long
+cut and genuine background interval. A valid background test must first prove
+visible/hidden transitions without forced-focus emulation or scheduling
+overrides. Keep failed visibility/cleanup attempts separate; an extended
+disconnection control is not the natural soak, combined stress, physical-device
+acceptance or whole-process allocation review required by #119.
+
+## 2026-11-28 — Reconcile ordered audio intent before reporting effective delivery
+
+SDK 0.38 / Worker 7 carries bounded journal switch epochs into the live audio
+owner and coordinator. An emergency cancellation removes only that owner's
+participation; a committed global off is ordered by its actual journal revision.
+Never borrow a later on's revision for an older off, or allow a late on to cross
+the latest off/on epoch. Independent module copies in one document share the
+notification registry. A fresh document does not inherit capture authority.
+
+Reserve the current runtime writer before acquiring a device. A server route ACK
+is authorization, not proof that a browser source or processor is sending.
+Require source readiness and the processor's fresh delivery ACK before effective
+mic/PCM; reject stale ACKs/frames. Domain loss and speaker-only route changes
+must not reset a healthy peer's delivery fence. Ended-source recovery needs live
+participation, current granted permission and fresh routing. Initial permission
+can prompt only in the explicit enable path; off/logout/revocation fence late
+acquisition and a valid source can instead be rebound to a new Worker token.
+
+Audio interest initialization no longer waits for a Manager HTTP context.
+Temporary access rejection stops capture and parks intent; fresh accepted access
+must still match the previously observed binding. Changed identity and explicit
+logout remain terminal for old interests. This supersedes the earlier treatment
+of every context rejection as permanent interest retirement, and adds no new
+credential or required login header. Model regressions do not close repeated
+silent Worker exit, real browser, native retirement or long-duration gates.
+
+## 2026-11-28 — Bound native probes by confirmed Worker incarnation
+
+The Worker 7 real Chrome control recovered the first `self.close()` but blocked
+on the second with no live Worker and a healthy backend. A cached native
+bootstrap cannot deliver a new logical port to a silently terminated global.
+This supersedes the fixed lifetime replacement limit, retaining its purpose of
+bounding native SharedWorkerClient retention. Worker 8 first retries the cached
+logical channel, then probes a fresh native bootstrap under the same name. A
+random ephemeral init `workerId` confirms a new incarnation before its probe
+budget resets; same or unknown IDs and native errors do not reset it. Competing
+probes reuse the newest bootstrap, stale init completions are rejected and two
+nonresponsive names bound native clients to four. A permanently unresponsive
+pair reports blocked instead of creating unlimited names. No new authentication
+or server authority is attached to that correlation ID.
+
+Live-source hints prefer an already held source only among currently authorized
+participants. They do not authorize capture. Existing watchdog/wake callbacks
+reconcile preferred-name changes; a responsive unselected owner retires its held
+source after another capture becomes ready. A local off and its committed shared
+switch remain successful with no Worker; returned inactive state claims no
+remote delivery. Models cover repeated silent exits, budget and cancellation.
+Real repeated-exit, multi-document, native-retainer and full production gates in
+[native-self-recovery.md](native-self-recovery.md) remain incomplete.
+
+## 2026-11-28 — Preserve source intent while replacing an unusable audio graph
+
+The actual-SDK graph baseline reproduces cached failed module loading, reuse of
+closed Contexts and source retirement on temporary suspension. These are graph
+lifecycle faults, separate from Worker replacement. SDK 0.38 now fences PCM on
+suspension, resumes under valid intent and isolates failed processors before considering complete graph replacement.
+Retain an authorized live source; current permission/intent/writer checks and a
+fresh processor delivery ACK still precede capture delivery. Processor callbacks
+are graph-qualified; late old errors cannot retire a replacement. Explicit off
+fences late construction and capture. A server route ACK without ready playback
+is no longer `actualSpeaker`; local graph diagnostics are additive.
+
+A native module/resume/close timeout does not cancel the native operation. Track
+and join bounded flights, permit one real-gesture retry of an earlier automatic
+resume and quarantine unresolved work rather than allocate endless graphs. A document/Manager quarantine pool gates
+new owners after two unproven retirements, preventing Host recreation from
+bypassing the native operation bound; healthy existing graphs remain usable.
+Late settlement must wake even during another reconciliation. Final disposal
+bounds close, detaches owner callbacks and reports incomplete native work; late
+closed-graph settlement releases its record. A measured whole-Context control rejects using closed state as terminal
+processing evidence: twelve native Contexts survive despite functional recovery.
+Healthy processors must terminate before SDK-owned close; already-closed Context
+cleanup remains unresolved. Native processorerror permits isolated failed-node
+replacement without closing its healthy sibling. A missing render ACK remains
+an error, not a successful native retirement. Keep eight recent retirement errors plus a
+total count. This supersedes unconditional source stopping on Context suspension
+and indefinite close waits; cancellation/identity/runtime fences are unchanged.
+Model passage does not accept real native cleanup or the full production gates.
+
+## 2026-11-28 — Give the audio graph an owned execution lifetime
+
+Closing a Context while healthy Worklets still hold active-lifetime roots does
+not retire native objects. The failed full-graph control retains12/14/12 even
+with sound recovery. A matched six-cycle mechanism instead returns0/0/0 when the
+SDK owns and retires the graph's same-origin execution realm. Use this measured
+boundary in SDK 0.38: create Context and WorkletNode in an inert owned child while
+parent intent, Worker transport, permission state and live MediaStream persist.
+No new origin, login header or host recovery loop is required.
+
+Graceful retirement keeps terminal render acknowledgement and muted drain.
+Already-closed or stuck graphs may retire their owned execution environment;
+this proves a different lifetime boundary rather than claiming `closed` or a
+native Promise timeout was a render ACK. Drop obsolete Context/controller
+references from callback scopes and detach owner waits only after that boundary
+is retired. Late native completion cannot affect a replacement. Observe graph
+document identity/connection rather than relying solely on a destroyed child's
+events. Parent track callbacks use a separate scope without child graph objects.
+This supersedes the failed Context-only full-graph path; isolated processor
+errors still preserve their healthy sibling and current Context.
+
+Scoped headed SDK/Kasm/Pulse now passes repeated Context and processor faults
+with one parent capture and native retirement. Policy/activation, pending native
+operations/cancellation and complete production gates remain separate evidence.
+
+## 2026-11-28 — Propagate terminal runtime retirement to document intent
+
+A Worker-only retired flag does not revoke a document's replay journal. Worker
+replacement could reconstruct that obsolete interest and try the old target
+again. Generation-retired push and route HTTP 410 now share a terminal route
+transition: fence speaker/microphone ref intents, reject stale commands and
+ACKs, and notify every participating document owner for that exact target.
+Documents synchronously release matching handles and replay flags, remove their
+journal participation and fence pending device results. Another live target
+retains its intent and usable capture source; a domain outage or replacement
+is not runtime-generation retirement. No new host recovery loop or server
+authentication boundary is introduced. This completes the local half of the
+existing terminal-runtime invariant; real faults remain a separate gate.
+
+## 2026-11-28 — Classify retained stopped audio targets as terminal
+
+The new-Manager browser control proves a second half of this boundary: actual
+stop correctly pushes generation retirement, but a subsequent old-target acquire
+gets recoverable HTTP 409 because the stopped record still holds that generation.
+Return HTTP 410 for stopped/stopping runtime or session records. A later explicit
+start allocates a new generation; old audio authority must not wait for it to
+advance. Preserve recoverable domain/endpoint failures and graceful shutdown
+review rather than treating every unavailable domain as terminal. This refines
+the backend classification supporting the existing terminal-runtime invariant;
+the failed browser attempt and red HTTP cases remain separate evidence.
+
+## 2026-11-28 — Compare clipboard destination revision at native admission
+
+Select [KNC-013 destination ordering](native-clipboard-ordering.md) for the
+separate unannounced-remote/concurrent-upload defect. A last-offer SDK check or
+transport round trip cannot prove that X11 ownership stayed unchanged. Compare
+the observed destination revision atomically before any native clipboard-buffer
+or selection mutation, preserving the complete staged transaction on conflict.
+Advance revision before asynchronous snapshot discovery, including unsupported
+selections; content equality is not a revision. Keep consent/focus/permission,
+verified local delivery, format/size bounds and explicit source choice. Require
+an honest capability/manual fallback on old components. This selects the
+invariant, not a completed wire implementation or qualified native component.
+
+## 2026-11-28 — Implement bounded native clipboard revision admission
+
+Implement KNC-013 through a versioned private Fence exchange around the existing
+staged rich upload. Reject stale admission before clearing connection buffers or
+taking X11 ownership. Keep one fixed-size armed transaction, correlated replies
+and finite client waits; a missing revision cannot mean unconditional write.
+Accepted completion requires revision advance and actual X11 clipboard ownership.
+Coalesce owner-change metadata with one timer and bind cached outgoing snapshots
+to their generation revision. Parent SDK baseline/consent fences remain distinct
+from native destination ordering. Preserve explicit source choice on old pairs,
+but report passive upload as manual there; automatic download remains supported.
+New immutable v4 pairs retain rich-v2 runtime format/10 MiB bounds. Portable
+model and native admission tests do not qualify the complete component or actual
+X11 concurrency; those gates remain open before long-duration acceptance.
+
+The same development exchange bounds metadata by one unacknowledged revision
+notification per connection; a single timer/coalesced counter cannot accumulate
+while a document is frozen. Native transfer observation scales with the bounded
+payload (10–50 seconds) rather than inheriting the five-second browser I/O limit.
+Paste remains bounded by 128 queued input events/120 seconds across an existing
+and a fresh transfer. Check elapsed deadlines before accepting results or keys,
+even when browser suspension delayed timer callbacks. Freeze retires clipboard
+work and a still-focused resume acquires a fresh baseline. These are selected
+lifetime/backpressure invariants, not proof of native slow-link qualification.
+
+## 2026-11-28 — Yield during incomplete native rich clipboard uploads
+
+The real split-body control in KNC-013 blocks unrelated X11 owner changes until
+its tail arrives. Synchronous staging protects atomicity but cannot protect
+shared-desktop responsiveness. Supersede that staging mechanism with one
+incremental bounded transaction per connection: check availability without
+waiting, yield on partial input, then validate and compare/mutate only after the
+whole body arrives. Propagate incomplete processing to the native dispatch loop
+so buffered partial headers cannot spin. A fifty-second absolute native deadline
+and connection-owned timer close incomplete transfers without resetting on
+progress; completion/disconnect releases staging. Preserve clipboard permissions,
+10 MiB bounds, correlated admission and old-pair fallback. Native reproduction,
+repair proof and complete performance gates remain distinct requirements. Small
+upstream message readers are outside this bounded replacement.
+
+When incremental native staging yields, format/byte policy may change. Revalidate
+current policy immediately before admission, in the same final event-loop turn;
+parsed earlier headers are not lasting permission. Mid-transfer policy rejection
+must leave the prior destination and connection cache untouched.
+
+## 2026-11-28 — Retire recovered audio reasons at effective delivery
+
+The current-pair headed Chrome/Pulse permission control restores fresh mic and
+speaker data but retains `microphone-permission-required` on the active route.
+Treat that reason as a current failure, not a substitute for disconnect history.
+Clear a nonterminal target's reason only after all its requested effects are
+effective: playback has an eligible graph and mic has its current delivery ACK.
+Keep another pending/retired target's reason; clear the shared failure only
+when all connected routes have settled. Never infer physical audibility or
+silence recovery from the flags alone. This refines AUD-006's honest state
+contract without changing capture permission, retries, intent or authority.
+
+## 2026-11-28 — Detach retired public audio handles from logical ports
+
+The current-pair resource control retains an extra native MessagePort through
+`integrationUAT.interest` and its private bound-port field after Host disposal.
+This is distinct from the permitted inert document bootstrap. A caller may keep
+a released handle for terminal status; requiring the caller to delete it would
+move SDK cleanup into host code. Refine AUD-005: clear bound-port, applied intent
+and local replay state synchronously at every handle retirement boundary. Send
+any necessary release using the previously checked current binding, without
+closing another live interest's shared logical channel. Recheck retirement and
+binding after asynchronous explicit/replay acknowledgements before recording
+application state. Retained terminal metadata must carry no replay or capture
+authority. Six red regressions reproduce the old behavior; actual native-resource
+and final qualification remain separate from these model checks.
+
+## 2026-11-28 — Stop capture before document suspension handoff
+
+Actual background-then-freeze inspection shows two Chrome RecordStreams while
+the original document is frozen: its delivery-disabled source remains open and
+the eligible peer has acquired a second source. The old coordinator stop message
+cannot run in a frozen document. Refine AUD-003 suspension handling: synchronously
+stop local capture in the document's freeze/persisted-pagehide handler, then
+notify the coordinator. Retain requested intent and existing permission rules;
+resume or another participating owner can obtain currently authorized delivery.
+A merely hidden, running tab does not enter this suspension path. Delivery
+fencing with source retention still applies to transport/Worker disruption while
+the owner remains responsive. Count actual Chrome capture streams separately
+from the synthetic Pulse remap module's own source-output; do not count that
+filter as a second browser capture. The real old-pair diagnostic and red model
+regression are distinct from repaired native and long-duration qualification.
+
+## 2026-11-28 — Reconcile a locally fenced capture after delayed scheduling
+
+Actual access-recovery testing restores nonzero microphone packets briefly,
+then the document disables its track and clears its token while the coordinator
+still reports delivery. A deterministic delayed-watchdog control reproduces the
+same native failure with a valid synthetic input and both remote mic targets
+silent. Sending the missing capture-failure notification and wake restores both
+new markers with the original source and one device request.
+
+Refine AUD-003: detecting a delayed document timer may fence local delivery, but
+must also notify the coordinator using its current capture/pending token before
+wake. The coordinator then retires the old delivery authority and obtains a
+fresh delivery nonce. Reuse a still-valid source under current intent, permission
+and route authorization; do not stop the device merely to repair scheduling.
+Local epoch invalidation without shared reconciliation cannot be recovery.
+Explicit off and a late pending device acquisition remain cancellation fences.
+This differs from actual document freeze, which must stop the old source before
+another document takes ownership. Native counterfactual proof is diagnostic;
+new immutable-artifact and natural/stress gates remain separate.
+
+## 2026-11-28 — Separate playback media from document control scheduling
+
+The actual same-Context crossover keeps SDK transports, capture and processors
+live while switching only the audible source. A 240 ms document task leaves the
+native oscillator complete but starves the SDK playback relay; normal-load and
+post-fault SDK windows recover fresh sound. Earlier direct-port diagnostics with
+the same queue bounds remove the observed UI-related relay drop bursts. A
+separate no-SDK duplex failure prevents attributing all output gaps to this one
+mechanism. Preserve every failed window and the [scoped evidence](../tests/native-audio/results-speaker-scheduling-20261128.json).
+
+Refine AUD-006 prospectively for development Worker 9: transfer playback PCM and
+consumed credits through a separately owned Worker/Worklet MessageChannel. The
+parent keeps intent, permission, graph/device ownership and terminal processing
+acknowledgements. Bind/reset epochs fence old callbacks, frames and credits;
+replacement, per-App off and retirement must not affect healthy peers or leak
+ports. Do not increase the accepted P17 eight-frame/per-speaker and 64-credit
+aggregate bounds. This supersedes the parent playback-relay mechanism only when
+new artifact and full qualification pass. Microphone media needs corresponding
+source/delivery fencing; that part and final acceptance remain incomplete.
+
+## 2026-11-28 — Bind duplex media to capture delivery and observable progress
+
+Supersede only the playback-only Worker 9 implementation checkpoint with
+Worker 10 duplex media. The parent retains browser permission, the live source,
+track controls, graph ownership and terminal ACKs; direct PCM/credit traffic is
+not source authority. A fresh capture binding, token and delivery ACK gate mic
+transmission. Rebinding fences partial data and old credit epochs without a
+new device or shared WSS. Revoke/fence/retire closes media endpoints and cannot
+be undone by a late response or an old statistics message.
+
+Actual MessageChannel controls expose silent close without messageerror: eight
+credits can exhaust forever. Recover using existing PCM/consumed-credit progress
+and bounded capture statistics, with three-second/150-frame starvation thresholds,
+current binding/delivery checks and no extra network ping. A second red control
+shows that bypassing the UI also needs an explicit stale-owner check: media must
+not renew the document heartbeat, and an unresponsive owner cannot keep sending.
+Publish pending mic during rebind rather than retaining a stale effective flag.
+Source and graph policy, P17 bounds and the original full qualification gates
+are retained; model passage does not accept a native artifact or long soak.
+
+## 2026-11-28 — Select an owned realm for native bootstrap retirement
+
+An exact Worker 10 artifact passes seven actual recovery cases, then retains two
+native bootstrap clients/ports after owner disposal. Heap paths reach two
+registry recovery-name entries; closing/dropping the idle unconfirmed handle
+alone leaves native clients alive. A separate parent-vs-child native control
+shows that destroying the candidate's child owner realm does retire that client.
+
+Prospectively refine AUD-005/006 with SDK-owned bootstrap realms, analogous to
+the accepted graph-owner boundary. Keep one reusable healthy bootstrap and
+retire only exhausted/superseded idle native owners; active clients remain
+usable. Preserve incarnation/probe budget tombstones without native handles so
+retirement cannot turn timeouts into an unlimited namespace. This is the next
+implementation target. The original failed native attempt, counterfactual and
+mechanism proof stay separate; no new artifact is qualified by the mechanism.
+
+
+## 2026-11-28 — Implement bounded native bootstrap realm ownership
+
+Implement the prospective owner-realm decision above with registry v9. Only the
+native SharedWorker constructor belongs to the SDK child realm; the parent keeps
+logical channels, device consent, capture source and graphs. Confirming a new
+bootstrap marks other same-URL owners obsolete, but their active logical peers
+remain usable until release. Before a same-name probe, retire an unused old
+realm. Keep one reusable healthy bootstrap and retain bounded lineage/probe
+metadata when obsolete or exhausted native owners are removed. Released or
+superseded confirmations cannot resurrect a selection. This changes browser
+resource ownership, not media wire protocol 10 or caller intent semantics.
+Regression models cannot replace the new native/repeated-resource and complete
+long-duration gates; the preceding failed experiment remains a failure.
+
+
+## 2026-11-28 — Own diagnostic snapshots as well as native audio endpoints
+
+Refine AUD-005/006 after the complete registry-9 fifty-retirement/twenty-five-exit
+control. Native audio objects retire but 52 Documents remain after diagnostic
+GC. Strong paths from retained released interests reach `playbackStats`, its
+foreign object shape/native context and the retired graph Window. A separate
+four-owner diagnostic control drops Documents from six to two by changing only
+those scalar statistics to parent-owned objects; native media APIs are unchanged.
+
+Copy statistics at the ownership boundary before controller retention and public
+observation. Do not clear only a disposed controller's field, require hosts to
+forget released handles, or treat zero audio counters as proof of document or
+whole-process retirement. Preserve scalar values, intent and protocol semantics;
+new product, repeated resources and the original long-duration gates remain.
+
+
+## 2026-11-28 — Separate acknowledged bootstrap failure from unknown liveness
+
+A real first Worker-script HTTP 503 leaves Host acquisition rejected even after
+the script returns HTTP 200: the Host awaited the obsolete low-level ready
+Promise before entering acquisition. A separate actual Worker exit and fifty
+seconds of module HTTP 503 spends both names' unknown probe budgets; restored
+assets remain blocked rather than recovering. Preserve these failed controls.
+
+Refine AUD-006: acknowledged native handle failure permits its same reserved name
+to be replaced with bounded backoff. Do not spend or reset the unknown-incarnation
+budget; this is not a new Worker-ID acknowledgement. A live or unknown hung pair
+retains its strict two-name/four-bootstrap bound. Acquisition owns the retry and
+cancellable demand, including cleanup of uncertain remote registration. Host
+Sessions delegate to acquisition with their lifetime signal. A second disruption
+while replay is pending remains in the same recovery flight; model tracing and
+a deterministic red regression exposed that overlap. Off and terminal authority
+fences still win over any late completion. This supersedes treating every native
+error replacement as an unknown-liveness probe; it does not change wire protocol
+10, capture permission or the original complete qualification gates.
+
+
+## 2026-11-28 — Separate retained handles from acquisition transaction scope
+
+The new cancellable-acquisition native control recovers a first module failure
+and fresh audio, but fails retirement with two MessagePorts rather than one.
+The actual strong path is host-held interest → setSpeaker closure → acquisition
+context → uncertain-registration port. Clearing the interest's bound-port field
+cannot clear another variable in the same context. Create returned interest
+closures in a separate scope; keep exact-port uncertain-registration cleanup
+local to the pending transaction. This refines AUD-005 without changing the
+public intent, cancellation or Worker protocol contract. Preserve the failed
+native attempt and require a new exact-artifact retirement proof.
+
+
+## 2026-11-28 — Own cached failure stacks and cancel abandoned probes
+
+Real pending Session release cancels script retries with no capture or media WSS,
+but its cached rejected ready Promise still roots a native Worker and two ports.
+The heap path reaches ErrorStackData raw call-site frames, including the original
+Worker error callback receiver. A no-SDK mechanism control reproduces native
+Worker1/port1/Documents2 for synchronous rejection creation; a separate queued
+rejection factory produces Worker0/port0/Documents1 after the callback returns.
+This is mechanism evidence, not new product qualification.
+
+Create request-rejection errors outside the native callback stack in a dedicated
+scope; preserve synchronous fences, diagnostic codes and Promise rejection.
+A second red model shows final-owner release during unknown initialization still
+creates three abandoned probe clients. Recheck demand before probing and again
+before fallback, including inside and after a queued document lock. A separate
+red lock-contention model reproduces a late name allocation after cancellation.
+Retained failure evidence and safe terminal cleanup are part of
+AUD-005/006; neither functional cancellation nor realm removal alone proves
+native retirement. New exact-product and full long-duration gates remain.
+
+
+## 2026-11-28 — Publish cancellation throughout replacement initialization
+
+An actual off-during-module-repair control fails its returned snapshot check:
+a replacement logical port exists while init is pending, so the no-port-only
+snapshot reconciliation is skipped. Deterministic single/dual-document models
+reproduce old requested-on flags after off returns. Treat pending rebind like
+a disconnected port for cancellation snapshots; publish after local journal
+commit and peer cancellation. Do not infer readiness from port existence or
+change healthy remote acknowledgement semantics. This refines AUD-006 status
+honesty while retaining the current media, permission and retry contracts.
+
+
+## 2026-11-28 — Separate route configuration cache from subscription cleanup
+
+The current served-SDK routing regression reproduces an off target receiving
+fresh PCM after another target automatically resumes microphone capture. The
+controlled trace shows no unsubscribe for the off slot; its real Pulse writer
+survives while the SDK reports requested/actual microphone false. Two model
+regressions reproduce the omitted unsubscribe for owner-off and device-loss/off.
+This is not explained by an initial drain window or by the host UI.
+
+`_stopCapture` invalidates `applied` to force fresh grant reconciliation. Treating
+an empty cache as proof that the server has no subscription loses the cleanup
+obligation. The unavailable-domain branch has the same cleanup requirement after
+cache invalidation. Keep a separate possible-subscription bit, set before subscribe,
+which survives source invalidation and failed control acknowledgements. Off
+unsubscribes that slot; only acknowledgement or connection retirement clears
+the bit. Preserve the existing serial control flow, source permission, per-target
+intent and healthy mux. No new host API, manual resume or extra network channel
+is introduced. This refines AUD-006; real browser, exact-artifact and complete
+fault/resource/long qualification remain separate from model passage.
+
+
+## 2026-11-28 — Separate cached failure diagnostics from native ownership
+
+The incompatible-Worker HTTP200 control fails after disposal with one permitted
+bootstrap Worker but two MessagePorts. The extra strong path is public
+`audio.ready` → rejected Error → VM ErrorStackData → initialization callback
+closure → logical port. Independent controls without the constructor observer
+reproduce it for both direct modules and the default minified SDK. Replacing
+only the cached error with equivalent scalar diagnostics changes ports 2→1,
+with the same blocked state, message, code, name and stack string.
+
+A separate nine-real-App quota control retains the rejected public acquisition
+Promise/error after disposal and reproduces ports 2→1 under the same scalar-only
+counterfactual. RPC reply errors are still created on the native reply stack;
+timer errors have the same ownership risk. These controls establish mechanism,
+not a repaired-product pass. A failed profile removal in one counterfactual is
+kept in its raw result; independent ownership/process audit completes only its
+own profile cleanup.
+
+Use one queued error factory that receives parent-owned scalar diagnostics.
+Map initialization failures before caching ready; generate reply/timeout errors
+after the event callback returns. Preserve common error types and diagnostic
+text, including the original stack as a primitive string, while discarding raw
+frames and arbitrary ownership references. Read getters once before validation.
+Do not manufacture success or erase diagnostics by clearing public promises.
+This extends the earlier native-error callback decision for AUD-005/006; new
+immutable native, fault/resource and long-duration qualification remain required.
+
+## 2026-11-28 — Extend scalar audio failures to public graph operations
+
+A real HTTP 503 for the bundled SDK's Worklet module reproduces another lifetime
+boundary: after disposal, the original rejected public `setSpeaker` Promise/Error
+retains one native Context, Worklet proxy and extra graph document. Replacing
+only that error with identical scalar diagnostics releases those objects. The
+earlier initialization/RPC boundary therefore does not cover every public graph
+operation and is superseded in that respect.
+
+Normalize public speaker, microphone and release rejections with the existing
+queued scalar factory. Preserve diagnostic type, name, message, code, status and
+primitive stack string; never publish raw causes or arbitrary ownership fields.
+Do not move capture fencing into an asynchronous callback or require host cleanup
+workarounds. Focused foreign-realm errors cover all three public methods; real
+unchanged-caller failure retention, native snapshots and full qualification are
+separate gates and remain required before a release claim.
+
+## 2026-11-28 — Partition audio authority by the public Manager base
+
+Two actual Manager audio services with identical internal state/listen settings
+choose the same legacy cookie selector. A shared browser-style cookie jar ignores
+ports: visiting B overwrites A, and refreshing A overwrites B. Actual established
+WebSockets then fail renewal with 403 despite an unchanged authenticated principal.
+Distinct selectors are the positive control. This proves the backend defect;
+it is not attribution of any historical host incident.
+
+Supersede the internal-config-only partition assumption for the new paired SDK.
+The coordinator sends its existing canonical public base as bounded namespace
+metadata on every audio HTTP request and checks the exact context echo before
+accepting authority. Scope cookies use a namespace-derived selector and escaped
+public path; lookup and principal correlation bind the namespace. Upgrade derives
+its expected selector from the existing one-use grant's scope. Wrong metadata
+cannot borrow or retire a different scope. Existing ingress identity, cookies,
+login correlation, generation/domain and revocation boundaries remain intact.
+No extra login header, operator uniqueness setting or persisted random identity
+file is introduced; cloned state would defeat the latter in any case.
+
+Worker 11 uses fresh names; bootstrap registry 10 also isolates the new contract
+from old Worker 10 registry-9 reservations. A concrete model reproduces capacity
+failure if both old reserved names are inherited by the new implementation.
+Do not close old owners implicitly or reset incarnation budgets within a protocol.
+Legacy empty-namespace clients retain their API, not the new multi-Manager
+isolation guarantee; a new SDK requires the paired Core. Distinct public bases
+remain distinct owners rather than silently transferring microphone permission.
+Service/model tests cover shared-origin paths, ports, live renewals, namespace
+forgery/missing cookie/replay/account change and restart. Actual cross-Manager
+fresh-media/native/long qualification remains required before adoption.
+
+## 2026-11-28 — Do not turn status observation failure into App retirement
+
+A real soft-FD exhaustion control fails recovery on the immutable namespace pair.
+The Manager preserves both live Apps and their generations, but every browser
+runtime handle is invalidated, releasing all audio and clipboard intent. A
+separate actual keepalive HTTP control captures the chain: before/during/after
+status is ready/error/ready with the same running runtime generation. The middle
+error is synthesized solely because the status file cannot be opened. SDK
+coordination treats `applicationStatus.state: error` as terminal. Eighteen actual
+allocation-failure log entries and the original failed test remain preserved;
+restoring OS limits alone cannot recover deleted user intent.
+
+Supersede the earlier synthetic-error projection for unavailable application
+observations. Core emits a Manager-only `unavailable` status for unreadable,
+malformed/invalid or generation-mismatched driver status. Keep the current runtime
+generation and bounded diagnostic codes, omitting invalid payload/private paths.
+This state is never a writable/persisted driver status. SDK snapshots carry it
+without converting it into runtime retirement; subsequent valid observation
+restores metadata under the same owner. No host recovery loop, auth exception,
+new capture permission or replacement runtime is introduced. Actual current
+App error/exit, runtime stop/replacement and access/identity revocation remain
+terminal. Existing stopped legacy and cached missing-file behavior is unchanged.
+
+Five desired regression cases fail on the baseline and the current driver-error
+control passes. The SDK model additionally requires unavailable metadata to
+survive sanitized observation, then recover before a genuine current error still
+invalidates. The exact repaired artifact must repeat the real pressure/fresh-data
+and cleanup proof; model passage does not close resource, long or final UAT gates.
+
+## 2026-11-28 — Keep requested source lifetime separate from pending delivery
+
+The observation-state repair restores real Viewer/audio connectivity after FD
+exhaustion, but the unchanged source-preservation assertion fails: the SDK makes
+another device request. A corrected passive control captures both requested mic
+routes becoming ineligible with `domain-retired`, followed by `stop-capture` with
+`network-disconnected`; the same owner later receives another capture command.
+A focused production-coordinator model reproduces the same sequence. The
+interrupt predicate tests current `route.mic`, even though unavailability can
+set every route's delivery eligibility false while `micRequested` remains true.
+
+Refine the earlier short-outage source lifetime rule: retain an otherwise valid,
+ready source for still-requested microphone routes. Keep existing owner liveness,
+permission/off/release fences and the transient-only recovery classification.
+Disconnect still invalidates delivery; retaining the local source grants no
+permission to send to an unavailable target. Fresh route grants and delivery
+nonce/acknowledgement remain necessary. A genuine access rejection still stops
+even a requested valid source. No host device/retry loop or Worker wire-format
+change is introduced. The original uninstrumented FD control and corrected
+passive reproduction are distinct; an earlier observer that omitted transfer
+arguments is excluded as a harness failure. Full exact-artifact fault/resource
+and long-duration qualification remains required.
+
+
+## 2026-11-28 — Accept bounded X11 INCR Append chunks (#119)
+
+A matched real native control accepts a 512 KiB INCR source using Replace but
+leaves the old browser value when the same source uses Append. An independent
+X11 reader receives the latter value and a subsequent Replace owner restores
+automatic synchronization without reconnect. This locates the loss before a
+native transferable offer, separately from the repaired A-B-A echo comparison.
+The applied Xorg function reproduces the rejection in a focused regression.
+
+Supersede the source collector's Replace-only property admission from the rich
+clipboard implementation. Accept Replace and Append while retaining requestor,
+owner, target and format checks. On Append, validate the combined existing and
+incoming property units before calling Xorg; otherwise individually bounded
+appends could allocate an unbounded property. Preserve the aggregate payload
+limit, deadline, validation-before-publication and destination revision/CAS
+rules. This is native source compatibility, not a host retry or SDK auth change.
+It requires a new immutable component and exact-product qualification; the
+baseline reproduction and portable repair do not establish production readiness
+or prove any historical application's incident attribution.
+
+
+## 2026-11-28 — Scoped native INCR Append artifact verification (#119)
+
+The immutable recipe containing patch 0031 builds and passes all 89 component
+tests. A complete actual headed Chrome/X11 run verifies eight checks, including
+32 KiB Append chunks at 64 KiB, 512 KiB and 10 MiB, independent readback, oversize
+browser-destination preservation and fresh subsequent Replace synchronization.
+An independent audit verifies the default four binaries, all81 native files,
+served SDK modules and complete App/socket/helper/profile retirement. See the
+[scoped result](../tests/kasm-native/results-clipboard-append-fixed-20261128.json).
+Two fixture failures remain separate and excluded. This records the repaired
+source-compatibility case; the remaining complete fault/resource/long-duration
+and final candidate/UAT gates are unchanged.
+
+
+## 2026-11-28 — Classify retired Viewer leases separately from access denial (#119)
+
+Repeated actual eight-copy/10 MiB nonreader controls expose a race between the
+bounded display transport shutdown and HTTP renewal. A healthy peer receives
+the exact new sources and X11 remains responsive. If the browser first sees
+transport closure, SDK recovery runs; if renewal first sees the removed grant,
+the old API returns403 and the SDK permanently stops as for withdrawn access.
+A passive native disconnect observer records the SDK's clean retirement after
+`grant-expired`/403. An independent real-WebSocket Go regression exercises the
+production15-second write deadline and reproduces the removed grant's403 while
+the App and authenticated principal remain valid.
+
+Supersede the generic forbidden response only for missing/expired Viewer lease
+resources. Return410 from the lease endpoint; malformed credentials and known
+identity/binding mismatches remain forbidden. The response renews nothing and
+cannot authorize replay. Fresh grant issuance remains behind the existing
+request authentication, generation/component and one-use channel checks. No
+tombstone registry or new authentication header is introduced. A grant revoke
+invalidates its token/channel; withdrawing future access remains the external
+authorization boundary. Explicit client disconnect cancels desired recovery.
+
+The SDK treats that lease410 as known retirement and skips pointless renewal
+retries, then uses its existing reconnect policy to revalidate the App and obtain
+new authority. Preserve requested clipboard directions with fresh permission,
+focus and baseline checks; do not replay clipboard/input from an unavailable
+interval. Leave audio target410 terminal and actual401/403/generation retirement
+unchanged. Portable regressions cover new authorization, healthy peers and
+cancellation; a new uninstrumented immutable product must repeat real backlog,
+resource and remaining full qualification before final UAT.
+
+
+## 2026-11-28 — Bound native output and coalesce pending clipboard snapshots (#119)
+
+Repeated actual two-Viewer controls, each copying eight independent 10 MiB
+sources, expose a separate native event-loop stall after the lease-retirement
+repair. The healthy peer misses new content while an independent persistent
+X11 round trip takes about eight seconds. Low-overhead kernel sampling locates
+the native main thread in socket write-ready waits. The actual applied descriptor
+stream reproduces the wait even when constructed nonblocking: buffer overrun
+explicitly calls the waiting flush path. Its sanitizer regression fails on the
+original source and passes with the bounded stream prototype.
+
+Supersede synchronous native output, not the ordered RFB byte-stream contract.
+Opt native Viewer sockets into nonblocking flush plus a grow-on-demand 64 MiB
+outbox ceiling; leave other stream users unchanged. Preserve queued byte order
+and length accounting, convert allocation/capacity failures to connection-local
+stream exceptions, and never drop partial framed messages. The ceiling admits
+ordinary large framebuffer updates as well as the 10 MiB clipboard limit.
+
+Reserve a complete clipboard message and its Fences before framing. Hold one
+in-flight snapshot and only the latest pending native selection cache per
+connection. After the entire body, send a standard Fence Request/BlockBefore
+with a monotonically increasing connection-local receipt. The existing paired
+browser echoes it after parsing prior RFB messages. Only an exact current
+response advances credit; stale/duplicate/future responses do not. This receipt
+means native body parsing, not browser permission or OS clipboard-write success.
+New unsupported or empty selections discard unsent data without recalling a
+framed body. Repeated A-B-A content still represents fresh selections. Preserve
+source revision and destination/CAS checks and configured DLP delay. Legacy
+clients without Fence support defer new bodies while output is queued.
+
+No new host loop, public SDK option, authentication state, custom browser
+operation or protocol-ID change is needed. Build a new immutable native pair;
+never rewrite an existing pin. Focused sanitizer success is not actual-product,
+remaining fault, resource or long-duration acceptance.
+
+
+## 2026-11-28 — Expire stalled clipboard delivery credit (#119)
+
+The actual immutable output repair passes all ten nonreader cycles/80 exact
+healthy-peer copies and real lease/principal boundaries. A separate fault-only
+control drops exactly one selected standard Fence receipt, restores the stock
+sender immediately and forwards all other calls. The selected Viewer stays
+ready, X11 and the other Viewer remain healthy, but new clipboard content stays
+pending for the complete ten-second observation. The source has no delivery
+credit deadline. A bounded payload alone is not self-recovery from missing ACK.
+
+Supersede indefinite credit wait with an absolute 120-second monotonic deadline
+starting when a snapshot is framed. Leave room for slow large transfers while
+bounding a declared Fence receiver that never acknowledges. New selections,
+invalid/stale/future receipts and cache invalidation do not extend the deadline.
+Only the exact timely current receipt stops it; a late receipt cannot revive
+expired credit. On expiry close only that native connection, using the existing
+SDK same-owner/current-generation fresh-authorization path. Do not resend the
+old snapshot or change requested clipboard intent, authentication or healthy
+peers. A real post-repair fault must wait the production deadline, prove renewed
+fresh copy and complete cleanup; unit clock advancement is separate evidence.
+
+
+## 2026-11-28 — Recover invalidated and expired clipboard observations (#119)
+
+Actual immutable old-component fallback controls reproduce a selected Viewer
+whose native cache and healthy peer both receive the exact39-byte new source,
+while the local browser retains33bytes. Clipboard intent is still auto/auto but
+the SDK is latched in clipboard-unavailable/conflict. Two ordinary controls
+fail without a debugger. A separate caught-exception observer immediately resumes
+execution and records Chrome InvalidStateError from ClipboardItem.getType:
+Clipboard data has changed. The native transport delivered correctly; a browser
+snapshot invalidated during asynchronous acquisition is not a destination conflict. A separate browser-only counterfactual, with no active SDK clipboard or Viewer, reproduces the same getType invalidation after native Clipboard API writes and preserves the new current value.
+
+Supersede the generic permanent-conflict treatment for this read-only failure.
+Track read stage, retain requested intent and retry a fresh normal observation
+only when no write or explicit paste began and current lifetime/budget checks
+allow it. Preserve pending valid remote offers and the existing baseline. Do not
+parse localized error messages or automatically replay a manual source choice.
+
+A read-only deadline must also discard its stale result without trapping a live
+eligible integration forever. Keep the existing busy slot until the actual
+browser call settles; timeout does not permit concurrent replacement reads.
+Then schedule current intent, acquiring a fresh baseline instead of sending the
+expired result. Off/blur/dispose/new-generation guards still decide eligibility.
+An uncertain write or explicit paste timeout stays conflicted and is not replayed.
+Clock-gap checks cover both fulfilled and invalidated late reads before the timer
+callback runs. This is SDK observation policy, not a native wire or host API
+change; actual repaired current/legacy pairs and combined/long qualification
+remain required before final UAT.
+
+
+## 2026-11-29 — Ignore late content for the observed clipboard baseline (#119)
+
+A real two-Viewer Chrome/X11 negative control on immutable624 establishes a new
+local baseline at destination revision3 while the source delays its data for
+four seconds. The selected Viewer already observed the ownership change while
+inactive. When the payload finally arrives at that same revision, the SDK
+incorrectly overwrites the50-byte local baseline with49-byte preexisting remote
+content. Both native Viewer caches and X11 agree, so this is SDK offer admission,
+not lost native transport or the separate browser-invalidated-read defect.
+
+Supersede offer acceptance by arrival time with equality against the observed
+baseline revision. For a conditional-capable component, ignore the payload whose
+revision is already captured by that baseline. Treat the revision as opaque:
+no arithmetic, content hash, wall-clock inference or global payload history.
+New remote selections advance revision and remain eligible, including A-B-A.
+Old pins without revision metadata keep their explicit-upload fallback and
+existing automatic-download capability; they cannot claim this ordering proof.
+No host retry, UI API or native protocol change is required. Strict RED cases
+cover both replay over an unchanged baseline and false conflict with a fresh
+local copy. Actual repaired native and remaining combined/long gates are required.
+
+## 2026-11-29 — Preserve valid native authority and committed off (#119)
+
+An actual 45-second HTTP-control outage on immutable2cbb keeps existing WSS
+traffic possible, but the selected SDK closes its Viewer with lease-unavailable
+at19.883seconds. The initial grant is90seconds and both Viewers were freshly
+connected. The fixed-count transient retries end before granted authority does.
+Supersede the earlier fixed retry-count decision with single-flight delays of
+1,2,5 and capped10seconds clipped to the last confirmed absolute grant deadline.
+Only successful renewal advances that deadline. Preserve immediate access
+rejection,410 fresh authorization, actual expiry, generation and cancellation
+fences. Neither server grant TTL nor App vacancy policy changes.
+
+A separate real Manager-stop/Worker-exit/mic-off compound control on the same
+immutable product commits microphone off, then rejects the host operation with
+audio-worker-unresponsive when the old Worker is detected lost. Extend the
+existing committed-off cancellation guard across this asynchronous boundary:
+accept only the still-current disabled journal epoch/operation on a live handle
+whose attempted port retired. A live-port error, failed journal write, newer
+intent, release or disposal remains excluded. This acknowledges desired-state
+cancellation, not physical media delivery. Actual route/source state and fresh
+recovery must still be measured. No automatic on replay or new host API is added.
+
+Portable RED/green evidence and actual immutable positives are distinct gates.
+Preserve failed compound evidence and the lifecycle retirement policy; require
+same-controller positive, complete mixed injection and long resource review
+before final UAT. See native-self-recovery.md for the qualification boundary.
+
+## 2026-11-29 — Classify proven process exits in resource evidence (#119)
+
+A complete mixed attempt stops after14rounds when the backend UID sampler treats
+one actual ProcessLookupError/ESRCH from smaps as unreadable. The browser family
+is readable; the failed raw attempt remains failed. An independent own-child
+counterfactual opens its real smaps descriptor, exits/reaps the child, then reads
+the descriptor and reproduces kernelESRCH. A second independent control reproduces
+the same classification defect in the browser-family collector. This is an
+accounting race, not evidence of an application memory-read permission failure.
+The original sample has no after-identity proof, so its specific task exit is
+not retrospectively proved and its failed attempt remains incomplete.
+
+Supersede FileNotFoundError-only exit handling with PID/start/UID revalidation.
+A proven absent/terminal task is explicit exit/churn; a replacement is identity
+change. Denied/missing memory or ESRCH without exit proof on the same live task
+remains unreadable and fails the gate. Identity-proof failure also remains
+unreadable. Never fill unknown measurements with zero. Preserve original raw
+samples, distinguish readable from stable membership, and exclude churn from
+phase-matched budget comparisons while reporting excluded counts. Qualify the
+collector before natural/stress intervals; do not reinterpret older failed runs
+as accepted or count short counterfactuals as long-duration product evidence.
+
+## 2026-11-29 — Prime each audio speaker against ordinary arrival jitter (#119)
+
+A bounded input tap on the unchanged immutable SDK records complete ordered
+speaker frames, no sequence gaps and no Worker drops while the rendered output
+adds a 4 ms gap. Packet intervals reach 34.7 ms for 20 ms frames. The selected route
+has valid playback credit, so aggregate credit starvation is not the cause.
+Frozen relative arrival timings reproduce processor-inserted silence in a
+deterministic render-quantum replay. Separate same-context native-tone controls
+and an additional downstream-output observation remain recorded; this does not
+assign every observed audio impairment to one cause.
+
+Supersede immediate first-frame rendering with three-frame per-speaker priming
+and re-priming after starvation. This provides about 40 ms lookahead, keeps the
+existing eight-frame/64-credit bounds and never lets one waiting speaker block
+another. No early consumption credits or stale media replay are introduced.
+Route removal, reset/epoch and explicit off discard queued state as before.
+The microphone plane, host intent API, authorization and connection recovery do
+not change. Preserve the measured latency tradeoff and the pre-fix actual and
+model failures. P22 remains pending repaired immutable/browser proof; natural
+eight-hour, stress/resource and exact-candidate UAT remain separate gates.
+
+
+## 2026-11-29 — Reserve audio control capacity in the existing FIFO
+
+Refs #119 and [AUD-003](requirements.md). A deterministic real-WebSocket
+regression fills the server's eight-entry output queue with admitted speaker
+PCM, then submits a normal microphone-switch acknowledgment. The former shared
+queue treats that acknowledgment as control overload and closes all shared
+audio. This proves a pressure failure mechanism, not the cause of every native
+audio impairment or a completed end-to-end qualification.
+
+Keep one FIFO and limit queued PCM to eight frames, with sixteen additional
+entries available for control (removal plus replacement state for all eight
+routes). Return PCM admission capacity at dequeue, and
+return it immediately if admission fails. Preserve bounded control-only
+overload termination. Separate priority control/media queues are not selected:
+reordering an off/rebind acknowledgment ahead of old PCM would weaken the
+existing media boundary. No wire format, authorization, browser credits or host
+intent API changes. This supersedes only the server's shared eight-entry
+admission policy; previous media, epoch and retirement decisions remain.
+
+Real-browser fault/data recovery, source-waveform diagnosis and the full
+natural/stress resource qualification are still required. A short queue
+regression is not acceptance of the development release.
+
+
+## 2026-11-29 — Keep the current playback packet intact during overflow
+
+Refs #119, [AUD-003](requirements.md) and
+[P23](../tests/performance/native-audio-overflow/README.md). Layered native
+controls with a coherent source expose changes between received and rendered
+PCM under queue/credit pressure. A separate deterministic regression proves one
+mechanism: evicting the partly rendered head skips its remaining samples at an
+arbitrary render quantum. That observation does not assign every impairment
+or credit-pressure loss to one mechanism.
+
+Supersede partial-head eviction only for ordinary overflow: finish that packet
+and discard the next complete older queued packet. An untouched head can still
+be discarded whole. Keep eight queued packets, one returned admission credit
+per retired packet and independent speaker mixing. A whole-packet drop can lose
+more PCM than the old partial drop; no lossless or concealment claim is made.
+Explicit off, removal, reset/epoch and retirement still discard media promptly.
+The priming policy, wire format, authorization and host intent API do not change.
+
+The pre-fix golden-output regression fails at its first resumed sample. The
+repaired model retains the current packet's 832 remaining samples and matches
+all following samples after dropping the older complete packet. Native rebuilt
+artifact, combined fault, natural/stress/resource and final UAT acceptance are
+still required.
+
+
+## 2026-11-29 — Cache advisory version descriptions, not activation decisions
+
+Refs #119, [UPG-004](requirements.md) and
+[P24](../tests/performance/native-version-description/README.md). Native read-only
+measurements expose a status hot path: each available-version description
+reopens and verifies the entire pinned Kasm payload. The nine-runtime idle
+fixture reads about130.8 MB and consumes about1.2 CPU seconds for one list.
+The repeated reads are from pagecache. This demonstrates avoidable contention,
+not a sole-cause explanation for every observed audio failure.
+
+Replace repeated per-description verification with a Manager-local bounded64
+entry advisory cache. Observe file/device/inode/owner/mode/mtime/ctime, supported
+Core symlink targets and complete tree membership; exclude atime and irrelevant
+ancestor directory timestamps. Unknown or changing snapshots cannot reuse a
+last good result. Verify on a changed signature, check the signature again,
+cache both verified and rejected descriptions, return copies and automatically
+revalidate a repaired input. A dedicated singleflight mutex does not take the
+audio or lifecycle lock. Existing helper digest reuse also gains inode/ctime
+fencing and rejects a file changing during its read.
+
+Only version descriptions use this cache. Launch, upgrade, pinned recovery and
+Kasm symlink policy retain their existing verification entry points. The cache
+is not persisted, carries no caller authority and never updates a runtime pin.
+The response schema and SDK contract are unchanged. Core current-symlink
+activation remains supported; Kasm symlinks remain rejected. This supersedes
+only the repeated status-description verification mechanism, not the accepted
+[upgrade target and lifecycle contract](runtime-upgrade-api.md).
+
+The pre-fix real-file regressions reread12,585,819 bytes for three warm4MiB
+fixture descriptions and reuse an obsolete same-size/mtime replacement digest.
+Repaired filesystem/race controls pass. Portable read-cost comparison, rebuilt
+native before/after measurement and full fault/resource/long-run qualification
+are recorded separately; no short result is final release acceptance.
+
+
+## 2026-11-29 — Bound microphone burst admission and prime native playout
+
+Refs #119, AUD-003/AUD-006 and
+[P25](../tests/performance/native-microphone-jitter/README.md).
+Content-free native tracing observes inserted silence and queue drops during
+an impaired microphone readback window with coherent source audio. Separately,
+a browser pressure control rejects legal capture batches after two full frames.
+Those particular observed browser rejections occurred outside the impaired
+window; they are not its root-cause proof. Multiple scheduling/output failures
+remain distinct until default rebuilt end-to-end controls pass.
+
+Supersede only the five-frame immediate microphone writer policy: keep eight
+complete frames, wait for three before playout and re-prime after real starvation.
+Retain 20 ms pacing, drop-oldest overload, copied PCM and immediate cancel/retirement.
+Request 60 ms native playback latency instead of a 20 ms buffer with no headroom for
+the 20 ms writer. These are distinct changes; the P25 control isolates only priming
+at identical eight-frame capacity. It removes an interior gap while delaying
+initial output60ms in that replay. Native total delay/quality remains unqualified.
+
+Align browser admission with one authorized eight-frame capture-credit batch:
+15,424 pending microphone wire bytes, counting headers and compact silence
+before sending. Pressure neither replaces a healthy source nor resets the shared
+socket. Explicit off and fresh route/delivery fences remain authoritative. No
+host API, durable state, protocol version or capture permission change. Model
+passes do not qualify native freeze/device/overload, resources or long runs.
+
+
+## 2026-11-29 — Retain bounded unsent playback through credit return delay (#119)
+
+A bounded diagnostic shows coherent, sequence-contiguous active-speaker frames
+reaching Worker11 while its available playback credits temporarily reach zero.
+The coordinator immediately drops them. This is one observed speaker-loss
+mechanism; separate microphone/native timing impairments are not attributed to
+it. Numeric Context latency trials are not a complete fix and do not change
+production latency defaults.
+
+Supersede immediate drop at zero credits with one FIFO of at most eight
+additional unsent stereo frames across routes, 30,720 PCM payload bytes. Keep
+P17 per-speaker eight-frame Worklet queues and aggregate64 in-flight credits.
+Drain only with actual credits; sustained overload drops the oldest unsent
+whole frame and delivery older than200ms is rejected. This adds bounded
+buffering and can increase latency; it does not promise lossless output.
+
+Snapshot connection, playback owner/reset epoch, route object/domain and
+speaker-intent revision. Off, retirement, domain replacement, disconnect and
+media rebind discard pending sound. Reset/removal must traverse a bound direct
+media port rather than relying on the parent relay. Fresh credits cannot
+replay an earlier owner's audio. No new host API, permission, media version or
+consent. [P26](../tests/performance/native-playback-credit/README.md) imports
+hash-verified prior and current production source: twelve virtual packets,
+eight ACKs delayed until180ms, one old drop versus zero candidate drops and
+one20ms deferral. Model off/expiry/owner/epoch/route tests are separate from
+rebuilt default native, privacy/retirement, resource and natural/stress gates.
+
+
+## 2026-11-29 — Fence playback credits per route and frame (#119)
+
+A paired production coordinator/Worklet regression isolates an admission defect.
+With three enabled speakers and24 aggregate credits, a twelve-frame burst on
+one route is admitted to its eight-frame receiver and drops four complete
+frames. Another route's unused credits cannot enlarge that receiver. This is
+an independent model proof; observed native capture and rendering impairments
+are not all assigned to this mechanism.
+
+Supersede Worker11 aggregate-only admission with Worker12 per-route windows:
+at most eight outstanding frame IDs per route,64 aggregate. ACKs name the
+playback reset epoch, route epoch and exact frame ID. Delete an outstanding ID
+once to return one credit. Bound each set to eight entries; retain a scalar
+sequence and fresh epoch per current route. Off/domain/owner/rebind/reset and
+retirement discard pending sound and invalidate old credits. A slot reused on
+the same connection gets a fresh route epoch. Duplicate/future/stale ACKs
+cannot over-admit. Direct and parent fallback media preserve these fields.
+
+Keep at most eight unsent complete frames/30,720 PCM payload bytes and the
+monotonic200ms delivery-age cap. Drain FIFO within each route; skip a blocked
+route so another can use its own credits. This prospectively supersedes P26's
+global head-of-line draining; its single-route delayed-ACK result remains valid.
+Keep three-frame priming and Worklet capacity unchanged. True pressure still
+drops whole frames. No host intent API, capture consent, authorization or
+backend PCM-wire change. The new Worker12 name/handshake isolates old peers;
+hub registry10 already includes that name in its key and needs no schema change.
+
+[P27](../tests/performance/native-audio-route-credit/README.md) preserves all
+twelve burst frames in order. Targeted tests cover stale/duplicate credits,
+same-slot reuse, independent routes,64/8 bounds and legacy relay metadata.
+Rebuilt default/native faults, privacy/retirement, resource and natural/stress
+qualification remain required; a diagnostic pass is not release acceptance.
+
+Worker12 also keeps consumed-credit starvation progress per route. A healthy
+route's ACK cannot hide three seconds of missing ACKs on another route with
+continued current PCM. Quiet routes do not trigger that watchdog. Recovery
+rebinds the existing playback graph/media; no new capture authorization or
+transport heartbeat is introduced.
+
+## 2026-11-29 — Check playback admission before unsent eviction (#119)
+
+A paired production-code control independently reproduces one avoidable loss:
+route A has eight outstanding and eight unsent frames; a frame on B has its own
+available credits, yet enqueue-first evicts A's oldest waiting frame immediately
+before sending B. B never needed waiting space. This is one queue defect, not
+an explanation for every native capture/render impairment.
+
+Supersede enqueue-before-admission with direct delivery when the current frame
+passes the same owner/connection/epoch/route/domain/revision fences and scoped
+credit limits and has no older pending frame on its own route. Both direct and
+queued paths share credit allocation; queued paths retain their invalidation,
+expiry and independent-route ordering. Do not enlarge any buffer or age cap.
+Worker12/hub10, host intent methods, server PCM and Context latency remain.
+[P28](../tests/performance/native-playback-admission/README.md) preserves all16 A
+frames versus the previous15, while B/C each deliver8. Regression/model proofs
+remain separate from default immutable native, fault, privacy/retirement,
+resource, natural/stress and final UAT gates.
+
+## 2026-11-29 — Preserve sound before explicit silence under pressure (#119)
+
+Bounded private native diagnostics observed a current silent route packet
+evicting another route's sound with other declared silent frames still waiting.
+The active route's incoming PCM was continuous; actual delivered PCM then had
+a missing frame and phase discontinuity. This is one directly observed loss
+mechanism, not an explanation for all native speaker/microphone failures.
+An independent paired production-source replay reproduces the same selection
+defect without browser instrumentation.
+
+Supersede oldest-only selection at the existing eight-frame unsent limit:
+discard the oldest pending frame with the validated compact silence flag;
+if none is pending, discard incoming declared silence rather than waiting
+sound. All-sound overload still drops the oldest whole frame. Track missing
+consumption progress even for discarded incoming silence so pressure cannot
+hide a failed route. Account each discarded whole frame in existing counters.
+Do not inspect PCM content for classification or enlarge any latency/memory
+bound. Retained frames keep per-route order and all current owner, epoch,
+connection, domain, revision, expiry and off/retirement fences. Worker12,
+hub10, host intent APIs, capture permissions and Context policy stay unchanged.
+
+[P29](../tests/performance/native-playback-silence/README.md) preserves all
+sound in both incoming-silence and queued-silence cases while still dropping
+one whole frame at the same capacity. Rebuilt default native quality, full
+fault/boundary/platform, privacy/retirement, resource, natural/stress and final
+UAT remain pending. The existing native microphone investigation is separate.
+
+## 2026-11-29 — Render packet spans and declared silence (#119)
+
+The [current native diagnostics](../tests/native-audio/results-playback-render-boundaries-20261129.json)
+reproduce more than one loss boundary. A later
+playback-owner stall fills the all-sound unsent FIFO and changes otherwise pure
+ingress into impaired delivered/rendered audio. This does not assign every
+earlier output or native input failure to the queue. Reduce avoidable rendering
+work before enlarging buffers or changing native scheduling ownership.
+
+Render contiguous spans within the current packet, returning its existing
+credit only after the same960 samples. Preserve the order of route mixing and
+Float32 assignments, clipping, three-frame priming and partial-head overflow.
+Carry an optional `silent:true` hint only for a validated compact wire packet;
+skip mixing those samples and retain only duration/credit metadata. Never
+content-classify full PCM. Keep its3840-byte envelope: old Worklets ignore the
+hint, and new Worklets render old unhinted frames normally. The legacy document
+relay preserves a strict boolean hint. Worker12 and all existing wire, buffer,
+age, authorization, capture and off/epoch bounds remain unchanged.
+
+[P30](../tests/performance/native-playback-render-cost/README.md) measures fewer
+structural reads and queued PCM references with identical stereo samples and
+credit/statistics/terminal replies. Those counts are not native CPU or latency
+measurements. The new source must still pass rebuilt default audio, faults,
+privacy/retirement, resources, natural/stress and final UAT; microphone native
+FIFO overruns remain a separate investigation.
+
+
+## 2026-11-29 — Remove per-sample microphone channel iteration (#119)
+
+The [rebuilt default diagnostic](../tests/native-audio/results-current-render-input-boundaries-20261129.json)
+still fails audio quality. Its native input bridge can lose PCM before Worker
+arrival without Worker drops or WSS backlog. Capture-thread small collections
+are frequent in a matched native trace; this does not establish the trigger
+for every native overrun or justify changing graph ownership or queue bounds.
+
+Use indexed channel access in the per-sample capture loop, preserving the
+same summation order, sample handling, averaging, clipping, rounding, complete
+frames, eight credits, delivery resets, silent local output and disposal.
+The regression fails on the old loop's1,920 iterator requests, then passes
+without requesting an iterator. [P31](../tests/performance/native-capture-channel-cost/README.md)
+compares actual sources across mono, multichannel clipping, silence, starvation
+and pause/rebind. Exact PCM and all replies match. Structural request counts
+are not native CPU/GC or audio-quality acceptance. No source, graph, Context,
+queue, authority, Worker12, wire or recovery-policy change is selected. Rebuilt
+default native, full faults/boundaries/platforms/privacy/retirement/resources,
+natural/stress and final UAT remain required.
+
+
+## 2026-11-29 — Bound native microphone deadline catch-up and scheduling reserve (#119)
+
+Supersede the native writer wake accounting and60ms request in the earlier
+microphone jitter decision; retain its eight-frame FIFO, three-frame prime,
+oldest-complete-frame overload behavior and silence. A timer notification may
+represent several elapsed deadlines. One write per receive underfeeds native
+playback after repeated short process pauses, while coherent input fills and
+eventually drops from the FIFO. Use one monotonic origin, catch up at most eight
+20ms frames and account the whole elapsed interval, leaving no unbounded stale
+replay debt. Check cancellation between writes. No SDK/Worker, capture,
+permission, grant, wire, source or graph ownership contract changes.
+
+[P32](../tests/performance/native-microphone-clock/README.md) separates the
+controls. Actual production native source with a private811Hz Pulse source and
+independent recorders reproduces impaired microphone readback under repeated
+30ms helper pauses without a browser or network. Elapsed-clock accounting
+removes queue drops, but60ms requested buffering still has native readback
+phase jumps despite continuous, nonzero writes. Requesting100ms with the old
+clock still drops and fails. The combined repair preserves continuity in the
+instrumented control, a control with the observer removed, and the exact new
+source control. Retain every failed result. This does not prove that every
+previous browser or output failure has this cause.
+
+Select100ms requested native buffering, a40ms increase in the request; Pulse
+chooses actual buffering and hardware latency remains unqualified. The Go FIFO
+and catch-up cap are not enlarged. Long pauses and sustained pressure may still
+lose audio; off/retirement cancels the native child rather than draining stale
+media. These short native controls are separate from immutable complete-product
+qualification, all24 faults, privacy/native retirement, resources, natural8h,
+independent90min/1000ops and final UAT. Those gates remain pending.
+
+
+## 2026-11-29 — Request native callback reserve inside the owned audio realm (#119)
+
+Supersede the `interactive` request for initial and replacement 48 kHz SDK-owned
+AudioContexts. Keep graph realm ownership, healthy-context reuse, PCM framing,
+SDK queues, credits, permission/source grants and off/retirement fences. Request
+numeric 40 ms native latency, allowing the browser to select actual buffering.
+Do not borrow a host execution realm or acquire another capture source. This
+is an internal scheduling policy, not a new host intent API or Worker protocol.
+
+With P32's native writer repair, the immutable default still fails microphone
+quality in its fifth strict UI-stall window. Two fresh
+[P33 controls](../tests/performance/native-audio-callback-headroom/README.md)
+change only the owned Context constructor request; all twelve strict windows,
+revocation/no-new-capture and natural native retirement pass. The repeat joins
+resource sampling before intentional browser-root close, after all original
+fault/control observations. Its active-window gates are identical. Preserve
+all earlier failures. Constructor-proxy success is not the new source's default
+artifact acceptance.
+
+The production factory regression fails on the old request and verifies the
+new request for creation/replacement, reuse, owned-realm retirement and zero
+capture requests. Audited pinned Chromium source supports an input batching/
+FIFO mechanism; more headroom can increase native buffering and memory. API
+latency observations increase in the controls, but physical and end-to-end
+latency are not qualified. No SDK PCM queue is enlarged. Rebuilt immutable
+native/default, all faults/boundaries/platforms/privacy/retirement/resources,
+natural eight hours, separate90min/1000ops and final UAT remain mandatory.
+
+## 2026-11-30 — Bindability and dynamic Core listener allocation (#119)
+
+Supersede the connect-only collision check for Core RFB/gateway allocation in
+[the 2026-08-29 decision](#2026-08-29--separate-gateway-liveness-from-package-port-bindability).
+Retain the distinction between Core reusable listeners and ordinary fresh App
+resources, and retain RTM-017 pinned App control recovery. A connected or merely
+bound client socket may not accept incoming connections but can still prevent
+our listener from binding. Test Core ports with `SO_REUSEADDR`, never
+`SO_REUSEPORT`; reusable TIME_WAIT remains valid. Do not kill an unknown socket
+owner, silently move pinned endpoints or weaken X11/runtime ownership checks.
+
+An independent stress run failed after fourteen completed rounds, during an
+explicit new Mousepad launch following a full-network partition. Logs prove
+that the surviving Edge recovered and the new gateway failed with address
+already in use. The original conflicting socket owner was not sampled, so its
+identity and timing are not inferred. A separate real old-artifact control
+holds a non-listening client socket on the selected gateway port: the old
+connect probe says free, the reusable bind refuses, and create fails with
+gateway-readiness timeout. The two new kernel regressions fail on old source.
+
+Move only new dynamic gateway defaults from `39000 + display` to
+`22000 + display`, below Linux's usual ephemeral-client range and outside the
+normal dynamic App-control pool. This avoids unrelated default ephemeral
+allocation in the gap between probe and startup. Preserve pinned and fixed
+endpoints. Bind probes are not reservations; custom kernel ephemeral ranges,
+concurrent independent Managers and arbitrary port claimants still require
+coherent deployment allocation and authoritative startup readiness. No new SDK,
+Worker, audio/clipboard protocol, public route or automatic launch replay is
+introduced. Full rebuilt native/fault/resource/natural/stress qualification and
+one final UAT remain required; the failed stress run stays failed.
+
+## 2026-11-30 — Reserve the entire per-runtime loopback TCP namespace (#119)
+
+Complete the [Core listener allocation decision](#2026-11-30--bindability-and-dynamic-core-listener-allocation-119)
+for custom App templates. A kernel bind probe cannot reveal an active runtime's
+session-owned port before that session binds it. Core, legacy control and App
+resources previously consulted separate ownership subsets. The current create
+request also is not yet present in the runtime table. Actual manager allocation
+regressions reproduce new gateway/custom-resource aliasing, an overlapping
+legacy control/resource, and collisions with unbound reservations in both
+directions. A mixed fixed/dynamic resource request can also be satisfiable but
+fail solely because a dynamic resource consumed the later fixed requirement.
+
+Consult one endpoint-ownership predicate for RFB, gateway, legacy control and
+named loopback TCP resources of other active runtimes. Within create, honor
+fixed Core/control requirements and every fixed named resource before choosing
+dynamic named resources, then choose a non-overlapping control/display/gateway
+allocation. All of this happens under the existing lifecycle serialization,
+before units or profiles launch. Conflicting fixed requirements fail closed;
+no arbitrary socket owner is stopped and no launch is replayed. Kernel bind
+probes and authoritative startup readiness remain separate requirements.
+
+Recovery/adoption retains valid pinned endpoints. Reject overlapping pinned
+endpoint metadata instead of silently remapping it. Preserve strict fresh App
+bind checks, reusable pinned/Core checks, stopped-runtime reuse and scope
+isolation. This is an internal allocation correction, not another resource kind,
+App-protocol recognition, manifest/SDK/Worker/media version or public route.
+The current immutable candidate's running test remains untouched; model/native,
+complete faults, resource and independent natural/stress qualification of the
+follow-up source are still required before final UAT.
+
+
+## 2026-11-30 — Separate microphone delivery reservoir from catch-up (#119)
+
+Supersede only P25's eight-frame capacity and three-frame prime. Ordered capture
+packets arrive in scheduling batches; correct deadline accounting does not
+supply data that has not arrived. In the same content-free400-frame trace,
+the prior production source fails all80 output-clock phases with inserted
+silence and whole-frame drops. Capacity-only, priming-only and bounded-wait
+controls do not jointly cover starvation and burst overflow. Native-clock-only
+and larger Context request controls also failed; retain these counterexamples.
+
+Use twelve complete input frames and prime six before reading/re-priming.
+Bound Go FIFO payload to23,040bytes, versus15,360. Retain100ms behind the first
+emitted frame instead of40ms; startup delay increases. Three-platform matching
+buffer-policy controls remove sampled gaps/drops in normal/captured timing
+trials, with lower startup and storage than16/10. This selects a bounded
+tradeoff for the observed scheduling envelope, not a universal jitter guarantee.
+No quality threshold is relaxed. See [P34](../tests/performance/native-microphone-reservoir/README.md).
+
+Keep P32's catch-up cap independently at eight writes, elapsed monotonic
+accounting and100ms native latency request. Do not enlarge catch-up when input
+capacity changes. Keep oldest-complete-frame dropping, copied PCM, valid
+silence and immediate cancellation; retain current SDK/Worker, frame protocol,
+capture credits, route-control reservations and authority/epoch/off fences.
+Hosts express the same intent and add no reconnect/capture/latency policy.
+
+The80-phase production regression and short native buffer-policy controls
+support this change. Native controls used explicitly patched prior source,
+not the new immutable complete product. Short exact-source native pause controls also pass on all three platforms.
+Further native faults, rebuilt browser duplex, all24 faults/privacy/retirement/resources, separate90min1000ops,
+natural8h and finalUAT remain pending. Separate native browser input FIFO loss
+and the unreproduced remainder of a past output gap remain unresolved. Preserve
+the historical P25/P32 result/manifests and explicit8/3 benchmark references;
+this entry supersedes their buffer defaults, not their scoped observations.
+
+## 2026-11-30 — Reserve a pinned short application-control socket
+
+[Issue #120](https://github.com/woodegg/remotexapp/issues/120) and
+[LTV-014](requirements.md) supersede the socket-location part of LTV-003/004.
+A valid long state directory can exceed the Unix socket path limit when a
+package derives its control endpoint from `REMOTEXAPP_RUNTIME`. Core already
+owns a short, private per-runtime socket root. New component pins reserve the
+flat `application.sock` endpoint there and provide it as
+`REMOTEXAPP_APPLICATION_SOCKET` to V1 package processes, actions and hooks.
+The capability is part of Core identity. Older pins do not acquire it on
+adoption, and their inherited environment value is cleared. A new package
+requiring it fails before launch when it is unavailable.
+
+Core retires only this known endpoint after the owned unit has stopped. This
+also handles a killed package that cannot run its own cleanup. Unknown files
+still block final directory removal; there is no recursive deletion or
+LightView-specific Manager branch. The LightView 1.0.14 package keeps PID and
+Viewer-policy state under its ordinary runtime directory while all native
+control operations share the short endpoint. Older package snapshots and their
+socket locations remain immutable. The browser SDK and native JSON protocol
+are unchanged. Final real-artifact qualification is pending.
+
+
+## 2026-11-30 — Keep Viewer policy storage independent of the socket directory
+
+The unpublished LightView 1.0.14 candidate for [#120](https://github.com/woodegg/remotexapp/issues/120)
+bound its short control socket but stopped creating the ordinary runtime
+`lightview` directory used by Viewer hibernation-policy state. The composed
+launcher/real-hook regression reproduces that first-attach failure. App Package
+1.0.15 supersedes that candidate and creates both private directories before
+launch. The pinned Core socket capability, cleanup rules and protocol above do
+not change. Do not replace the frozen 1.0.14 archive or installed seal in place.
+
+## 2026-11-30 — Reserve native microphone prebuffer independently (#119)
+
+Supersede only the 100ms native target in P32/P34 with a 200ms request.
+Keep twelve input frames, six-frame prime, elapsed deadlines and eight-write
+catch-up unchanged. A stopped native reader is a separate scheduling boundary
+from a stopped Go writer or delayed browser capture. The earlier 100ms target
+negotiated about 50ms of prebuffer in a measured Pulse control. Controlled
+reader stalls insert silence even though the actual Go output remains
+continuous and its input queue drops no frames. Changing only the native
+target repairs that scoped control; see [P35](../tests/performance/native-microphone-prebuffer/README.md).
+
+This is a Core native-child policy, not an SDK reconnect, capture-authorization
+or media-wire change. It adds native latency, whose actual negotiated and
+physical value is not guaranteed. Off and retirement cancel the child without
+draining old speech. No additional host retry loop is needed.
+
+Preserve failed controls and distinguish native-only observations from the
+complete artifact. A source-pause mechanism and its parameter counterfactual
+do not establish all historical microphone/speaker causes. Rebuilt default,
+platform, fault/privacy/retirement, resource, independent natural/stress and
+final UAT gates remain open; no audio threshold is relaxed.
+
+## 2026-11-30 — Pin the native publication build baseline (#122)
+
+Supersede the floating `ubuntu-latest` choice only for the publication
+candidate builder with Ubuntu 24.04 and explicit GOAMD64=v1. Newer-host
+verification remains useful and continues separately. A hosted candidate's
+CGO gateway failed to start on a baseline CPU, although its Go metadata said
+v1: the linked ELF required-ISA note also demanded v2/v3. The exact earlier
+gateway declared only baseline. Keep that failed archive and actual startup
+failure; a passing hosted release gate was insufficient portability evidence.
+
+Check all four packaged executables' native ELF required ISA during both
+packaging and downloaded-candidate verification, retaining commit, clean
+source and toolchain checks. Reject higher or unknown required bits and
+malformed metadata. Do not reject an optional used-ISA hint as a requirement.
+These checks complement the baseline build environment and target-like
+execution; they cannot prove arbitrary unmarked instructions or every
+dependency ABI. No SDK, media, identity or recovery semantics change. Rebuild
+one new immutable candidate and qualify actual Viewer workflows on baseline
+and newer hosts before resuming complete fault/resource/long acceptance.
+
+## 2026-11-30 — Reserve the existing speaker credit window for render batches (#119)
+
+Supersede only P22's three-frame priming/re-priming default with eight20ms
+frames per speaker. Native callback batches can consume multiple quanta before
+media-port tasks run; the actual coordinator/processor replay inserts3,840
+silent samples with three frames and none with eight, with complete retained
+order and no queue or coordinator drops. Pending media must go through real
+per-route credits, preserving the existing eight-frame queue and64 aggregate
+in-flight cap, eight unsent frames/200ms and all authority/off/epoch fences.
+
+[P36](../tests/performance/native-playback-render-batches/README.md) records
+about100ms more startup/re-prime lookahead than P22, not guaranteed native or
+physical latency. Hosts keep the same intent API. Microphone capture, writer
+and privacy are unchanged. Keep P22 and all prior source/native failures in
+scope: a later six-frame browser trial fails, and eight-frame aggregate passes
+still contain a downstream native gap. No claim of all audio causes repaired,
+changed-artifact/full24/resource/natural/stress/UAT acceptance follows here.
+
+## 2026-11-30 — Resolve Firefox's declared executable at the App boundary
+
+Issue #124 adds FFX-008 under APP-001. Firefox App 3.0.1 declares a named
+`firefox-esr` executable dependency but starts a fixed `/usr/bin` path. A valid
+administrator-provisioned executable elsewhere on the runtime PATH therefore
+passes dependency discovery and still cannot launch. App 3.0.2 resolves that
+same named dependency once per session before starting children, then executes
+the quoted result with literal arguments. The selected runtime account and its
+administrator-controlled PATH remain the executable trust boundary; this adds
+no client-selectable executable path or Manager-wide resolver.
+
+Ship and qualify a separate immutable Firefox App package. Preserve loopback
+BiDi readiness, native IME preferences, shared profile, browser flags and
+shutdown behavior. Catalog reload remains a Manager restart, and existing
+runtimes retain their pinned App version. Core/SDK and unrelated App packages
+are not rebuilt for this fix. Driver process regressions demonstrate the old
+failure and corrected PATH-with-spaces and missing-executable behavior; real
+Viewer, BiDi/action, profile reuse and retirement remain target-like gates.
+
+
+The independent Firefox App 3.0.2 archive was subsequently exercised alongside
+the unchanged Core development candidate: real Viewer/BiDi/openUrl/shared
+reuse, persistent state across two distinct graceful stop/recreate launches,
+and native cleanup passed. The owned state marker was removed. Hosted CI
+passed all portable checks. Issue #124 retains this App-scoped evidence;
+overall Core/SDK stress, natural-duration, resource and release qualification
+remain separate and are not implied by this App result.
+
+## 2026-11-30 — Compose the qualified App fixes before final recovery qualification
+
+The final recovery candidate under #119 must carry the same App packages that
+its eight-template qualification actually exercises. Include the independently
+scoped Firefox App 3.0.2 fix from #124 with the LightView 1.0.15, native recovery
+and speaker-reserve changes in one candidate source. This does not change the
+App resolver or the SDK integration-intent contract. Existing runtime pins are
+immutable; install and select the candidate packages only on vacant owned QA
+fixtures after active controllers and cleanup have ended.
+
+Earlier Core artifacts and the independent Firefox control retain their own
+scope. A new combined commit needs its own portable gate, immutable archive,
+actual package identities and target-like verification before final stress,
+natural duration or UAT. Do not attribute an independently installed App 3.0.2
+result to the older archive containing 3.0.1, or switch a running qualification
+controller to newly built source.
+
+## 2026-12-01 — Capture Host Workbench clipboard intent before focus
+
+Real mouse/keyboard selection in the reference Workbench reproduced a host
+control ordering defect: moving focus to the Viewer synchronously emitted
+clipboard state and rerendered the old dropdown values before the callback
+read them. The callback completed but submitted the previous modes. This is
+independent of native clipboard transport, conditional destination admission
+and A-B-A echo handling.
+
+Capture both selected modes before transferring focus, then submit that plain
+snapshot through the existing SDK method. SDK requested/effective state stays
+authoritative after the call; do not delay its events, bypass permissions or
+introduce a second intent journal. Real direction selection and explicit-off
+regressions complement actual clipboard transfer tests. This Workbench-only
+change does not replace the immutable Core/SDK/native artifacts already under
+long-duration qualification or extend their results to a different artifact.
+
+
+## 2026-12-01 — Separate recovery acceptance from injected-fault audio continuity
+
+Under #119 the owner directed that a small transient gap during deliberate
+UI-thread blocking must not dominate or indefinitely block the entire recovery
+qualification. Separate these quality observations from permanent failure,
+intent loss, stale/unauthorized delivery, clipboard corruption and unbounded
+resource retention. Those functional and safety obligations remain hard gates.
+Natural recurrent or sustained audio degradation still needs review; this
+choice is not an arbitrary gap-duration waiver or a physical-quality claim.
+
+Preserve the original strict diagnostic results, thresholds, source references
+and capture clocks. Do not relabel a failed or early-aborted run as a pass or
+infer its unexecuted recovery checks. Future recovery lanes declare quality and
+invariant outcomes before execution. Finish the same scoped 24-class audit,
+combined stress, natural duration, native-resource and exact immutable candidate
+qualification before one final UAT. The current Worker12 target and SDK-owned
+recovery/authority architecture remain unchanged. See the acceptance refinement
+in [native audio faults](native-audio-faults.md#recovery-acceptance-and-audio-quality).
+
+## 2026-12-01 — Preserve native audio namespaces at the reference Edge
+
+Current-pair qualification under #119 exposed a deployment adapter mismatch:
+the `/rx` reference Edge retained only the legacy native audio cookie name.
+Current SDK namespace-qualified context cookies were discarded on the response
+and request paths. Viewer WSS readiness could therefore coexist with a rejected
+audio scope. A failing real HTTP proxy regression reproduces the missing cookie
+before changing the filter; this is distinct from the earlier QA-only omission
+of the SDK's hashed asset route.
+
+Accept only the existing name or its exact 32-hex namespace suffix, keep the
+current cookie's `/rx` or `/rx/` mount, and reject unrelated names/paths. Continue
+to exclude ingress account credentials and raw address headers. Legacy paired
+clients retain the root cookie rule. This supersedes the reference Edge's
+legacy-only cookie filter, not the Manager's accepted namespace design. It is an
+operator-side adapter change: the immutable Core/SDK/native artifact under long
+qualification stays unchanged. Bind subsequent browser evidence to the updated
+reference Edge's source/binary separately; no whole-candidate or UAT acceptance
+follows from the focused proxy regression.
+
+## 2026-12-01 — Integrate the accepted recovery composition for publication
+
+The owner accepted the assembled Core0.17.6/SDK0.38/native-v4 composition and
+its independently served reference Edge/Host fixes, then requested formal
+release. Integrate those source changes and adoption records through the release
+PR; keep the accepted development archives and original diagnostics immutable.
+The Core package now embeds the accepted fixed Host module rather than relying
+on a private UAT overlay. That is a packaging/source composition change, not
+permission to reuse the earlier archive's VCS or human-acceptance identity.
+
+Build and qualify the exact final post-merge archive and bind its own acceptance
+before tagging. Keep runtime/SDK/native file equivalence and original scoped
+long/pressure evidence separate from final-archive verification. Publication
+promotes the hosted artifact without rebuilding and does not deploy downstream
+or change sandbox environments. See [release/adoption](native-0.17.6-release.md).
+
+## 2026-12-01 — Normalize native source paths before public packaging
+
+Publication inspection under #133 found absolute private builder paths in the
+accepted development Xkasmvnc's assertion/source strings despite debug stripping.
+Preserve that failed inspection and the earlier component identity. Apply GCC/
+Clang file-prefix mapping to both CMake C/C++ and Xorg configure C/C++ builds,
+using the stable public source root `/usr/src/remotexapp-kasm`. Corresponding
+source/provenance records describe the policy without recording private paths.
+
+Real C/C++ compiler controls reproduce the old disclosure and produce identical
+normalized binaries from two distinct space-containing build roots. This is a
+build-policy correction, not permission to patch already qualified binaries or
+reinterpret the earlier UAT as acceptance of new bytes. Rebuild, inspect and
+qualify the new component and final candidate before publication. Keep all source
+and upstream patch identities, protocol and recovery/clipboard contracts intact.

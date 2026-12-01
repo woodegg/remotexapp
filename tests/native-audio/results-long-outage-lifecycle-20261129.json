@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T04:47:33.726056+00:00",
+  "status": "failed-original-live-runtime-assumption-default-idle-retirement-identified",
+  "releaseQualified": false,
+  "productSourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+  "scope": "Actual current Core/default SDK, real three-template/two-document/three-Viewer/private Pulse mixed preflight. This attempt failed; twelve preceding recovered faults do not become a complete mixed qualification. No product idle-policy relaxation.",
+  "fault": {
+    "allNewHTTPAndWSSBlockedSeconds": 120,
+    "existingAudioWSSActuallyCut": true,
+    "offForOneTargetDuringOutage": true,
+    "nativeViewerLeasesCouldNotRenew": true
+  },
+  "observations": {
+    "mousepad": {
+      "vacantTimeout": "60s",
+      "vacantAction": "stop-instance",
+      "actualShutdownReason": "idle-timeout",
+      "sdkState": "runtime-invalidated"
+    },
+    "kwrite": {
+      "vacantTimeout": "60s",
+      "vacantAction": "stop-instance",
+      "actualShutdownReason": "idle-timeout",
+      "sdkState": "runtime-invalidated"
+    },
+    "edge": {
+      "vacantTimeout": "6h",
+      "sameRuntimeGenerationSurvived": true,
+      "audioAutomaticallyConnectedAndMicEffective": true
+    }
+  },
+  "failure": {
+    "completedRounds": 12,
+    "completedAcknowledgedOperations": 239,
+    "error": "Timed out expecting both surviving Edge and already-retired KWrite to have effective microphone routes.",
+    "rawPreserved": true,
+    "profileRemoved": true,
+    "remoteOwnersExited": true,
+    "resourceSamplingErrors": []
+  },
+  "policy": "SDK may automatically reconcile eligible intent on a still-live runtime generation; it must not restart a runtime retired by the configured lifecycle or replay its microphone/clipboard authority to a replacement. A fresh App is an explicit host action.",
+  "nextControl": "Retain full120s all-network fault, assert default short-policy retirement/no resurrection and automatic surviving-Edge recovery; record any subsequent fresh launches as explicit host actions. Additionally test120s audio-only unavailability with allthree runtimes live, pending off preserved and automatic eligible media recovery. Require a new complete23-fault attempt from zero.",
+  "privateEvidenceSHA256": {
+    "result": "b35ec95a56ca843b369633e89cea91d5f44cccb8670f31de97a8cdfb3acb7c53",
+    "controller": "2b30d4c7aeeb0cf5235e6e816ae24e087c14541d426c53fd38c542e123016172",
+    "managerJournal": "d7c6f595bba026090bcfabe41ddbfbb8f9100b9d6529e8661c12395d9b5ed835",
+    "passiveSeparateCDPState": "c0305d24b17f07e729fbe35966796cfa1df910c793acc955ce31a703ef723e65"
+  },
+  "remaining": [
+    "Complete full23-fault preflight and independent current artifact cleanup review",
+    "Natural8h, independent90min1000-operation stress/resource review",
+    "Complete24/final candidate/adoption/workbench/one human UAT"
+  ]
+}

@@ -84,6 +84,7 @@ coverage-check:
 	node scripts/check-go-coverage.mjs "$(COVERAGE_DIR)/go.txt" 56.8
 	node --test --experimental-test-coverage \
 		--test-coverage-exclude='**/*.test.mjs' \
+		--test-coverage-exclude='**/tests/**' \
 		--test-coverage-lines=83.60 --test-coverage-branches=69.87 --test-coverage-functions=77.04 \
 		cmd/remotexappd/web/sdk/*.test.mjs
 

@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"syscall"
 	"testing"
@@ -728,6 +729,63 @@ func TestRuntimeGatewayRestartAllowsTimeWaitPort(t *testing.T) {
 	if m.runtimeBusy(54321, rfbPort, port) {
 		t.Fatal("TIME_WAIT gateway connection blocked an otherwise free runtime")
 	}
+}
+
+func TestRuntimeGatewayRejectsNonListeningBoundPort(t *testing.T) {
+	socket, err := syscall.Socket(syscall.AF_INET, syscall.SOCK_STREAM|syscall.SOCK_CLOEXEC, syscall.IPPROTO_TCP)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer syscall.Close(socket)
+	if err := syscall.Bind(socket, &syscall.SockaddrInet4{Addr: [4]byte{127, 0, 0, 1}}); err != nil {
+		t.Fatal(err)
+	}
+	address, err := syscall.Getsockname(socket)
+	if err != nil {
+		t.Fatal(err)
+	}
+	port := address.(*syscall.SockaddrInet4).Port
+	if loopbackListenerActive(port) || !loopbackBindBusy(port, true) {
+		t.Fatal("control must be non-listening and prevent the gateway's reusable bind")
+	}
+	m := &manager{instances: map[string]*instance{}}
+	for name, ports := range map[string][2]int{"gateway": {0, port}, "rfb": {port, 0}} {
+		t.Run(name, func(t *testing.T) {
+			if !m.runtimeBusy(54321, ports[0], ports[1]) {
+				t.Fatal("runtime allocation accepted a non-listening socket which prevents startup")
+			}
+		})
+	}
+}
+
+func TestDynamicGatewayUsesServerPortRange(t *testing.T) {
+	m := &manager{instances: map[string]*instance{}}
+	display, _, gateway, _, err := m.allocateRuntime(classConfig{Server: serverClassConfig{DisplayMode: "dynamic"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gateway != 22000+display || gateway >= 32768 {
+		t.Fatalf("dynamic gateway %d for display :%d overlaps Linux's usual ephemeral-client range", gateway, display)
+	}
+}
+
+func TestPinnedDynamicGatewayRetainsOriginalAllocation(t *testing.T) {
+	m := &manager{instances: map[string]*instance{}}
+	for display := 10; display <= 99; display++ {
+		rfb, gateway := 5900+display, 39000+display
+		if m.runtimeBusy(display, rfb, gateway) {
+			continue
+		}
+		pinned := &instance{ID: "old-runtime", Display: ":" + strconv.Itoa(display),
+			RFBAddr:     net.JoinHostPort("127.0.0.1", strconv.Itoa(rfb)),
+			GatewayAddr: net.JoinHostPort("127.0.0.1", strconv.Itoa(gateway))}
+		actualDisplay, actualRFB, actualGateway, _, _, err := m.allocateRuntimeRequest(classConfig{Server: serverClassConfig{DisplayMode: "dynamic"}}, pinned)
+		if err != nil || actualDisplay != display || actualRFB != rfb || actualGateway != gateway {
+			t.Fatalf("pinned endpoint changed: :%d/%d/%d, error %v", actualDisplay, actualRFB, actualGateway, err)
+		}
+		return
+	}
+	t.Fatal("no available legacy allocation for pinned compatibility control")
 }
 
 func TestBoundedJSONStatusDetail(t *testing.T) {

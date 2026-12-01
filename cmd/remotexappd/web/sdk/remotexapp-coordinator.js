@@ -15,7 +15,7 @@ function snapshot(value) {
       !['starting','running','stopping','stopped','failed','shutdown-blocked'].includes(value.sessionState)) return null;
   const result = { id:value.id, sessionGeneration:value.sessionGeneration, state:value.state, sessionState:value.sessionState };
   if (Number.isSafeInteger(value.attachedClients) && value.attachedClients >= 0) result.attachedClients = value.attachedClients;
-  if (value.applicationStatus && ['starting','loading','ready','exited','error','stopped'].includes(value.applicationStatus.state)) {
+  if (value.applicationStatus && ['starting','loading','ready','exited','error','stopped','unavailable'].includes(value.applicationStatus.state)) {
     result.applicationStatus = { state:value.applicationStatus.state, generation:value.sessionGeneration };
   }
   return result;

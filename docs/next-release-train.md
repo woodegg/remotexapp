@@ -3,7 +3,19 @@
 Source identity is maintained in [current-state.md](current-state.md). Earlier
 candidate labels are historical. Deployment is owned by each target's operator.
 
-## Core 0.17.6 / SDK 0.36.0 — audio resource retirement
+## Selected Core 0.17.6 / SDK 0.38.0 — integration recovery
+
+The owner accepted the assembled SDK 0.38 composition and requested formal
+publication on 2026-12-01. This includes #117/#119 automatic recovery and
+clipboard ordering, #120 LightView control sockets, #122 baseline-amd64 builds,
+#124 Firefox executable discovery, and the qualified reference Edge/Workbench
+fixes. See the [release/adoption guide](native-0.17.6-release.md) and
+[frozen engineering snapshot](../tests/native-audio/qualification-dc928fa.md).
+Qualification Issue #106 owns the exact final post-merge archive, its human
+acceptance and unchanged-byte publication; earlier candidate hashes cannot
+substitute for it. The entries below are the chronological origins of this train.
+
+## Earlier Core 0.17.6 / SDK 0.36.0 target — audio resource retirement
 
 The owner locked [Issue #104](https://github.com/woodegg/remotexapp/issues/104)
 for reproduction, implementation, regression and project-owned UAT on
@@ -174,3 +186,16 @@ Run focused checks and `make check`, then qualify the exact immutable candidate
 and record human UAT. [Release policy](release-policy.md) and
 [release process](release-process.md) govern publication. A feature proposal or
 publication does not authorize an operator's deployment or runtime restart.
+
+### #119 valid-grant and committed-off follow-up (2026-11-29)
+
+Lock retry lifetime to the last confirmed native grant deadline, retaining a
+healthy channel across temporary control-plane failure without extending its
+authority. Lock committed off against an obsolete Worker RPC failure while
+preserving newer intent, lifecycle and live-port error fences. Require the same
+real 45-second control-outage baseline/positive, Manager-stop plus Worker-exit
+plus mic-off baseline/positive, complete mixed fault preflight, independent
+90-minute/1000-operation stress and natural eight-hour resource review. A
+longer all-network fault must exceed the actual authorization and configured
+vacancy windows before asserting default App retirement. Do not change the
+lifecycle policy or count explicit fresh App launch as automatic recovery.

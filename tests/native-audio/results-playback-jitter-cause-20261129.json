@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-11-29",
+  "status": "causal-playback-jitter-defect-reproduced-model-repair-passed-native-repair-pending",
+  "releaseQualified": false,
+  "baselineSourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+  "baselineRawResultSHA256": "6c76600601f2ea5bed1e622a5562f4cf6dd528913af332d5278fbc2de37f097f",
+  "baselineControlStatus": "passed-scoped-speaker-baseline-and-stall-diagnostic-not-long-qualified",
+  "controlledRouteEvidence": {
+    "inputPackets": 807,
+    "inputSequenceGaps": [],
+    "workerDroppedFrameCounterChange": 0,
+    "availableCreditsRange": [
+      16,
+      21
+    ],
+    "maximumInputArrivalIntervalMilliseconds": 34.699999928474426,
+    "inputMarkerCoherenceAfterOnlyOnsetEndTrim": 1.0000013000072967,
+    "inputGapsAtLeast2ms": [],
+    "renderedExtraGaps": [
+      {
+        "atSeconds": 0.9026458333333334,
+        "samples": 192,
+        "milliseconds": 4.0
+      }
+    ]
+  },
+  "diagnosticCaution": "Bounded selected-route method wrapper and silent native render taps introduce observer overhead. Other prior uninstrumented controls retain the same gap question; this control does not qualify the repaired artifact.",
+  "sameContextCrossover": {
+    "trials": 8,
+    "nativeAudibleTrials": 4,
+    "sdkAudibleTrials": 4,
+    "originalStrictFailures": [],
+    "nativeDuringOutputCoherences": [
+      0.9999998556346301,
+      0.9999998556652793,
+      0.9999998559151613,
+      0.9999998557772671
+    ],
+    "sdkDuringOutputCoherences": [
+      0.9122594180662504,
+      0.9999999704139879,
+      0.9999999704089907,
+      0.9024001046347458
+    ],
+    "rawResultSHA256": "fe07732fa08e458b91caf05ee2b2257f65d1f1f1778388b6c27a39ca83688eec",
+    "conclusion": "Native windows remain complete; two SDK windows contain smaller impairments while still meeting original strict gates. Four pairs do not assign every downstream impairment to the SDK."
+  },
+  "repair": "Prime three20ms frames independently per speaker before initial render and after starvation. Preserve queue/credit bounds and off/reset/epoch fences; about40ms lookahead at steady cadence.",
+  "portableRegression": {
+    "before": {
+      "tests": 3,
+      "passed": 0,
+      "failed": 3
+    },
+    "after": {
+      "relatedTests": 15,
+      "passed": 15
+    },
+    "measuredTimingReplayCases": 8,
+    "repairedInternalSilenceSamples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "performanceRecord": "../performance/native-audio-jitter/results.json"
+  },
+  "independentBaselineAudits": {
+    "corePrograms": 4,
+    "nativeComponentFiles": 86,
+    "servedSDKSources": 5,
+    "defaultBundleVerified": true,
+    "allOwnedAppsStopped": true,
+    "viewerAudioSocketsRemaining": 0,
+    "exactProfileAndDedicatedUIDNativeProcessesRemaining": 0,
+    "originalDiagnosticEndpointRestored": true
+  },
+  "remaining": [
+    "Build and stage exact immutable repaired artifact in project-owned fixture.",
+    "Same-controller actual input/render/output repair, uninstrumented quality and independent retirement audit.",
+    "Separate downstream-output cause/disposition, full fault/clipboard inventory and fresh harness preflights.",
+    "Natural8h, separate90min/1000-operation stress, resources and exact-candidate UAT."
+  ]
+}

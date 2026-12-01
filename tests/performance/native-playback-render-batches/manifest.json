@@ -1,0 +1,22 @@
+{
+  "experiment": "P36",
+  "status": "pending-rebuilt-complete-native-fault-resource-long-qualification",
+  "primaryVariable": "Speaker initial/re-prime3 versus8 frames inside the existing credit window",
+  "baselineCommit": "343f8d80297e79bab2971c3f95ec429603ae08b2",
+  "baselineSourceSHA256": "5d4d0886fa575b68a4e7692ca41f1b719659d71c186b758b6f2115ed2166fceb",
+  "candidateSourceSHA256": "b2d70823c62e04cc351e367bfc9388c4dd8636a4b98664dc65b530d1edef5838",
+  "harnessSHA256": "b8d030a12bb5fb467fc9516c5ccf8f7e80ccb78163b0117f2924134a7e389d21",
+  "replayHelperSHA256": "8ee3d957a2cb5e30c07f59e0a1653650ea4b72ceb4a080360be2017b6feccacb",
+  "coordinatorFixtureSHA256": "2bd7242df463fb9f8e5b75098d1082a26e5303afa17fe96a3c2cf62cdf4b2d07",
+  "coordinatorSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
+  "fixtureSHA256": "7698ce6d52c82a898a0c7c75e61b7e5294654942b54e7d18dbc1312ca86420fe",
+  "resultSHA256": "ac793a395fce1365715643be2f12cc9398ae11d7c1e0e1e782601ae16db2e562",
+  "nativeObservationSHA256": "f459153b1fd00e475624e0b62003e18504de09a0f52bbae9f3aef4df74f884f5",
+  "qualifiedScope": "Deterministic complete ordered PCM through actual coordinator credits and recorded native task batches; browser-only controls remain diagnostic.",
+  "remaining": [
+    "New immutable default native input/render/output and platform qualification",
+    "Full24/authority/off/epoch/retirement/resource gates",
+    "Independent new90min1000ops and natural8h",
+    "FinalUAT"
+  ]
+}

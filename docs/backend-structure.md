@@ -343,3 +343,19 @@ The common X11 server driver waits for the private `ibus.sock` before starting
 the custom Unicode engine. This gate is required when a short-lived display is
 destroyed and immediately reused; process creation alone does not mean the new
 IBus daemon is ready to accept its engine connection.
+
+Development native audio additionally primes three 20 ms frames per speaker in
+the browser Worklet before initial playback and after starvation. The per-route
+reserve prevents ordinary packet-arrival jitter from repeatedly emptying the
+renderer; it does not change server grants, microphone writers or the shared
+WSS protocol. Queues remain capped at eight frames per speaker and 64 aggregate
+credits. Off/reset/retirement still discard media. See the pending
+[P22 measurement](../tests/performance/native-audio-jitter/README.md) for the
+initial-delay tradeoff and separate immutable/browser/long-run gates.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.

@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T04:21:28.284428+00:00",
+  "status": "passed-scoped-read-timeout-and-actual-old-component-recovery",
+  "releaseQualified": false,
+  "scope": "Exact immutable Core/default served SDK. Real headed Chrome/X11, two Viewers/one App, actual production browser-read deadline. Genuine old component pins, no fake capabilities. Synthetic content only; not complete24/resource/long/candidate acceptance.",
+  "product": {
+    "sourceCommit": "624121b4d0af630f739268fb849edc2a35f4bdb6",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "coreSHA256": "935344ba112bfe85465ceebe65c9b43a828fa6af299b67967686ecce30bea635",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "readTimeout": {
+    "controllerSHA256": "5cfd90bbc00ff786a04992ecc5046f4de2c3493934697e7096ca7773d0216b00",
+    "sdkDeadlineMs": 5000,
+    "oneActualReadResponseHeldMs": 6500,
+    "faultScope": "One browser Clipboard.read response is delayed after its real native result, forwarding original this/arguments and returning real ClipboardItems; API restored before fresh positive data. No SDK/RFB implementation override.",
+    "baseline": {
+      "sourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+      "status": "failed",
+      "checksPassedBeforeFailure": 2,
+      "lateReadActuallySettled": true,
+      "conflictAfterSettlement": true,
+      "profileRemoved": true,
+      "rawResultSHA256": "bea96a89c98ba2eebfce37f5e02586350f6049021fc088ec638ea8854b35c2bc"
+    },
+    "repair": {
+      "status": "passed-scoped-real-browser-read-timeout-and-late-settlement-recovery",
+      "checks": [
+        {
+          "name": "immutable-current-default-bundle-two-Viewers-preflight",
+          "status": "passed"
+        },
+        {
+          "name": "real-five-second-read-deadline-keeps-one-call-quarantined-and-never-sends-expired-source",
+          "status": "passed"
+        },
+        {
+          "name": "late-read-settlement-automatically-rebaselines-without-old-data-replay",
+          "status": "passed"
+        },
+        {
+          "name": "fresh-bidirectional-copy-without-reenable-or-connection-churn-after-real-read-quarantine",
+          "status": "passed"
+        },
+        {
+          "name": "owners-retired-and-all-sockets-closed",
+          "status": "passed"
+        }
+      ],
+      "noOverlappingRead": true,
+      "profileRemoved": true,
+      "rawResultSHA256": "19e55ecfed32c5faf751c4e6b0637309a7fcb0c65ce4e8b7ee89d17ab42b5962",
+      "independentAuditSHA256": "894fdf242c1da38d00e73e01883f0e3e49c0a08df654c97f7368c69c36f5c9dd",
+      "verifiedCorePrograms": 4,
+      "verifiedComponentFiles": 86,
+      "servedSDKFilesVerified": 4,
+      "allOwnedAppsStopped": true,
+      "sockets": 0
+    }
+  },
+  "legacyCompatibility": [
+    {
+      "protocol": "kasm-routed-udp-clipboard-v2",
+      "manifestSHA256": "d0a1932ae3768b43b42e546f31d0f0e2bca5371e319ca8bc9d0b314ad81ad158",
+      "verifiedComponentFiles": 69,
+      "checks": [
+        {
+          "name": "old-pin-capabilities-honestly-downgrade-passive-upload",
+          "status": "passed",
+          "variant": "v2",
+          "maxBytes": 2097152
+        },
+        {
+          "name": "actual-old-native-download-A-B-A-with-new-SDK",
+          "status": "passed"
+        },
+        {
+          "name": "passive-local-change-never-overwrites-old-pin-destination-and-explicit-upload-works",
+          "status": "passed"
+        },
+        {
+          "name": "all-three-old-pin-rich-formats-explicit-upload-exact-X11-readback",
+          "status": "passed"
+        },
+        {
+          "name": "exact-old-pin-aggregate-limit-explicit-upload",
+          "status": "passed",
+          "bytes": 2097152
+        },
+        {
+          "name": "one-byte-over-old-limit-rejected-with-destination-unchanged",
+          "status": "passed",
+          "bytes": 2097153
+        },
+        {
+          "name": "explicit-clear-retires-remote-text-HTML-PNG",
+          "status": "passed",
+          "readback": {
+            "UTF8_STRING": {
+              "returnCode": 0,
+              "bytes": 0
+            },
+            "text/html": {
+              "returnCode": 1,
+              "bytes": 0
+            },
+            "image/png": {
+              "returnCode": 1,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "name": "old-pin-reconnect-retains-safe-intent-and-fresh-download-with-healthy-peer",
+          "status": "passed"
+        },
+        {
+          "name": "owners-retired-and-all-sockets-closed",
+          "status": "passed"
+        }
+      ],
+      "profileRemoved": true,
+      "automaticReadInvalidationObserved": true,
+      "rawResultSHA256": "3bb5b81107517ca089100138856e8fbccb6f287a5a5d36e8aaf51430d6b59501",
+      "controllerSHA256": "7944563fd8b38fe6fdd774cf19b1c5d7293f7b4f741f0352223eecf347a61ba0"
+    },
+    {
+      "protocol": "kasm-routed-udp-clipboard-v3",
+      "manifestSHA256": "dc3ea416d068569781cfcd999d597da9709634d0d4b83cedf69bc35abaaf6bc5",
+      "verifiedComponentFiles": 75,
+      "checks": [
+        {
+          "name": "old-pin-capabilities-honestly-downgrade-passive-upload",
+          "status": "passed",
+          "variant": "v3",
+          "maxBytes": 10485760
+        },
+        {
+          "name": "actual-old-native-download-A-B-A-with-new-SDK",
+          "status": "passed"
+        },
+        {
+          "name": "passive-local-change-never-overwrites-old-pin-destination-and-explicit-upload-works",
+          "status": "passed"
+        },
+        {
+          "name": "all-three-old-pin-rich-formats-explicit-upload-exact-X11-readback",
+          "status": "passed"
+        },
+        {
+          "name": "exact-old-pin-aggregate-limit-explicit-upload",
+          "status": "passed",
+          "bytes": 10485760
+        },
+        {
+          "name": "one-byte-over-old-limit-rejected-with-destination-unchanged",
+          "status": "passed",
+          "bytes": 10485761
+        },
+        {
+          "name": "explicit-clear-retires-remote-text-HTML-PNG",
+          "status": "passed",
+          "readback": {
+            "UTF8_STRING": {
+              "returnCode": 0,
+              "bytes": 0
+            },
+            "text/html": {
+              "returnCode": 1,
+              "bytes": 0
+            },
+            "image/png": {
+              "returnCode": 1,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "name": "old-pin-reconnect-retains-safe-intent-and-fresh-download-with-healthy-peer",
+          "status": "passed"
+        },
+        {
+          "name": "owners-retired-and-all-sockets-closed",
+          "status": "passed"
+        }
+      ],
+      "profileRemoved": true,
+      "automaticReadInvalidationObserved": false,
+      "rawResultSHA256": "17cfa310b367880b7a34445ba4ac54279c444cee975e4cd6ed2bb233e0ce0224",
+      "controllerSHA256": "7944563fd8b38fe6fdd774cf19b1c5d7293f7b4f741f0352223eecf347a61ba0"
+    }
+  ],
+  "remaining": [
+    "New delayed preexisting-snapshot baseline race under investigation; no repaired native claim",
+    "Current-artifact full24 boundaries and mixed preflight",
+    "Natural8h and independent90min1000-operation stress/resource review",
+    "Exact final candidate/adoption/workbench and one human UAT"
+  ],
+  "currentV4Snapshot": {
+    "status": "passed-scoped-real-browser-snapshot-invalidation-and-automatic-recovery",
+    "scope": "Standard Clipboard writes and public Viewer reconnect with a10MiB source; no BrowserAPI/SDK/RFB override, no Debugger. Actual invalidated snapshot phase followed by new baseline and fresh bidirectional data; selected epoch unchanged after each explicit reconnect, healthy peer preserved.",
+    "cycles": 2,
+    "checks": [
+      {
+        "name": "immutable-current-default-bundle-two-Viewers-preflight",
+        "status": "passed"
+      },
+      {
+        "name": "actual-snapshot-cycle-fresh-bidirectional-copy-without-reenable",
+        "status": "passed",
+        "cycle": 0
+      },
+      {
+        "name": "actual-snapshot-cycle-fresh-bidirectional-copy-without-reenable",
+        "status": "passed",
+        "cycle": 1
+      },
+      {
+        "name": "real-browser-snapshot-invalidated-and-automatic-observation-recovered",
+        "status": "passed"
+      },
+      {
+        "name": "owners-retired-and-all-sockets-closed",
+        "status": "passed"
+      }
+    ],
+    "phaseSequences": [
+      [
+        "reconnecting",
+        "inactive",
+        "baseline",
+        "watching"
+      ],
+      [
+        "reconnecting",
+        "inactive",
+        "baseline",
+        "clipboard-read-changed",
+        "watching"
+      ]
+    ],
+    "profileRemoved": true,
+    "rawResultSHA256": "9c523f847fc951777304c06d5ce6ea13fc6fb68943949806e67c88ba4202832d",
+    "controllerSHA256": "56128d52f04bbfb21bf55daada6d84d4fc19a3b98877774016425d189b7ffe10",
+    "excludedAttempts": "Two prior partial attempts terminate on immediate xclip target-unavailable probes before completed fresh-data assertions. R3 records only exact known missing-target errors as pending and still enforces the same fresh-data deadline; other native errors raise. Prior raw failures are preserved and not concatenated."
+  }
+}

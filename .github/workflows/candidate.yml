@@ -12,7 +12,11 @@ concurrency:
 
 jobs:
   candidate:
-    runs-on: ubuntu-latest
+    # CGO links the builder's native startup objects. Keep the oldest supported
+    # Ubuntu/CPU baseline even when ubuntu-latest moves to a newer distribution.
+    runs-on: ubuntu-24.04
+    env:
+      GOAMD64: v1
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0

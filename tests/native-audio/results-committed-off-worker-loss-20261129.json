@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T05:32:23.592873+00:00",
+  "status": "passed-scoped-real-compound-committed-off-and-automatic-recovery",
+  "releaseQualified": false,
+  "baseline": {
+    "sourceCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+    "faultPrefix": [
+      "speaker-only-off",
+      "fd-pressure",
+      "compound-manager-worker-off"
+    ],
+    "realTemplates": [
+      "mousepad",
+      "edge",
+      "kwrite"
+    ],
+    "documents": 2,
+    "viewers": 3,
+    "microphoneOffJournaled": true,
+    "offRPCError": "audio-worker-unresponsive",
+    "actualPostRestartMediaProof": false,
+    "rawResultSHA256": "aa5fcb6c87900863576e7def0f6e8a349b4108a972859d443fbd1ba159ef341a",
+    "controllerSHA256": "96b6744470672c2d0a2c048c833dc78896b742c93c3036ee427903ead1741083",
+    "cleanupCompleted": true
+  },
+  "portableRepair": {
+    "strictREDTests": 2,
+    "audioAndRecoveryTestsPassed": 96,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "31c25530cc40ecc85ebb7f1e8bb6242b97b35ba3d312193d11c6c9c98fc6b57a",
+    "negativeGuards": [
+      "live-port rejection",
+      "failed journal write",
+      "newer local/shared on",
+      "release",
+      "dispose"
+    ]
+  },
+  "remaining": [
+    "Complete24-injection mixed preflight and24-class disposition audit",
+    "Natural8h and independent90min1000-operation stress/resource review",
+    "Final candidate and one human UAT"
+  ],
+  "actualRepairPartial": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "exactSameControllerExceptPins": true,
+    "originalOffRPCRejectionAbsent": true,
+    "noNewCaptureWhileManagerUnavailable": true,
+    "offTargetActualQuiet": {
+      "frames": 24000,
+      "peak": 0,
+      "rms": 0.0,
+      "expectedHz": 839,
+      "markerEnergyFraction": 0
+    },
+    "attemptEndToEndPassed": false,
+    "laterFailure": "All three native Viewer canvases absent at the immediate post-audio-recovery probe; no Viewer state timeline was captured in that attempt. Root not yet classified.",
+    "profileRemoved": true,
+    "rawResultSHA256": "24eee5e85341adef5191e05567dce517df2e667b270fb56c313d285305495288",
+    "faultEventsSHA256": "8ff5b08a7fc91f7fe2583ce06d8a91eb88dedd0562946ea49d939813aa394f2f",
+    "nextControl": "Same immutable source and three-fault prefix with content-free display/lastDisconnect timeline and bounded120s automatic convergence; fresh PCM and clipboard assertions remain required."
+  },
+  "actualRepair": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "coreSHA256": "a98fac31468b6c3ce3dd475cd9c861e136ed2191c8e34f0262c570fad151750b",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "sameProductAndFaultPrefixAsFailedFirstPositive": true,
+    "testOnlyFollowup": "Add independent display convergence state timeline and120s bounded wait before fresh PCM/clipboard. No SDK override, timeout/policy changes or missing-canvas assertion removal. Preserve first failed attempt.",
+    "checks": [
+      {
+        "name": "three-real-templates-including-Edge-two-documents-share-one-mux-and-source",
+        "status": "passed",
+        "templates": [
+          "mousepad",
+          "edge",
+          "kwrite"
+        ],
+        "documents": 2,
+        "viewers": 3
+      },
+      {
+        "name": "declared-interval-completed-with-actual-data-and-readable-resources",
+        "status": "passed",
+        "elapsedSeconds": 134.15086417004932,
+        "samples": 5,
+        "functionalProbes": 5
+      },
+      {
+        "name": "final-real-principal-change-revokes-capture-and-prevents-new-device-acquisition",
+        "status": "passed"
+      },
+      {
+        "name": "post-interval-live-page-native-retirement",
+        "status": "passed",
+        "counts": {
+          "document-a": {
+            "AudioContext": 0,
+            "AudioWorkletNode": 0,
+            "blink::AudioWorkletMessagingProxy": 0,
+            "SharedWorker": 1,
+            "MessagePort": 1,
+            "MediaStreamAudioSourceNode": 0,
+            "MediaStream": 0,
+            "MediaStreamTrack": 0,
+            "GainNode": 0,
+            "AudioWorklet": 0,
+            "AudioDestinationNode": 0,
+            "HTMLDocument": 2
+          },
+          "document-b": {
+            "AudioContext": 0,
+            "AudioWorkletNode": 0,
+            "blink::AudioWorkletMessagingProxy": 0,
+            "SharedWorker": 1,
+            "MessagePort": 1,
+            "MediaStreamAudioSourceNode": 0,
+            "MediaStream": 0,
+            "MediaStreamTrack": 0,
+            "GainNode": 0,
+            "AudioWorklet": 0,
+            "AudioDestinationNode": 0,
+            "HTMLDocument": 2
+          }
+        }
+      }
+    ],
+    "faultsCompleted": [
+      "speaker-only-off",
+      "fd-pressure",
+      "compound-manager-worker-off"
+    ],
+    "offTargetActualQuiet": {
+      "frames": 24000,
+      "peak": 0,
+      "rms": 0.0,
+      "expectedHz": 839,
+      "markerEnergyFraction": 0
+    },
+    "noNewCaptureWhileManagerUnavailable": true,
+    "allThreeFreshBidirectionalMediaAndClipboardProbed": true,
+    "actualViewerConvergenceSecondsAfterAudioReady": 24.381598117062822,
+    "completedAcknowledgedIntegrationOperations": 71,
+    "nativeAfterIntervalAndDisposal": {
+      "document-a": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "document-b": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    },
+    "profileRemoved": true,
+    "resourceSamplingErrors": [],
+    "rawResultSHA256": "f9388dc682a476e53ba7246ae77259feeb4fe483346e26c66d047369f8e5156d",
+    "controllerSHA256": "13af10dd012877e48a6d9ae46ba8d61457543cf16ae238c98116893f0bf1b674",
+    "independentAuditSHA256": "3ee55feec186bc51391ea4a2fa945cff44fcfc72ada1340abd0f6da6845675a3",
+    "defaultSDKBundleSHA256": "84d9df89935f1bee6fd4db08447002c86bd0bf93280c68355e0c97726f952ebb",
+    "verifiedCorePrograms": 4,
+    "verifiedComponentFiles": 86,
+    "servedSDKFilesVerified": 5
+  }
+}

@@ -33,6 +33,13 @@ UDP-capable component and deployment-owned endpoint catalog.
   authenticated HTTP. Control loss, explicit revoke, generation retirement or
   expiry closes the owned WSS and retires its UDP negotiation. Manager restart
   drops grants and clients reattach; it does not restart healthy Apps.
+  Development distinguishes a missing/expired Viewer lease with HTTP 410 on
+  `/native/lease`. That credential cannot be renewed or reused for an upgrade;
+  the SDK revalidates the current App and obtains a new authenticated grant.
+  Existing-token identity/binding mismatches and malformed credentials remain
+  forbidden. This response grants no authority and does not change App/audio
+  retirement semantics. Explicit host disconnect cancels recovery; current
+  access rejection still stops it.
   The trusted UAT edge separately sends browser-native WebSocket pings every
   20 seconds and retires peers without a pong for 60 seconds. These control
   frames terminate at the edge and do not reset App activity/vacancy policy.

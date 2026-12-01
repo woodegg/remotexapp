@@ -153,6 +153,12 @@ func (m *manager) writeApplicationStatus(item *instance, generation int64, state
 	return writePrivateAtomic(statusPath(item.Runtime), append(payload, '\n'))
 }
 
+// Observation failure is not an application failure. This projection is never
+// written to the driver status file and cannot retire a live runtime generation.
+func unavailableApplicationStatus(generation int64, summary, code string) *applicationStatus {
+	return &applicationStatus{Generation: generation, Revision: 1, State: "unavailable", UpdatedAt: time.Now(), Summary: summary, Error: code}
+}
+
 func (m *manager) refreshApplicationStatus(item *instance) {
 	if item == nil || m.specFor(item).Session.Status.Mode != "driver" {
 		return
@@ -172,14 +178,16 @@ func (m *manager) refreshApplicationStatus(item *instance) {
 			}
 			return
 		}
-		item.ApplicationStatus = &applicationStatus{
-			Generation: item.SessionGeneration, Revision: 1, State: "error", UpdatedAt: time.Now(),
-			Summary: "Application status is unavailable", Error: err.Error(),
-		}
+		item.ApplicationStatus = unavailableApplicationStatus(item.SessionGeneration, "Application status is unavailable", "status-read-failed")
+		return
+	}
+	if status.Generation != item.SessionGeneration {
+		item.ApplicationStatus = unavailableApplicationStatus(item.SessionGeneration, "Application status does not match the current session", "status-generation-mismatch")
 		return
 	}
 	if err := validateStatusDetails(m.specFor(item).Session.Status.Details, status.Details); err != nil {
-		status.State, status.Summary, status.Error = "error", "Application status is invalid", err.Error()
+		item.ApplicationStatus = unavailableApplicationStatus(item.SessionGeneration, "Application status is invalid", "status-invalid")
+		return
 	}
 	item.ApplicationStatus = status
 }

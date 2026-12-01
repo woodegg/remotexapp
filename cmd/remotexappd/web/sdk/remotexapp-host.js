@@ -206,8 +206,8 @@ export class RemoteXAppSession extends EventTarget {
   }
   async _acquireAudio() {
     const service = this.host._audioService();
-    await service.ready; this._current();
-    const interest = await service.acquire({id:this.id,sessionGeneration:this.generation});
+    this._current();
+    const interest = await service.acquire({id:this.id,sessionGeneration:this.generation},{signal:this._abort.signal});
     try { this._current(); }
     catch(error) { await interest.release(); throw error; }
     for (const old of this.audioInterests) if (old.released) this.audioInterests.delete(old);

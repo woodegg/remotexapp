@@ -1,0 +1,86 @@
+{
+  "experiment": "P21",
+  "outcome": "pending",
+  "status": "Planned complete resource/natural/stress experiment; portable and scoped real native functional/queue controls pass, with no full performance acceptance.",
+  "primaryVariable": "Native clipboard destination admission/metadata strategy on otherwise fixed runtime and synthetic clipboard inputs",
+  "proven": {
+    "portableFocusedTests": 137,
+    "skips": 0,
+    "todos": 0,
+    "scope": "SDK/adapter/native admission models; not actual X11 concurrency or resource measurement"
+  },
+  "nativeMeasurements": {
+    "status": "scoped-functional-and-queue-observation-only",
+    "productSourceCommit": "9f608cfb0feb628bb6f3c0da89d3e344b73ac7dc",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "functionalCases": 18,
+    "unacknowledgedNotifications": {
+      "ownerChanges": 1000,
+      "connections": 2,
+      "notifications": 2
+    },
+    "slowPayload": {
+      "status": "submitted",
+      "elapsedSeconds": 40.915600000023844
+    },
+    "source": "../../kasm-native/results-native-clipboard-current-pair-20261128.json",
+    "allocationMeasurements": null
+  },
+  "required": [
+    "Actual unannounced X11-owner race and delayed INCR with unchanged destination on conflict",
+    "Same-owner/A-B-A and simultaneous Viewer admission with actual data readback",
+    "One outstanding notification under frozen or slow receiver and exact bounded queue/resource counts",
+    "At most 10MiB submission; slow-link transfer stays within finite size budget without late paste replay",
+    "Natural interval and separate combined-stress PSS/AnonPSS/SwapPss/heap/DOM/FD/resource review"
+  ],
+  "releaseQualified": false,
+  "nativeOutputScopedControl": {
+    "source": "../../kasm-native/results-clipboard-output-20261128.json",
+    "productSourceCommit": "e907494217444892517f54ef5eff06c32964b45c",
+    "componentManifestSHA256": "7e7266e2480b5670ec41f888c509626a855f51a15635041fedf6f63adcdabb38",
+    "status": "finite-functional-and-responsiveness-only-not-full-performance-acceptance",
+    "cycles": 10,
+    "largeSources": 80,
+    "bytesPerLargeSource": 10485760,
+    "baselinePersistentX11Roundtrips": {
+      "samples": 548,
+      "medianSeconds": 0.0002057329984381795,
+      "p99Seconds": 0.10673276497982442,
+      "maxSeconds": 8.260245214914903
+    },
+    "repairedPersistentX11Roundtrips": {
+      "samples": 4686,
+      "medianSeconds": 0.00019640044774860144,
+      "p99Seconds": 0.0032938559306785464,
+      "maxSeconds": 0.08393328299280256
+    },
+    "allocationMeasurements": null,
+    "missingReceiptBoundary": "Actual single missing standard receipt reproduces ready-but-stalled selected clipboard for10s with healthy peer/X11; no credit deadline in this artifact. Separate bounded repair remains required."
+  },
+  "nativeReceiptDeadlineScopedControl": {
+    "source": "../../kasm-native/results-clipboard-receipt-deadline-20261128.json",
+    "productSourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "status": "finite-production-deadline-recovery-only-not-full-performance-acceptance",
+    "productionDeadlineMs": 120000,
+    "actualRecoverySecondsAfterDroppedReceipt": 121.39100074768066,
+    "pendingSelectionChangesDuringWait": 5,
+    "checks": 5
+  },
+  "latestNativeOutputScopedControl": {
+    "source": "../../kasm-native/results-clipboard-output-deadline-20261128.json",
+    "productSourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "status": "same-pair-finite15checks-and-real120s-receipt-control-not-full-performance-acceptance",
+    "cycles": 10,
+    "largeSources": 80,
+    "bytesPerLargeSource": 10485760,
+    "persistentX11Roundtrips": {
+      "samples": 4682,
+      "medianSeconds": 0.0001960574882104993,
+      "p99Seconds": 0.003955464926548302,
+      "maxSeconds": 0.05822284298483282
+    },
+    "allocationMeasurements": null
+  }
+}

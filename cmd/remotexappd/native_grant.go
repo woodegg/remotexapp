@@ -116,10 +116,31 @@ func (m *manager) serveNativeGrant(w http.ResponseWriter, r *http.Request, item 
 	}
 	key, valid := grantKey(req.Token)
 	g := m.nativeGrants[key]
-	if !valid || g == nil || !now.Before(g.expires) || g.principal != grantIdentity(r) || g.login != login || g.runtime != item.ID ||
+	if !valid || g == nil {
+		m.mu.Unlock()
+		if valid && action == "lease" {
+			// A retired connection credential is not an authorization denial.
+			// Recovery must obtain a new grant through the authenticated API;
+			// this response never renews or revives the obsolete credential.
+			writeError(w, http.StatusGone, "native Viewer lease retired")
+		} else {
+			writeError(w, http.StatusForbidden, "native Viewer grant rejected")
+		}
+		return
+	}
+	if g.principal != grantIdentity(r) || g.login != login || g.runtime != item.ID ||
 		g.generation != req.SessionGeneration || g.component != req.ComponentDigest || g.viewer != req.ViewerID || g.epoch != req.ConnectionEpoch || g.readOnly != req.ReadOnly {
 		m.mu.Unlock()
 		writeError(w, http.StatusForbidden, "native Viewer grant rejected")
+		return
+	}
+	if !now.Before(g.expires) {
+		m.mu.Unlock()
+		if action == "lease" {
+			writeError(w, http.StatusGone, "native Viewer lease retired")
+		} else {
+			writeError(w, http.StatusForbidden, "native Viewer grant rejected")
+		}
 		return
 	}
 	if action == "revoke" {

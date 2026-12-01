@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T01:49:23.884654+00:00",
+  "status": "passed-scoped-immutable-native-INCR-Append-repair",
+  "releaseQualified": false,
+  "scope": "One complete eight-check actual headed Chrome/default bundled SDK/Kasm/X11 control, synthetic content, WSS, two Viewers/one Mousepad. No SDK override or message wrappers. New immutable native component; independent source readback, size rejection and cleanup.",
+  "baselineReport": "results-clipboard-append-20261128.json",
+  "artifact": {
+    "sourceCommit": "4505620fd71b0b76f600e71dd36ec26a09229280",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "coreSHA256": "b91e962255d27028e8b445ec363e66a8f98ae55d43127da92261b42dcc52d1c5",
+    "programSHA256": {
+      "remotexappd": "b91e962255d27028e8b445ec363e66a8f98ae55d43127da92261b42dcc52d1c5",
+      "novnc-input": "2ed20144640e30cd8b5983629c8c02d77c7c05315bbcdf8c04f52b94ca5540c8",
+      "remotexapp-status": "b53d58c8690fc953f45d0721be41284c5a9c8a229aabccded20c5c5bfbdbdda5",
+      "remotexapp-operator-helper": "61b437d534af9c858152bdf3a3a48877ba034ee37d9c6587226b3d2b755b2e9a"
+    },
+    "componentManifestSHA256": "b1e81672ebcba8f683921a696b78cbfd7e3beec7e0d1e6928db3f0c0994a1877",
+    "componentFilesVerified": 81,
+    "protocol": "kasm-routed-udp-clipboard-v4",
+    "actualTransport": "wss",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "checks": [
+    {
+      "name": "immutable-default-bundle-two-Viewer-and-negative-selector-preflight",
+      "status": "passed",
+      "slowSocket": 1
+    },
+    {
+      "name": "real-X11-INCR-replace-chunks-positive-control",
+      "status": "passed",
+      "bytes": 524288
+    },
+    {
+      "name": "actual-bounded-INCR-Append-reaches-browser-and-independent-X11-reader",
+      "status": "passed",
+      "bytes": 65536,
+      "completed": 1
+    },
+    {
+      "name": "actual-bounded-INCR-Append-reaches-browser-and-independent-X11-reader",
+      "status": "passed",
+      "bytes": 524288,
+      "completed": 1
+    },
+    {
+      "name": "actual-bounded-INCR-Append-reaches-browser-and-independent-X11-reader",
+      "status": "passed",
+      "bytes": 10485760,
+      "completed": 1
+    },
+    {
+      "name": "oversized-INCR-Append-preserves-browser-destination",
+      "status": "passed",
+      "bytes": 10485761,
+      "previousBytes": 10485760
+    },
+    {
+      "name": "replace-owner-after-append-restores-automatic-copy-without-reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "owners-retired-and-all-sockets-closed",
+      "status": "passed"
+    }
+  ],
+  "INCRChunkBytes": 32768,
+  "nativeComponentBuild": {
+    "testsPassed": 89,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "freshImmutableRecipe": true,
+    "appliedGuardSanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "independentAudit": {
+    "coreProgramsVerified": 4,
+    "componentFilesVerified": 81,
+    "servedSDKModulesVerified": 4,
+    "allOwnedAppsStopped": true,
+    "viewerAudioSockets": 0,
+    "ownedHelpersRemaining": 0,
+    "ownedChromeProfilesRemaining": 0,
+    "profileRemoved": true
+  },
+  "excludedFixedAttempts": [
+    {
+      "attempt": 1,
+      "reason": "64KiB payload equalled chunk size; helper correctly used a regular property, not INCR. Corrected fixture uses32KiB chunks for every INCR case. No product or expected behavior weakened."
+    },
+    {
+      "attempt": 2,
+      "reason": "Auxiliary proxy reached declared30min RuntimeMax before launch; authoritative terminal timeout/zero checks. New bounded auxiliary process used for the complete attempt."
+    }
+  ],
+  "limitations": [
+    "This single completed attempt proves the listed source-compatibility cases, not all24 faults or overall production acceptance.",
+    "Old-component fallback, repeated backpressure recovery, whole-process resources, natural8h, independent90min1000-operation stress and exact final candidate/UAT remain pending.",
+    "No attribution to a historical WeChat incident or physical device/platform claim."
+  ]
+}

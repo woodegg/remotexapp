@@ -504,3 +504,70 @@ listeners at warm-up, twenty and forty cycles. Collected JS heap was 1.732,
 2.318 and 2.376 MiB; these are short diagnostic samples, not a long-term leak
 slope or process-memory guarantee. One explicit background owner was held until
 final logout. This does not replace the historical TigerVNC server baseline.
+
+## Native audio jitter priming, 2026-11-29 development
+
+[Pending P22](../tests/performance/native-audio-jitter/README.md) replays two
+frozen actual speaker arrival traces under four render phases. Immediate
+rendering inserts 704–1,408 silence samples despite receiving every frame;
+three-frame priming inserts none, preserves sample order and drops no frames.
+The additional initial delay is 29.3–64.0 ms in these cases, with the same
+eight-frame queue cap. Actual repaired output, downstream device behavior and
+long-run resources remain unqualified; these are model measurements rather
+than browser/WAN latency or memory-saving claims.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.
+
+
+Development [P26 playback credits](../tests/performance/native-playback-credit/README.md)
+isolates immediate drop versus bounded unsent PCM under the same delayed-ACK
+timeline and eight in-flight credits. One otherwise dropped frame is retained
+with20ms deferral in the virtual replay. Existing Worklet bounds remain; eight
+additional unsent frames/30,720 PCM bytes and a200ms delivery age cap add bounded
+buffering. Real default native/device, resource and long qualification remain
+pending; this is not an accepted baseline.
+
+
+Development [P27 route credits](../tests/performance/native-audio-route-credit/README.md)
+pairs actual coordinator and Worklet source. Three enabled routes formerly let
+one twelve-frame burst overflow its eight-frame receiver by four frames.
+Per-route admission retains four unsent and renders all twelve in order.
+Outstanding IDs are bounded8 per route/64 aggregate; unsent8/200ms stays bounded.
+Native, privacy/retirement, resources and natural/stress acceptance are pending.
+
+
+Development [P28 playback admission](../tests/performance/native-playback-admission/README.md)
+isolates enqueue-before-admission from direct delivery under the same bounds.
+With8 outstanding/8 unsent A frames, immediately deliverable B/C traffic used
+to evict one A frame unnecessarily. The paired actual-source control preserves
+all16 A frames instead of15 and all16 B/C frames without larger queues. Native,
+fault, privacy/retirement, resource and long qualification remain pending.
+
+
+Development [P29 silence admission](../tests/performance/native-playback-silence/README.md)
+supersedes oldest-only unsent overload selection: discard declared compact
+silence before waiting sound, while preserving eight unsent frames/200ms,
+per-route credits, retained order and epoch/off/privacy fences. Paired actual
+source replay preserves one otherwise-lost sound frame in each of two cases;
+it is not rebuilt default/native, resource or long qualification. All-sound
+pressure still drops whole frames. Microphone quality remains separate.
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+has exact output/credit parity and lower structural reads/queued quiet PCM
+references. It establishes no new accepted CPU, latency or memory baseline.
+Default native quality, fault, retirement, resource and long gates remain.
+
+
+Development [P31 capture cost](../tests/performance/native-capture-channel-cost/README.md)
+uses indexed channel access inside the per-sample microphone loop. Preserve
+summation/rounding, exact PCM, silent local output, frames, credits, delivery
+resets and disposal. Paired production-source replay removes96,000 structural
+iterator requests per two seconds with identical replies; it is not proof of
+native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
+latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
+Rebuilt default native and all final qualification remain pending.

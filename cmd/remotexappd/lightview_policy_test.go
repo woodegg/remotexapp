@@ -54,10 +54,14 @@ func TestLightViewPolicyActions(t *testing.T) {
 	m, item, writeConnections := connectionFixture(t)
 	item.Spec.Actions, item.Spec.Package = class.Actions, class.Package
 	item.Spec.ID, item.Spec.APIVersion, item.DriverVersion = class.ID, class.APIVersion, class.DriverVersion
-	if err = os.Mkdir(filepath.Join(item.Runtime, "lightview"), 0700); err != nil {
+	ipc, err := os.MkdirTemp("", "lv-action-ipc-")
+	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join(item.Runtime, "lightview", "control.sock")
+	t.Cleanup(func() { _ = os.RemoveAll(ipc) })
+	item.SocketRuntime = ipc
+	item.Components.ApplicationSocket = true
+	path := applicationSocketPath(item)
 	if err = os.WriteFile(filepath.Join(item.Runtime, "lightview-process.pid"), []byte("4242\n"), 0600); err != nil {
 		t.Fatal(err)
 	}

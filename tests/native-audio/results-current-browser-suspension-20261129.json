@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-11-29",
+  "status": "passed-scoped-current-whole-browser-suspension",
+  "releaseQualified": false,
+  "artifact": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "coreSHA256": "a98fac31468b6c3ce3dd475cd9c861e136ed2191c8e34f0262c570fad151750b",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4"
+  },
+  "scope": "Owned headed Chrome, private synthetic Pulse, real Core/Kasm/SDK and one App. Actual hidden20s and identity-qualified entire Chrome family SIGSTOP30s, then automatic recovery and native retirement. Not host OS sleep, physical devices, all24 classes, natural8h, stress or final UAT.",
+  "browser": "Chrome/158.0.8127.88",
+  "checks": [
+    "independent-suspend-baseline",
+    "actual-hidden-page-keeps-both-audio-directions",
+    "actual-whole-chrome-process-suspension-recovers-without-caller-retry",
+    "post-suspension-native-retirement"
+  ],
+  "wholeBrowserPauseSeconds": 30.190348386764526,
+  "captureRequestsAfterResume": 1,
+  "sameLiveSourceAfterResume": true,
+  "sameCaptureProcessorAfterResume": true,
+  "nativeRetirementEarly": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "nativeRetirementFinal": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "rawResultSHA256": "5dee76507bef62cd83377b670aa0c36dc430e2f5e48724565db8848b274af3d5",
+  "independentArtifactAndNativeProcessCleanupPassed": true,
+  "priorAttempt": {
+    "status": "failed-retained",
+    "functionalChecksPassed": [
+      "independent-suspend-baseline",
+      "actual-hidden-page-keeps-both-audio-directions",
+      "actual-whole-chrome-process-suspension-recovers-without-caller-retry"
+    ],
+    "captureRequestsAfterResume": 2,
+    "oldTrackEndedBeforeReplacement": true,
+    "failure": "Early post-disposal heap retained1MediaStream/1Track; not relabeled as a passing attempt.",
+    "retainingPath": "C++ persistent root > blink::ScriptPromiseResolverWithTracker > native resolver > resolved Promise > MediaStream > Track",
+    "rawResultSHA256": "d5bf7ce34ee4efa6b5125d0785ef67a3fc655323501ceca879f988431c020b42",
+    "independentCleanupPassed": true
+  },
+  "noSDKCounterfactual": {
+    "browser": "Chrome/158.0.8127.88",
+    "SDKLoaded": false,
+    "tracksStoppedImmediately": true,
+    "earlyRequestAgeMilliseconds": 1125,
+    "earlyNativeMediaStreamTrack": [
+      1,
+      1
+    ],
+    "lateRequestAgeMilliseconds": 10008,
+    "lateNativeMediaStreamTrack": [
+      0,
+      0
+    ],
+    "sameStrongNativeRetainingPath": true,
+    "pageErrors": [],
+    "profileRemoved": true,
+    "rawResultSHA256": "98e0f4fc6f411c992e8fa255036ebaa0464ce597a714d89975264a4798d25f4c"
+  },
+  "measurementRule": "Retain the early snapshot and require SDK Context/Worklet/source/gain retirement immediately. Only stopped browser-owned stream/track wrappers are observed again after request age10s; the final gate still requires all native audio objects0.",
+  "upstreamExplanation": {
+    "url": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/bindings/core/v8/script_promise_resolver_with_tracker.h",
+    "caution": "Upstream main explains a persistent delayed metrics resolver, but the exact browser tag was unavailable. The actual same-binary noSDK early/late control is the behavioral evidence."
+  },
+  "excludedStartupAttempt": "An obsolete copied fixture reset returned404 before any App/browser/check. Preserved separately; removed from the suspension controller without changing product or primary edge.",
+  "remaining": [
+    "Resolve separately preserved speaker signal impairments.",
+    "Final uninstrumented mixed and natural-phase preflights.",
+    "Natural8h and separate90min/1000-operation stress/resource review.",
+    "Complete24-class scope audit and exact-candidate UAT."
+  ]
+}

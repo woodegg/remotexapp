@@ -163,6 +163,7 @@ type createRequest struct {
 }
 
 type runtimeComponents struct {
+	ApplicationSocket    bool            `json:"applicationSocket,omitempty"`
 	NativeAudio          string          `json:"nativeAudio,omitempty"`
 	NativeUDP            bool            `json:"nativeUDP,omitempty"`
 	UDPEndpoint          *udpLease       `json:"udpEndpoint,omitempty"`
@@ -312,4 +313,7 @@ type manager struct {
 	// environmentProcRoot is overridden only by focused tests. Production
 	// environment lookup always reads the kernel-owned /proc hierarchy.
 	environmentProcRoot string
+
+	// Advisory release descriptions never replace activation-time validation.
+	coreDescriptions coreDescriptionCache
 }

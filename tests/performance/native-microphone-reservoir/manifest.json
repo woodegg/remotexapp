@@ -1,0 +1,16 @@
+{
+  "experiment": "P34",
+  "status": "pending-rebuilt-full-product-and-long-qualification",
+  "candidateSourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+  "regressionSHA256": "8c4b58ef49dde421c6a253c604c921b4e1aa0d03325089f4a0c224cc4d337d4a",
+  "arrivalFixtureSHA256": "028c144b330f38f4fa94b595c573c300c19f17945059fd6faeebfc9d94da2c4b",
+  "harnessSHA256": "bac6843fdd8db51aba00e9c4ac9709ce6390864e5a6ba2ebb43a4e57134ab090",
+  "resultSHA256": "e476337a33db1972c44fd3e5494b21f7bd1d7ec652bfc95327f42526fb8e2d77",
+  "nativeObservationSHA256": "bbda3f82d0d66d978bd2bac34bb3e410687bf588f89916e81f37e5ed18b69fca",
+  "qualifiedScope": "80-phase production replay, matching-buffer native controls and exact-source short native pause/cleanup only",
+  "remaining": [
+    "Further native faults and rebuilt complete artifact",
+    "Rebuilt full product/24faults/platform/privacy/retirement/resources",
+    "Natural8h and separate90min1000ops/finalUAT"
+  ]
+}

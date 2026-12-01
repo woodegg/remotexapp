@@ -780,7 +780,7 @@ func (m *manager) publicManagedInstance(item *managedInstance) *publicManagedIns
 	}
 	var available *runtimeVersion
 	if spec, ok := m.cfg.classes[item.TemplateID]; ok {
-		v := versionFor(spec, m.currentComponents())
+		v := m.descriptionVersionFor(spec, m.currentComponents())
 		available = &v
 	}
 	return &publicManagedInstanceView{

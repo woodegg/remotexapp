@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -172,6 +173,111 @@ func TestNativeGrantCapacityAndExpiredPendingReclamation(t *testing.T) {
 			t.Fatal("grants survived Manager restart")
 		}
 	}
+}
+
+func TestNativeGrantRetiredLeaseIsGoneAndRequiresFreshAuthorization(t *testing.T) {
+	for _, retired := range []string{"transport-closed", "expired"} {
+		t.Run(retired, func(t *testing.T) {
+			m, item, request := grantFixture(t)
+			request = issueGrant(t, m, item, request)
+			key, _ := grantKey(request.Token)
+			if retired == "expired" {
+				m.nativeGrants[key].expires = time.Now().Add(-time.Second)
+				if w := grantCall(m, item, request, "mallory", "lease"); w.Code != http.StatusForbidden {
+					t.Fatalf("foreign identity on an existing expired grant: %d", w.Code)
+				}
+			} else {
+				delete(m.nativeGrants, key)
+			}
+			if w := grantCall(m, item, request, "alice", "lease"); w.Code != http.StatusGone {
+				t.Fatalf("retired lease classified as %d, want410: %s", w.Code, w.Body.String())
+			}
+			if _, err := m.claimNativeGrant(claimRequest(request.Token, "alice"), item); err == nil {
+				t.Fatal("retired credential authorized another channel")
+			}
+			fresh := request
+			fresh.Token = ""
+			fresh.ConnectionEpoch++
+			fresh = issueGrant(t, m, item, fresh)
+			if fresh.Token == request.Token {
+				t.Fatal("fresh authorization reused the retired token")
+			}
+			if w := grantCall(m, item, fresh, "mallory", "lease"); w.Code != http.StatusForbidden {
+				t.Fatalf("foreign identity recovered a live credential: %d", w.Code)
+			}
+		})
+	}
+}
+
+func TestNativeGrantBackpressureRetirementIsNotAuthorizationLoss(t *testing.T) {
+	m, item, request := grantFixture(t)
+	start := make(chan struct{})
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		upgrader := websocket.Upgrader{Subprotocols: []string{"binary"}, CheckOrigin: func(*http.Request) bool { return true }}
+		c, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		defer c.Close()
+		if c.WriteMessage(websocket.BinaryMessage, []byte("RFB 003.008\n")) != nil {
+			return
+		}
+		<-start
+		_ = c.SetWriteDeadline(time.Now().Add(22 * time.Second))
+		payload := make([]byte, 1024*1024)
+		for n := 0; n < 64; n++ {
+			if c.WriteMessage(websocket.BinaryMessage, payload) != nil {
+				return
+			}
+		}
+	}))
+	defer func() {
+		select {
+		case <-start:
+		default:
+			close(start)
+		}
+		backend.Close()
+	}()
+	item.GatewayAddr = strings.TrimPrefix(backend.URL, "http://")
+	request = issueGrant(t, m, item, request)
+	key, _ := grantKey(request.Token)
+	front := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r = r.WithContext(context.WithValue(r.Context(), requestIdentityKey{}, "alice"))
+		m.serveNativeInstance(w, r, m.get(item.ID), "native/websockify")
+	}))
+	defer front.Close()
+	dialer := websocket.Dialer{Subprotocols: []string{nativeGrantProtocol + request.Token}}
+	c, _, err := dialer.Dial("ws"+strings.TrimPrefix(front.URL, "http")+"/?sessionGeneration=3&componentDigest="+request.ComponentDigest, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	if tcp, ok := c.UnderlyingConn().(*net.TCPConn); ok {
+		if err := tcp.SetReadBuffer(1024); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, payload, err := c.ReadMessage(); err != nil || string(payload) != "RFB 003.008\n" {
+		t.Fatal("real upgraded channel did not become ready", err)
+	}
+	close(start)
+	// The client deliberately stops reading. Exercise the production15s write
+	// deadline, not a test-only shortened timer or a synthetic grant deletion.
+	deadline := time.Now().Add(21 * time.Second)
+	for time.Now().Before(deadline) {
+		m.mu.RLock()
+		retired := m.nativeGrants[key] == nil
+		m.mu.RUnlock()
+		if retired {
+			if w := grantCall(m, item, request, "alice", "lease"); w.Code != http.StatusGone {
+				t.Fatalf("bounded transport retirement became authorization loss: %d %s", w.Code, w.Body.String())
+			}
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatal("nonreading client retained its channel/grant past the production write bound")
 }
 
 func TestNativeGrantRealUpgradeAcknowledgesProtocolAndRevokeClosesWire(t *testing.T) {

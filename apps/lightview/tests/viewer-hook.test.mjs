@@ -44,7 +44,7 @@ async function fixture(t, initial = {}) {
   t.after(async () => { await new Promise(done => server.close(done)); rmSync(runtime, { recursive: true, force: true }); });
   const run = phase => new Promise((done, reject) => {
     const child = spawn('/usr/bin/python3', [hook, phase], {
-      env: { ...process.env, REMOTEXAPP_RUNTIME: runtime,
+      env: { ...process.env, REMOTEXAPP_RUNTIME: runtime, REMOTEXAPP_APPLICATION_SOCKET: socket,
         REMOTEXAPP_SESSION_GENERATION: '5', PYTHONDONTWRITEBYTECODE: '1' },
       timeout: 5000,
     });

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Add an opt-in, private-display negative-control experiment for legacy Clipman
+  replay (#64). It distinguishes reproduced failures from product passes;
+  the empty-owner exit defect remains unresolved pending a proven repair.
+- Make the rich-clipboard browser fixture write helper/spec files as the test
+  UID, select the actual pasted Writer image before Copy, and distinguish the
+  SDK's browser-private receipt from user content without weakening X11/MIME
+  assertions. Product transfer and ownership rules are unchanged (#137).
 - Select the Core 0.17.7 clipboard reliability and qualification train (#137):
   investigate remaining native delivery and legacy Clipman observations,
   complete the controlled legacy/native comparison, and explicitly dispose of

@@ -1,6 +1,7 @@
 # Core 0.17.7: clipboard reliability and qualification
 
-Status: scope selected on 2026-12-05, investigation and implementation pending.
+Status: scope selected on 2026-12-05; investigation and fixture corrections in
+progress. No product fix, final candidate or acceptance is claimed.
 [Issue #137](https://github.com/woodegg/remotexapp/issues/137) tracks this train
 under [Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11).
 The starting release is Core 0.17.6 / SDK 0.38.0 at
@@ -75,6 +76,26 @@ Project-private environment matrices, browser/OS traces and deployment records
 stay outside Git. Physical devices, OS sleep and unavailable platforms remain
 explicitly unverified until tested. Passing an older regional pair does not
 qualify a new native component on that platform.
+
+## Investigation checkpoints — 2026-12-05
+
+- A deterministic legacy fault interval now reproduces #64: the empty owner
+  has served `TARGETS`, but exits before Clipman obtains empty text. The first
+  private overlay reproduced stale replay in 10/10 iterations. See the
+  [reproducible diagnostic](../tests/clipman-replay/README.md). A tested
+  `SAVE_TARGETS` prototype received no acknowledgement from the Clipman-only
+  manager; a fixed waiting interval is not a confirmed handoff or a chosen fix.
+- The current rich-clipboard fixture corrects test-UID file ownership, real
+  Writer image selection and the browser-private receipt/user-format split.
+  Both Ubuntu 24.04 and 26.04 passed all 17 actual Writer/WSS cases against
+  published Core 0.17.6 / SDK 0.38.0 with the same pinned native pair. Each also
+  passed 40 native browser-control operations. This qualifies the corrected
+  fixture on those inputs, not a future 0.17.7 product artifact.
+- The supplied-browser/native clipboard observation in #111 remains open.
+  Browser API evidence alone has not isolated the native host or other writers;
+  do not assign it to a particular OS service without that control.
+- The matched legacy/native performance experiment in #28 has not run. The old
+  publication in #4 is selected for supersession, not retroactive completion.
 
 ## Issue and release disposition
 

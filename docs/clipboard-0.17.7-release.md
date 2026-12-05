@@ -1,13 +1,14 @@
 # Core 0.17.7: clipboard reliability and qualification
 
-Status: scope selected on 2026-12-05; investigation and fixture corrections in
-progress. No product fix, final candidate or acceptance is claimed.
+Status: scope selected on 2026-12-05; legacy handoff implementation, investigation
+and qualification are in progress. No final candidate or acceptance is claimed.
 [Issue #137](https://github.com/woodegg/remotexapp/issues/137) tracks this train
 under [Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11).
 The starting release is Core 0.17.6 / SDK 0.38.0 at
-`3044a028e29f2491878f27f458cd26d6a9fcc7ab`. Intended targets are Core 0.17.7
-and compatible SDK 0.38.1. Keep current source versions until implementation
-starts; record any public-contract change and its version impact first.
+`3044a028e29f2491878f27f458cd26d6a9fcc7ab`. Core source now targets 0.17.7.
+The legacy-only correction keeps SDK 0.38.0 and the published native component
+pair unchanged; it supersedes the initially provisional SDK 0.38.1 target.
+Record any later browser-contract change and its version impact first.
 
 ## Scope and ownership
 
@@ -46,6 +47,38 @@ can still participate. Attribute a cause only after controlling the relevant
 participants. Record parsed writes, verification results and later losses
 separately, without clipboard bodies, stable fingerprints or credentials in
 public diagnostics.
+
+CLP-044 clarifies the legacy exit boundary that supersedes CLP-016's implied
+unconditional post-exit replay prevention. Stop new captures before attempting
+to hand an explicitly cleared, still-owned selection to the current manager.
+Use the standard `CLIPBOARD_MANAGER` / `SAVE_TARGETS` protocol, a server timestamp,
+correlated acknowledgements and a 500 ms confirmation-wait budget. Support only
+bounded empty-text `MULTIPLE` transfers for this handoff; do not persist a live
+payload or add a second native clipboard path.
+
+Wait for observed server-clock advancement and choose a preceding nonzero tick
+before a short final owner-check/submission section. This lets X11 reject a
+protocol-respecting manager's late ownership claim after a new current-time
+copy, including same-millisecond copies. It does not lock the global clipboard
+against unrelated writers or a manager that ignores timestamp ordering.
+
+No manager means normal exit. Refusal, replacement, an invalid reply or timeout
+is reported as an unconfirmed handoff, followed by connection closure. A manager
+that does not implement the protocol may restore its own history afterward.
+The gateway cannot guarantee that such external history is erased without
+violating the ownership boundary. The wait budget concerns manager/event
+confirmation on a responsive X server; it does not replace the outer process
+supervisor's handling of a stopped or broken X server.
+
+CLP-045 separately corrects a reproduced ownership race in Clear: checking
+ownership and installing the empty owner must form one short X-server critical
+section, with local ownership operations serialized as well. A fresh copy
+queued by another client then completes afterward and retains its rich formats.
+This is distinct from an external manager restoring its own cache after exit.
+
+This follows the [clipboard-manager specification](https://www.freedesktop.org/specifications/clipboard-manager-spec/).
+See the [dated decision](design-log.md#2026-12-05--hand-off-a-cleared-legacy-selection-before-exit)
+and the reproducible diagnostic's unsupported-manager controls.
 
 ## Qualification
 

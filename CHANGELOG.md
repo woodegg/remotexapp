@@ -11,6 +11,19 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+Target: `0.17.7`. SDK remains `0.38.0`; no browser API or native component change
+is selected by the legacy exit-handoff correction.
+
+- Serialize the legacy X11 ownership check and empty-owner transition at the
+  server, so a concurrent fresh external copy cannot land between them and be
+  erased. Serialize local ownership operations and fence new work during close
+  (#137).
+- Before closing a cleared legacy X11 clipboard bridge, stop new captures and
+  request a bounded `SAVE_TARGETS` handoff from the current clipboard manager.
+  Validate acknowledgements and serve a bounded empty-only `MULTIPLE` conversion.
+  Preserve external ownership; report unconfirmed handoff without purging
+  history. Unsupported managers can still restore their own cache after exit
+  (#64, #137); this is not an unconditional global clipboard-erasure guarantee.
 - Add an opt-in, private-display negative-control experiment for legacy Clipman
   replay (#64). It distinguishes reproduced failures from product passes;
   the empty-owner exit defect remains unresolved pending a proven repair.
@@ -21,8 +34,9 @@ implementation; move them to a version section when publishing a release.
 - Select the Core 0.17.7 clipboard reliability and qualification train (#137):
   investigate remaining native delivery and legacy Clipman observations,
   complete the controlled legacy/native comparison, and explicitly dispose of
-  the superseded 0.14.5 plan. SDK 0.38.1 is the intended compatible-fix target;
-  this preparation does not claim new runtime fixes or candidate acceptance.
+  the superseded 0.14.5 plan. The initially provisional SDK 0.38.1 target is not
+  required by the legacy-only implementation; native delivery investigation and
+  exact-candidate acceptance remain open.
 
 ## 0.17.6 — 2026-12-01
 

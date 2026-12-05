@@ -5,6 +5,63 @@
 > [current source versions](current-state.md). Host labels and runtime IDs in
 > historical examples are anonymized.
 
+## 2026-12-05 — Serialize legacy Clear with competing copies
+
+CLP-045 implements CLP-016's existing external-owner protection across the whole
+compare-and-change interval. A GetSelectionOwner reply followed by a separate
+SetSelectionOwner request is not atomic: another X11 client can complete a new
+copy between those requests, and the gateway can then replace it with empty.
+The controlled two-connection test reproduces actual fresh HTML loss against
+published 0.17.6 source in 10/10 iterations; only a connection-constructor adapter
+is added to run the identical test on that baseline.
+
+Use one short server grab around this ownership check and transition, with
+ungrab on every return. No payload conversion, handoff wait or external process
+operation belongs inside that section. A second connection's already-written
+copy must wait, then become the current owner with its original rich content.
+Serialize the bridge's Set/Clear/Close ownership operations to prevent nested
+same-client grabs, while leaving event handling on its independent mutex. Close
+marks the lifecycle fence before waiting for those operations to settle. This
+does not add an SDK method or change the Kasm-native path.
+
+## 2026-12-05 — Hand off a cleared legacy selection before exit
+
+CLP-044 supersedes only the unconditional post-exit replay implication in
+CLP-016. The existing empty tombstone correctly serves a cleared selection
+while its gateway is alive, but cannot force a separate clipboard manager to
+consume it before that X11 connection disappears. The #64 fault experiment
+demonstrates that `TARGETS` delivery alone is insufficient. Waiting for a fixed
+interval without a manager acknowledgement is not proof of handoff.
+
+The selected Core 0.17.7 correction stops new captures before serving a bounded
+standard exit handoff. It uses `CLIPBOARD_MANAGER` / `SAVE_TARGETS`, a real server
+timestamp, a private requestor/property, matching acknowledgement fields and
+empty-only bounded `MULTIPLE` conversion. Reject new `Set`/monitoring requests
+after closing starts. Do not ask a manager to persist an already external
+selection. Missing managers do not block exit; refusal, invalid replies and a
+500 ms confirmation timeout remain explicit unconfirmed outcomes. The outer
+session supervisor still owns failed/stopped X-server process recovery.
+
+X11 timestamps have millisecond granularity. Observe the server clock, wait for
+verified advancement within the same confirmation budget, then use the preceding
+nonzero tick. A short server grab binds the final owner checks and submission;
+neither clock advancement nor manager waiting occurs under that grab. A later
+copy with a current server timestamp is therefore newer than the handoff, even
+when it occurs in the final observation's millisecond. The server rejects a
+late manager acquisition using the old request timestamp. This follows X11
+timestamp ordering; it is not a reservation against arbitrary external writers
+or a manager that ignores the protocol.
+
+A manager that does not implement persistence may restore its own cache after
+gateway exit. Do not hide that boundary by purging another process's history,
+leaving a detached owner or adding unconditional rewrite/retry loops. The
+native Kasm data path and SDK receipt/intent contracts do not change.
+
+This is a legacy Core correction, so it keeps SDK 0.38.0 and the existing native
+component pair. That supersedes the provisional SDK 0.38.1 target in the train
+selection below. New runtime/gateway adoption is still explicit: installing a
+new Manager does not rewrite the pins of an existing runtime.
+
 ## 2026-12-05 — Separate delivery evidence and retire superseded release work
 
 The owner selected [Core 0.17.7 / #137](clipboard-0.17.7-release.md) for the

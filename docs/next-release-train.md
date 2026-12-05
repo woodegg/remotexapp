@@ -11,9 +11,10 @@ On 2026-12-05 the owner requested resolving the remaining work in a new release.
 [scope and acceptance plan](clipboard-0.17.7-release.md). Investigate #111 and
 #64 using positive and negative controls, complete #28's measured comparison,
 and record #4's truthful superseded-release disposition. Completed #55 remains
-a regression baseline. Core 0.17.7 and compatible SDK 0.38.1 are the intended
-targets; source versions remain at the published baseline during preparation.
-Actual API changes require a recorded version decision before implementation.
+a regression baseline. Core 0.17.7 now implements a bounded legacy clipboard
+exit handoff; SDK 0.38.0 and the published native pair remain unchanged for
+this correction. This supersedes the provisional compatible SDK 0.38.1 target.
+Any subsequent browser API change requires its own recorded version decision.
 No new candidate, UAT acceptance, publication or deployment is implied.
 
 ## Published Core 0.17.6 / SDK 0.38.0 — integration recovery

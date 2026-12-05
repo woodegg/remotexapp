@@ -1,11 +1,13 @@
 # Legacy Clipman empty-owner exit experiment (#64)
 
-This diagnostic reproduces an unresolved gateway/clipboard-manager ordering
+This diagnostic records the released 0.17.6 gateway/clipboard-manager ordering
 problem. It is separate from Kasm-native rich clipboard and from a product
-fix. Run only with the required X11 tools in disposable project-owned QA:
+acceptance gate. Run against that baseline source with the required X11 tools
+in disposable project-owned QA:
 
 ```sh
 python3 tests/clipman-replay/diagnose.py --disposable \
+  --checkout /path/to/verified-0.17.6-source \
   --output /tmp/clipman-replay-new-run --count 10
 ```
 
@@ -40,8 +42,33 @@ A separate exit-handoff prototype sent `CLIPBOARD_MANAGER` / `SAVE_TARGETS`
 while keeping the event loop alive. The tested Clipman-only owner did not
 acknowledge that request within 500 ms. A later passing read after waiting
 would therefore not prove a protocol-confirmed repair. No such prototype is
-selected as a product fix. The exit contract, bounded handoff and behavior
-with unsupported/unresponsive managers remain open under the
-[0.17.7 train](../../docs/clipboard-0.17.7-release.md). Do not purge another
+selected as a product fix by that experiment. The selected bounded standard
+handoff, shutdown fence and unsupported-manager boundary are now described in
+the [0.17.7 train](../../docs/clipboard-0.17.7-release.md). Do not purge another
 process's history, leave a detached keeper or add an unconditional clipboard
 rewrite to hide the failure.
+
+The current source adds real `xfsettingsd` empty-selection persistence/readback
+and controlled fault peers for refusal, no response, invalid acknowledgement,
+new external copy, retirement and malformed `MULTIPLE`. The normal original
+Clipman test retains its assertions. A short unsupported-manager test that
+happens to pass after the bounded wait is still not proof of persistence.
+
+Investigation also found a separate Clear compare-and-change race. The actual
+two-connection wire gate in `clipboard_x11_atomic_test.go` loses a fresh HTML
+copy in 10/10 runs against released source with only a connection-constructor
+adapter. Candidate Clear serializes that metadata transition at the server,
+then lets the already-queued external copy complete with its rich content.
+This is distinct from externally cached data returning after gateway exit.
+
+An exit-timestamp counterfactual keeps the candidate but removes verified clock
+advancement/preceding-tick selection. A delayed peer acquisition then displaced
+a fresh copy in 32/50 runs; the fenced implementation passed the same 50-run
+control. This is an implementation-development counterfactual, **not** a claim
+that released 0.17.6 had this new handoff code. Raw attempts, including an early
+prototype's single manager-read timeout, remain in private evidence. Exact
+artifact, platform and UAT qualification remain separate.
+
+```sh
+go test -race ./cmd/novnc-input -run '^TestXClipboard(ClearIsAtomicAgainstExternalCopy|EmptyExitHandoffToRealManager|ExitHandoffFaults|ExitPreservesNewExternalCopy|NewCopyDuringExitAndConcurrentClose|EmptyMultipleBounds|ExitDoesNotStartNewCapture|DelayedExitTimestampCannotReplaceFreshCopy|ExpiredHandoffDoesNotSubmitOrHoldServer)$'
+```

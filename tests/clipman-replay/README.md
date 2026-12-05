@@ -51,7 +51,14 @@ rewrite to hide the failure.
 The current source adds real `xfsettingsd` empty-selection persistence/readback
 and controlled fault peers for refusal, no response, invalid acknowledgement,
 new external copy, retirement and malformed `MULTIPLE`. The normal original
-Clipman test retains its assertions. A short unsupported-manager test that
+Clipman test retains stale-text and image-payload rejection. Its post-exit
+image check also inspects the actual manager `TARGETS`: Ubuntu 26.04's xclip
+0.13-4build1 can exit successfully with zero bytes for an unadvertised PNG
+conversion. That is not stale image data. The correction rejects both an
+advertised PNG and any returned image bytes instead of inferring replay from
+the subprocess exit code alone. The same check covers the real persistence
+manager; pre-clear positive PNG readback remains required.
+A short unsupported-manager test that
 happens to pass after the bounded wait is still not proof of persistence.
 
 Investigation also found a separate Clear compare-and-change race. The actual

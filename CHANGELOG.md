@@ -14,6 +14,9 @@ implementation; move them to a version section when publishing a release.
 Target: `0.17.7`. SDK remains `0.38.0`; no browser API or native component change
 is selected by the legacy exit-handoff correction.
 
+- Check actual manager targets and image bytes in the legacy post-exit
+  regression. Some xclip builds successfully return zero bytes for an
+  unadvertised PNG conversion; that alone is not evidence of stale replay.
 - Serialize the legacy X11 ownership check and empty-owner transition at the
   server, so a concurrent fresh external copy cannot land between them and be
   erased. Serialize local ownership operations and fence new work during close

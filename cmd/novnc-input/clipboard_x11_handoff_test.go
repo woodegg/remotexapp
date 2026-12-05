@@ -567,6 +567,7 @@ func TestXClipboardEmptyExitHandoffToRealManager(t *testing.T) {
 	if data, err := readXClipboard(display, "UTF8_STRING"); err != nil || len(data) != 0 {
 		t.Fatalf("persisted empty selection is not readable: bytes=%d err=%v", len(data), err)
 	}
+	assertXClipboardImageCleared(t, display)
 	// Closed is a lifecycle fence, including callers that still hold the bridge.
 	if err := bridge.Set([]clipboardItem{{Type: "text/plain", Data: []byte("late")}}, nil); err == nil {
 		t.Fatal("closed bridge accepted a new selection")

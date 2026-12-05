@@ -5,6 +5,25 @@
 > [current source versions](current-state.md). Host labels and runtime IDs in
 > historical examples are anonymized.
 
+## 2026-12-05 — Separate delivery evidence and retire superseded release work
+
+The owner selected [Core 0.17.7 / #137](clipboard-0.17.7-release.md) for the
+remaining clipboard observations and qualification tasks. KNC-014 clarifies
+the evidence boundary without changing runtime ownership: a native write can
+be accepted, verified and then replaced. A no-SDK document does not by itself
+isolate other documents or OS writers. Preserve KNC-012 verification, KNC-013
+destination admission and CLP-016 external-owner protection; no unconditional
+clipboard rewrite or second legacy bridge is selected.
+
+The new train also selects an explicit superseded disposition for the old
+0.14.5 plan. This replaces its continued parallel-release intent, not its
+historical evidence. Later toolchain delivery and branch retirement do not
+retroactively qualify or publish 0.14.5. #4 retains that distinction. The
+legacy/native matched performance comparison in #28 is a separate measurable
+deliverable; functional passes do not substitute for it. Compatible fixes
+target SDK 0.38.1 provisionally; record any API/version decision before changing
+the public contract. No candidate or downstream deployment is accepted here.
+
 ## 2026-11-22 — Let the host supply native recovery panel appearance
 
 [REX-010](requirements.md#native-panel-appearance--selected-2026-11-22) gives

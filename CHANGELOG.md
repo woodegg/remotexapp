@@ -11,7 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No additional changes recorded.
+- Select the Core 0.17.7 clipboard reliability and qualification train (#137):
+  investigate remaining native delivery and legacy Clipman observations,
+  complete the controlled legacy/native comparison, and explicitly dispose of
+  the superseded 0.14.5 plan. SDK 0.38.1 is the intended compatible-fix target;
+  this preparation does not claim new runtime fixes or candidate acceptance.
 
 ## 0.17.6 — 2026-12-01
 

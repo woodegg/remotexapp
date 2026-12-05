@@ -1,0 +1,87 @@
+# Core 0.17.7: clipboard reliability and qualification
+
+Status: scope selected on 2026-12-05, investigation and implementation pending.
+[Issue #137](https://github.com/woodegg/remotexapp/issues/137) tracks this train
+under [Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11).
+The starting release is Core 0.17.6 / SDK 0.38.0 at
+`3044a028e29f2491878f27f458cd26d6a9fcc7ab`. Intended targets are Core 0.17.7
+and compatible SDK 0.38.1. Keep current source versions until implementation
+starts; record any public-contract change and its version impact first.
+
+## Scope and ownership
+
+| Work | Required outcome |
+| --- | --- |
+| [#111](https://github.com/woodegg/remotexapp/issues/111), native delivery | Separate browser/native admission, another document's writes, focus/permission behavior and SDK races. Repair a reproduced RemoteXApp-owned defect with an old/new regression; retain unresolved external behavior with a precise supported boundary. |
+| [#64](https://github.com/woodegg/remotexapp/issues/64), legacy Clipman | Establish a reproducible lifecycle/ownership counterexample or a justified issue disposition. Preserve external clipboard/history ownership; repeated passes alone cannot establish a root-cause fix. |
+| [#28](https://github.com/woodegg/remotexapp/issues/28), measured adoption | Compare released 0.15 and the native candidate on equivalent host/workloads/settings, recording CPU, PSS, bandwidth, latency and image quality. Separate different defaults and incomplete measurements. Record the result even when native is not faster. |
+| [#4](https://github.com/woodegg/remotexapp/issues/4), historical release | Document the later delivered toolchain objective and retired old branch. Resolve the obsolete train explicitly as superseded; do not invent a 0.14.5 candidate, manual acceptance or publication. |
+
+The owner has accepted and published the rich-clipboard feature from #55.
+Keep text, HTML and PNG, the current 10 MiB aggregate limit, old-pin capability
+limits and file/folder exclusions in regression coverage. This train does not
+select a new display provider, move input/audio to UDP, change authentication
+ownership or authorize downstream deployment.
+
+## Clipboard invariants
+
+KNC-001–014 and CLP-016 remain authoritative. Requested mode, current ownership,
+an accepted write, verified readback and subsequent clipboard replacement are
+different observations. A verified write does not reserve the global OS
+clipboard against later changes. Preserve fresh local copies and external X11
+owners; never add a periodic unconditional rewrite or a parallel legacy bridge
+to mask another writer.
+
+Keep operations bounded and single-flight. Preserve explicit off, permission
+revocation, focus/visibility, runtime/generation and principal fences. A
+read-only transient failure may recover under current eligible intent; an
+uncertain write cannot be replayed as if no mutation occurred. Retain the
+published receipt verification and destination revision admission. Any changed
+recovery rule needs a dated decision and a regression before adoption.
+
+An isolated document with no SDK is only one negative control. Other documents,
+browser subsystems, extensions, native brokers and OS clipboard synchronizers
+can still participate. Attribute a cause only after controlling the relevant
+participants. Record parsed writes, verification results and later losses
+separately, without clipboard bodies, stable fingerprints or credentials in
+public diagnostics.
+
+## Qualification
+
+1. Freeze exact baseline and candidate bytes, browser identity, component pins
+   and the question each experiment tests. Retain failed attempts and fixture
+   corrections separately from product changes.
+2. Reproduce with synthetic content and actual browser/X11/App readback.
+   Include concurrent copies, MIME normalization, A–B–A, late snapshots,
+   unsupported/oversize data, timeouts, ownership changes and retirement.
+3. Exercise same/different runtime and document ownership, ordinary foreground
+   and background transitions, denied/revoked access, explicit off and reconnect.
+   Do not disable other user applications to obtain an unexplained pass.
+4. For Clipman, retain normal repeated race tests and controlled manager/process
+   ordering. Test external identical-copy ownership independently from clearing
+   a gateway-owned selection. Do not purge another process's history.
+5. For performance, record workload/configuration hashes, architecture and
+   actual resource owners, sampling intervals, warmup, repeated paired order,
+   rendered data and image reference. Separate measurement gaps and different
+   defaults; an idle/connection smoke is not an application performance result.
+6. Update focused tests, requirements, adoption guidance and Unreleased notes;
+   run `make check` and relevant race, coverage and vulnerability gates.
+   Applicable target-like checks must use the actual paired artifact.
+7. Finish automation and clean up owned resources before one consolidated UAT.
+   Qualify the exact post-merge candidate and publish its unchanged accepted
+   bytes only through the existing release process.
+
+Project-private environment matrices, browser/OS traces and deployment records
+stay outside Git. Physical devices, OS sleep and unavailable platforms remain
+explicitly unverified until tested. Passing an older regional pair does not
+qualify a new native component on that platform.
+
+## Issue and release disposition
+
+Close an implementation issue only when its scope is complete, with evidence.
+Close an obsolete release plan as superseded rather than completed publication.
+If a report cannot be reproduced or exclusively attributed, record that result
+and the remaining boundary; do not declare it repaired by retry count.
+The new release qualification Issue remains open through exact-artifact UAT,
+publication and fresh-download verification. Publication and downstream
+adoption are separate decisions.

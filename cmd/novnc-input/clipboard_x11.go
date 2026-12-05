@@ -25,6 +25,12 @@ type xClipboardAtoms struct {
 	timestamp xproto.Atom
 	incr      xproto.Atom
 	property  xproto.Atom
+	manager   xproto.Atom
+	save      xproto.Atom
+	multiple  xproto.Atom
+	atomPair  xproto.Atom
+	saveProp  xproto.Atom
+	clockProp xproto.Atom
 	byName    map[string]xproto.Atom
 	byAtom    map[xproto.Atom]string
 }
@@ -57,6 +63,7 @@ type xClipboardCapture struct {
 
 type xClipboardBridge struct {
 	mu              sync.Mutex
+	ownerMu         sync.Mutex
 	conn            *xgb.Conn
 	window          xproto.Window
 	emptyWindow     xproto.Window
@@ -72,6 +79,9 @@ type xClipboardBridge struct {
 	captureRemote   func(...bool) func([]clipboardItem, string)
 	onCaptureError  func() func(error)
 	closed          chan struct{}
+	loopDone        chan struct{}
+	closing         bool
+	handoff         *xClipboardHandoff
 	closeOnce       sync.Once
 }
 
@@ -118,6 +128,11 @@ func newXClipboardBridge(display string, onRemote func([]clipboardItem, string),
 	if err != nil {
 		return nil, fmt.Errorf("open pure-Go X11 clipboard connection: %w", err)
 	}
+	return newXClipboardBridgeConnection(conn, onRemote, onError...)
+}
+
+// The bridge owns conn, including closing it if initialization fails.
+func newXClipboardBridgeConnection(conn *xgb.Conn, onRemote func([]clipboardItem, string), onError ...func() func(error)) (clipboardBridge, error) {
 	if err := initializeClipboardXFixes(conn); err != nil {
 		conn.Close()
 		return nil, fmt.Errorf("initialize XFixes clipboard monitoring: %w", err)
@@ -172,6 +187,7 @@ func newXClipboardBridge(display string, onRemote func([]clipboardItem, string),
 		owned:     make(map[xproto.Atom]clipboardItem),
 		transfers: make(map[xClipboardTransferKey]*xClipboardSend),
 		closed:    make(chan struct{}),
+		loopDone:  make(chan struct{}),
 	}
 	if len(onError) > 0 {
 		bridge.onCaptureError = onError[0]
@@ -186,6 +202,8 @@ func internClipboardAtoms(conn *xgb.Conn) (xClipboardAtoms, error) {
 		"CLIPBOARD", "TARGETS", "TIMESTAMP", "INCR", "_REMOTEXAPP_CLIPBOARD",
 		"UTF8_STRING", "text/plain", "text/plain;charset=utf-8", "text/html",
 		"text/rtf", "application/rtf", "image/png",
+		"CLIPBOARD_MANAGER", "SAVE_TARGETS", "MULTIPLE", "ATOM_PAIR",
+		"_REMOTEXAPP_CLIPBOARD_SAVE", "_REMOTEXAPP_CLIPBOARD_CLOCK",
 	}
 	for _, name := range names {
 		reply, err := xproto.InternAtom(conn, false, uint16(len(name)), name).Reply()
@@ -200,10 +218,24 @@ func internClipboardAtoms(conn *xgb.Conn) (xClipboardAtoms, error) {
 	result.timestamp = result.byName["TIMESTAMP"]
 	result.incr = result.byName["INCR"]
 	result.property = result.byName["_REMOTEXAPP_CLIPBOARD"]
+	result.manager = result.byName["CLIPBOARD_MANAGER"]
+	result.save = result.byName["SAVE_TARGETS"]
+	result.multiple = result.byName["MULTIPLE"]
+	result.atomPair = result.byName["ATOM_PAIR"]
+	result.saveProp = result.byName["_REMOTEXAPP_CLIPBOARD_SAVE"]
+	result.clockProp = result.byName["_REMOTEXAPP_CLIPBOARD_CLOCK"]
 	return result, nil
 }
 
 func (b *xClipboardBridge) Set(items []clipboardItem, state func(string, error)) error {
+	b.mu.Lock()
+	closing := b.closing
+	b.mu.Unlock()
+	if closing {
+		return errors.New("X11 clipboard bridge is closing")
+	}
+	b.ownerMu.Lock()
+	defer b.ownerMu.Unlock()
 	owned := make(map[xproto.Atom]clipboardItem)
 	for _, item := range items {
 		for _, atomName := range xTargetNames(item.Type) {
@@ -217,6 +249,10 @@ func (b *xClipboardBridge) Set(items []clipboardItem, state func(string, error))
 		return errors.New("clipboard offer has no supported X11 targets")
 	}
 	b.mu.Lock()
+	if b.closing {
+		b.mu.Unlock()
+		return errors.New("X11 clipboard bridge is closing")
+	}
 	b.cancelTransfersLocked()
 	b.stopCaptureLocked()
 	b.owned = owned
@@ -236,7 +272,13 @@ func (b *xClipboardBridge) Set(items []clipboardItem, state func(string, error))
 }
 
 func (b *xClipboardBridge) Clear() {
+	b.ownerMu.Lock()
+	defer b.ownerMu.Unlock()
 	b.mu.Lock()
+	if b.closing {
+		b.mu.Unlock()
+		return
+	}
 	b.cancelTransfersLocked()
 	b.stopCaptureLocked()
 	b.owned = make(map[xproto.Atom]clipboardItem)
@@ -244,10 +286,14 @@ func (b *xClipboardBridge) Clear() {
 	b.mu.Unlock()
 	// If the data window owns CLIPBOARD, transfer ownership to a separate empty
 	// window that advertises only an empty text tombstone. The owner transition
-	// tells clipboard managers to discard stale cached representations before a
-	// later gateway exit. Releasing ownership to WindowNone instead lets them
-	// replay stale content. A real application can replace the empty owner
-	// normally, and Clear never steals ownership from an external owner.
+	// lets clipboard managers consume the empty representation. Exit persistence
+	// is a separate confirmed handoff, not a guarantee about external history.
+	// Serialize the ownership check and change at the X server: otherwise an
+	// application can acquire CLIPBOARD between GetSelectionOwner and SetOwner.
+	if err := xproto.GrabServerChecked(b.conn).Check(); err != nil {
+		return
+	}
+	defer func() { _ = xproto.UngrabServerChecked(b.conn).Check() }()
 	reply, err := xproto.GetSelectionOwner(b.conn, b.atoms.clipboard).Reply()
 	if err == nil && reply.Owner == b.window {
 		_ = xproto.SetSelectionOwnerChecked(b.conn, b.emptyWindow, b.atoms.clipboard, xproto.TimeCurrentTime).Check()
@@ -256,6 +302,10 @@ func (b *xClipboardBridge) Clear() {
 
 func (b *xClipboardBridge) SetMonitoring(value bool) {
 	b.mu.Lock()
+	if b.closing {
+		b.mu.Unlock()
+		return
+	}
 	resume := value && !b.monitoring && b.captureRemote != nil
 	if resume {
 		b.baselinePending = true
@@ -276,8 +326,17 @@ func (b *xClipboardBridge) SetMonitoring(value bool) {
 func (b *xClipboardBridge) Close() error {
 	b.closeOnce.Do(func() {
 		b.mu.Lock()
+		b.closing = true
+		b.monitoring = false
 		b.stopCaptureLocked()
 		b.mu.Unlock()
+		b.ownerMu.Lock()
+		defer b.ownerMu.Unlock()
+		if err := b.handoffEmptySelection(); err != nil {
+			// Closing the connection is not proof that an external manager saved
+			// the empty selection. Never rewrite its history to hide a refusal.
+			log.Printf("X11 clipboard exit handoff unconfirmed: %v", err)
+		}
 		close(b.closed)
 		b.conn.Close()
 	})
@@ -285,6 +344,7 @@ func (b *xClipboardBridge) Close() error {
 }
 
 func (b *xClipboardBridge) eventLoop() {
+	defer close(b.loopDone)
 	for {
 		event, err := b.conn.WaitForEvent()
 		if err != nil {
@@ -324,6 +384,10 @@ func (b *xClipboardBridge) handleOwnerChange(event xfixes.SelectionNotifyEvent) 
 		return
 	}
 	b.mu.Lock()
+	if b.closing {
+		b.mu.Unlock()
+		return
+	}
 	if !b.monitoring {
 		if b.captureRemote != nil {
 			// Metadata-only invalidation: no clipboard payload is read without viewers.
@@ -377,6 +441,16 @@ func (b *xClipboardBridge) handleSelectionRequest(event xproto.SelectionRequestE
 	if event.Selection == b.atoms.clipboard && (event.Owner == b.window || event.Owner == b.emptyWindow) {
 		dataOwner := event.Owner == b.window
 		switch event.Target {
+		case b.atoms.multiple:
+			if !dataOwner {
+				success = b.serveEmptyMultiple(event.Requestor, property)
+			}
+		case b.atoms.save:
+			if !dataOwner {
+				// SAVE_TARGETS on CLIPBOARD is a marker with no side effect.
+				success = xproto.ChangePropertyChecked(b.conn, xproto.PropModeReplace,
+					event.Requestor, property, xproto.AtomAtom, 32, 0, nil).Check() == nil
+			}
 		case b.atoms.targets:
 			atoms := []xproto.Atom{b.atoms.targets, b.atoms.timestamp}
 			if dataOwner {
@@ -384,6 +458,7 @@ func (b *xClipboardBridge) handleSelectionRequest(event xproto.SelectionRequestE
 					atoms = append(atoms, atom)
 				}
 			} else {
+				atoms = append(atoms, b.atoms.multiple, b.atoms.save)
 				for _, atomName := range xTargetNames("text/plain") {
 					atoms = append(atoms, b.atoms.byName[atomName])
 				}
@@ -434,6 +509,9 @@ func (b *xClipboardBridge) handleSelectionRequest(event xproto.SelectionRequestE
 }
 
 func (b *xClipboardBridge) handlePropertyNotify(event xproto.PropertyNotifyEvent) {
+	if b.handleHandoffClock(event) {
+		return
+	}
 	key := xClipboardTransferKey{window: event.Window, property: event.Atom}
 	b.mu.Lock()
 	if transfer := b.transfers[key]; transfer != nil && event.State == xproto.PropertyDelete {
@@ -492,6 +570,9 @@ func (b *xClipboardBridge) handlePropertyNotify(event xproto.PropertyNotifyEvent
 }
 
 func (b *xClipboardBridge) handleSelectionNotify(event xproto.SelectionNotifyEvent) {
+	if b.handleHandoffNotify(event) {
+		return
+	}
 	b.mu.Lock()
 	capture := b.capture
 	if capture == nil || event.Requestor != b.window || event.Selection != b.atoms.clipboard || event.Target != capture.current || event.Time != capture.timestamp {

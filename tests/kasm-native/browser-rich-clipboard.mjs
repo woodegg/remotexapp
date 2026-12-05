@@ -19,10 +19,12 @@ const remoteLength=()=>Number(remote([...xargs,'python3','-c','import subprocess
 const local=()=>c.evaluate('navigator.clipboard.readText()');
 const localLength=()=>c.evaluate('navigator.clipboard.readText().then(text=>text.length)');
 const helper='/tmp/remotexapp-rich-selection-'+crypto.randomUUID()+'.py';
-remote(['python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text(sys.stdin.read())',helper],readFileSync(new URL('./rich-selection.py',import.meta.url),'utf8'));
+// The helper and its synthetic spec are consumed by the selected fixture UID.
+// Writing them as root under a private umask can make the owner fail to start.
+remote([...xargs,'python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text(sys.stdin.read())',helper],readFileSync(new URL('./rich-selection.py',import.meta.url),'utf8'));
 async function owner(formats,options={}){
  const stem='/tmp/rich-'+crypto.randomUUID(),spec=stem+'.json',result=stem+'.result';
- remote(['python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text(sys.stdin.read())',spec],JSON.stringify({purpose:'synthetic-remotexapp-rich-clipboard',formats:Object.fromEntries(Object.entries(formats).map(([k,v])=>[k,Buffer.from(v).toString('base64')])),seconds:40,...options}));
+ remote([...xargs,'python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text(sys.stdin.read())',spec],JSON.stringify({purpose:'synthetic-remotexapp-rich-clipboard',formats:Object.fromEntries(Object.entries(formats).map(([k,v])=>[k,Buffer.from(v).toString('base64')])),seconds:40,...options}));
  const code=`import subprocess\nf=open(${JSON.stringify(stem+'.log')},'w')\np=subprocess.Popen(['python3',${JSON.stringify(helper)},'--spec',${JSON.stringify(spec)},'--result',${JSON.stringify(result)}],stdout=f,stderr=f,start_new_session=True)\nprint(p.pid)`;
  const pid=Number(remote([...xargs,'python3','-c',code]).trim());owned.push({pid,stem});
  await wait(()=>{try{return JSON.parse(remote(['cat',result])).ready;}catch{return false;}},5000);
@@ -50,14 +52,36 @@ try{
  assert.equal((await gesture('remoteXAppViewerClipboard.upload()')).status,'submitted');
  await wait(()=>{try{return xread('UTF8_STRING').toString()==='Native 中文 rich test';}catch{return false;}},20000);const initialHTML=xread('text/html').toString();assert.match(initialHTML,/<b>/);
  stage='Writer document HTML paste and copy';
- await ctrl(c,'a','KeyA',65);await ctrl(c,'v','KeyV',86);await delay(700);const htmlTick=await c.evaluate('richClipboardOfferCount');await ctrl(c,'a','KeyA',65);await ctrl(c,'c','KeyC',67);await wait(async()=>await c.evaluate('richClipboardOfferCount')>htmlTick,15000);assert.notEqual(xread('text/html').toString(),initialHTML);
+ await ctrl(c,'a','KeyA',65);await ctrl(c,'v','KeyV',86);await delay(1500);
+ for(const type of ['mousePressed','mouseReleased'])await c.call('Input.dispatchMouseEvent',{type,...documentPoint,button:'left',clickCount:1});
+ const htmlTick=await c.evaluate('richClipboardOfferCount');await ctrl(c,'a','KeyA',65);await ctrl(c,'c','KeyC',67);await wait(async()=>await c.evaluate('richClipboardOfferCount')>htmlTick,15000);assert.notEqual(xread('text/html').toString(),initialHTML);
  assert.equal((await gesture('remoteXAppViewerClipboard.download()')).status,'copied-to-local');
  const html=await c.evaluate("navigator.clipboard.read().then(async items=>({types:items[0].types,text:await (await items[0].getType('text/plain')).text(),html:await (await items[0].getType('text/html')).text()}))");
  assert.match(html.text,/Native 中文 rich test/);assert.match(html.html,/font-weight:\s*(bold|700)|<b[ >]/i);pass('real Writer HTML paste and copy preserve text and bold in both directions');
  stage='Writer PNG paste and copy';
  await gesture(`(async()=>{const canvas=document.createElement('canvas');canvas.width=64;canvas.height=48;const ctx=canvas.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,64,48);ctx.fillStyle='#0000ff';ctx.fillRect(20,12,20,20);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);})()`);
  assert.equal((await gesture('remoteXAppViewerClipboard.upload()')).status,'submitted');await wait(()=>{try{return xread('image/png').readUInt32BE(16)===64;}catch{return false;}},20000);const png=xread('image/png');assert.equal(png.readUInt32BE(16),64);assert.equal(png.readUInt32BE(20),48);
- await ctrl(c,'End','End',35);await ctrl(c,'v','KeyV',86);await delay(1000);const pngTick=await c.evaluate('richClipboardOfferCount');await ctrl(c,'c','KeyC',67);await wait(async()=>await c.evaluate('richClipboardOfferCount')>pngTick,15000);
+ await ctrl(c,'End','End',35);await ctrl(c,'v','KeyV',86);await delay(1000);
+ // Writer can leave the text caret active after pasting an anchored image.
+ // Select our known red/blue synthetic image with a real pointer before Copy.
+ const imagePoint=await c.evaluate(`(()=>{
+   const canvas=document.querySelector('#display canvas'),rect=canvas.getBoundingClientRect();
+   const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+   for(let y=0;y<canvas.height;y++){
+     let begin=-1;
+     for(let x=0;x<canvas.width;x++){
+       const p=(y*canvas.width+x)*4,red=pixels[p]>230&&pixels[p+1]<40&&pixels[p+2]<40;
+       if(red&&begin<0)begin=x;
+       if((!red||x===canvas.width-1)&&begin>=0){
+         if(x-begin>=40)return {x:rect.x+(begin+32)*rect.width/canvas.width,y:rect.y+(y+24)*rect.height/canvas.height};
+         begin=-1;
+       }
+     }
+   }
+   throw Error('Synthetic image rectangle is not rendered');
+ })()`);
+ for(const type of ['mousePressed','mouseReleased'])await c.call('Input.dispatchMouseEvent',{type,...imagePoint,button:'left',clickCount:1});
+ await delay(200);const pngTick=await c.evaluate('richClipboardOfferCount');await ctrl(c,'c','KeyC',67);await wait(async()=>await c.evaluate('richClipboardOfferCount')>pngTick,15000);
  assert.equal((await gesture('remoteXAppViewerClipboard.download()')).status,'copied-to-local');
  const image=await c.evaluate(`(async()=>{const blob=await (await navigator.clipboard.read())[0].getType('image/png');const image=await createImageBitmap(blob);const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);return {width:image.width,height:image.height,pixel:[...ctx.getImageData(0,0,1,1).data]};})()`);
  assert.equal(image.width,64);assert.equal(image.height,48);assert.deepEqual(image.pixel,[255,0,0,255]);pass('real Writer PNG paste and copy preserve dimensions and pixels in both directions');
@@ -72,12 +96,16 @@ try{
  if(!wssRoundtrip){
  stage='representation and X11 selection controls';
  await gesture("navigator.clipboard.writeText('snapshot baseline')");await gesture("remoteXAppViewerClipboard.configure({toRemote:'off',toLocal:'auto'})");await c.evaluate('remoteXAppViewerClipboard.focus()');await wait(async()=>(await c.evaluate('remoteXAppViewerClipboard.state().phase'))==='watching');
- await owner({'text/plain':'three formats','text/html':'<b>three formats</b>','image/png':png});await wait(async()=>await local()==='three formats');assert.deepEqual((await c.evaluate('navigator.clipboard.read().then(x=>[...x[0].types].sort())')),['image/png','text/html','text/plain']);pass('one remote item retains all three representations');
+ await owner({'text/plain':'three formats','text/html':'<b>three formats</b>','image/png':png});await wait(async()=>await local()==='three formats');
+ const receivedTypes=await c.evaluate(`navigator.clipboard.read().then(x=>[...x[0].types].filter(type=>type!=='web application/x-remotexapp-clipboard-receipt').sort())`);
+ assert.deepEqual(receivedTypes,['image/png','text/html','text/plain']);
+ assert(!xread('TARGETS').toString().includes('remotexapp-clipboard-receipt'));
+ pass('one remote item retains all three representations; private receipt is browser-only');
  await gesture("navigator.clipboard.writeText('snapshot baseline')");await gesture("remoteXAppViewerClipboard.configure({toRemote:'off',toLocal:'auto'})");await c.evaluate('remoteXAppViewerClipboard.focus()');await delay(300);
  // Observe every browser write. Remote fixture RPC time can exceed the injected
  // delay over a WAN, so a fixed sleep after owner() is not a valid partial-state
  // assertion. No write may publish only the early text representation.
- await c.evaluate(`window.richObservedWrites=[];window.richOriginalWrite=navigator.clipboard.write;navigator.clipboard.write=function(items){richObservedWrites.push(items.map(item=>[...item.types].sort()));return richOriginalWrite.call(this,items)}`);
+ await c.evaluate(`window.richObservedWrites=[];window.richOriginalWrite=navigator.clipboard.write;navigator.clipboard.write=function(items){richObservedWrites.push(items.map(item=>[...item.types].filter(type=>type!=='web application/x-remotexapp-clipboard-receipt').sort()));return richOriginalWrite.call(this,items)}`);
  await owner({'text/plain':'snapshot complete','text/html':'<b>snapshot complete</b>'},{delay:{'text/html':1}});await wait(async()=>await local()==='snapshot complete');assert.deepEqual(await c.evaluate('richObservedWrites'),[[['text/html','text/plain']]]);
  await c.evaluate('navigator.clipboard.write=richOriginalWrite;delete window.richOriginalWrite');pass('delayed representation commits atomically');
  // Browser normalization must not bounce the normalized HTML back into X11.
@@ -95,7 +123,7 @@ try{
  if (maxBytes===10*1024*1024) {
    const url='file:///synthetic-only.png';
    await owner({'text/plain':url,'text/html':'<b>file alternate</b>','text/uri-list':url,'x-special/gnome-copied-files':'copy\n'+url,'image/png':png});
-   await wait(async()=>await c.evaluate("navigator.clipboard.read().then(items=>items[0].types.join(','))")==='image/png');
+   await wait(async()=>await c.evaluate(`navigator.clipboard.read().then(items=>items[0].types.filter(type=>type!=='web application/x-remotexapp-clipboard-receipt').join(','))`)==='image/png');
    const dimensions=await c.evaluate("navigator.clipboard.read().then(async items=>{const image=await createImageBitmap(await items[0].getType('image/png'));try{return [image.width,image.height]}finally{image.close()}})");
    assert.deepEqual(dimensions,[64,48]);pass('file-marked X11 selection transfers inline PNG only');
  }

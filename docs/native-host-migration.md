@@ -9,6 +9,17 @@ The final archive identity, acceptance and publication are recorded under
 accepted assembled-candidate inputs. Upgrade the matching Core/SDK/native pair;
 a Core-only change does not replace existing runtime component pins.
 
+The [0.17.7 development train](clipboard-0.17.7-release.md) currently changes
+the legacy X11 gateway's exit handoff only. It keeps SDK 0.38.0, native transport
+and integration-intent APIs; no new host adapter method is required for that
+correction. Existing runtimes keep their pinned gateway/Core until an explicit
+supported runtime upgrade or a new runtime. For legacy sessions, an actual
+SAVE_TARGETS-capable clipboard manager is required to confirm persistence of
+the cleared empty selection across gateway exit. A Clipman-only manager claim
+does not prove that capability; unsupported/unconfirmed persistence is reported
+without erasing external history. This train is not yet an accepted release or
+a downstream deployment instruction.
+
 Use this guide to move a host application from the Core 0.15 legacy SDK or a
 Core 0.16 native integration to the **Core 0.17 series**. For the
 Core 0.17.3 / SDK 0.34.0 appearance update, see

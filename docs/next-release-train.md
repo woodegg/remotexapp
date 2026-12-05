@@ -3,7 +3,21 @@
 Source identity is maintained in [current-state.md](current-state.md). Earlier
 candidate labels are historical. Deployment is owned by each target's operator.
 
-## Selected Core 0.17.6 / SDK 0.38.0 — integration recovery
+## Selected Core 0.17.7 — clipboard reliability and qualification
+
+On 2026-12-05 the owner requested resolving the remaining work in a new release.
+[Issue #137](https://github.com/woodegg/remotexapp/issues/137) and
+[Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11) own the
+[scope and acceptance plan](clipboard-0.17.7-release.md). Investigate #111 and
+#64 using positive and negative controls, complete #28's measured comparison,
+and record #4's truthful superseded-release disposition. Completed #55 remains
+a regression baseline. Core 0.17.7 now implements a bounded legacy clipboard
+exit handoff; SDK 0.38.0 and the published native pair remain unchanged for
+this correction. This supersedes the provisional compatible SDK 0.38.1 target.
+Any subsequent browser API change requires its own recorded version decision.
+No new candidate, UAT acceptance, publication or deployment is implied.
+
+## Published Core 0.17.6 / SDK 0.38.0 — integration recovery
 
 The owner accepted the assembled SDK 0.38 composition and requested formal
 publication on 2026-12-01. This includes #117/#119 automatic recovery and
@@ -129,6 +143,10 @@ sequence; PR review/merge and exact post-merge qualification are next. The aband
 is not a dependency; current static deployment-owned UDP configuration remains.
 
 ## Separate release train: Core 0.14.5, Go 1.27.3
+
+Historical selection, now superseded by the 2026-12-05 closeout decision above.
+The old branch has been retired; #4 will retain the unperformed qualification
+and publication boundary when its obsolete plan is formally closed.
 
 The protected release/0.14.5 branch retains the reviewed pre-lifecycle-change
 source for this train. Locked 2026-10-07 for implementation and local UAT. Upgrade the exact Go build

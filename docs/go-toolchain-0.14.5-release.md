@@ -1,5 +1,12 @@
 # Core 0.14.5: Go 1.27.3 release train
 
+2026-12-05 disposition: the owner selected the
+[0.17.7 closeout train](clipboard-0.17.7-release.md) to resolve remaining work.
+Later formal releases carry the toolchain objective and the old branch was
+retired. The historical candidate/UAT/publication steps below were not completed
+for 0.14.5; #4 will record its explicit superseded disposition. Do not resume or
+publish this old train as a side effect of the new release.
+
 Locked 2026-10-07 for development, testing and project-owned local UAT.
 Status: exact Go 1.27.3 security-pin update selected on 2026-10-21 after
 11 reachable standard-library vulnerability findings on Go 1.27.1.

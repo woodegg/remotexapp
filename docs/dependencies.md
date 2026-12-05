@@ -140,6 +140,10 @@ and Playwright for the dedicated prompt UI check. These become required when
 running their respective tests; **production clipboard transfer does not use
 `xclip`**. See [development quality](development-quality-process.md) and the
 test/workflow scripts for the exact gate's prerequisites.
+The legacy exit-handoff gate also requires `xfsettingsd` from `xfce4-settings`
+for an actual persistence manager, alongside the separate Clipman-only negative
+control. A Clipman-only claim on `CLIPBOARD_MANAGER` is not proof of SAVE_TARGETS
+support or a confirmed exit handoff.
 
 ## What is checked, installed and versioned today?
 

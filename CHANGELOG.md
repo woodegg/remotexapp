@@ -11,8 +11,17 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+No additional changes recorded.
+
+## 0.17.7 — 2026-12-06
+
 Target: `0.17.7`. SDK remains `0.38.0`; no browser API or native component change
 is selected by the legacy exit-handoff correction.
+
+- Publish the owner-accepted exact candidate at `81b35dce548a`, without
+  rebuilding. SDK 0.38.0 and the published 0.17.6 native bundle remain unchanged.
+  See the [formal release](https://github.com/woodegg/remotexapp/releases/tag/v0.17.7)
+  and [0.17.7 adoption contract](docs/clipboard-0.17.7-release.md).
 
 - Complete the two-host released0.15/native-candidate performance comparison
   and conditional adoption record (#28): lower measured server CPU/bandwidth,
@@ -51,8 +60,9 @@ is selected by the legacy exit-handoff correction.
   investigate remaining native delivery and legacy Clipman observations,
   complete the controlled legacy/native comparison, and explicitly dispose of
   the superseded 0.14.5 plan. The initially provisional SDK 0.38.1 target is not
-  required by the legacy-only implementation; native delivery investigation and
-  exact-candidate acceptance remain open.
+  required by the legacy-only implementation. Final candidate UAT and publication
+  are complete; native delivery retains the documented external-admission and
+  original-host attribution limits.
 
 ## 0.17.6 — 2026-12-01
 

@@ -1,8 +1,15 @@
 # Core 0.17.7: clipboard reliability and qualification
 
-Status: scope selected on 2026-12-05; legacy handoff implementation and scoped
-clipboard/performance investigations now have reproducible evidence. PR review
-and final post-merge candidate acceptance/publication remain separate gates.
+Status: [Core 0.17.7 is published](https://github.com/woodegg/remotexapp/releases/tag/v0.17.7).
+The owner accepted the exact final candidate on 2026-12-06. Publication promotes
+source `81b35dce548aad6637f4269f454b152c00548dfe` without rebuilding; this
+publication record is a documentation-only follow-up and does not change the
+accepted artifact's identity. Core archive SHA-256:
+`8f48028392642f0cbbf7c59bb66e959d3701d3eab2fded295d3fcf22d34557a0`.
+SDK 0.38.0 and the [published 0.17.6 native bundle](https://github.com/woodegg/remotexapp/releases/download/v0.17.6/remotexapp-kasm-0.17.6-linux-amd64.tar.gz)
+are unchanged; native manifest SHA-256:
+`6facfe465c5435fe0786aa122ff9663848bda4f7fd6caf97bea7e175683c645e`.
+
 [Issue #137](https://github.com/woodegg/remotexapp/issues/137) tracks this train
 under [Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11).
 The starting release is Core 0.17.6 / SDK 0.38.0 at

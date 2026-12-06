@@ -105,7 +105,9 @@ class HeadedPage(Page):
 
 
 class HeadedBrowser:
-    def __init__(self, binary, output, env, args=(), scripts=()):
+    def __init__(self, binary, output, env, args=(), scripts=(), platform='x11'):
+        if platform not in ('x11', 'wayland'):
+            raise ValueError('Use an explicitly owned X11 or Wayland display')
         self.output = Path(output)
         self.profile = self.output / 'profile'
         self.profile.mkdir(mode=0o700)
@@ -116,7 +118,7 @@ class HeadedBrowser:
             str(binary), '--no-first-run', '--no-default-browser-check',
             '--disable-background-networking', '--remote-debugging-port=0',
             '--remote-debugging-address=127.0.0.1', '--user-data-dir=' + str(self.profile),
-            '--ozone-platform=x11', '--window-size=1600,1100', *args, 'about:blank'],
+            '--ozone-platform=' + platform, '--window-size=1600,1100', *args, 'about:blank'],
             env=env, stdout=self.log, stderr=self.log)
         try:
             portfile = self.profile / 'DevToolsActivePort'

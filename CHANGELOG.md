@@ -14,6 +14,18 @@ implementation; move them to a version section when publishing a release.
 Target: `0.17.7`. SDK remains `0.38.0`; no browser API or native component change
 is selected by the legacy exit-handoff correction.
 
+- Complete the two-host released0.15/native-candidate performance comparison
+  and conditional adoption record (#28): lower measured server CPU/bandwidth,
+  higher browser PSS, lower default static fidelity, similar synthetic input
+  latency. No equal-quality or universal performance claim.
+- Document and reproduce the Wayland browser/native clipboard admission
+  boundary with no-SDK and served-SDK controls (#111). Browser readback can
+  succeed before a compositor selection exists; native input and actual native
+  paste/readback remain host-environment prerequisites. SDK0.38.0 verification,
+  concurrent-copy protection and intent APIs stay unchanged.
+- Qualify real Xfce clipboard-manager startup order (#64). Standards-first
+  persistence is confirmed; history-first unconfirmed handoff remains an
+  explicit external support boundary without history erasure.
 - Check actual manager targets and image bytes in the legacy post-exit
   regression. Some xclip builds successfully return zero bytes for an
   unadvertised PNG conversion; that alone is not evidence of stale replay.
@@ -29,7 +41,8 @@ is selected by the legacy exit-handoff correction.
   (#64, #137); this is not an unconditional global clipboard-erasure guarantee.
 - Add an opt-in, private-display negative-control experiment for legacy Clipman
   replay (#64). It distinguishes reproduced failures from product passes;
-  the empty-owner exit defect remains unresolved pending a proven repair.
+  the selected standard handoff has its own supported-manager proof and
+  deliberately limited external-history guarantee.
 - Make the rich-clipboard browser fixture write helper/spec files as the test
   UID, select the actual pasted Writer image before Copy, and distinguish the
   SDK's browser-private receipt from user content without weakening X11/MIME

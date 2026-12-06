@@ -7394,3 +7394,52 @@ rejection and records the count. It preserves all negative assertions and never
 replays `control-busy`, transport failures or unknown outcomes. This is fixture
 coordination with the documented short lifecycle admission lock, not a new SDK
 retry policy or permission to declare an ambiguous mutation successful.
+
+
+## 2026-12-05 — Separate browser clipboard verification from compositor admission (#111)
+
+Clarify KNC-014 without changing SDK 0.38.0 or the native component. Browser
+write admission, browser readback, independent native delivery and later global
+clipboard replacement are separate observations. Owned Wayland no-SDK and real
+served-SDK controls each produced ten matching browser readbacks with empty
+native reads and no selection-submission request. After one compositor-native
+pointer event, ten per lane submitted selections with a nonzero serial and
+matched native reads; five later native copies per lane remained authoritative.
+See [the controls](../tests/kasm-native/WAYLAND-CLIPBOARD.md).
+
+A browser-only SDK cannot independently inspect native compositor admission
+or force it by pretending a CDP focus/click is physical input. Keep browser
+verification and uncertain-write fencing; require the integration/test owner
+to supply native input and actual destination paste/readback where relevant.
+Do not add a second clipboard bridge, clipboard rewrite loop, native agent or
+new authentication header. Preserve intent, consent, explicit off, concurrency
+and privacy. The original supplied browser also had empty browser reads;
+exclusive attribution of that original host remains unavailable, not disproved
+or retroactively fixed by this distinct native-empty counterexample.
+
+Real legacy-manager composition separately confirms that xfsettingsd-first
+can persist an empty selection whereas Clipman-first may own the role without
+confirming SAVE_TARGETS. This refines CLP-044's operational prerequisite; it
+neither authorizes changing another process's history nor adds a new Manager
+service. Preserve the failed portal-cleanup fixture attempt and the unsupported
+negative controls. Final exact-candidate/UAT/publication gates remain separate.
+
+
+## 2026-12-05 — Record measured native adoption with fidelity and client-memory tradeoffs (#28)
+
+[P37](../tests/performance/legacy-native-display/README.md) completes the
+previously deferred KVE-007/008 comparison using published0.15.0 and exact
+native candidate a0f8902/Core0.17.7/SDK0.38, two independent guests and three
+paired repetitions each. Keep common workload/geometry/depth/frame cap and
+browser, but disclose that the whole released product paths, Go/SDK/session
+services and provider encoding defaults differ. Do not attribute all measured
+cost changes to an individual codec or assume equal image quality.
+
+Retain the native adoption recommendation because its independently qualified
+input/clipboard/audio/host capabilities and lower measured server CPU/bandwidth
+support that architecture. Record its higher browser PSS and lower default
+sampled static fidelity as explicit tradeoffs; input latency is similar. This
+supersedes only the missing measured-decision record, not prior accepted safety,
+provider-pin, generation or rollback decisions. There is no new provider switch,
+new App template or SDK API in this experiment. Final exact-post-merge archive,
+human UAT and immutable publication remain separate from research acceptance.

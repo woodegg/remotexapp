@@ -61,6 +61,24 @@ manager; pre-clear positive PNG readback remains required.
 A short unsupported-manager test that
 happens to pass after the bounded wait is still not proof of persistence.
 
+The additional `TestXClipboardRealManagerStartupOrder` starts both real
+components on the same private bus and display. Ten race-enabled repetitions
+in the local and independent QA lanes confirmed empty persistence when
+`xfsettingsd` acquired `CLIPBOARD_MANAGER` first. With Clipman first, all ten
+per host remained unconfirmed; the test explicitly treats this as an
+unsupported-manager negative control. It waits for the second component's
+actual bus name and checks that the external manager remains alive afterward.
+Starting a standards manager after a history manager is not sufficient proof
+that it owns the persistence role. For an existing legacy session, inspect
+the actual selection owner and the protocol outcome; prefer the supported
+session startup order for a new session. Do not kill a user's manager, purge
+history or silently replace a live clipboard to make the check pass.
+
+The first local composition run failed cleanup of an owned portal mount,
+despite observing the same protocol outcomes. That fixture failure is retained;
+the corrected cleanup detaches the private mount before deleting its TempDir.
+It does not change the protocol assertion or count the failed trial as a pass.
+
 Investigation also found a separate Clear compare-and-change race. The actual
 two-connection wire gate in `clipboard_x11_atomic_test.go` loses a fresh HTML
 copy in 10/10 runs against released source with only a connection-constructor
@@ -77,5 +95,5 @@ prototype's single manager-read timeout, remain in private evidence. Exact
 artifact, platform and UAT qualification remain separate.
 
 ```sh
-go test -race ./cmd/novnc-input -run '^TestXClipboard(ClearIsAtomicAgainstExternalCopy|EmptyExitHandoffToRealManager|ExitHandoffFaults|ExitPreservesNewExternalCopy|NewCopyDuringExitAndConcurrentClose|EmptyMultipleBounds|ExitDoesNotStartNewCapture|DelayedExitTimestampCannotReplaceFreshCopy|ExpiredHandoffDoesNotSubmitOrHoldServer)$'
+go test -race ./cmd/novnc-input -run '^TestXClipboard(ClearIsAtomicAgainstExternalCopy|EmptyExitHandoffToRealManager|RealManagerStartupOrder|ExitHandoffFaults|ExitPreservesNewExternalCopy|NewCopyDuringExitAndConcurrentClose|EmptyMultipleBounds|ExitDoesNotStartNewCapture|DelayedExitTimestampCannotReplaceFreshCopy|ExpiredHandoffDoesNotSubmitOrHoldServer)$'
 ```

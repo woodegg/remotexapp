@@ -1,7 +1,8 @@
 # Core 0.17.7: clipboard reliability and qualification
 
-Status: scope selected on 2026-12-05; legacy handoff implementation, investigation
-and qualification are in progress. No final candidate or acceptance is claimed.
+Status: scope selected on 2026-12-05; legacy handoff implementation and scoped
+clipboard/performance investigations now have reproducible evidence. PR review
+and final post-merge candidate acceptance/publication remain separate gates.
 [Issue #137](https://github.com/woodegg/remotexapp/issues/137) tracks this train
 under [Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11).
 The starting release is Core 0.17.6 / SDK 0.38.0 at
@@ -124,11 +125,26 @@ qualify a new native component on that platform.
   published Core 0.17.6 / SDK 0.38.0 with the same pinned native pair. Each also
   passed 40 native browser-control operations. This qualifies the corrected
   fixture on those inputs, not a future 0.17.7 product artifact.
-- The supplied-browser/native clipboard observation in #111 remains open.
-  Browser API evidence alone has not isolated the native host or other writers;
-  do not assign it to a particular OS service without that control.
-- The matched legacy/native performance experiment in #28 has not run. The old
-  publication in #4 is selected for supersession, not retroactive completion.
+- [Wayland no-SDK and actual served-SDK controls](../tests/kasm-native/WAYLAND-CLIPBOARD.md)
+  each reproduce ten matching browser reads with no native selection/request
+  before compositor input. A native pointer event admits ten subsequent native
+  writes/readbacks per lane; five later native copies per lane stay authoritative.
+  This is a browser/native admission boundary, not a new SDK fix or exclusive
+  attribution of the original empty-browser-read symptom. The original host's
+  compositor/synchronizer controls remain unavailable. Published SDK0.38.0's
+  uncertain-readback/concurrent-copy guards remain the product correction.
+- The real Xfce manager-order regression confirms empty persistence with
+  `xfsettingsd` first; Clipman-first stays unconfirmed. Ten race repetitions in
+  local and independent QA lanes retain that explicit external support boundary.
+- [P37](../tests/performance/legacy-native-display/README.md) completes #28's
+  measured comparison: two independent hosts, twelve runs and120 synthetic
+  key-to-painted-marker probes. Native saves server CPU/bandwidth but increases
+  browser PSS and lowers default sampled static fidelity; input latency is
+  similar. This is a conditional adoption record, not equal-quality superiority,
+  final release qualification or a new provider-default change.
+- #4 is closed as superseded; its compiler goal shipped in a later release.
+  No unperformed0.14.5 acceptance/publication is claimed. Completed #55 remains
+  a rich-clipboard regression baseline.
 
 ## Issue and release disposition
 

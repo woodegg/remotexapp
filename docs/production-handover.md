@@ -129,6 +129,7 @@ The authoritative register, result files and reproduction instructions are in
 | P18 native Viewer retirement | Original +300 DOM/+240 listeners after twenty releases; repaired pair stays at 97 nodes/26 listeners over forty | [Short local resource gate passed](../tests/performance/native-viewer-retirement/README.md); new immutable component required, later #115 detached-input/backing-store controls are separate; exact-pair and human UAT gates remain |
 | P19 native audio retirement | Exact Edge 157 control retains 6/6/6 native Context/Node/Proxy; terminal rendering plus awaited cleanup returns 0/0/0 | [Controlled and three-hour retirement accepted](../tests/performance/native-audio-retirement/README.md); fifty cycles and live idle pass, exact candidate and human UAT are separate |
 | P20 native audio Worker clients | Direct native clients retain 51 Worker/port wrappers; the document bootstrap retains one after fifty logical retirements | [Controlled construction accepted](../tests/performance/native-audio-worker-clients/README.md); actual served SDK/Pulse and UAT separate |
+| P37 legacy/native product comparison | Two-host paired native path saves server CPU/bandwidth with higher browser PSS/lower default static fidelity; latency similar | [Measured adoption with tradeoffs](../tests/performance/legacy-native-display/README.md); not equal-quality or final-release qualification |
 
 Development [P22](../tests/performance/native-audio-jitter/README.md) additionally
 primes three 20 ms frames per speaker before starting or re-starting rendering.

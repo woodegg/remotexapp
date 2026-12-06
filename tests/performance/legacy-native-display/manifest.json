@@ -1,0 +1,13 @@
+{
+  "experiment": "P37",
+  "resultSHA256": "297dc2e1ac3478f29a13497e5cf1560a440319dca0f56eca081546d8aa82567f",
+  "harnessSHA256": "87995597cafb71974d59b2288b23ffc0f807cbe26939cf1dbad52560fc276885",
+  "counterSHA256": "e37ac37b029927a03ecede63b6e42d6796a1e4fac3404a23f77e38105e6dd80f",
+  "patternSourceSHA256": "d45666b75ef5c67bd9926ac893f561e2a8ac926de995476f4a3ed0d167e01f6c",
+  "rawResultDigests": {
+    "host-A": "53869d6d3cde7ec17aa866a47f94aa9cebda88214265e96358f6def600c2ced2",
+    "host-B": "813418827a3c6d7fa0eeaf38df632febc7eff1c59651ebdddf4351a6099fc606"
+  },
+  "appArchiveSHA256": "89f4a5beafc2ad171022580e7a3ab41541494439c77a6a2bc3c49b972c6798f8",
+  "status": "Measured candidate a0; no formal publication acceptance implied."
+}

@@ -15,7 +15,13 @@ a regression baseline. Core 0.17.7 now implements a bounded legacy clipboard
 exit handoff; SDK 0.38.0 and the published native pair remain unchanged for
 this correction. This supersedes the provisional compatible SDK 0.38.1 target.
 Any subsequent browser API change requires its own recorded version decision.
-No new candidate, UAT acceptance, publication or deployment is implied.
+The [measured P37 comparison](../tests/performance/legacy-native-display/README.md)
+and [Wayland native-admission controls](../tests/kasm-native/WAYLAND-CLIPBOARD.md)
+now complete the scoped performance/environment investigations. The latter
+does not exclusively attribute the original host's failure or add a native
+clipboard writer. Real manager-order tests define the supported legacy handoff
+composition. Final PR review, exact post-merge artifact UAT and publication
+remain pending; those engineering records do not imply acceptance/deployment.
 
 ## Published Core 0.17.6 / SDK 0.38.0 — integration recovery
 

@@ -7,6 +7,26 @@ and [Milestone 0.16.0](https://github.com/woodegg/remotexapp/milestone/3) track
 this work. This is an evaluation plan; replacement feasibility and the default
 switch are not accepted yet. VERSION remains 0.15.0 / SDK 0.30.0.
 
+## 2026-12-05 — complete the deferred measured adoption record
+
+[P37](../tests/performance/legacy-native-display/README.md) now supplies
+KVE-007's matched released0.15-versus-native-candidate CPU/PSS, bandwidth,
+input-latency and image-reference measurements on two independent hosts.
+It compares whole product paths at the same geometry/depth/frame cap, with
+provider-specific encoding defaults disclosed. Native saves measured server
+CPU/bandwidth, but increases browser PSS and reduces sampled static fidelity;
+synthetic key-to-paint latency is similar. Do not infer equal-quality codec
+superiority, less total memory or universal speed from this comparison.
+
+KVE-008's recommendation is native adoption with those tradeoffs and the
+existing [versioned migration/rollback contract](native-host-migration.md).
+Scoped native implementation, host/App templates, input, audio and clipboard
+have separate [published0.17.6 qualification](native-0.17.6-release.md). This
+retrospective record does not change provider defaults again or supersede
+exact-candidate human UAT/publication under [#137](https://github.com/woodegg/remotexapp/issues/137).
+The dated research statements below retain their original scope, not today's
+source version, deployment status or still-pending performance task.
+
 ## 2026-10-24 — move from research to architecture review
 
 The owner accepted the frozen research baseline KNP-BASELINE-20261024 as

@@ -87,6 +87,7 @@ The current production-candidate URLs remain:
 | P18 | Retiring native channels and global listeners releases detached Viewer DOM | Native client retirement | **Accepted:** baseline +300 nodes/+240 listeners becomes zero growth over forty cycles; short diagnostic observation only |
 | P19 | Terminal Worklet rendering and awaited owner cleanup retire native audio objects | Audio processor/Context lifetime only | **Accepted:** exact Edge 157 control 6/6/6 becomes 0/0/0; suspended cleanup requires a muted drain; three-hour implementation, fifty-cycle and live-idle retirement pass; exact candidate/UAT remain separate |
 | P20 | Native audio Worker clients | **Accepted:** controlled native client indirection stays at one document bootstrap over fifty retirements; full SDK and release qualification separate | [Experiment](../tests/performance/native-audio-worker-clients/README.md) |
+| P37 | Released legacy/native comparison | **Accepted:** two-host paired product measurements; native saves server CPU/bandwidth with higher browser PSS and lower default static fidelity; latency similar | [Experiment](../tests/performance/legacy-native-display/README.md) |
 
 P01 through P19 have recorded experiment outcomes. Start the next experiment only after defining a
 new isolated primary variable.
@@ -1356,3 +1357,24 @@ lookahead and native resource/latency effects are explicit. Browser-only
 controls still retain a downstream gap and are not default-product proof.
 All immutable native/fault/resource/long/UAT gates remain pending; this is
 outside the completed experiment register.
+
+
+## P37: Released legacy versus Kasm-native display
+
+The [matched experiment](../tests/performance/legacy-native-display/README.md)
+compares published0.15.0 against exact candidate a0f8902/Core0.17.7/SDK0.38
+on two independent Ubuntu24.04 guests. Three paired repetitions per host retain
+geometry, depth, frame cap, workload, foreground Viewer and browser settings.
+The primary variable is the whole product/provider path; encoders retain their
+own defaults, and toolchain/SDK/session-service differences remain disclosed.
+
+Accept the measured adoption record with tradeoffs, not a blanket optimization
+claim: native uses less server CPU/PSS and bandwidth and sampled browser CPU,
+but more browser PSS and lower sampled static RGB fidelity. Synthetic key-to-
+paint latency is similar. The record includes actual per-run CPU/PSS/anonymous
+PSS/RSS, both legacy channels' bytes,120 input probes and sampled reference
+quality. It does not qualify equal-quality encoding, WAN, background/sleep,
+physical input, all workloads or long-term memory. Independent unit/process
+review confirmed owned cleanup and no OOM on both hosts. Existing UAT/services
+and routes were unchanged. Source/artifact hashes and failure/fixture corrections
+are explicit; final release/UAT qualification remains a separate exact commit.

@@ -17,6 +17,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jezek/xgb"
 	"github.com/jezek/xgb/xproto"
 )
 
@@ -440,8 +441,40 @@ func TestXClipboardBridgeExpiryAndClipmanStaleReplay(t *testing.T) {
 	if output, err := readXClipboard(display, "UTF8_STRING"); len(output) != 0 {
 		t.Fatalf("Clipman replayed stale text after cleared gateway exit: output=%q err=%v", output, err)
 	}
-	if output, err := readXClipboard(display, "image/png"); err == nil || len(output) != 0 {
-		t.Fatalf("Clipman replayed stale image after cleared gateway exit: bytes=%d err=%v", len(output), err)
+	assertXClipboardImageCleared(t, display)
+}
+
+func assertXClipboardImageCleared(t *testing.T, display string) {
+	t.Helper()
+	reader, err := xgb.NewConnDisplay(display)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	clipboard, err := xproto.InternAtom(reader, false, uint16(len("CLIPBOARD")), "CLIPBOARD").Reply()
+	if err != nil {
+		t.Fatal(err)
+	}
+	owner, err := xproto.GetSelectionOwner(reader, clipboard.Atom).Reply()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if owner.Owner != xproto.WindowNone {
+		targets, err := readXClipboard(display, "TARGETS")
+		if err != nil {
+			t.Fatalf("cannot inspect cleared manager selection targets: %v", err)
+		}
+		for _, target := range strings.Fields(string(targets)) {
+			if target == "image/png" {
+				t.Fatal("cleared manager selection still advertises PNG")
+			}
+		}
+	}
+	// xclip 0.13-4build1 can exit successfully with zero bytes for a target
+	// absent from a persistence manager's TARGETS. Inspect the actual target
+	// list and payload above/below rather than calling that empty result replay.
+	if output, err := readXClipboard(display, "image/png"); len(output) != 0 {
+		t.Fatalf("cleared manager selection returned image bytes: bytes=%d err=%v", len(output), err)
 	}
 }
 

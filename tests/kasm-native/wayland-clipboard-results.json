@@ -1,0 +1,117 @@
+{
+  "issue": 111,
+  "status": "scoped-native-admission-and-concurrent-copy-evidence; not-exclusive-original-host-attribution",
+  "core": "0.17.7",
+  "sourceCommit": "a0f890281e34bc19f1a4e4291c55745608e81686",
+  "sdk": "0.38.0",
+  "coreArchiveSHA256": "2c423bfa4aa63e8824fe568ce6feb7a2ca54a51a02feb6151bfc434016bec215",
+  "nativeManifestSHA256": "6facfe465c5435fe0786aa122ff9663848bda4f7fd6caf97bea7e175683c645e",
+  "browser": {
+    "version": "Chrome/158.0.8127.107",
+    "binarySHA256": "bc039eee5ef2b9e0314c9c3b04732d3aa8aef033869601542dceb96af71c87f5"
+  },
+  "platform": {
+    "distro": "Ubuntu24.04",
+    "compositor": "labwc0.7.1",
+    "displayBackend": "headless",
+    "browserMode": "headed Wayland",
+    "sandbox": {
+      "Layer 1 Sandbox": "Namespace",
+      "PID namespaces": "Yes",
+      "Network namespaces": "Yes",
+      "Seccomp-BPF sandbox": "Yes",
+      "Seccomp-BPF sandbox supports TSYNC": "Yes",
+      "Ptrace Protection with Yama LSM (Broker)": "Yes",
+      "Ptrace Protection with Yama LSM (Non-broker)": "No"
+    }
+  },
+  "measuredHarnessSHA256": "1bea184ce28bd9410cb64fe2d6785cbd888804bd27275e9239eecd4509421121",
+  "publishedHarnessSHA256": "1bea184ce28bd9410cb64fe2d6785cbd888804bd27275e9239eecd4509421121",
+  "comparisons": [
+    {
+      "lane": "served-SDK",
+      "mode": "cdp-only",
+      "repetitions": 10,
+      "browserReadMatches": 10,
+      "nativeReadMatches": 0,
+      "nativeNoSelectionErrors": 10,
+      "nativeReadExitCodes": {
+        "1": 10
+      },
+      "writesWithSelectionRequest": 0,
+      "writesWithNonzeroSelectionSerial": 0,
+      "successReceiptCount": 10
+    },
+    {
+      "lane": "served-SDK",
+      "mode": "native-pointer",
+      "repetitions": 10,
+      "browserReadMatches": 10,
+      "nativeReadMatches": 10,
+      "nativeNoSelectionErrors": 0,
+      "nativeReadExitCodes": {
+        "0": 10
+      },
+      "writesWithSelectionRequest": 10,
+      "writesWithNonzeroSelectionSerial": 10,
+      "successReceiptCount": 10
+    },
+    {
+      "lane": "no-SDK",
+      "mode": "cdp-only",
+      "repetitions": 10,
+      "browserReadMatches": 10,
+      "nativeReadMatches": 0,
+      "nativeNoSelectionErrors": 10,
+      "nativeReadExitCodes": {
+        "1": 10
+      },
+      "writesWithSelectionRequest": 0,
+      "writesWithNonzeroSelectionSerial": 0,
+      "successReceiptCount": 0
+    },
+    {
+      "lane": "no-SDK",
+      "mode": "native-pointer",
+      "repetitions": 10,
+      "browserReadMatches": 10,
+      "nativeReadMatches": 10,
+      "nativeNoSelectionErrors": 0,
+      "nativeReadExitCodes": {
+        "0": 10
+      },
+      "writesWithSelectionRequest": 10,
+      "writesWithNonzeroSelectionSerial": 10,
+      "successReceiptCount": 0
+    }
+  ],
+  "laterExternalNativeCopies": {
+    "served-SDK": 5,
+    "no-SDK": 5,
+    "preserved": 10
+  },
+  "concurrentCopyRegression": "Two exact-current-archive X11 hosts each pass admitted real browser write followed by native nonempty/empty replacement before verification: clipboard-uncertain, new copy preserved, no rewrite.",
+  "cleanup": {
+    "served-SDK": {
+      "errors": [],
+      "profileRemoved": true
+    },
+    "no-SDK": {
+      "errors": [],
+      "profileRemoved": true
+    },
+    "independentProcessReviewNoLeftovers": true
+  },
+  "limitations": [
+    "Owned wlroots/labwc compositor, not original GNOME/KDE or synchronizer attribution.",
+    "CDP browser clicks are distinct from native Wayland seat input.",
+    "Virtual-pointer input is compositor-level software input, not physical-device qualification.",
+    "Original browser empty-read symptom differs from this matching-browser-read/native-empty counterexample.",
+    "Original compositor, synchronizer, extensions and other writers were not exclusively controlled.",
+    "No new SDK/native binary fix or long-soak/physical-device acceptance."
+  ],
+  "rawPrivateResultSHA256": {
+    "wayland-sdk-r9": "26dc98b949fc90d76c3290d1ac01a6d71b26f4f9173cd2f9401ae6082bbc0235",
+    "wayland-control-r9": "a58b56229515b55f7cf583a4758127d57abd6d2b45cddb9b612fa5aaa105ac2c"
+  }
+}

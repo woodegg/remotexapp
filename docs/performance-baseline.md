@@ -571,3 +571,25 @@ iterator requests per two seconds with identical replies; it is not proof of
 native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
 latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
 Rebuilt default native and all final qualification remain pending.
+
+
+## 2026-12-05: measured legacy/native product baseline
+
+[P37](../tests/performance/legacy-native-display/README.md) adds a different,
+explicitly paired baseline: published0.15.0/TigerVNC versus candidate
+Core0.17.7/SDK0.38/Kasm, same1280x720/depth24/ten-FPS synthetic workload,
+foreground Chrome and guest limits. It does not replace the historical mostly-
+static Mousepad sample above or attribute all differences to one codec.
+
+Across the two hosts, motion-phase median server CPU was28.7/39.4percent for
+legacy and19.1/21.9percent for native; browser CPU63.5/80.4 versus38.8/49.9percent.
+Server PSS was about94.7/94.9MiB versus86.1/87.6MiB, while browser PSS increased
+from784.3/745.5MiB to959.5/960.2MiB. Downstream WebSocket throughput was
+19.81/18.40Mbit/s versus2.71/2.77Mbit/s. The native default also had lower
+sampled static PSNR (33.78dB versus about52dB); these are not equal-quality
+measurements. Synthetic input medians stayed near95–97ms at the ten-FPS cap.
+Do not claim lower total memory, universal speed or full-motion quality from
+this result. Per-run values, idle/anonymous-PSS/RSS and limits are in the linked
+result/manifest. The conditional adoption recommendation keeps existing native
+functional contracts and explicit legacy compatibility; no new default change
+or production deployment is part of the experiment.

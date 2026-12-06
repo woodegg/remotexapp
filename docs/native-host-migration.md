@@ -9,6 +9,17 @@ The final archive identity, acceptance and publication are recorded under
 accepted assembled-candidate inputs. Upgrade the matching Core/SDK/native pair;
 a Core-only change does not replace existing runtime component pins.
 
+The [0.17.7 development train](clipboard-0.17.7-release.md) currently changes
+the legacy X11 gateway's exit handoff only. It keeps SDK 0.38.0, native transport
+and integration-intent APIs; no new host adapter method is required for that
+correction. Existing runtimes keep their pinned gateway/Core until an explicit
+supported runtime upgrade or a new runtime. For legacy sessions, an actual
+SAVE_TARGETS-capable clipboard manager is required to confirm persistence of
+the cleared empty selection across gateway exit. A Clipman-only manager claim
+does not prove that capability; unsupported/unconfirmed persistence is reported
+without erasing external history. This train is not yet an accepted release or
+a downstream deployment instruction.
+
 Use this guide to move a host application from the Core 0.15 legacy SDK or a
 Core 0.16 native integration to the **Core 0.17 series**. For the
 Core 0.17.3 / SDK 0.34.0 appearance update, see
@@ -680,6 +691,26 @@ The SDK does not prompt for new read access during that manual action. Render
 write-accepted as unverified rather than success. Real browser/OS focus and
 clipboard synchronizers remain environment prerequisites; SDK state is not a
 substitute for actual paste/readback testing.
+
+Wayland qualification explicitly separates **browser readback** from
+**native App delivery**. A reproduced no-SDK and served-SDK control showed
+matching browser reads while the compositor still had no selection; a native
+compositor pointer event admitted subsequent writes. CDP focus or injected
+browser clicks alone did not provide that admission. Hosts automating a remote
+browser must use its native input path and verify a real native paste; the SDK
+cannot infer or bypass the compositor's input state. This does not change SDK
+0.38.0 APIs or justify clipboard rewrite retries. See the
+[Wayland controls and original-report limits](../tests/kasm-native/WAYLAND-CLIPBOARD.md).
+
+For the explicit TigerVNC/noVNC path, Core 0.17.7 serializes Clear against
+new external copies and attempts bounded empty-selection persistence on exit.
+Reliable standard persistence requires the actual `CLIPBOARD_MANAGER` owner to
+support `SAVE_TARGETS`. Tested Xfce composition confirms the handoff when
+`xfsettingsd` starts first; starting it after Clipman does not establish that
+ownership. Unconfirmed handoff is reported and exit remains bounded; external
+history is not erased. This legacy fix changes neither SDK calls nor the
+Kasm-native clipboard transport. See the
+[manager-order regression and support boundary](../tests/clipman-replay/README.md).
 
 The current SDK 0.38 development graph repair is not ready for adoption.
 The earlier Context-only replacement has a reproduced native-retention defect;

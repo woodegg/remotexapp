@@ -5,6 +5,82 @@
 > [current source versions](current-state.md). Host labels and runtime IDs in
 > historical examples are anonymized.
 
+## 2026-12-05 — Serialize legacy Clear with competing copies
+
+CLP-045 implements CLP-016's existing external-owner protection across the whole
+compare-and-change interval. A GetSelectionOwner reply followed by a separate
+SetSelectionOwner request is not atomic: another X11 client can complete a new
+copy between those requests, and the gateway can then replace it with empty.
+The controlled two-connection test reproduces actual fresh HTML loss against
+published 0.17.6 source in 10/10 iterations; only a connection-constructor adapter
+is added to run the identical test on that baseline.
+
+Use one short server grab around this ownership check and transition, with
+ungrab on every return. No payload conversion, handoff wait or external process
+operation belongs inside that section. A second connection's already-written
+copy must wait, then become the current owner with its original rich content.
+Serialize the bridge's Set/Clear/Close ownership operations to prevent nested
+same-client grabs, while leaving event handling on its independent mutex. Close
+marks the lifecycle fence before waiting for those operations to settle. This
+does not add an SDK method or change the Kasm-native path.
+
+## 2026-12-05 — Hand off a cleared legacy selection before exit
+
+CLP-044 supersedes only the unconditional post-exit replay implication in
+CLP-016. The existing empty tombstone correctly serves a cleared selection
+while its gateway is alive, but cannot force a separate clipboard manager to
+consume it before that X11 connection disappears. The #64 fault experiment
+demonstrates that `TARGETS` delivery alone is insufficient. Waiting for a fixed
+interval without a manager acknowledgement is not proof of handoff.
+
+The selected Core 0.17.7 correction stops new captures before serving a bounded
+standard exit handoff. It uses `CLIPBOARD_MANAGER` / `SAVE_TARGETS`, a real server
+timestamp, a private requestor/property, matching acknowledgement fields and
+empty-only bounded `MULTIPLE` conversion. Reject new `Set`/monitoring requests
+after closing starts. Do not ask a manager to persist an already external
+selection. Missing managers do not block exit; refusal, invalid replies and a
+500 ms confirmation timeout remain explicit unconfirmed outcomes. The outer
+session supervisor still owns failed/stopped X-server process recovery.
+
+X11 timestamps have millisecond granularity. Observe the server clock, wait for
+verified advancement within the same confirmation budget, then use the preceding
+nonzero tick. A short server grab binds the final owner checks and submission;
+neither clock advancement nor manager waiting occurs under that grab. A later
+copy with a current server timestamp is therefore newer than the handoff, even
+when it occurs in the final observation's millisecond. The server rejects a
+late manager acquisition using the old request timestamp. This follows X11
+timestamp ordering; it is not a reservation against arbitrary external writers
+or a manager that ignores the protocol.
+
+A manager that does not implement persistence may restore its own cache after
+gateway exit. Do not hide that boundary by purging another process's history,
+leaving a detached owner or adding unconditional rewrite/retry loops. The
+native Kasm data path and SDK receipt/intent contracts do not change.
+
+This is a legacy Core correction, so it keeps SDK 0.38.0 and the existing native
+component pair. That supersedes the provisional SDK 0.38.1 target in the train
+selection below. New runtime/gateway adoption is still explicit: installing a
+new Manager does not rewrite the pins of an existing runtime.
+
+## 2026-12-05 — Separate delivery evidence and retire superseded release work
+
+The owner selected [Core 0.17.7 / #137](clipboard-0.17.7-release.md) for the
+remaining clipboard observations and qualification tasks. KNC-014 clarifies
+the evidence boundary without changing runtime ownership: a native write can
+be accepted, verified and then replaced. A no-SDK document does not by itself
+isolate other documents or OS writers. Preserve KNC-012 verification, KNC-013
+destination admission and CLP-016 external-owner protection; no unconditional
+clipboard rewrite or second legacy bridge is selected.
+
+The new train also selects an explicit superseded disposition for the old
+0.14.5 plan. This replaces its continued parallel-release intent, not its
+historical evidence. Later toolchain delivery and branch retirement do not
+retroactively qualify or publish 0.14.5. #4 retains that distinction. The
+legacy/native matched performance comparison in #28 is a separate measurable
+deliverable; functional passes do not substitute for it. Compatible fixes
+target SDK 0.38.1 provisionally; record any API/version decision before changing
+the public contract. No candidate or downstream deployment is accepted here.
+
 ## 2026-11-22 — Let the host supply native recovery panel appearance
 
 [REX-010](requirements.md#native-panel-appearance--selected-2026-11-22) gives
@@ -7318,3 +7394,52 @@ rejection and records the count. It preserves all negative assertions and never
 replays `control-busy`, transport failures or unknown outcomes. This is fixture
 coordination with the documented short lifecycle admission lock, not a new SDK
 retry policy or permission to declare an ambiguous mutation successful.
+
+
+## 2026-12-05 — Separate browser clipboard verification from compositor admission (#111)
+
+Clarify KNC-014 without changing SDK 0.38.0 or the native component. Browser
+write admission, browser readback, independent native delivery and later global
+clipboard replacement are separate observations. Owned Wayland no-SDK and real
+served-SDK controls each produced ten matching browser readbacks with empty
+native reads and no selection-submission request. After one compositor-native
+pointer event, ten per lane submitted selections with a nonzero serial and
+matched native reads; five later native copies per lane remained authoritative.
+See [the controls](../tests/kasm-native/WAYLAND-CLIPBOARD.md).
+
+A browser-only SDK cannot independently inspect native compositor admission
+or force it by pretending a CDP focus/click is physical input. Keep browser
+verification and uncertain-write fencing; require the integration/test owner
+to supply native input and actual destination paste/readback where relevant.
+Do not add a second clipboard bridge, clipboard rewrite loop, native agent or
+new authentication header. Preserve intent, consent, explicit off, concurrency
+and privacy. The original supplied browser also had empty browser reads;
+exclusive attribution of that original host remains unavailable, not disproved
+or retroactively fixed by this distinct native-empty counterexample.
+
+Real legacy-manager composition separately confirms that xfsettingsd-first
+can persist an empty selection whereas Clipman-first may own the role without
+confirming SAVE_TARGETS. This refines CLP-044's operational prerequisite; it
+neither authorizes changing another process's history nor adds a new Manager
+service. Preserve the failed portal-cleanup fixture attempt and the unsupported
+negative controls. Final exact-candidate/UAT/publication gates remain separate.
+
+
+## 2026-12-05 — Record measured native adoption with fidelity and client-memory tradeoffs (#28)
+
+[P37](../tests/performance/legacy-native-display/README.md) completes the
+previously deferred KVE-007/008 comparison using published0.15.0 and exact
+native candidate a0f8902/Core0.17.7/SDK0.38, two independent guests and three
+paired repetitions each. Keep common workload/geometry/depth/frame cap and
+browser, but disclose that the whole released product paths, Go/SDK/session
+services and provider encoding defaults differ. Do not attribute all measured
+cost changes to an individual codec or assume equal image quality.
+
+Retain the native adoption recommendation because its independently qualified
+input/clipboard/audio/host capabilities and lower measured server CPU/bandwidth
+support that architecture. Record its higher browser PSS and lower default
+sampled static fidelity as explicit tradeoffs; input latency is similar. This
+supersedes only the missing measured-decision record, not prior accepted safety,
+provider-pin, generation or rollback decisions. There is no new provider switch,
+new App template or SDK API in this experiment. Final exact-post-merge archive,
+human UAT and immutable publication remain separate from research acceptance.

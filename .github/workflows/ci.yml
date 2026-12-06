@@ -38,7 +38,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes libx11-dev libxtst-dev libxdo-dev ripgrep \
-            xvfb xclip dbus-x11 xfce4-clipman
+            xvfb xclip dbus-x11 xfce4-clipman xfce4-settings libglib2.0-bin
           npm install --global esbuild@0.20.1
       - run: make check
       - run: make coverage-check

@@ -1,5 +1,12 @@
 # Native rich clipboard qualification
 
+Current status: the feature is delivered and #55 is closed. The historical
+checkpoints below retain their original candidate identities and limitations;
+they do not identify the current release. The current contract is in
+[native rich clipboard](../../docs/native-rich-clipboard.md). The
+[0.17.7 train](../../docs/clipboard-0.17.7-release.md) retains this suite as
+regression coverage while investigating the separate #111 delivery report.
+
 Issue #55 / Draft PR #56 extends #54's native clipboard policy to plain text,
 HTML and PNG. This is a development candidate, not a release or human UAT
 acceptance. Use the [combined end-to-end checklist](NATIVE-RICH-CLIPBOARD-UAT.md)
@@ -148,3 +155,33 @@ Clipboard intent recovery remains KNC-011. The local matrix used
 synthetic clipboard fixtures and automated browser permissions. Actual
 permission prompts, other operating systems, the downstream embedding host
 and active WebRTC display transport remain separate qualification work.
+
+## 2026-12-05 fixture compatibility follow-up
+
+The newer SDK's ephemeral browser-local receipt is separate from the three
+user content representations. Type assertions exclude only that exact receipt
+type and additionally assert it is absent from remote X11 TARGETS. Atomic write,
+format, pixel and byte-bound assertions remain unchanged.
+
+Create the helper and synthetic spec as the selected test UID, including under
+a private controller umask. A root-owned unreadable spec is a fixture failure,
+not a missing remote clipboard offer. Select the actual pasted synthetic Writer
+image before Copy: a visible image with a remaining text caret is not an image
+selection. Both corrections affect the test driver, not production policy.
+
+The preceding exact 0.17.6 pair passed three 17-case actual-data runs on each
+of Ubuntu 24.04 and 26.04. Installed historical Alpine amd64/arm64 pairs passed
+16 cases each in three isolated fixtures. These are prior-audit inputs, not
+qualification of this edited test driver or a future 0.17.7 artifact; repeat
+the actual-data suite before relying on the new driver. Raw operational
+records remain private; #55 records sanitized counts and scope.
+
+After those fixture corrections, the edited source was run on both Ubuntu
+24.04 and 26.04 against the same published 0.17.6/0.38.0 pair: 17/17 actual
+Writer/WSS cases and 40/40 no-SDK native browser-control operations passed on
+each. The only template adapter selected the equivalent released LibreOffice
+class; the executed suite's SHA-256 matched the edited source after that class
+selection. Both controllers removed their browser profiles and stopped their
+Apps without cleanup errors. This is fresh evidence for the edited fixture;
+it still does not qualify an unbuilt 0.17.7 candidate or the separate supplied
+browser's OS clipboard path.

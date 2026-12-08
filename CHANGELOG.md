@@ -11,7 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No additional changes recorded.
+- Maintain dependencies on main after 0.17.8: pin `actions/setup-go` 7.1.0
+  (#127), update `golang.org/x/sys` to 0.50.0 (#128), and update
+  `golang.org/x/mod` to 0.43.0 with its matching tools/sync/telemetry graph
+  (#129). Keep the Go 1.26 language baseline and Go 1.27.4 compiler pin.
+  These changes require the next release's own immutable qualification;
+  the published 0.17.8 tag, artifacts and deployed candidate remain fixed.
 
 ## 0.17.8 — 2026-12-08
 

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-native-control",
+  "scope": "Exact immutable Worker10/registry9 actual duplex faults and live-page native endpoint retirement; not complete24class, repeated retirement, natural8h/stress/whole-process resource or release acceptance.",
+  "artifact": {
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9,
+    "coreBinarySHA256": "53d57171ad2267373312cb84f8b52df23e87adc47da38495525ed7ff95f00f97",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "models": {
+    "focusedCases": 128,
+    "passed": 128,
+    "failed": 0,
+    "fullCheckPassed": true,
+    "coverage": {
+      "lines": 92.37,
+      "branches": 86.07,
+      "functions": 88.03
+    },
+    "hostedCI": {
+      "run": 46173817680,
+      "conclusion": "success"
+    },
+    "sourceSHA256": {
+      "cmd/remotexappd/web/sdk/audio-worker-hub.js": "fac18c11cfc1e3a9871270eaa8c8c7de7a7e0d3a2208d783789c034e463c177e",
+      "cmd/remotexappd/web/sdk/audio-worker-hub.test.mjs": "ac67d03b627afff0c77624aec6aa40d0ce84e2e96e223ca08ce9c5d8fe81e6ea",
+      "cmd/remotexappd/web/sdk/audio-recovery.test.mjs": "e6240889a1bf4783c410aa205b7f60c8d0df2349902a241073010589a999839a",
+      "cmd/remotexappd/web/sdk/remotexapp-audio.js": "bcf20317584ab74c809ff706b81256f46d5105ed3a627687d9298678bbd805f5",
+      "cmd/remotexappd/web/sdk/audio-coordinator.js": "01108e0bf9ec077311c9b6aba9ee8a8297f533065c95334eb6970666dd800e8c",
+      "cmd/remotexappd/web/sdk/audio-worklet.js": "b822823e42a2d123e655c3092a941b3acbb15dd0ca611aac9928a083ce7f4bef"
+    }
+  },
+  "actualNativeChecks": [
+    {
+      "name": "baseline-real-duplex-bindings-and-fresh-data",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.463810293972,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999398610852
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.656871662446,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.9999999734253712
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "sourceRequests": 1
+    },
+    {
+      "name": "actual-UIstall-240-preserves-duplex-ownership-and-fresh-playback",
+      "status": "passed",
+      "output": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6364.062534386611,
+            "expectedHz": 1210,
+            "markerEnergyFraction": 0.9999999705941519
+          }
+        ],
+        "duringStall": {
+          "frames": 96000,
+          "peak": 9000,
+          "rms": 6364.062479857599,
+          "expectedHz": 1210,
+          "markerEnergyFraction": 0.9999999705961179,
+          "remoteMic": {
+            "frames": 96000,
+            "peak": 9002,
+            "rms": 6364.466717651508,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.999999939580548
+          }
+        },
+        "actualStall": {
+          "start": 42467,
+          "end": 42707
+        }
+      },
+      "postMic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.466636699942,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999395770345
+        }
+      ],
+      "unchangedBindings": true
+    },
+    {
+      "name": "actual-UIstall-1500-preserves-duplex-ownership-and-fresh-playback",
+      "status": "passed",
+      "output": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.517659511653,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.9999999680203554
+          }
+        ],
+        "duringStall": {
+          "frames": 96000,
+          "peak": 9275,
+          "rms": 6323.185368310883,
+          "expectedHz": 1430,
+          "markerEnergyFraction": 0.029636835266906098,
+          "remoteMic": {
+            "frames": 96000,
+            "peak": 9251,
+            "rms": 6312.758523769706,
+            "expectedHz": 813,
+            "markerEnergyFraction": 0.0650125312580036
+          }
+        },
+        "actualStall": {
+          "start": 54103.799999952316,
+          "end": 55603.799999952316
+        }
+      },
+      "postMic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.472007830526,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999390394385
+        }
+      ],
+      "unchangedBindings": true
+    },
+    {
+      "name": "actual-silent-playback-port-close-automatically-recovers",
+      "status": "passed",
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6354.990503054797,
+            "expectedHz": 1650,
+            "markerEnergyFraction": 0.6756932660137004
+          },
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6363.053455299586,
+            "expectedHz": 1650,
+            "markerEnergyFraction": 0.9999999711843701
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.465342211263,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999400817706
+        }
+      ],
+      "sourceRequests": 1
+    },
+    {
+      "name": "actual-silent-capture-port-close-rebinds-current-source-and-fresh-delivery",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6363.606816761492,
+          "expectedHz": 1117,
+          "markerEnergyFraction": 0.9999999380077842
+        }
+      ],
+      "sameToken": true,
+      "freshDelivery": true,
+      "sourceRequests": 1
+    },
+    {
+      "name": "explicit-off-before-starvation-prevents-recapture",
+      "status": "passed",
+      "sourceRequests": 1,
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.593334908075,
+            "expectedHz": 1870,
+            "markerEnergyFraction": 0.9999999720574816
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      }
+    },
+    {
+      "name": "actual-Worker-exit-rebinds-both-media-with-original-source-and-processor",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.826776313733,
+          "expectedHz": 1421,
+          "markerEnergyFraction": 0.9999999574034463
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.2713515235,
+            "expectedHz": 2090,
+            "markerEnergyFraction": 0.999999976348575
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "sourceRequests": 2
+    },
+    {
+      "name": "same-live-page-native-media-and-graph-retirement",
+      "status": "passed",
+      "native": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0
+      }
+    }
+  ],
+  "nativeAfterRetire": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0
+  },
+  "pageErrors": [],
+  "cleanup": {
+    "privateBrowserProfileRemoved": true,
+    "ownedAppStoppedByDriver": true
+  },
+  "privateEvidenceSHA256": {
+    "driver": "973484b64e90fb928d9ae0a3528ada293d10b31996b06fcc1008accfb87bf4cf",
+    "actualResults": "161b43f30be5b8e1377fd11e510c2d810f45268b40739c2eaba422f0bbd4f42d",
+    "retiredHeap": "fe40e8bb76429f0c0ea12e575cbed05613dcfdc12c3a202391a8f7a87aed109e",
+    "focusedLog": "d6726984c7f5fd70addfb0c888afb31d771bcefcd51b1d01a921cd4ca25f8a88",
+    "fullCheckLog": "0c02d78462a3c2e8ded4a1de22ed56480f78c4857111290ca1cd04cf2b6b6dc1",
+    "coverageLog": "fe57774939398e4ecd075e8e92e86cba69302ec6e841b09205d93f2f5b5a089d"
+  },
+  "limits": [
+    "The earlier exact Worker10 2Worker/2Port native endpoint failure and negative JS-reference-only counterfactual remain failures; no attempts are concatenated.",
+    "Ownership and post-fault fresh tone checks pass; this is not gap-free audio quality. During actual1500msUIstall speaker marker fraction0.0296 andmic0.0650 fail unchanged0.8 quality criterion. Failed windows remain private and require layered review; separate noSDK output-loss evidence is not an exoneration.",
+    "One actual Worker exit is not repeated50retirement or whole-process memory acceptance.",
+    "Explicit diagnostic GC occurs only after bounded scoped control/retirement, never presented as a natural interval. No natural8h or separate90min1000mixedstress has started.",
+    "Synthetic own X11/Pulse/Chrome and loopbackTLS are not physical-device/acoustic/public-ingress/OSsleep/platform qualification."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "experiment": "P21",
+  "status": "planned-inputs-not-qualified",
+  "primaryVariable": "Native clipboard destination admission/metadata strategy on otherwise fixed runtime and synthetic clipboard inputs",
+  "sourceSHA256": {
+    "third_party/kasm/clipboard-order.mjs": "043184fecd9621a4a4447707ee16ce35087ffa3fc72ae49b1825245fe087b13a",
+    "third_party/kasm/clipboard-input.mjs": "a5d8776af822116254644936e1d0c813eefa781c1ada91ba36412b8c951b55cb",
+    "third_party/kasm/clipboard-payload.mjs": "d4c911158fe7bf06eee032c929ac8feedc878dd3c925e24634fddead4868a19c",
+    "third_party/kasm/patches/0029-server-clipboard-ordering.patch": "d49df2369546d1fa19b52473d084de616cfe395426456fdd14783ab19b8599d0",
+    "cmd/remotexappd/web/sdk/native-clipboard.js": "291c243a00f1a253c647f29cd5574c3d5fb15de63dc4a97249d9035dcae4e4ff",
+    "third_party/kasm/patches/0030-server-nonblocking-clipboard.patch": "e67b07227824b82ba24d560447a1b667a2663b8bab87855affdb0160bfb09e48",
+    "third_party/kasm/patches/0032-server-nonblocking-clipboard-output.patch": "a1b3aca85abf5f15b7f8a6c5e072c24a7a4084f1c69186c936a03b49e48fb24a"
+  },
+  "resultSHA256": "452b4772af7158c4275110d54e0394004a7f54e554cf593e75b5b158b9c3c9c2",
+  "unchanged": [
+    "RFB reliable ordered transport",
+    "10MiB text/HTML/PNG format budget",
+    "Ingress authority/runtime-generation fences",
+    "Audio wire protocol and requested-state ownership"
+  ]
+}

@@ -35,7 +35,7 @@ def inputs():
     if not valid_url(url):
         raise ValueError("invalid URL")
     descriptor = data["connections"]["application"]
-    expected_socket = os.path.join(os.environ["REMOTEXAPP_RUNTIME"], "lightview", "control.sock")
+    expected_socket = os.environ["REMOTEXAPP_APPLICATION_SOCKET"]
     if descriptor != {"protocol": "lightview-json-v1", "transport": "unix", "socketPath": expected_socket}:
         raise ValueError("invalid LightView connection descriptor")
     with open(os.path.join(os.environ["REMOTEXAPP_RUNTIME"], "lightview-process.pid"), encoding="ascii") as source:

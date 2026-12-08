@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -184,18 +185,25 @@ func TestRuntimeRestartHTTPRequiresExactGeneration(t *testing.T) {
 func TestPinnedRuntimeAllocationPreservesEveryPortAndFailsWhenBusy(t *testing.T) {
 	ports := freePorts(t, 3)
 	rfb, gateway, resource := ports[0], ports[1], ports[2]
+	wantDisplay := 1
+	for displayBusy(wantDisplay, rfb) && wantDisplay < 99 {
+		wantDisplay++
+	}
+	if displayBusy(wantDisplay, rfb) {
+		t.Fatal("no free test display")
+	}
 	class := classConfig{
 		Server: serverClassConfig{DisplayMode: "dynamic"},
 		Ports:  map[string]portClassConfig{"automation": {Kind: "loopback-tcp"}},
 	}
 	pinned := &instance{
-		ID: "fixture-app-001122334455", State: "restarting", Display: ":98",
+		ID: "fixture-app-001122334455", State: "restarting", Display: fmt.Sprintf(":%d", wantDisplay),
 		RFBAddr: net.JoinHostPort("127.0.0.1", portString(rfb)), GatewayAddr: net.JoinHostPort("127.0.0.1", portString(gateway)),
 		Resources: map[string]allocatedResource{"automation": {Kind: "loopback-tcp", Address: "127.0.0.1", Port: resource}},
 	}
 	m := &manager{instances: map[string]*instance{pinned.ID: pinned}}
 	display, gotRFB, gotGateway, _, resources, err := m.allocateRuntimeRequest(class, pinned)
-	if err != nil || display != 98 || gotRFB != rfb || gotGateway != gateway || resources["automation"].Port != resource {
+	if err != nil || display != wantDisplay || gotRFB != rfb || gotGateway != gateway || resources["automation"].Port != resource {
 		t.Fatalf("pinned allocation = %d %d %d %#v, %v", display, gotRFB, gotGateway, resources, err)
 	}
 	listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", portString(resource)))

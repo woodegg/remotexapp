@@ -35,7 +35,7 @@ async function run(t, { state={}, command='open', raw, mutate, unsafeDirectory=f
       [join(appRoot,'control.py'),socket,'4242',command==='cli-open'?'open':command,
         ...(command==='cli-open'?['http://localhost:8765/review.html']:[])];
     const result=await new Promise((r,j)=>{
-      const child=spawn('/usr/bin/python3',args,{env:{...process.env,REMOTEXAPP_RUNTIME:runtime,PYTHONDONTWRITEBYTECODE:'1'},timeout:5000});
+      const child=spawn('/usr/bin/python3',args,{env:{...process.env,REMOTEXAPP_RUNTIME:runtime,REMOTEXAPP_APPLICATION_SOCKET:socket,PYTHONDONTWRITEBYTECODE:'1'},timeout:5000});
       let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
       child.on('error',j);child.on('close',code=>r({code,stdout,stderr}));
       child.stdin.end(JSON.stringify({parameters:{url:'http://localhost:8765/review.html'},
@@ -128,7 +128,7 @@ test('real session and shutdown Drivers accept protection off, including recover
   executable('matchbox-window-manager','exit 0\n');
   executable('xdotool','printf "123\\n"\n');
   executable('status-helper','printf "%s\\n" "$@" >> "$TEST_REPORTS"\n');
-  const env={...process.env,PATH:`${bin}:/usr/bin:/bin`,HOME:directory,REMOTEXAPP_RUNTIME:directory,
+  const env={...process.env,PATH:`${bin}:/usr/bin:/bin`,HOME:directory,REMOTEXAPP_RUNTIME:directory,REMOTEXAPP_SOCKET_RUNTIME:control,REMOTEXAPP_APPLICATION_SOCKET:join(control,'application.sock'),
     REMOTEXAPP_PARAMETERS:join(directory,'parameters.json'),REMOTEXAPP_DRIVER_CONFIG:join(directory,'config.json'),
     REMOTEXAPP_CORE_DRIVER_DIR:resolve('drivers/common'),REMOTEXAPP_SESSION_SERVICES:'core-v1',
     REMOTEXAPP_SESSION_GENERATION:'1',REMOTEXAPP_STATUS_PATH:join(directory,'status.json'),
@@ -142,7 +142,7 @@ test('real session and shutdown Drivers accept protection off, including recover
       memory_kill_threshold_mib:0,engine_state:recovering?'recovering':'ready'}:{}})+'\n');
     if(command==='quit')process.kill(pid,'SIGTERM');
   });});
-  await new Promise((r,j)=>{server.once('error',j);server.listen(join(control,'control.sock'),r);});
+  await new Promise((r,j)=>{server.once('error',j);server.listen(join(control,'application.sock'),r);});
   const child=spawn('/bin/sh',[join(appRoot,'session.sh')],{env,stdio:['ignore','ignore','pipe']});
   const closed=new Promise(r=>child.once('close',r));let stderr='';child.stderr.on('data',b=>stderr+=b);
   try {

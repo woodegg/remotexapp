@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-native-boundary-control",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "coreBinarySHA256": "53d57171ad2267373312cb84f8b52df23e87adc47da38495525ed7ff95f00f97",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "scope": "Actual current pair, same-owner payloadA-B-A and absolute50s unfinished native clipboard body expiry/reconnect with independent peer/X11 liveness, unchanged destination and rejected old tail. Separate synthetic browser/App from simultaneous own audio retirement lane; not a matched clean-process resource control.",
+  "checks": [
+    {
+      "name": "new-v4-handshake-and-auto-mode",
+      "status": "passed",
+      "state": {
+        "requested": {
+          "toRemote": "auto",
+          "toLocal": "auto"
+        },
+        "effective": {
+          "toRemote": "auto",
+          "toLocal": "auto"
+        },
+        "permissions": {
+          "read": "granted",
+          "write": "granted"
+        },
+        "active": true,
+        "phase": "watching",
+        "formats": [
+          "text/plain",
+          "text/html",
+          "image/png"
+        ],
+        "maxBytes": 10485760,
+        "ordering": "ready",
+        "automaticSupported": true
+      }
+    },
+    {
+      "name": "actual-same-X11-window-payload-A-B-A-auto-download",
+      "status": "passed",
+      "updates": [
+        {
+          "textLength": 13,
+          "sameOwner": true
+        },
+        {
+          "textLength": 13,
+          "sameOwner": true
+        }
+      ],
+      "sameX11Owner": true
+    },
+    {
+      "name": "actual-native-50s-unfinished-body-expiry-preserves-destination-and-peer",
+      "status": "passed",
+      "expiredSeconds": 50.19273423100822,
+      "probes": [
+        {
+          "secondsAfterHold": 5.272964333067648,
+          "x11RoundtripSeconds": 0.13118847308214754,
+          "peerFreshRTT": true
+        },
+        {
+          "secondsAfterHold": 20.213513631024398,
+          "x11RoundtripSeconds": 0.0973604180617258,
+          "peerFreshRTT": true
+        },
+        {
+          "secondsAfterHold": 35.286207458004355,
+          "x11RoundtripSeconds": 0.1466023970860988,
+          "peerFreshRTT": true
+        },
+        {
+          "secondsAfterHold": 50.188386026071385,
+          "x11RoundtripSeconds": 0.10815558198373765,
+          "peerFreshRTT": true
+        }
+      ],
+      "oldTail": {
+        "error": null,
+        "state": 3
+      },
+      "outcome": "clipboard-uncertain",
+      "transitions": [
+        {
+          "state": "disconnected",
+          "at": 50039.09999990463
+        },
+        {
+          "state": "reconnecting",
+          "at": 50039.799999952316
+        },
+        {
+          "state": "disconnected",
+          "at": 51120.09999990463
+        },
+        {
+          "state": "connecting",
+          "at": 51120.199999928474
+        },
+        {
+          "state": "ready",
+          "at": 51439.39999997616
+        }
+      ]
+    },
+    {
+      "name": "fresh-clipboard-admission-after-native-expiry-and-old-tail",
+      "status": "passed",
+      "destinationReadback": true
+    }
+  ],
+  "pageErrors": [],
+  "cleanup": {
+    "allOwnedAppsStoppedVerified": true,
+    "privateBrowserProfileRemoved": true,
+    "ownXvfbExited": true
+  },
+  "privateEvidenceSHA256": {
+    "driver": "a03eb043c43b34f3cf62e62a17f13ed45eb477fe4e36957d4d1f247584d7beea",
+    "sameOwnerHelper": "756e6aeb58b14ae9434a68de7a5a8e07033b20e2fceebe6445d9f84ba6fdad80",
+    "results": "5f544637ae2b011effa0ffddbe903360e7c12607fecc52cd77c0503da39d4011"
+  },
+  "limits": [
+    "Owner remains the same X11 window while the actual transferred text changesA-B-A; this is distinct from re-owning with separatexclip processes.",
+    "Expiry occurs near50s and reconnect is ready near51.4s. Previous destination and fresh postreconnect admission are read back; no frame/input command replay is proved by this clipboard-only case.",
+    "Peer RTT probes are subject to SDK5s rate limiting: three recorded fresh probes precede expiry; the last completes just after expiry. Probe elapsed time is not network RTT. X11 roundtrips remain separately measured.",
+    "This does not qualify input/paste-gate cancellation, completedlargepayload slowreceiver queues, oldpair compatibility, physicalWeChat or a final long/resource/platform/release artifact."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T03:19:53.380372+00:00",
+  "status": "passed-scoped-ten-cycle-native-output-and-gone-lease-recovery",
+  "releaseQualified": false,
+  "scope": "Complete repeated scoped 15-check actual headed Chrome/default SDK/Kasm/X11 control; two Viewers/one Mousepad, ten bounded40s nonreader cycles, eight independent synthetic10MiB sources per cycle. Exact healthy-peer payloads, fresh automatic copy after recovery, actual retired lease410, real ingress-principal denial and cleanup. Same immutable pair as the real120s receipt-deadline control. No SDK override or RFB method replacement in this positive control.",
+  "artifact": {
+    "sourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "coreSHA256": "b4db4f3431e278689c66a0de428e15a3eb80c367ec0b0084710999306b99454e",
+    "programSHA256": {
+      "remotexappd": "b4db4f3431e278689c66a0de428e15a3eb80c367ec0b0084710999306b99454e",
+      "novnc-input": "67be6ac4125cd24bc22ef81b8eaa4f221ccec43d09a1cfae13fccf8994aa662e",
+      "remotexapp-status": "4757580d898cb419152701780001ad9a5029e04d681fcc3fd824e8fe4a481794",
+      "remotexapp-operator-helper": "92caf7727f07025c2618f42b6dba5e491545f88ab60d06b1ccbf089b52c26336"
+    },
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "componentFilesVerified": 86,
+    "protocol": "kasm-routed-udp-clipboard-v4",
+    "actualTransport": "wss",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "baseline": {
+    "sourceCommit": "5371f794ecc1b7e69d248f27ea37973fbc381401",
+    "componentManifestSHA256": "b1e81672ebcba8f683921a696b78cbfd7e3beec7e0d1e6928db3f0c0994a1877",
+    "status": "failed-healthy-peer-new-source-after-one-successful-cycle",
+    "root": "Actual native descriptor buffer overrun waits despite nonblocking mode; low-overhead kernel sampling independently locates main-thread socket write-ready waits.",
+    "persistentX11Roundtrips": {
+      "samples": 548,
+      "medianSeconds": 0.0002057329984381795,
+      "p99Seconds": 0.10673276497982442,
+      "maxSeconds": 8.260245214914903
+    }
+  },
+  "checks": [
+    {
+      "name": "immutable-default-bundle-two-Viewer-and-negative-selector-preflight",
+      "status": "passed"
+    },
+    {
+      "name": "unthrottled-10MiB-INCR-positive-control-exact-browser-readback",
+      "status": "passed"
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 0,
+      "seconds": 42.32422375679016,
+      "freshSeconds": 0.008774518966674805
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 1,
+      "seconds": 42.50950360298157,
+      "freshSeconds": 0.013816356658935547
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 2,
+      "seconds": 42.2984573841095,
+      "freshSeconds": 0.01900482177734375
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 3,
+      "seconds": 42.72901272773743,
+      "freshSeconds": 0.5994946956634521
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 4,
+      "seconds": 42.96179437637329,
+      "freshSeconds": 0.6255714893341064
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 5,
+      "seconds": 42.11515140533447,
+      "freshSeconds": 0.03798341751098633
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 6,
+      "seconds": 42.14563751220703,
+      "freshSeconds": 0.040793418884277344
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 7,
+      "seconds": 43.30134177207947,
+      "freshSeconds": 0.656775951385498
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 8,
+      "seconds": 42.478148221969604,
+      "freshSeconds": 0.05732417106628418
+    },
+    {
+      "name": "eight-10MiB-backlog-copies-and-fresh-automatic-recovery",
+      "status": "passed",
+      "cycle": 9,
+      "seconds": 42.244468450546265,
+      "freshSeconds": 0.05786275863647461
+    },
+    {
+      "name": "actual-retired-lease410-followed-by-SDK-owned-new-authorized-grants",
+      "status": "passed",
+      "goneResponses": 1
+    },
+    {
+      "name": "actual-known-grant-principal-denial-stops-both-Viewers-without-new-authorization",
+      "status": "passed",
+      "additionalGrants": 0
+    },
+    {
+      "name": "owners-retired-and-all-sockets-closed",
+      "status": "passed"
+    }
+  ],
+  "largeSources": 80,
+  "bytesPerLargeSource": 10485760,
+  "cycles": 10,
+  "actualRetiredLease410": 1,
+  "newGrantsAfterPrincipalChange": 0,
+  "persistentX11Roundtrips": {
+    "samples": 4682,
+    "medianSeconds": 0.0001960574882104993,
+    "p99Seconds": 0.003955464926548302,
+    "maxSeconds": 0.05822284298483282
+  },
+  "nativeComponentBuild": {
+    "freshImmutableRecipe": true,
+    "testsPassed": 91,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "appliedDescriptorSanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "independentAudit": {
+    "coreProgramsVerified": 4,
+    "componentFilesVerified": 86,
+    "servedSDKModulesVerified": 4,
+    "allOwnedAppsStopped": true,
+    "viewerAudioSockets": 0,
+    "ownedHelpersRemaining": 0,
+    "ownedChromeProfilesRemaining": 0,
+    "profileRemoved": true
+  },
+  "excludedAttempts": [],
+  "remaining": [
+    "Old-component and combined fault boundaries",
+    "Platform/security/transport final gates",
+    "Natural8h and independent>=90min/>=1000operation stress/resource/native review",
+    "Exact final candidate and final human UAT"
+  ],
+  "relatedReceiptDeadlineReport": "results-clipboard-receipt-deadline-20261128.json"
+}

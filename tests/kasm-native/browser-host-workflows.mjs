@@ -11,6 +11,14 @@ async function control(text){
   await click(b,'[data-test-click=target]');await b.evaluate("document.querySelector('[data-test-click=target]')?.removeAttribute('data-test-click')");
 }
 async function ready(count){await wait(async()=>{const s=await state();return s.windows.length===count && s.windows.every(w=>w.stats?.state==='ready');},110000);}
+async function clipboardMode(direction,mode){
+  await b.evaluate(`(()=>{const d=[...document.querySelectorAll(${JSON.stringify(active)}+' details')].find(d=>d.querySelector('summary').textContent.startsWith('剪贴板'));d.open=true;d.querySelectorAll('select')[${direction}].dataset.testMode='target';})()`);
+  await click(b,'[data-test-mode=target]');
+  for(const [key,code] of [[mode==='auto'?'End':'Home',mode==='auto'?35:36],['Enter',13]])
+    for(const type of ['rawKeyDown','keyUp'])await b.call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code});
+  await b.evaluate("document.querySelector('[data-test-mode=target]').removeAttribute('data-test-mode')");
+}
+const clipboardSettings=()=>b.evaluate(`(()=>{const d=[...document.querySelectorAll(${JSON.stringify(active)}+' details')].find(d=>d.querySelector('summary').textContent.startsWith('剪贴板'));return d.querySelector('output').textContent})()`);
 const path='/home/rxhost/documents/host-'+Date.now()+'.txt';
 remote(['runuser','-u',config.user,'--','python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text("")',path]);
 try {
@@ -41,6 +49,14 @@ try {
   await control('卸载 / 恢复画面');await ready(2);
   assert.equal((await api('/api/instances/'+id)).sessionGeneration,s.windows[0].generation);
   pass('unload/restore display retains runtime ownership and generation');
+  // Real select input blurs the Viewer; focus emits synchronous state updates.
+  // Each chosen direction must survive that render before the SDK receives it.
+  await clipboardMode(0,'auto');await wait(async()=>(await clipboardSettings()).includes('设置 auto / off'));
+  await clipboardMode(1,'auto');await wait(async()=>(await clipboardSettings()).includes('设置 auto / auto'));
+  await clipboardMode(0,'off');await wait(async()=>(await clipboardSettings()).includes('设置 off / auto'));
+  await clipboardMode(1,'off');await wait(async()=>(await clipboardSettings()).includes('设置 off / off'));
+  assert.equal(remote(['cat',path]),text);
+  pass('real clipboard direction controls retain user intent through Viewer focus and rerender');
   await control('持有后台任务');await wait(async()=>(await state()).diagnostics.localHandles===3);
   await control('关闭窗口');await wait(async()=>(await state()).windows.length===1);
   await click(b,'[data-workspace="1"]');await control('关闭窗口');

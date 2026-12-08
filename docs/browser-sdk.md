@@ -65,8 +65,14 @@ separate login-session header.
 Audio route snapshots expose requested.speaker and requested.microphone beside
 actualSpeaker and actualMic. microphoneActionRequired reports that an enabled
 microphone needs a new browser action. Render switches from requested state and
-show actual routing separately. Audio uses SharedWorker protocol v5; browser
-permissions and capture lifetime still determine whether a live mic can resume.
+show actual routing separately. Development SDK 0.38 uses SharedWorker protocol
+v7 with ordered live-owner intent and a fresh processor delivery acknowledgement.
+`microphonePending` distinguishes recoverable setup from a browser-action block;
+an enabled mic may reacquire only under live participation, granted permission
+and fresh target writer authorization. A temporary access rejection reports
+`blocked` while retaining intent and stopping capture. No new login header is
+required. See the [self-recovery plan](native-self-recovery.md) for incomplete
+qualification and the older release contract's superseded manual boundaries.
 
 ## Native connection and recovery panel appearance
 
@@ -207,8 +213,11 @@ before deciding whether to retain existing Viewers or bind new ones to handles.
 Keepalive defaults **off**. It delays the template's idle action without a
 Viewer connection; it does not launch an App, override Stop, or survive a
 runtime generation change. Status polling and WebSocket Ping do not renew it.
-Transient renewal errors retry twice within the confirmed lease window while
-the display socket remains healthy. Terminal authorization or generation
+Native Viewer grant renewal retries transient errors at 1, 2, 5 and then
+10-second intervals while its display remains healthy and the last confirmed
+absolute grant deadline has not passed. Clip the next retry to that deadline;
+failed HTTP requests never extend authority. This concerns the native Viewer
+grant, independently of the optional App idle lease described here. Terminal authorization or generation
 errors immediately fence the Viewer. Native Viewer WebSocket Pings keep the
 browser-facing transport active independently. The latest disconnection and
 observed recovery time are included in Viewer statistics.
@@ -844,3 +853,13 @@ Both transports use the same reliable native clipboard control path. Rich data
 does not change UDP ports or audio routing. This is development source; exact
 artifact qualification and consolidated human UAT remain pending. See the
 [rich clipboard contract](native-rich-clipboard.md).
+
+
+Development #119 playback-credit refinement uses SDK0.38 / Worker12 with matching
+served coordinator and Worklet modules. The SDK supplies per-route epochs and
+frame IDs automatically; hosts continue expressing speaker/microphone intent.
+Reload development Worker11 documents during an upgrade. Backend PCM framing
+and the hub registry10 schema are unchanged. See the current
+[audio contract](native-audio.md#development-per-route-playback-admission-119-worker12)
+and [migration guide](native-host-migration.md). Model evidence does not accept
+the new artifact's native, resource or long-duration behavior.

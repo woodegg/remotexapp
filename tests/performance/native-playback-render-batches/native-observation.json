@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "diagnostic-only-no-immutable-product-qualification",
+  "productDefaultAtObservation": {
+    "coreCommit": "88a920aa9c46acafed5cc099ab31688dc6a12bd6",
+    "sdk": "0.38.0",
+    "worker": 12,
+    "primeFrames": 3
+  },
+  "browser": "Chrome/158.0.8127.88",
+  "syntheticSourcesOnly": true,
+  "environments": {
+    "Ubuntu24.04": 2,
+    "Ubuntu26.04": 1
+  },
+  "method": {
+    "documents": 2,
+    "templates": 3,
+    "viewers": 3,
+    "faultSeconds": 3.5,
+    "criticalCaptureSeconds": 5,
+    "firstNativeByteACK": true,
+    "wholeFaultAndSourceContainmentVerified": true,
+    "sourceEnergyMinimumExclusive": 0.99,
+    "receivedEnergyMinimumExclusive": 0.8,
+    "rmsRatioMinimumInclusive": 0.85,
+    "instrumentationDoesNotQualifyDefault": true
+  },
+  "sixFrameCounterexample": {
+    "completedRounds": 2,
+    "operations": 48,
+    "speakerGapMilliseconds": 59.3333333333,
+    "microphoneEnergyApproximately": 0.632426,
+    "scope": "Failure after a third injected UI fault; retains original failed result."
+  },
+  "eightFrameTrials": {
+    "trials": 3,
+    "completedRoundsPerTrial": 4,
+    "operationsPerTrial": 72,
+    "originalAggregateGatePassed": true,
+    "rawCapturesIndependentlyRecomputed": 404,
+    "nativeCleanupIndependentlyVerified": true,
+    "strongerContinuityCounterexample": {
+      "nativeSpeakerGapMilliseconds": 39.2083333333,
+      "markerEnergyFraction": 0.9920060742,
+      "matchingWorkletMissingRowsInWholeRetainedCaptureAndGuard": 0,
+      "firstGuardedProjectionAvailable": false
+    },
+    "scope": "Passing aggregate quality does not prove continuous native output. A failed or unavailable projection is not fabricated as clean."
+  },
+  "remaining": [
+    "Native input and downstream output first-loss/disposition",
+    "Rebuilt immutable full24/platform/privacy/retirement",
+    "Natural8h/separate90min1000ops/whole-process resources",
+    "Final human UAT"
+  ],
+  "rawPCMOrEnvironmentIdentifiersPublished": false
+}

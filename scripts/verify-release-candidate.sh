@@ -76,6 +76,11 @@ for binary in remotexappd novnc-input remotexapp-status remotexapp-operator-help
     echo "$binary was built from a modified worktree" >&2
     exit 1
   }
+  grep -Fq $'\tbuild\tGOAMD64=v1' <<<"$build_info" || {
+    echo "$binary was not built for the amd64 v1 baseline" >&2
+    exit 1
+  }
+  python3 "$project_root/scripts/check-linux-amd64-baseline.py" "$path"
 done
 
 echo "release candidate verification passed: $archive_name ($actual_sha)"

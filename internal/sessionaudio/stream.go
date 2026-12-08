@@ -18,6 +18,54 @@ const SpeakerBytes = Samples * 2 * 2
 const MicBytes = Samples * 2
 const HeaderBytes = 8
 
+// Reserve delivery jitter independently of the deadline catch-up budget.
+// Twelve complete frames bound the Go FIFO to 240 ms/23,040 PCM bytes. Six
+// admitted frames prime playout with 100 ms behind the first emitted frame.
+const microphoneQueueFrames = 12
+const microphonePrimeFrames = 6
+const microphoneCatchupFrames = 8
+
+const microphoneFramePeriod = 20 * time.Millisecond
+
+type microphoneClock struct {
+	origin    time.Time
+	accounted int64
+}
+
+func (c *microphoneClock) frames(now time.Time) int {
+	due := int64(now.Sub(c.origin) / microphoneFramePeriod)
+	if due <= c.accounted {
+		return 0
+	}
+	frames := min(due-c.accounted, int64(microphoneCatchupFrames))
+	// Account the whole interval, including a long suspension. Catch up only
+	// within the independent eight-frame budget, never replay an unbounded
+	// stale deadline backlog.
+	c.accounted = due
+	return int(frames)
+}
+
+type microphonePlayout struct{ primed bool }
+
+func (p *microphonePlayout) next(input <-chan []byte) []byte {
+	// Ordered capture packets may arrive in delayed scheduling batches. Wait
+	// for six complete frames before consuming the reservoir and re-prime after
+	// starvation. The larger bounded FIFO also reserves space for the following
+	// burst; increasing priming alone would otherwise make overflow more likely.
+	// Digital-zero packets remain valid input, not a reason to re-prime.
+	if !p.primed && len(input) < microphonePrimeFrames {
+		return nil
+	}
+	p.primed = true
+	select {
+	case data := <-input:
+		return data
+	default:
+		p.primed = false
+		return nil
+	}
+}
+
 // Packet v1: version, kind (1 speaker/2 mic), slot, silence flag, uint32 sequence
 // followed by a complete PCM16LE frame, or no payload for exact digital silence.
 func Packet(kind, slot byte, seq uint32, pcm []byte) []byte {
@@ -145,7 +193,13 @@ func OpenReader(record Record, onFrame func([]byte)) (*Stream, error) {
 
 func OpenWriter(record Record) (*Stream, error) {
 	ctx, cancel := context.WithCancel(context.Background())
-	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=20", "--device="+MicrophoneSink)
+	// Reserve native scheduling headroom independently of the Go delivery FIFO.
+	// Pulse splits the target across sink and stream buffering: a 100 ms target
+	// negotiated only about 50 ms of prebuffer in the native pause controls.
+	// Request 200 ms to cover the tested 100 ms reader stall. Negotiated and
+	// physical latency remain platform-dependent; cancellation still kills the
+	// owned child instead of draining stale microphone audio.
+	cmd := exec.CommandContext(ctx, "pacat", "--playback", "--raw", "--format=s16le", "--rate=48000", "--channels=1", "--latency-msec=200", "--device="+MicrophoneSink)
 	cmd.Env = Environment(record, os.Environ())
 	cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGTERM}
 	input, err := cmd.StdinPipe()
@@ -153,7 +207,7 @@ func OpenWriter(record Record) (*Stream, error) {
 		cancel()
 		return nil, err
 	}
-	s := &Stream{cancel: cancel, done: make(chan struct{}), input: make(chan []byte, 5)}
+	s := &Stream{cancel: cancel, done: make(chan struct{}), input: make(chan []byte, microphoneQueueFrames)}
 	if err = cmd.Start(); err != nil {
 		cancel()
 		_ = input.Close()
@@ -166,23 +220,32 @@ func OpenWriter(record Record) (*Stream, error) {
 		defer input.Close()
 		// Keep the selected source live during exact silence; this is independent
 		// of whether the browser sends audio or its leased route expires.
-		timer := time.NewTicker(20 * time.Millisecond)
+		clock := microphoneClock{origin: time.Now()}
+		timer := time.NewTicker(microphoneFramePeriod)
 		defer timer.Stop()
 		silence := make([]byte, MicBytes)
+		playout := microphonePlayout{}
 		for {
-			var data []byte
 			select {
 			case <-ctx.Done():
 				return
 			case <-timer.C:
+			}
+			// Ticker notifications coalesce under scheduling pressure. Count the
+			// actual elapsed deadlines instead of treating one receive as one frame.
+			for n := clock.frames(time.Now()); n > 0; n-- {
 				select {
-				case data = <-s.input:
+				case <-ctx.Done():
+					return
 				default:
+				}
+				data := playout.next(s.input)
+				if data == nil {
 					data = silence
 				}
-			}
-			if _, err := input.Write(data); err != nil {
-				return
+				if _, err := input.Write(data); err != nil {
+					return
+				}
 			}
 		}
 	}()

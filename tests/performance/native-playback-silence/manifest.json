@@ -1,0 +1,16 @@
+{
+  "experiment": "P29",
+  "status": "pending-default-native-and-long-qualification",
+  "qualifiedScope": "paired actual coordinator source replay and focused tests only",
+  "remaining": [
+    "Rebuilt default native/all faults/boundaries/platform",
+    "Privacy/native retirement/resources",
+    "Natural eight hours/separate stress/final UAT"
+  ],
+  "baselineCommit": "f73477b21f36e9eefab09bd68bd0a892284c62a1",
+  "baselineSourceSHA256": "4f04e888dc9abda6d2113099899ef3c8eb3e96b6912bee05b37e64c83e44416f",
+  "candidateSourceSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
+  "harnessSHA256": "7d8c9956a5ac690af85ef51ca9516388d122f846b297f0b2d9d27900c5beea57",
+  "primaryVariable": "At the same eight-frame unsent capacity, discard oldest declared compact silence (or incoming silence if all pending frames are sound), otherwise retain oldest whole-frame overload policy.",
+  "resultSHA256": "f9bdcf616c936a9922cc62ac6a2b8f19e9e9b4483832455f7c298c4b31c61196"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T03:53:24.039910+00:00",
+  "status": "reproduced-native-browser-read-invalidation-with-portable-repair",
+  "releaseQualified": false,
+  "scope": "Actual immutable old-v3 component with new Core/default SDK; two ordinary failures without debugger, then a separate caught-exception observer that immediately resumes. Native X11/both Viewer caches are fresh; selected automatic clipboard is latched. This is not causal attribution of a historical application incident or actual repaired new/old artifact acceptance.",
+  "baseline": {
+    "sourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "componentManifestSHA256": "dc3ea416d068569781cfcd999d597da9709634d0d4b83cedf69bc35abaaf6bc5",
+    "protocol": "kasm-routed-udp-clipboard-v3",
+    "browser": "Chrome/158.0.8127.88",
+    "sdkPolicySHA256": "871f69ff07da2ac9928d27d8c2343d358bf29a0ba52fddebfe2eb400d76aa86a",
+    "actualTransport": "wss",
+    "selectedViewer": "ready",
+    "peerViewer": "ready",
+    "nativeX11Bytes": 39,
+    "selectedViewerCacheBytes": 39,
+    "peerViewerCacheBytes": 39,
+    "localBrowserBytes": 33,
+    "requestedDirections": {
+      "toRemote": "auto",
+      "toLocal": "auto"
+    },
+    "phase": "clipboard-unavailable",
+    "conflict": true,
+    "sourceObservation": "ClipboardItem.getType rejects InvalidStateError: Clipboard data has changed. Generic automatic catch latches conflict and suppresses later offers.",
+    "profileRemoved": true
+  },
+  "portableRepair": {
+    "sdkPolicySHA256": "888f5c1081436778bc65f0568c07c9543be3ce833ed48e8026dd95ea20bb5cdc",
+    "strictOriginalNegative": {
+      "tests": 5,
+      "passed": 3,
+      "failed": 2,
+      "scope": "Original automatic read invalidation fails both conditional and legacy policies; write/manual/off boundaries remain guarded."
+    },
+    "additionalNegativeControls": "Separate interim working-tree controls reproduce read-timeout and invalidated-clock-gap latches; not an immutable product run.",
+    "focusedTestsPassed": 54,
+    "focusedTestsFailed": 0,
+    "focusedTestsSkipped": 0,
+    "boundaries": [
+      "Automatic invalidated read resumes fresh actual local/remote data",
+      "Current conditional and old manual-upload policies",
+      "Read-only timeout holds busy until actual settlement, then fresh baseline",
+      "Late expired source is never uploaded, including clock gap before timer callback",
+      "Explicit off prevents renewed observation",
+      "Manual paste and uncertain/expired writes are never automatically replayed"
+    ]
+  },
+  "remaining": [
+    "Fresh immutable Core/default SDK deployment and actual repaired current/old native controls",
+    "Complete combined24/platform/security/transport gates",
+    "Natural8h and separate90min1000operation stress/resource/native/cleanup review",
+    "Exact final candidate/adoption/workbench and one human UAT"
+  ],
+  "browserCounterfactual": {
+    "status": "reproduced-browser-ClipboardItem-invalidation",
+    "browser": "Chrome/158.0.8127.88",
+    "scope": "Only standard browser Clipboard API calls in an isolated headed Chrome/Xvfb; no App/Viewer or active SDK clipboard, no method overrides. Change native browser clipboard after read and before getType.",
+    "invalidatedTypes": 2,
+    "currentValuePreserved": true,
+    "profileRemoved": true
+  }
+}

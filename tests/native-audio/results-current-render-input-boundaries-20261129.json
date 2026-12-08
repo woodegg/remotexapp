@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "failed-default-audio-quality-incomplete-root-investigation",
+  "releaseQualified": false,
+  "productSourceCommit": "6b8b47ebfba46de077de77d56273796250ad7723",
+  "sdkVersion": "0.38.0",
+  "workerProtocol": 12,
+  "method": {
+    "browser": "Chrome/158.0.8127.88",
+    "browserSourceRevision": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "headed": true,
+    "sandboxEnabled": true,
+    "syntheticSourcesOnly": true,
+    "templates": 3,
+    "documents": 2,
+    "viewers": 3,
+    "sourceEnergyMinimumExclusive": 0.99,
+    "receivedEnergyMinimumExclusive": 0.8,
+    "receivedRMSRelativeMinimumInclusive": 0.85,
+    "sourceBindingAndNativeClockVerified": true,
+    "faultDurationMilliseconds": 3500,
+    "intervalGC": false,
+    "instrumentedRunsDoNotQualifyDefault": true,
+    "rawPCMInPublicEvidence": false
+  },
+  "cases": [
+    {
+      "case": "default-no-observers",
+      "diagnosticOnly": false,
+      "result": "failed-original-audio-gates",
+      "completedFaultRounds": 0,
+      "acknowledgedOperations": 12,
+      "actualWindows": [
+        {
+          "ownerStalled": "capture",
+          "sourceInputEnergy": 0.9999999993708572,
+          "sourceSpeakerEnergy": 0.9999999993708576,
+          "nativeSpeakerEnergy": 0.9999999726644025,
+          "nativeMicEnergy": 0.9999999425406045,
+          "allCriticalWindowsInsideStall": true
+        },
+        {
+          "ownerStalled": "playback",
+          "sourceInputEnergy": 0.9999999993708567,
+          "sourceSpeakerEnergy": 0.9999999993708572,
+          "nativeSpeakerEnergy": 0.9999999728074453,
+          "nativeMicEnergy": 0.6018873153244201,
+          "allCriticalWindowsInsideStall": true
+        }
+      ],
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "80609b81025d249a2d40f642e83dfef94832752345450a002085b7108c2f2b05"
+    },
+    {
+      "case": "capture-zero-output-only",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gates",
+      "completedFaultRounds": 0,
+      "acknowledgedOperations": 12,
+      "actualWindows": [
+        {
+          "ownerStalled": "capture",
+          "sourceInputEnergy": 0.9999999993708565,
+          "sourceSpeakerEnergy": 0.9999999993708565,
+          "nativeSpeakerEnergy": 0.999999972970919,
+          "nativeMicEnergy": 0.7144940432957726,
+          "allCriticalWindowsInsideStall": true
+        }
+      ],
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "0d35bb84712c6844f6b1179b9b4fa284ab6ede31a21e502e90aaa6ea50ab0772"
+    },
+    {
+      "case": "capture-zero-output-and-actual40ms",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gates",
+      "completedFaultRounds": 0,
+      "acknowledgedOperations": 12,
+      "actualWindows": [
+        {
+          "ownerStalled": "capture",
+          "sourceInputEnergy": 0.9999999993708569,
+          "sourceSpeakerEnergy": 0.9999999993708565,
+          "nativeSpeakerEnergy": 0.9999999725969058,
+          "nativeMicEnergy": 0.66357703148147,
+          "allCriticalWindowsInsideStall": true
+        }
+      ],
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "2d4772778bdd39461af98fc4a8a6a846d7519ee3b47a702b1e40a050a0f30d7c",
+      "actualContextBaseLatencySeconds": 0.04
+    },
+    {
+      "case": "default-native-input-and-worker-ingress-observer",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gates",
+      "completedFaultRounds": 0,
+      "acknowledgedOperations": 12,
+      "actualWindows": [
+        {
+          "ownerStalled": "capture",
+          "sourceInputEnergy": 0.9999999993708572,
+          "sourceSpeakerEnergy": 0.9999999993708567,
+          "nativeSpeakerEnergy": 0.9887588433848434,
+          "nativeMicEnergy": 0.9999999424402785,
+          "allCriticalWindowsInsideStall": true,
+          "workerReceivedFrames": 178,
+          "workerInputOneSecondEnergy": [
+            0.9999999424392457,
+            0.9999999424400949,
+            0.9999999424397847
+          ],
+          "workerDrops": 0,
+          "maximumWSSBufferedBytes": 0,
+          "nativeInputFIFOEventsInsideStall": 0,
+          "traceLostEvents": false
+        },
+        {
+          "ownerStalled": "playback",
+          "sourceInputEnergy": 0.9999999993708565,
+          "sourceSpeakerEnergy": 0.9999999993708574,
+          "nativeSpeakerEnergy": 0.4524459476235078,
+          "nativeMicEnergy": 0.7127178727853969,
+          "allCriticalWindowsInsideStall": true,
+          "workerReceivedFrames": 173,
+          "workerInputOneSecondEnergy": [
+            0.12811805269327772,
+            0.9999999437655365,
+            0.999999943769579
+          ],
+          "workerDrops": 0,
+          "maximumWSSBufferedBytes": 0,
+          "nativeInputFIFOEventsInsideStall": 4,
+          "traceLostEvents": false
+        }
+      ],
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "06643459cd8091d1c23a5969c9c9f2c68a37ff19824fdd2638624d44b2bcf0d3"
+    },
+    {
+      "case": "capture-zero-output-native-and-worker-observer",
+      "diagnosticOnly": true,
+      "result": "failed-original-audio-gates",
+      "completedFaultRounds": 0,
+      "acknowledgedOperations": 12,
+      "actualWindows": [
+        {
+          "ownerStalled": "capture",
+          "sourceInputEnergy": 0.9999999993708567,
+          "sourceSpeakerEnergy": 0.9999999993708572,
+          "nativeSpeakerEnergy": 0.9999999723818042,
+          "nativeMicEnergy": 0.9999999425513965,
+          "allCriticalWindowsInsideStall": true,
+          "workerInputOneSecondEnergy": [
+            0.9999999425514664,
+            0.9999999425544541,
+            0.9999999425502538
+          ],
+          "workerDrops": 0,
+          "maximumWSSBufferedBytes": 0,
+          "nativeInputFIFOEventsInsideStall": 0,
+          "traceLostEvents": false
+        },
+        {
+          "ownerStalled": "playback",
+          "sourceInputEnergy": 0.9999999993708574,
+          "sourceSpeakerEnergy": 0.9999999993708565,
+          "nativeSpeakerEnergy": 0.21876391222051694,
+          "nativeMicEnergy": 0.030458168110919788,
+          "allCriticalWindowsInsideStall": true,
+          "workerInputOneSecondEnergy": [
+            0.15767615639915658,
+            0.26287411798272997
+          ],
+          "workerDrops": 0,
+          "maximumWSSBufferedBytes": 3856,
+          "nativeInputFIFOEventsInsideStall": 37,
+          "traceLostEvents": false
+        }
+      ],
+      "cleanup": {
+        "browserProfileRemoved": true,
+        "originalProbeIdentitiesExited": true,
+        "resourceReadErrors": []
+      },
+      "privateReceiptSHA256": "cef6515cd682f141a91c7a27eab156a2524aa6c2b70384061907b8c780c62b14"
+    }
+  ],
+  "findings": [
+    "P30 render optimization retains exact structural parity but does not qualify default native speaker or microphone quality. A later playback-owner window still fails both.",
+    "Capture-only zero-output and zero-output plus actual40ms Context base latency separately fail original microphone gates; neither is accepted as a standalone repair.",
+    "In the default instrumented playback-owner window, native input FIFO overruns occur during the fault and the first complete Worker ingress segment is already impaired, with no coordinator drops or WebSocket backlog. At least this corruption precedes Worker handling.",
+    "Postmortem20ms-block sine fits with pure/splice/zero positive controls distinguish short zero/phase-splice discontinuities from continuous source frequency mismatch. They do not replace the original2s energy/RMS gates or assign the discontinuity to a specific stage.",
+    "A separate zero-output instrumented control also fails both outputs, with37 native input FIFO events in its later stall. No constructor/clock intervention is accepted from a passing first window."
+  ],
+  "remaining": [
+    "Determine and prove the trigger of native input clock/queue loss; speaker first-loss remains separately scoped.",
+    "Current-artifact complete24-class qualification and exact-boundary/platform controls.",
+    "Current-artifact natural8h without intervalGC, separate at-least90min AND1000operations, resource review and final immutable candidate UAT."
+  ],
+  "captureCostObservation": {
+    "scope": "Default instrumented capture-owner stall; correlational, not a proven causal GC/dropout repair.",
+    "durationMilliseconds": 3500,
+    "captureThreadMinorGCCount": 18,
+    "playbackThreadMinorGCCount": 1,
+    "subsequentIndexedLoopReplay": "P31 pending native quality/CPU/GC and long qualification"
+  }
+}

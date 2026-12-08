@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-two-manager-default-bundled-real-duplex-and-recovery",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 11,
+    "bootstrapRegistry": 10,
+    "bundledSDK": "sdk-G4CAX7FE.js",
+    "browser": "Chrome/158.0.8127.88",
+    "serverForm": "Production manager.audioService constructors in a private opt-in Go/Pulse fixture with embedded SDK assets from the same clean commit; not full Manager/App lifecycle qualification."
+  },
+  "method": {
+    "sameInternalManagerConfig": true,
+    "samePublicTestOriginDifferentPaths": true,
+    "oneActualBrowserCookieJar": true,
+    "defaultBundledSDK": true,
+    "actualPrivatePulseDomains": 2,
+    "headedSandboxedChrome": true,
+    "syntheticMediaOnly": true,
+    "hostNamespaceConfiguration": false,
+    "positiveSDKSubstitution": false,
+    "inIntervalGC": false,
+    "nativeSnapshotAfterFiniteControl": true
+  },
+  "baseline": {
+    "productCommit": "c516302fc1293a139bd6b63c116d96756e56670b",
+    "failedActualHTTPAndWebSocketControls": 2,
+    "distinctSelectorPositiveControlPassed": true,
+    "renewalFailureHTTPStatus": 403,
+    "historicalIncidentAttribution": false
+  },
+  "checks": [
+    {
+      "name": "two-canonical-base-idle-interests-allocate-no-media",
+      "status": "passed",
+      "backend": {
+        "left": {
+          "connections": 0,
+          "readers": 0,
+          "writers": 0
+        },
+        "right": {
+          "connections": 0,
+          "readers": 0,
+          "writers": 0
+        }
+      }
+    },
+    {
+      "name": "both-managers-share-cookie-jar-with-independent-real-duplex",
+      "status": "passed",
+      "backend": {
+        "left": {
+          "connections": 1,
+          "readers": 1,
+          "writers": 1
+        },
+        "right": {
+          "connections": 1,
+          "readers": 1,
+          "writers": 1
+        }
+      },
+      "captureCalls": 2
+    },
+    {
+      "name": "first-fresh-microphone-marker-reaches-both-private-domains",
+      "status": "passed",
+      "left": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6202.547982744672,
+          "expectedHz": 811,
+          "markerEnergyFraction": 0.9091445431773646
+        }
+      ],
+      "right": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6332.468321788774,
+          "expectedHz": 811,
+          "markerEnergyFraction": 0.9821547783624748
+        }
+      ]
+    },
+    {
+      "name": "independent-left-speaker-reaches-native-output",
+      "status": "passed",
+      "windows": [
+        {
+          "frames": 24000,
+          "peak": 9380,
+          "rms": 6223.4396608172665,
+          "expectedHz": 997,
+          "markerEnergyFraction": 0.5779579206377369
+        },
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.628289205113,
+          "expectedHz": 997,
+          "markerEnergyFraction": 0.9999999734277366
+        }
+      ]
+    },
+    {
+      "name": "independent-right-speaker-reaches-native-output",
+      "status": "passed",
+      "windows": [
+        {
+          "frames": 24000,
+          "peak": 9484,
+          "rms": 6211.252180525545,
+          "expectedHz": 1213,
+          "markerEnergyFraction": 0.24842900979373347
+        },
+        {
+          "frames": 24000,
+          "peak": 9400,
+          "rms": 5652.677191694215,
+          "expectedHz": 1213,
+          "markerEnergyFraction": 0.40122607142981026
+        },
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6282.87954658995,
+          "expectedHz": 1213,
+          "markerEnergyFraction": 0.2991255286689407
+        },
+        {
+          "frames": 24000,
+          "peak": 9008,
+          "rms": 6250.343774898839,
+          "expectedHz": 1213,
+          "markerEnergyFraction": 0.19496500818825624
+        },
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6364.072216651065,
+          "expectedHz": 1213,
+          "markerEnergyFraction": 0.9999999697985538
+        }
+      ]
+    },
+    {
+      "name": "both-original-channels-renew-past-initial-lease-with-fresh-data",
+      "status": "passed",
+      "elapsedSeconds": 36.43148927902803,
+      "left": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6202.551760458487,
+          "expectedHz": 1451,
+          "markerEnergyFraction": 0.5174444242588498
+        },
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6069.872592193211,
+          "expectedHz": 1451,
+          "markerEnergyFraction": 0.7463716886866127
+        },
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.763209581851,
+          "expectedHz": 1451,
+          "markerEnergyFraction": 0.9999999609319234
+        }
+      ],
+      "right": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.754885457766,
+          "expectedHz": 1451,
+          "markerEnergyFraction": 0.9999999609842217
+        }
+      ],
+      "backend": {
+        "left": {
+          "connections": 1,
+          "readers": 1,
+          "writers": 1
+        },
+        "right": {
+          "connections": 1,
+          "readers": 1,
+          "writers": 1
+        }
+      }
+    },
+    {
+      "name": "one-service-replacement-recovers-without-host-enable-and-preserves-other-channel",
+      "status": "passed",
+      "left": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6330.625457856962,
+          "expectedHz": 1679,
+          "markerEnergyFraction": 0.5853758106816574
+        },
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6201.34820051925,
+          "expectedHz": 1679,
+          "markerEnergyFraction": 0.6941755322505373
+        },
+        {
+          "frames": 24000,
+          "peak": 9005,
+          "rms": 6362.335541361757,
+          "expectedHz": 1679,
+          "markerEnergyFraction": 0.9983436861967183
+        }
+      ],
+      "right": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.354127584511,
+          "expectedHz": 1679,
+          "markerEnergyFraction": 0.9999999808523626
+        }
+      ],
+      "captureCalls": 2
+    },
+    {
+      "name": "restarted-left-speaker-delivers-new-output",
+      "status": "passed",
+      "windows": [
+        {
+          "frames": 24000,
+          "peak": 9358,
+          "rms": 6188.40193553298,
+          "expectedHz": 1871,
+          "markerEnergyFraction": 0.1607860312690579
+        },
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.5889645908555,
+          "expectedHz": 1871,
+          "markerEnergyFraction": 0.9999999729591645
+        }
+      ]
+    },
+    {
+      "name": "left-off-stays-quiet-while-right-delivers-fresh-microphone",
+      "status": "passed",
+      "leftQuiet": [
+        {
+          "frames": 24000,
+          "peak": 0,
+          "rms": 0.0,
+          "expectedHz": 2081,
+          "markerEnergyFraction": 0
+        },
+        {
+          "frames": 24000,
+          "peak": 0,
+          "rms": 0.0,
+          "expectedHz": 2081,
+          "markerEnergyFraction": 0
+        },
+        {
+          "frames": 24000,
+          "peak": 0,
+          "rms": 0.0,
+          "expectedHz": 2081,
+          "markerEnergyFraction": 0
+        }
+      ],
+      "right": [
+        {
+          "frames": 24000,
+          "peak": 8998,
+          "rms": 6362.1469916478145,
+          "expectedHz": 2081,
+          "markerEnergyFraction": 0.9999999920211214
+        }
+      ],
+      "backend": {
+        "left": {
+          "connections": 0,
+          "readers": 0,
+          "writers": 0
+        },
+        "right": {
+          "connections": 1,
+          "readers": 1,
+          "writers": 1
+        }
+      }
+    },
+    {
+      "name": "remaining-right-speaker-still-delivers-fresh-output",
+      "status": "passed",
+      "windows": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.056000487054,
+          "expectedHz": 2293,
+          "markerEnergyFraction": 0.9999999821382222
+        }
+      ]
+    },
+    {
+      "name": "namespace-logout-releases-last-connection-without-restoring-off-owner",
+      "status": "passed"
+    },
+    {
+      "name": "both-owners-retire-native-media-in-same-live-page",
+      "status": "passed",
+      "native": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 2,
+        "MessagePort": 2,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 3
+      },
+      "backend": {
+        "left": {
+          "connections": 0,
+          "readers": 0,
+          "writers": 0
+        },
+        "right": {
+          "connections": 0,
+          "readers": 0,
+          "writers": 0
+        }
+      }
+    }
+  ],
+  "nativeBeforeEnable": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 2,
+    "MessagePort": 4,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 3
+  },
+  "nativeAfterDispose": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 2,
+    "MessagePort": 2,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 3
+  },
+  "cleanup": {
+    "profileRemoved": true,
+    "backend": {
+      "left": {
+        "connections": 0,
+        "readers": 0,
+        "writers": 0
+      },
+      "right": {
+        "connections": 0,
+        "readers": 0,
+        "writers": 0
+      }
+    },
+    "fixtureStopAcknowledged": true,
+    "goFixtureProcessGone": true,
+    "privateDomainRootsRemoved": true
+  },
+  "productSourceSHA256": {
+    "cmd/remotexappd/native_audio.go": "fd4784ac0637372d4182edad412a1f3992f67cb90862c12aefd7a575c7c4ce71",
+    "cmd/remotexappd/web/sdk/audio-coordinator.js": "3858439a9cdb919d0698401b70ac0e33074ea51fcdc9bccc858756d33094683a",
+    "cmd/remotexappd/web/sdk/audio-worker-hub.js": "c2aaa762a9fa098334c0bd386381e22a76ec0d56fa36aac88c902b61b8b08f17",
+    "cmd/remotexappd/web/sdk/remotexapp-audio.js": "78fe2c495829d4cd170aefd210761a66be6104b41c7e055582c1fdcb2b03ef0d"
+  },
+  "publicFixtureSourceSHA256": "b6ffdfcbb3b7bd39b50807be88c52da5a23f6b8c2dc419006138262e9b13c89d",
+  "privateEvidenceSHA256": {
+    "browser-native-r2/run-r1/results.json": "df375710173a89185fbafd510d57f4592873b831db478d5ab4a8bfe74b72e322",
+    "browser-native-r2/driver-start.py": "d2f2541987a0fe892c1021c30b006ec46b33fca90aa6eb3ab1e4159b30b46629",
+    "browser-native-r2/fixture.log": "f3783c1e3d3009427a7c70481803db79f777fd478278770686a3aff3d87ada30",
+    "controls-red.log": "317b322273ed4d8e239729776f88a02998118673715e6ee06c8e57f3e5135577",
+    "new-contract-red.log": "921b9b7a25688437128efc52d1e1f148f2ad6f0f4d82178c984124e5597c9080",
+    "new-contract-green-r2.log": "0842c846c28945bc7a3bbb4ed27d3f8e713c024ef39d86911bdcfc471f4dcdeb",
+    "sdk-contract-red-r2.log": "52c797ce4d0f65327f66df884d07c4b2e17e7038d27d777f3e795ffe5a34d6d8",
+    "sdk-contract-green-r3.log": "5a7851e71cb5be987a83b7bf3ee8a8e9b1718d54ecea7cbfbe0cbb3e9d969a80",
+    "registry-red.log": "3203ac29f4198f268e138a33fca44ea9ea3ce77bd5308f4bdc09bc473387cfeb"
+  },
+  "priorAttempt": {
+    "status": "failed-harness-wait-API-call-after-six-checks",
+    "rawFailurePreserved": true,
+    "countsAsCompletedAttempt": false,
+    "correction": "Use the CDP wait wrapper documented argument shape; unchanged product and assertions. Complete fresh twelve-check run passed."
+  },
+  "limits": [
+    "Finite real duplex/native endpoints only; not natural8h, independent90min/1000-operation combined stress or whole-browser resource trend qualification.",
+    "No full App lifecycle, external ingress, physical media, downstream adoption, exact post-merge candidate or human UAT acceptance is inferred."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": "P24",
+  "sourceCommit": "c86b7c6af0a3de40fa2d35ba2d1f3334f2c4314f",
+  "scope": "Nine newly created and stopped synthetic runtimes; old baseline runtime identifiers were removed on ordinary Manager restart. Same3templates/count/component/pagecache workload, not identical runtime IDs. No audio running. No sole cause claim.",
+  "instanceCount": 9,
+  "componentPayloadBytes": 14524308,
+  "componentFiles": 86,
+  "cases": {
+    "/api/version": {
+      "samples": 3,
+      "medianWallSeconds": 0.008582213000408956,
+      "medianCPUSeconds": 0.0,
+      "medianReadCharacterBytes": 179,
+      "physicalReadBytes": 0
+    },
+    "instance": {
+      "samples": 3,
+      "medianWallSeconds": 0.012665981999816722,
+      "medianCPUSeconds": 0.01,
+      "medianReadCharacterBytes": 203,
+      "physicalReadBytes": 0
+    },
+    "/api/instances": {
+      "samples": 3,
+      "medianWallSeconds": 0.03271974500057695,
+      "medianCPUSeconds": 0.04,
+      "medianReadCharacterBytes": 181,
+      "physicalReadBytes": 0
+    }
+  }
+}

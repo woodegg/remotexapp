@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-independent-profile-writer-contention",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "fa6fec9d080774c9c9500af0f0fee96e684e96d8",
+    "coreSHA256": "947dc8a4416b57c0385d03529dc472023b5ead083bf71ec3f95117a87a04049c",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "registry": 9
+  },
+  "scope": "Two independent real headed sandboxed Chrome profiles and private synthetic Pulse devices target one actual App/domain. Public SDK operations and real fresh mic/both speaker readbacks, not substituted fixture runtime resolver or source overrides.",
+  "checks": [
+    {
+      "name": "independent-profiles-baseline-first-writer",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6235.312490418317,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.8980229733378647
+        }
+      ],
+      "speakers": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.641367253146,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.999999974451804
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.646995808173,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.9999999732836248
+          }
+        ]
+      ],
+      "captureCounts": [
+        1,
+        0
+      ],
+      "audioConnectionCount": 2
+    },
+    {
+      "name": "conflict-preserves-intent-without-capture-or-silent-takeover",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9763,
+          "rms": 6202.3288724478325,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.2904468120175173
+        },
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.462428467545,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.9999999386332988
+        }
+      ],
+      "speakers": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6364.041538519371,
+            "expectedHz": 1230,
+            "markerEnergyFraction": 0.999999969956445
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.057085597991,
+            "expectedHz": 1230,
+            "markerEnergyFraction": 0.9999999687457172
+          }
+        ]
+      ],
+      "conflictSamples": [
+        {
+          "first": {
+            "requests": 1,
+            "liveSource": true,
+            "trackState": "live",
+            "trackEnabled": true,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": true,
+              "actualSpeaker": true,
+              "reason": "",
+              "microphonePending": false
+            }
+          },
+          "second": {
+            "requests": 0,
+            "liveSource": false,
+            "trackState": null,
+            "trackEnabled": null,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": false,
+              "actualSpeaker": true,
+              "reason": "mic-conflict",
+              "microphonePending": true
+            }
+          }
+        },
+        {
+          "first": {
+            "requests": 1,
+            "liveSource": true,
+            "trackState": "live",
+            "trackEnabled": true,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": true,
+              "actualSpeaker": true,
+              "reason": "",
+              "microphonePending": false
+            }
+          },
+          "second": {
+            "requests": 0,
+            "liveSource": false,
+            "trackState": null,
+            "trackEnabled": null,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": false,
+              "actualSpeaker": true,
+              "reason": "mic-conflict",
+              "microphonePending": true
+            }
+          }
+        },
+        {
+          "first": {
+            "requests": 1,
+            "liveSource": true,
+            "trackState": "live",
+            "trackEnabled": true,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": true,
+              "actualSpeaker": true,
+              "reason": "",
+              "microphonePending": false
+            }
+          },
+          "second": {
+            "requests": 0,
+            "liveSource": false,
+            "trackState": null,
+            "trackEnabled": null,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": false,
+              "actualSpeaker": true,
+              "reason": "mic-conflict",
+              "microphonePending": true
+            }
+          }
+        },
+        {
+          "first": {
+            "requests": 1,
+            "liveSource": true,
+            "trackState": "live",
+            "trackEnabled": true,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": true,
+              "actualSpeaker": true,
+              "reason": "",
+              "microphonePending": false
+            }
+          },
+          "second": {
+            "requests": 0,
+            "liveSource": false,
+            "trackState": null,
+            "trackEnabled": null,
+            "display": "ready",
+            "route": {
+              "requested": {
+                "speaker": true,
+                "microphone": true
+              },
+              "actualMic": false,
+              "actualSpeaker": true,
+              "reason": "mic-conflict",
+              "microphonePending": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "writer-release-automatically-hands-off-original-intent",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6363.607710842962,
+          "expectedHz": 1117,
+          "markerEnergyFraction": 0.9999999352931771
+        }
+      ],
+      "speakers": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.602765598535,
+            "expectedHz": 1390,
+            "markerEnergyFraction": 0.9999999689868407
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.61248057396,
+            "expectedHz": 1390,
+            "markerEnergyFraction": 0.9999999685342852
+          }
+        ]
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "connectionsUnchanged": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "explicit-takeover-fences-old-writer-and-retains-speakers",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9210,
+          "rms": 5848.0787271868185,
+          "expectedHz": 1471,
+          "markerEnergyFraction": 0.2752077576867084
+        },
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.715793701355,
+          "expectedHz": 1471,
+          "markerEnergyFraction": 0.9999999629448604
+        }
+      ],
+      "speakers": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6362.979427156484,
+            "expectedHz": 1660,
+            "markerEnergyFraction": 0.9999999690639522
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6321.518352971724,
+            "expectedHz": 1660,
+            "markerEnergyFraction": 0.987011078257822
+          }
+        ]
+      ],
+      "counts": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "taken-over-client-automatically-recovers-after-explicit-writer-releases",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6362.211758752481,
+          "expectedHz": 1811,
+          "markerEnergyFraction": 0.9999999890738672
+        }
+      ],
+      "counts": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "all-off-keeps-viewers-but-releases-both-audio-scopes",
+      "status": "passed",
+      "counts": [
+        2,
+        1
+      ],
+      "viewerStates": [
+        "ready",
+        "ready"
+      ]
+    },
+    {
+      "name": "profile-1-native-retirement",
+      "status": "passed",
+      "counts": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    },
+    {
+      "name": "profile-2-native-retirement",
+      "status": "passed",
+      "counts": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    }
+  ],
+  "afterExplicitTakeoverFence": {
+    "first": {
+      "requests": 2,
+      "liveSource": true,
+      "trackState": "live",
+      "trackEnabled": true,
+      "display": "ready",
+      "route": {
+        "requested": {
+          "speaker": true,
+          "microphone": true
+        },
+        "actualMic": true,
+        "actualSpeaker": true,
+        "reason": "",
+        "microphonePending": false
+      }
+    },
+    "second": {
+      "requests": 1,
+      "liveSource": true,
+      "trackState": "live",
+      "trackEnabled": false,
+      "display": "ready",
+      "route": {
+        "requested": {
+          "speaker": true,
+          "microphone": true
+        },
+        "actualMic": false,
+        "actualSpeaker": true,
+        "reason": "mic-taken-over",
+        "microphonePending": true
+      }
+    },
+    "oldSourceFencedSecondsAfterNewWriterReady": 0.7728945029666647,
+    "disabledTrackAndNullDeliveryAsserted": true
+  },
+  "afterWriterReleaseReuse": {
+    "sameSource": true,
+    "sameProcessor": true,
+    "freshDelivery": true
+  },
+  "nativeAfterDispose": [
+    {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    }
+  ],
+  "profilesRemoved": [
+    true,
+    true
+  ],
+  "preservedAttempts": [
+    {
+      "attempt": 1,
+      "status": "unqualified assertion failure after three scoped cases",
+      "limit": "Failed at a composite no-source/count assertion; instantaneous values were not recorded, so no exact raw field inference."
+    },
+    {
+      "attempt": 2,
+      "status": "unqualified timeout waiting for previous source destruction",
+      "observation": "Previous still-requested source is live but track-disabled with no delivery; the prior no-source criterion contradicts valid-source retention policy. Raw failure and trace preserved; no product fix was invented."
+    }
+  ],
+  "policy": "One capture per coordination scope/profile. A denied new writer opens no device. An already-authorized responsive source may remain disabled while its request stays enabled; server delivery is fenced. Resumption requires fresh writer authorization and delivery nonce; explicit off/release/permission/owner retirement stops the source. Independent profiles own independent captures and only one may write each remote domain.",
+  "limits": [
+    "This complete independent eight-case run is not concatenated with the two earlier unqualified attempts.",
+    "Synthetic real-device/real-App proof does not qualify physical hardware, all browsers/transports, long duration or the complete24-class/resource matrix.",
+    "No production SDK or server implementation changed for this test; source-lifetime policy was checked against existing accepted contract."
+  ],
+  "privateEvidenceSHA256": {
+    "driver": "9758e169d75242c93736e834e0b10d5fb20052a7032d5cf9d745cc4ca2373163",
+    "results": "c9937a010a2a64226b539a4b6f679d4b4ba02b0a7226a97dc14958fd65bc56ad",
+    "priorPolicyReview": "5d77e2081b0878a802f30ed47c8de67f4745a59e2bea685dd41bf6a451b0e01b"
+  }
+}

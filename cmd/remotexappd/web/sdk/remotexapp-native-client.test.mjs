@@ -5,7 +5,7 @@ import { RemoteXAppNativeClient } from './remotexapp-native-client.js';
 globalThis.CustomEvent ||= class extends Event { constructor(type,options) { super(type); this.detail = options?.detail; } };
 globalThis.location = new URL('https://viewer.example.test/remotexapps/app/kiosk.html');
 
-function fixture({ ready = true, frame = true, timeout = 200, clipboard = false, clipboardAutomatic = false, rich = false, richMode = 'rich-v1', componentRich = rich, componentLimit = richMode === 'rich-v2' ? 10485760 : 2097152, clipboardLogin, statistics = false, udp = false, turn = false, latency = false, udpLoss = false, controls = false, readOnly = false, reconnect = false, heartbeatIntervalMs, ownerDocument } = {}) {
+function fixture({ ready = true, frame = true, timeout = 200, clipboard = false, clipboardAutomatic = false, clipboardConditional = false, rich = false, richMode = 'rich-v1', componentRich = rich, componentLimit = richMode === 'rich-v2' ? 10485760 : 2097152, clipboardLogin, statistics = false, udp = false, turn = false, latency = false, udpLoss = false, controls = false, readOnly = false, reconnect = false, heartbeatIntervalMs, ownerDocument } = {}) {
   const state = { id:'app', displayProvider:'kasm', displayComponentDigest:'a'.repeat(64), sessionGeneration:3, sessionState:'running', applicationStatus:{ generation:3, state:ready ? 'ready' : 'starting' } };
   if (udp) state.nativeTransport={available:true,grantRequired:true,policy:'prefer-udp'};
   if (controls) state.nativeTransport={available:udp,grantRequired:true,policy:udp?'prefer-udp':'wss-only',readOnly:true};
@@ -15,7 +15,7 @@ function fixture({ ready = true, frame = true, timeout = 200, clipboard = false,
   state.nativeClipboard = rich ? richMode : clipboard ? "text" : undefined;
   let display, reads = 0;
   class Display extends EventTarget {
-    static capabilities = {programmaticInput:controls,displayControls:controls,readOnly:controls,keyboardPolicy:true,clipboardText:true,clipboardAutomatic,clipboardRich:componentRich,clipboardMaxBytes:componentRich?componentLimit:65536,statistics,udp,turn,latency,udpLoss};
+    static capabilities = {programmaticInput:controls,displayControls:controls,readOnly:controls,keyboardPolicy:true,clipboardText:true,clipboardAutomatic,clipboardConditional,clipboardRich:componentRich,clipboardMaxBytes:componentRich?componentLimit:65536,statistics,udp,turn,latency,udpLoss};
     counters = {receivedBytes:100, sentBytes:20, bufferedBytes:0, renderedFrames:2, width:1024, height:768};
     getStats() { return this.counters; }
     sendText(text) {this.sent.push(text);return {status:'submitted',count:[...text].length};}
@@ -27,6 +27,13 @@ function fixture({ ready = true, frame = true, timeout = 200, clipboard = false,
     sent = [];
     sendClipboardText(text) { this.sent.push(text); }
     sendClipboard(items) { this.sent.push(items); }
+    clipboardVersion = 1;
+    get clipboardRevision() { return this.clipboardVersion.toString(16).padStart(16,'0'); }
+    async submitClipboard(items, expected) {
+      if(expected!==null&&expected!==this.clipboardRevision)throw Object.assign(Error('clipboard-conflict'),{code:'clipboard-conflict'});
+      if(rich)this.sendClipboard(items);else this.sendClipboardText(new TextDecoder().decode(items[0].data));
+      this.clipboardVersion++;return {revision:this.clipboardRevision};
+    }
     keyboardPolicy = {profile:"unknown",mode:"local",bindings:[]};
     configureKeyboard(settings) { this.keyboardPolicy = settings;return true; }
     configureTransport(value) {this.preferUDP=value;}
@@ -269,7 +276,7 @@ test('TURN requires authorized relay credentials and displays only painted UDP',
   }
 });
 test('lease network failure reconnects with a new grant and unchanged App identity', async t => {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({udp:true, controls:true, reconnect:{maxAttempts:2,delays:[1]}});
   t.after(() => f.viewer.dispose());
   f.state.state = 'ready';
@@ -303,10 +310,10 @@ test('lease network failure reconnects with a new grant and unchanged App identi
 
 const settleLease = () => new Promise(resolve => setImmediate(resolve));
 async function exhaustRenewal(t) {
-  for (const delay of [20000,1000,2000]) { t.mock.timers.tick(delay); await settleLease(); }
+  for (const delay of [20000,70000]) { t.mock.timers.tick(delay); await settleLease(); }
 }
 async function leaseFailure(t, cause, reconnect = {maxAttempts:2,delays:[1]}) {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({udp:true, controls:true, clipboard:true, reconnect});
   t.after(() => f.viewer.dispose());
   f.state.state = 'ready';
@@ -332,8 +339,25 @@ test('transient lease service errors use bounded reconnect', async t => {
   });
 });
 
+for (const kind of ['network','service']) test(`a still-valid native channel survives repeated ${kind} renewal failures`, async t => {
+  t.mock.timers.enable({apis:['Date','setTimeout']});
+  const f=fixture({reconnect:true,controls:true,clipboard:true});t.after(()=>f.viewer.dispose());
+  const request=f.viewer.manager.request;let failures=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease')){failures++;throw kind==='network'?new TypeError('offline'):Object.assign(Error('unavailable'),{status:503});}
+    return request(path,options);
+  };
+  await f.viewer.connect('app');f.viewer.enableClipboard(true);
+  const display=f.display,epoch=f.viewer.getStats().connectionEpoch;
+  for(const ms of [20000,1000,2000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(failures,3);assert.equal(Date.now(),23000);
+  assert.equal(f.viewer.state,'ready','temporary renewal failure must not discard the still-valid90s authorization');
+  assert.equal(display.closed,0);assert.equal(f.viewer.getStats().connectionEpoch,epoch);
+  assert.equal(f.viewer.clipboardEnabled,true);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
 test('one transient renewal failure keeps the grant, Viewer epoch and clipboard consent', async t => {
-  t.mock.timers.enable({apis:['setTimeout']});
+  t.mock.timers.enable({apis:['Date','setTimeout']});
   const f = fixture({reconnect:true,clipboard:true,udp:true});
   t.after(()=>f.viewer.dispose());
   const request=f.viewer.manager.request;
@@ -355,6 +379,54 @@ test('one transient renewal failure keeps the grant, Viewer epoch and clipboard 
   assert.equal(f.viewer.getStats().lastDisconnect,undefined);
   assert.equal(f.viewer.clipboardEnabled,true);
   assert.equal(display.closed,0);
+});
+
+test('renewal retries preserve the original deadline and retire exactly at expiry', async t => {
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503}));
+  t.mock.timers.tick(20000);await settleLease();
+  t.mock.timers.tick(69999);await settleLease();
+  assert.equal(Date.now(),89999);assert.equal(f.viewer.state,'ready');assert.equal(f.old.closed,0);
+  assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+  t.mock.timers.tick(1);await settleLease();
+  assert.equal(Date.now(),90000);assert.equal(f.old.closed,1);assert.equal(f.viewer.state,'reconnecting');
+  assert.equal(f.viewer.getStats().lastDisconnect.code,'lease-unavailable');
+});
+
+test('successful renewal after several failures keeps the channel past the original deadline', async t => {
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503})),request=f.viewer.manager.request;
+  let attempts=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease')){if(++attempts<4)throw Object.assign(Error('unavailable'),{status:503});return {status:'ok'};}
+    return request(path,options);
+  };
+  const epoch=f.viewer.getStats().connectionEpoch;
+  for(const ms of [20000,1000,2000,5000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(attempts,4);assert.equal(f.old.closed,0);assert.equal(f.viewer.state,'ready');
+  t.mock.timers.tick(62000);await settleLease();
+  assert.equal(Date.now(),90000);assert.equal(f.viewer.state,'ready');assert.equal(f.old.closed,0);
+  assert.equal(f.viewer.getStats().connectionEpoch,epoch);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
+for(const status of [401,403,409]) test(`temporary renewal retries do not defer a later ${status} rejection`,async t=>{
+  const f=await leaseFailure(t,Object.assign(Error('unavailable'),{status:503})),request=f.viewer.manager.request;
+  let attempts=0;
+  f.viewer.manager.request=async(path,options)=>{
+    if(path.endsWith('/lease'))throw Object.assign(Error('rejected'),{status:++attempts<3?503:status});
+    return request(path,options);
+  };
+  for(const ms of [20000,1000,2000]){t.mock.timers.tick(ms);await settleLease();}
+  assert.equal(Date.now(),23000);assert.equal(f.viewer.state,'failed');assert.equal(f.old.closed,1);
+  assert.equal(f.viewer.getStats().code,'grant-expired');assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+});
+
+for(const action of ['disconnect','dispose','release']) test(`explicit ${action} cancels a renewal retry inside the valid window`,async t=>{
+  const f=await leaseFailure(t,new TypeError('offline'));
+  const runtime=new EventTarget();Object.assign(runtime,{manager:f.viewer.manager,state:'tracking',instanceId:'app',sessionGeneration:3});f.viewer.bindRuntime(runtime);
+  t.mock.timers.tick(20000);await settleLease();assert.equal(f.viewer.state,'ready');
+  if(action==='release'){runtime.state='released';runtime.dispatchEvent(new Event('release'));}else f.viewer[action]();
+  t.mock.timers.tick(180000);await settleLease();
+  assert.equal(f.old.closed,1);assert.equal(f.calls.filter(c=>c.path.endsWith('/grant')).length,1);
+  assert.equal(f.viewer._grantTimer,null);assert.equal(f.viewer._reconnect.timer,null);
 });
 
 test('lease authorization, revocation and generation rejection never obtain another grant', async t => {
@@ -486,6 +558,69 @@ test('one Viewer lease failure preserves clipboard intent and leaves a second Vi
   assert.deepEqual(f.display.sent, []);
 });
 
+test('a gone Viewer lease immediately reauthorizes without retrying the retired credential', async t => {
+  const f = await leaseFailure(t, Object.assign(Error('native Viewer lease retired'), {status:410}));
+  const other = fixture({udp:true, controls:true});
+  t.after(() => other.viewer.dispose());
+  await other.viewer.connect('app');
+  f.viewer.enableClipboard(true);
+  const requested = structuredClone(f.viewer.getClipboardState().requested);
+  const request = f.viewer.manager.request;
+  let leases = 0;
+  f.viewer.manager.request = (path, options) => path.endsWith('/lease') && ++leases > 1
+    ? Promise.resolve({status:'ok'}) : request(path, options);
+  t.mock.timers.tick(20000); await settleLease();
+  assert.equal(f.old.closed, 1);
+  assert.equal(f.viewer.state, 'reconnecting');
+  assert.deepEqual(f.viewer.getClipboardState().requested, requested);
+  assert.equal(other.viewer.state, 'ready');
+  assert.equal(other.display.closed, 0);
+  t.mock.timers.tick(1); await settleLease();
+  assert.equal(f.viewer.state, 'ready');
+  assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 2);
+  assert.deepEqual(f.viewer.getClipboardState().requested, requested);
+  assert.equal(f.viewer.clipboardEnabled, true);
+  assert.deepEqual(f.display.sent, []);
+  t.mock.timers.tick(20000); await settleLease();
+  assert.equal(leases, 2);
+  assert.equal(f.viewer.state, 'ready');
+  assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 2);
+});
+
+test('gone-lease reauthorization still stops on denied access or generation replacement', async t => {
+  for (const condition of ['unauthorized','forbidden','generation','component','stopped']) await t.test(condition, async t => {
+    const f = await leaseFailure(t, Object.assign(Error('retired'), {status:410}));
+    t.mock.timers.tick(20000); await settleLease();
+    assert.equal(f.viewer.state, 'reconnecting');
+    if (condition === 'unauthorized' || condition === 'forbidden')
+      f.viewer.manager.getInstance = async () => { throw Object.assign(Error('denied'), {status:condition === 'unauthorized' ? 401 : 403}); };
+    if (condition === 'generation') f.state.sessionGeneration++;
+    if (condition === 'component') f.state.displayComponentDigest = 'c'.repeat(64);
+    if (condition === 'stopped') f.state.sessionState = 'stopped';
+    t.mock.timers.tick(1); await settleLease();
+    t.mock.timers.tick(60000); await settleLease();
+    assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 1);
+    assert.equal(f.viewer.state, 'disconnected');
+    assert.equal(f.viewer._reconnect.timer, null);
+  });
+});
+
+test('explicit disconnect, disposal or runtime release cancels gone-lease recovery', async t => {
+  for (const action of ['disconnect','dispose','release']) await t.test(action, async t => {
+    const f = await leaseFailure(t, Object.assign(Error('retired'), {status:410}));
+    const runtime = new EventTarget();
+    Object.assign(runtime, {manager:f.viewer.manager,state:'tracking',instanceId:'app',sessionGeneration:3});
+    f.viewer.bindRuntime(runtime);
+    t.mock.timers.tick(20000); await settleLease();
+    if (action === 'release') { runtime.state='released';runtime.dispatchEvent(new Event('release')); }
+    else f.viewer[action]();
+    t.mock.timers.tick(60000); await settleLease();
+    assert.equal(f.calls.filter(c => c.path.endsWith('/grant')).length, 1);
+    assert.equal(f.viewer._grantTimer, null);
+    assert.equal(f.viewer._reconnect.timer, null);
+  });
+});
+
 test('UDP renewal failure retires the display and does not renew a replacement',async t=>{
   t.mock.timers.enable({apis:['setTimeout']});
   const f=fixture({udp:true});await f.viewer.connect('app');
@@ -614,7 +749,8 @@ test('public directional configuration, native paste callback and reset are conn
   navigator.clipboard.readText=async()=> 'fresh paste';
   const f=fixture({clipboard:true,clipboardAutomatic:true});await f.viewer.connect('app');t.after(()=>f.viewer.dispose());
   await f.viewer.configureClipboard({toRemote:'auto',toLocal:'off'});
-  assert.equal(f.viewer.getClipboardState().effective.toRemote,'auto');
+  assert.equal(f.viewer.getClipboardState().effective.toRemote,'manual');
+  assert.equal(f.viewer.getClipboardState().ordering,'unsupported');
   f.viewer.focus();assert.equal(await f.display.options.prepareClipboardPaste(),true);
   assert.deepEqual(f.display.sent,['fresh paste']);
   await assert.rejects(f.viewer.copyClipboardToLocal(),{code:'clipboard-disabled'});
@@ -631,6 +767,19 @@ test('manual calls respect another tab clipboard lock without starting a browser
   const f=fixture({clipboard:true});await f.viewer.connect('app');t.after(()=>f.viewer.dispose());f.viewer.enableClipboard();
   f.display.dispatchEvent(new CustomEvent('clipboard',{detail:{text:'remote'}}));
   await assert.rejects(f.viewer.copyClipboardToLocal(),{code:'clipboard-busy'});assert.equal(writes,0);
+});
+
+test('ordered native capability exposes automatic upload and commits a manual admission revision',async t=>{
+  clipboardBrowser(t,{readText:async()=> 'fresh chosen source'});
+  navigator.permissions={query:async()=>({state:'granted'})};navigator.locks={request:async(_name,_options,fn)=>fn({})};
+  const f=fixture({clipboard:true,clipboardAutomatic:true,clipboardConditional:true});
+  await f.viewer.connect('app');t.after(()=>f.viewer.dispose());
+  await f.viewer.configureClipboard({toRemote:'auto',toLocal:'auto'});f.viewer.focus();await f.viewer._clipboardSync.sync();
+  assert.equal(f.viewer.capabilities.clipboardConditional,true);assert.equal(f.viewer.getClipboardState().effective.toRemote,'auto');
+  assert.equal(f.viewer.getClipboardState().ordering,'ready');
+  assert.deepEqual(await f.viewer.copyClipboardToRemote(),{status:'submitted'});
+  assert.deepEqual(f.display.sent,['fresh chosen source']);
+  assert.equal(f.viewer._clipboardSync.baselineRemoteRevision,f.display.clipboardRevision);
 });
 
 

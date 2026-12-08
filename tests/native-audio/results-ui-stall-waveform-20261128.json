@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "derived-diagnostic-not-qualification",
+  "purpose": "Distinguish expected-tone whole-window spectral mismatch from sustained silence in retained1500msUIstall samples. Original acceptance thresholds and failures are unchanged.",
+  "method": {
+    "envelopeBlockMs": 10,
+    "silenceRmsThreshold": 100,
+    "lowRmsThreshold": 3000,
+    "referenceAmplitudePeak": 9000,
+    "phaseMethod": "10ms least-squares cos/sin fit at expectedHz with absolute sample indices; unwrap estimated phase and report adjacent steps above0.15rad.",
+    "forensicScriptSHA256": "3323498ace164382200cc34dc74bd8c431cee09f6329230356d9076136753b6f",
+    "privateEnvelopeResultSHA256": "428be852271457037eeabc22db26da6a69e92b8637cf10dcc960a563abc4ccbe",
+    "privatePhaseResultSHA256": "7d7320bce0f721204d05163b88b9dff0942970f45a5d2f59d7b9fbdc9e290fa9"
+  },
+  "cases": [
+    {
+      "productCommit": "ee91d7e95c9cedb968a5351f9b29dfe3af9ac862",
+      "stream": "output",
+      "expectedHz": 1430,
+      "rawSHA256": "29c67ce262300024caa1ca09a23927810808b8be0a1eeca4749053d64d7c81a9",
+      "sampleSeconds": 2.0,
+      "silent10msBlocks": 0,
+      "maxConsecutiveLowMs": 0,
+      "median10msExpectedTonePurity": 0.9999999681076701,
+      "phaseEvents": [
+        {
+          "ms": 1420.0,
+          "phaseDeltaRadians": 1.8633102328785571,
+          "rms": 6357.011480771973,
+          "purity": 0.12980559270779035
+        },
+        {
+          "ms": 1430.0,
+          "phaseDeltaRadians": 0.6499626457473372,
+          "rms": 6373.099367981537,
+          "purity": 0.9999999697946798
+        }
+      ],
+      "rmsBy100ms": [
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6359.4,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5
+      ]
+    },
+    {
+      "productCommit": "ee91d7e95c9cedb968a5351f9b29dfe3af9ac862",
+      "stream": "remoteMic",
+      "expectedHz": 813,
+      "rawSHA256": "2ead968fba2553a85ddda1902d9ca9c4f660c827f40880d0fe2f8476771c92ce",
+      "sampleSeconds": 2.0,
+      "silent10msBlocks": 0,
+      "maxConsecutiveLowMs": 0,
+      "median10msExpectedTonePurity": 0.9999999391833809,
+      "phaseEvents": [
+        {
+          "ms": 640.0,
+          "phaseDeltaRadians": 0.33551972159774907,
+          "rms": 6334.637437336094,
+          "purity": 0.8597067060518235
+        },
+        {
+          "ms": 650.0,
+          "phaseDeltaRadians": 0.43214091074902383,
+          "rms": 6384.069661894101,
+          "purity": 0.9999999407184884
+        }
+      ],
+      "rmsBy100ms": [
+        6361.4,
+        6369.9,
+        6358.7,
+        6368.4,
+        6363.9,
+        6361.4,
+        6363.8,
+        6362.9,
+        6369.1,
+        6358.5,
+        6369.5,
+        6362.3,
+        6362.9,
+        6369.1,
+        6358.5,
+        6369.5,
+        6362.3,
+        6362.9,
+        6369.1,
+        6358.5
+      ]
+    },
+    {
+      "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+      "stream": "output",
+      "expectedHz": 1430,
+      "rawSHA256": "75edde0d877b5a50fcc3759f4201406001db1b9c38e56d7071882b9ad9c5181a",
+      "sampleSeconds": 2.0,
+      "silent10msBlocks": 1,
+      "maxConsecutiveLowMs": 20,
+      "median10msExpectedTonePurity": 0.9999999682809576,
+      "phaseEvents": [
+        {
+          "ms": 680.0,
+          "phaseDeltaRadians": 2.7338122293280223,
+          "rms": 0.0,
+          "purity": 0
+        },
+        {
+          "ms": 690.0,
+          "phaseDeltaRadians": -1.706812204080163,
+          "rms": 4087.011743774417,
+          "purity": 0.41163476281009626
+        },
+        {
+          "ms": 910.0,
+          "phaseDeltaRadians": 2.3653603756815498,
+          "rms": 6338.31224873783,
+          "purity": 0.9999999685866029
+        }
+      ],
+      "rmsBy100ms": [
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        5501.7,
+        6363.5,
+        6363.5,
+        6362.9,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5,
+        6363.5
+      ]
+    },
+    {
+      "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+      "stream": "remoteMic",
+      "expectedHz": 813,
+      "rawSHA256": "0fea98a24641a9b7f17948be33349fe7fae58e58808cbd4362b8b456a3cedf2c",
+      "sampleSeconds": 2.0,
+      "silent10msBlocks": 1,
+      "maxConsecutiveLowMs": 10,
+      "median10msExpectedTonePurity": 0.9999999394171198,
+      "phaseEvents": [
+        {
+          "ms": 660.0,
+          "phaseDeltaRadians": -1.0094218393400185,
+          "rms": 0.0,
+          "purity": 0
+        },
+        {
+          "ms": 670.0,
+          "phaseDeltaRadians": 2.638836123448597,
+          "rms": 4501.9469926910515,
+          "purity": 0.5029102417865017
+        },
+        {
+          "ms": 840.0,
+          "phaseDeltaRadians": 1.0058596673645743,
+          "rms": 4297.700901354118,
+          "purity": 0.4547505356451229
+        },
+        {
+          "ms": 1440.0,
+          "phaseDeltaRadians": 0.341581346134467,
+          "rms": 6394.452473628997,
+          "purity": 0.862481657646843
+        },
+        {
+          "ms": 1450.0,
+          "phaseDeltaRadians": 0.4260786949566766,
+          "rms": 6327.043201606893,
+          "purity": 0.9999999352075021
+        }
+      ],
+      "rmsBy100ms": [
+        6370.2,
+        6359.0,
+        6367.6,
+        6364.9,
+        6360.6,
+        6370.2,
+        5692.0,
+        6360.7,
+        5957.8,
+        6358.6,
+        6368.9,
+        6363.3,
+        6362.0,
+        6369.6,
+        6363.1,
+        6368.6,
+        6358.6,
+        6369.8,
+        6361.7,
+        6363.6
+      ]
+    }
+  ],
+  "conclusions": [
+    "Both earlier and current bad whole-window spectral fractions include phase discontinuities. Earlier samples have no10ms silent blocks; current output/mic each have one such block, with at most20/10ms consecutive low energy. This is not evidence of1500ms continuous silence.",
+    "Median local expected-tone purity is near1.0, while a phase discontinuity can strongly reduce the coherent expected-tone projection over an entire2s window. This does not make the original failed criterion pass.",
+    "The underlying origin of the discontinuities is not established by this read-only waveform analysis. No attribution to SDK, browser, Pulse or measuring process and no gap-free/hardware quality claim.",
+    "No source or test threshold changes. Only private retained synthetic PCM is analyzed; no new fault or natural/stress interval is implied."
+  ]
+}

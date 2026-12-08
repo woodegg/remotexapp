@@ -12,6 +12,9 @@ sys.dont_write_bytecode = True
 import probe
 
 def terminate(_signal, _frame):
+    # Cancellation and parent death may both signal this process. Protect the
+    # unwind itself, before finally can release this connection's BiDi session.
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
     raise SystemExit(1)
 
 signal.signal(signal.SIGTERM, terminate)

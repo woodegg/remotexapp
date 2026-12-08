@@ -1,3 +1,5 @@
+import {shutdownVeto} from './native-shutdown.js';
+
 const terminalCodes = new Set(['provider-mismatch','invalid-descriptor','origin','stale-generation',
   'application-failed','disposed','runtime-invalidated','grant-expired','invalid-grant','unsupported']);
 
@@ -59,7 +61,7 @@ export class NativeReconnect {
           if (actual.id !== identity.id || actual.displayProvider !== 'kasm' ||
               actual.sessionGeneration !== identity.generation || actual.displayComponentDigest !== identity.component ||
               actual.sessionState !== 'running' || !['ready','server-ready'].includes(actual.state) ||
-              (actual.shutdown && actual.shutdown.state !== 'cancelled') || ['error','exited','stopped'].includes(actual.applicationStatus?.state)) {
+              shutdownVeto(actual) || ['error','exited','stopped'].includes(actual.applicationStatus?.state)) {
             throw Object.assign(new Error('Runtime changed during reconnect'), {code:'stale-generation'});
           }
           await this.connect(actual, controller.signal);

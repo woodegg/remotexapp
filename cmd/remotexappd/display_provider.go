@@ -44,7 +44,7 @@ func clipboardProtocol(bundleProtocol string) string {
 }
 
 func (m *manager) newRuntimeComponents() runtimeComponents {
-	c := runtimeComponents{GatewayBinary: m.cfg.gatewayBinary, StatusBinary: m.cfg.statusBinary, UnicodeEngine: m.cfg.engine, CoreDriverDir: m.cfg.coreDriverDir}
+	c := runtimeComponents{ApplicationSocket: true, GatewayBinary: m.cfg.gatewayBinary, StatusBinary: m.cfg.statusBinary, UnicodeEngine: m.cfg.engine, CoreDriverDir: m.cfg.coreDriverDir}
 	if m.cfg.displayProvider == "kasm" {
 		c.DisplayProvider, c.Kasm, c.UnicodeEngine = "kasm", m.cfg.kasmPin, ""
 		c.NativeUDP = m.cfg.nativeUDPCapable

@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T06:38:39.577569+00:00",
+  "status": "passed-four-separate-current-Worker11-native-boundary-controls",
+  "releaseQualified": false,
+  "artifact": {
+    "sourceCommit": "fd487196d38cd7924c5f7ed10e60a83e257640b5",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 11,
+    "bootstrapRegistry": 10,
+    "coreSHA256": "a98fac31468b6c3ce3dd475cd9c861e136ed2191c8e34f0262c570fad151750b",
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "defaultSDKBundleSHA256": "84d9df89935f1bee6fd4db08447002c86bd0bf93280c68355e0c97726f952ebb"
+  },
+  "scope": "Four independent complete attempts on the same immutable current default bundle/Core/native pair: contract/noACK11, nine-App quota5, independent-profile writer8 and retained public speaker-error1. Do not sum or concatenate them into one mixed/24-class/long qualification. Actual declared bad asset and Worklet HTTP faults affect only a separate owned loopback origin; primary served product is unmodified. Synthetic media only.",
+  "separateControls": {
+    "contract": {
+      "status": "passed-scoped-Worker-contract-and-missing-ACK",
+      "checks": [
+        {
+          "name": "healthy-real-Viewer-independent-of-negative-Worker-assets",
+          "status": "passed"
+        },
+        {
+          "name": "no-ack-bundled-fails-with-bounded-native-construction-and-no-device",
+          "status": "passed"
+        },
+        {
+          "name": "no-ack-bundled-retirement-respects-native-client-budget",
+          "status": "passed"
+        },
+        {
+          "name": "no-ack-bundled-corrected-asset-and-fresh-document-acquire",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-bundled-fails-with-bounded-native-construction-and-no-device",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-bundled-retirement-respects-native-client-budget",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-bundled-corrected-asset-and-fresh-document-acquire",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-direct-fails-with-bounded-native-construction-and-no-device",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-direct-retirement-respects-native-client-budget",
+          "status": "passed"
+        },
+        {
+          "name": "bad-protocol-direct-corrected-asset-and-fresh-document-acquire",
+          "status": "passed"
+        },
+        {
+          "name": "all-negative-and-corrected-owners-retire-with-Viewer-cleanup",
+          "status": "passed"
+        }
+      ],
+      "rawResultSHA256": "3061797d62c6e54a6a6466d5b0518a0192106d1610e42c4ac7a8c97066ffab85",
+      "independentAuditSHA256": "8dba89353f6055c782da9048f0d5f5490377c6c632182d45ad3dd2ba16208696",
+      "verifiedCorePrograms": 4,
+      "verifiedComponentFiles": 86,
+      "servedSDKFilesVerified": 5,
+      "allOwnedAppsStopped": true,
+      "viewerAudioSockets": 0,
+      "dedicatedUIDRuntimeProcessesRemaining": 0,
+      "profilesRemoved": true,
+      "nativeRetirementByCase": {
+        "no-ack-bundled-retirement-respects-native-client-budget": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 0,
+          "MessagePort": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "HTMLDocument": 1
+        },
+        "bad-protocol-bundled-retirement-respects-native-client-budget": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "HTMLDocument": 2
+        },
+        "bad-protocol-direct-retirement-respects-native-client-budget": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "HTMLDocument": 2
+        }
+      },
+      "constructorBoundsByCase": {
+        "no-ack-bundled-fails-with-bounded-native-construction-and-no-device": {
+          "constructions": 4,
+          "names": 2,
+          "observationSeconds": 12
+        },
+        "bad-protocol-bundled-fails-with-bounded-native-construction-and-no-device": {
+          "constructions": 1,
+          "names": 1,
+          "observationSeconds": 12
+        },
+        "bad-protocol-direct-fails-with-bounded-native-construction-and-no-device": {
+          "constructions": 1,
+          "names": 1,
+          "observationSeconds": 12
+        }
+      }
+    },
+    "quota": {
+      "status": "passed-scoped-real-App-route-quota",
+      "checks": [
+        {
+          "name": "nine-real-prepared-Apps-eight-idle-audio-interests-no-media",
+          "status": "passed"
+        },
+        {
+          "name": "healthy-first-App-real-audio-before-quota",
+          "status": "passed"
+        },
+        {
+          "name": "twelve-real-ninth-interest-rejections-bound-work-and-preserve-healthy-audio",
+          "status": "passed"
+        },
+        {
+          "name": "freeing-one-slot-allows-explicit-acquire-of-same-prepared-ninth-App",
+          "status": "passed"
+        },
+        {
+          "name": "quota-retries-and-all-owner-retirement-release-native-audio",
+          "status": "passed"
+        }
+      ],
+      "rawResultSHA256": "3a0f06278bf8036a44fc16afe9c3212e61145322989b1b13cdb76e526c1bd098",
+      "independentAuditSHA256": "5136cb150c4308cb8311d840599f7f2e84dd1ce6a59b0a0963b177a07f5c2296",
+      "verifiedCorePrograms": 4,
+      "verifiedComponentFiles": 86,
+      "servedSDKFilesVerified": 5,
+      "allOwnedAppsStopped": true,
+      "viewerAudioSockets": 0,
+      "dedicatedUIDRuntimeProcessesRemaining": 0,
+      "profilesRemoved": true,
+      "realPreparedApps": 9,
+      "retainedQuotaRejections": 12,
+      "nativeAfterRetire": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    },
+    "writer": {
+      "status": "passed-scoped-independent-profile-writer-contention",
+      "checks": [
+        {
+          "name": "independent-profiles-baseline-first-writer",
+          "status": "passed"
+        },
+        {
+          "name": "conflict-preserves-intent-without-capture-or-silent-takeover",
+          "status": "passed"
+        },
+        {
+          "name": "writer-release-automatically-hands-off-original-intent",
+          "status": "passed"
+        },
+        {
+          "name": "explicit-takeover-fences-old-writer-and-retains-speakers",
+          "status": "passed"
+        },
+        {
+          "name": "taken-over-client-automatically-recovers-after-explicit-writer-releases",
+          "status": "passed"
+        },
+        {
+          "name": "all-off-keeps-viewers-but-releases-both-audio-scopes",
+          "status": "passed"
+        },
+        {
+          "name": "profile-1-native-retirement",
+          "status": "passed"
+        },
+        {
+          "name": "profile-2-native-retirement",
+          "status": "passed"
+        }
+      ],
+      "rawResultSHA256": "d76cbf1d2f1ec5e86d5c752b22c9f4574957b31c99d759529b01caf8c156210e",
+      "independentAuditSHA256": "c4a6ddab9a30ec843a8ddce1305838dc3771f9dd87f51e249cd21b4669410c89",
+      "verifiedCorePrograms": 4,
+      "verifiedComponentFiles": 86,
+      "servedSDKFilesVerified": 5,
+      "allOwnedAppsStopped": true,
+      "viewerAudioSockets": 0,
+      "dedicatedUIDRuntimeProcessesRemaining": 0,
+      "profilesRemoved": true,
+      "independentRealProfiles": 2,
+      "nativeAfterDispose": [
+        {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        },
+        {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        }
+      ],
+      "oldSourceFencedSecondsAfterTakeover": 0.15191620704717934
+    },
+    "graph": {
+      "status": "passed-scoped-retained-public-graph-error-native-retirement",
+      "checks": [
+        {
+          "name": "actual-module-HTTP503-rejects-retained-public-speaker-operation",
+          "status": "passed"
+        }
+      ],
+      "rawResultSHA256": "0b267b1ee078861fbacddd4b9d96f38e4c08a1d9346d1fca3e03a98b826bf809",
+      "independentAuditSHA256": "3e921c349c05e7a0a00abde84dd8391fe97c0a4503569d74cd1673578bb30500",
+      "verifiedCorePrograms": 4,
+      "verifiedComponentFiles": 86,
+      "servedSDKFilesVerified": 5,
+      "allOwnedAppsStopped": true,
+      "viewerAudioSockets": 0,
+      "dedicatedUIDRuntimeProcessesRemaining": 0,
+      "profilesRemoved": true,
+      "callerRetainsOriginalFailedPromiseAndError": true,
+      "diagnosticRepresentationReplacementUsed": false,
+      "nativeBeforeFault": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 2,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "nativeAfterDisposeHoldingOriginalError": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    }
+  },
+  "excludedAttempts": [
+    {
+      "lane": "quota",
+      "attempt": "first copied fixture startup",
+      "createdRuntimes": 0,
+      "reason": "One old relative certificate pin path; corrected private shared path and new output before actual successful repeat. No product test or acceptance."
+    }
+  ],
+  "faultEdgesClearedAndStopped": true,
+  "remaining": [
+    "Exact final collector/harness all24-injection preflight and all-phase natural preflight",
+    "Natural8h and independent90min1000-operation resource/stability review",
+    "Complete24-class disposition/final candidate/adoption/workbench/one human UAT"
+  ]
+}

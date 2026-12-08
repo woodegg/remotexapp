@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "interrupted-not-qualified",
+  "releaseQualified": false,
+  "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+  "method": {
+    "plannedOwnerRetirements": 50,
+    "plannedWorkerExits": 25,
+    "sameLivePage": true,
+    "retainedReleasedInterests": true,
+    "forcedGCDuringCycles": false,
+    "finalNaturalIdleSeconds": 60
+  },
+  "observedBeforeInterruption": {
+    "completedOwnerRetirements": 45,
+    "completedWorkerExits": 22,
+    "nextCycleInProgress": 46,
+    "allCompletedCyclesHaveFreshMicSpeakerAndExpectedCaptureCount": true,
+    "nativeFinalEndpointMissing": true,
+    "resourceAcceptance": false
+  },
+  "interruption": {
+    "execExitCode": 143,
+    "signal": "SIGTERM",
+    "signalSenderKnown": false,
+    "productFailureEstablished": false,
+    "driverProcessAbsentVerified": true,
+    "noPythonFailureRecorded": true,
+    "oldRawResultStillSaysRunning": true,
+    "explanation": "External authoritative process/session state proves interruption; stale progress status is not a live job or acceptance. Raw evidence left unchanged."
+  },
+  "cleanup": {
+    "ownedProcessesAbsentVerified": true,
+    "ownedAppStoppedVerified": true,
+    "privateBrowserProfileRemoved": true,
+    "oldPrivatePulseRootRemoved": true
+  },
+  "nextAttempt": "Fresh complete50cycle attempt under immediate dedicated user service supervision with explicit termination reporting; never concatenate45+5 or reuse the interrupted profile.",
+  "privateEvidenceSHA256": {
+    "driver": "37382c9e0dccb0a00ad6ccfa71e71533ca9074b7bf2ec70997c3c323b3d692b2",
+    "results": "eb3158c4e2a48ba17357549d159cbe99caf95397b90a9d845bb0bd0b64dfc351",
+    "samples": "6ace52ad099e617f2a9f1955844b0bf436d22ced6faccbca90dc89714e22057b",
+    "interruptionAudit": "241456e0b531009e93f87c418a51d879b8385a18b7b093077d180c2d5e2edb0a",
+    "runtimeCleanup": "ffe7f690cbd40eab045a9466649a70c8430fdef6e234ccb90289f992337d8c47"
+  },
+  "limits": [
+    "No full50cycle, final native endpoint, final natural idle, GC or complete resource claim.",
+    "Failure sender/cause is not established by exit143; do not label an SDK bug or a proved tool timeout.",
+    "The separately passed single-exit native1Worker1Port control and multi-document controls keep their own scope.",
+    "No8h natural or90min1000operation stress acceptance is supplied."
+  ]
+}

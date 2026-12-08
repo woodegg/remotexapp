@@ -1,0 +1,33 @@
+{
+  "status": "passed-current-Go-HTTP-WebSocket-protocol-boundary-audit",
+  "productCodeCommit": "2cbb1a387ecf24e2f1f1b5ed32a0f631911b0864",
+  "scope": "Real test HTTP/WebSocket handlers with synthetic fixture domains, not native browser/Pulse data. Named expiry/principal/runtime/domain/generation/quota/backpressure/namespace/optional-login boundaries actually executed without skip.",
+  "passedParentTests": [
+    "TestAudioBufferedMicrophonePreservesSharedConnection",
+    "TestAudioBufferedMicrophoneStillFencesInvalidFrames",
+    "TestAudioCanonicalNamespaceSeparatesIndependentManagers",
+    "TestAudioCanonicalNamespaceValidationAndAuthority",
+    "TestAudioNamespaceSupportsCanonicalEscapedPublicBasePaths",
+    "TestAudioCanonicalNamespaceSurvivesOneManagerRestart",
+    "TestAudioTerminalRuntimeReturnsGoneInsteadOfRecoverableDomainConflict",
+    "TestAudioPrincipalCorrelationSurvivesCookieAndServiceEpochs",
+    "TestAudioScopePressureReclaimsOnlyUnownedScopes",
+    "TestAudioScopePressureReturnsQuotaWhenAllScopesAreReserved",
+    "TestAudioScopeReplayPrincipalLogoutAndExpiry",
+    "TestAudioAccountChangeRevokesPreviousScope",
+    "TestAudioRouteGenerationScopeFencingAndLease",
+    "TestAudioScopeCapacityAndManagerShutdown",
+    "TestAudioLoginBindingAcrossManagerRestart"
+  ],
+  "passedIncludingSubtests": 32,
+  "failed": 0,
+  "skipped": 0,
+  "rawSHA256": "9338298043122ef34a2b486da82830b13285122280784481d79708bf0e9cff7d",
+  "schemaVersion": 1,
+  "releaseQualified": false,
+  "recordedAt": "2026-11-29T04:47:33.726774+00:00",
+  "limits": [
+    "Go HTTP/WebSocket and synthetic-domain protocol evidence only; no browser/Pulse/hardware qualification",
+    "Separate current mixed/native/resource/natural/stress gates remain pending"
+  ]
+}

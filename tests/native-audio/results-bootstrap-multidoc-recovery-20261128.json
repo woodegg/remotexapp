@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-multidocument-control",
+  "artifact": {
+    "productCommit": "88b7ba0b8891088cc63d7941ac5f1167638fd768",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9,
+    "coreBinarySHA256": "53d57171ad2267373312cb84f8b52df23e87adc47da38495525ed7ff95f00f97",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "scope": "Two actual documents, three Viewers and two App templates: native audio mux/domain faults, real owner freeze, fresh speaker/mic readback and postfault clipboard. Separate from single-document retirement and long-duration/resource acceptance.",
+  "checks": [
+    {
+      "name": "two-documents-three-Viewers-two-templates-share-one-audio-channel-and-only-selected-mic",
+      "status": "passed",
+      "micA": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6364.258698367784,
+          "expectedHz": 880,
+          "markerEnergyFraction": 0.9999999364381262
+        }
+      ],
+      "micB": {
+        "frames": 24000,
+        "peak": 0,
+        "rms": 0.0,
+        "expectedHz": 880,
+        "markerEnergyFraction": 0
+      },
+      "captureRequests": [
+        1,
+        0
+      ],
+      "audioSocketUnchanged": true
+    },
+    {
+      "name": "two-selected-App-domains-share-original-capture-and-play-independent-speakers",
+      "status": "passed",
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.646991407521,
+            "expectedHz": 1100,
+            "markerEnergyFraction": 0.9999999353773512
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.646991407521,
+            "expectedHz": 1100,
+            "markerEnergyFraction": 0.9999999353773512
+          }
+        ]
+      ],
+      "browserOutput": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9003,
+            "rms": 6365.644287632374,
+            "expectedHz": 440,
+            "markerEnergyFraction": 0.9999999849460222
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6262.342970642723,
+            "expectedHz": 660,
+            "markerEnergyFraction": 0.7839422301291009
+          },
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6365.353782096483,
+            "expectedHz": 660,
+            "markerEnergyFraction": 0.9999999804730619
+          }
+        ]
+      ],
+      "captureRequests": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "isolated-audio-WSS-cut-recovers-fresh-both-targets-preserves-all-Viewers-and-original-capture",
+      "status": "passed",
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6363.088864105231,
+            "expectedHz": 1320,
+            "markerEnergyFraction": 0.9999999510392883
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6363.088864105231,
+            "expectedHz": 1320,
+            "markerEnergyFraction": 0.9999999510392878
+          }
+        ]
+      ],
+      "requests": 1
+    },
+    {
+      "name": "paused-one-App-Pulse-preserves-other-App-and-restored-domain-delivers-new-data",
+      "status": "passed",
+      "injection": {
+        "identityVerified": true,
+        "signal": 19
+      },
+      "healthyPeer": [
+        {
+          "frames": 24000,
+          "peak": 8999,
+          "rms": 6233.412440031677,
+          "expectedHz": 1540,
+          "markerEnergyFraction": 0.9330337554651028
+        }
+      ],
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.634809825905,
+            "expectedHz": 1760,
+            "markerEnergyFraction": 0.9635992011043785
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.21732364852,
+            "expectedHz": 1760,
+            "markerEnergyFraction": 0.9999999873217075
+          }
+        ]
+      ],
+      "requests": 1
+    },
+    {
+      "name": "actual-Pulse-crash-replaces-domain-epoch-at-same-generation-and-automatically-regrants",
+      "status": "passed",
+      "injection": {
+        "identityVerified": true,
+        "signal": 9
+      },
+      "domainIdentityChanged": true,
+      "sameGeneration": true,
+      "microphone": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.1609986308895,
+            "expectedHz": 1980,
+            "markerEnergyFraction": 0.9999999941254631
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.1609986308895,
+            "expectedHz": 1980,
+            "markerEnergyFraction": 0.9999999941254633
+          }
+        ]
+      ],
+      "browserOutput": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9002,
+            "rms": 6364.898843419142,
+            "expectedHz": 880,
+            "markerEnergyFraction": 0.9999999759935853
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.638481190428,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.9999999733705391
+          }
+        ]
+      ],
+      "sourcePreserved": true
+    },
+    {
+      "name": "actual-background-owner-freeze-handoffs-and-resume-does-not-create-overlapping-capture",
+      "status": "passed",
+      "frozenMic": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.1390398591575,
+            "expectedHz": 2200,
+            "markerEnergyFraction": 0.9999999875986653
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8998,
+            "rms": 6362.1390398591575,
+            "expectedHz": 2200,
+            "markerEnergyFraction": 0.9999999875986653
+          }
+        ]
+      ],
+      "resumedMic": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.492199107857,
+            "expectedHz": 2420,
+            "markerEnergyFraction": 0.9999999695980615
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.4921479912255,
+            "expectedHz": 2420,
+            "markerEnergyFraction": 0.9999999695991038
+          }
+        ]
+      ],
+      "frozenSpeaker": [
+        [
+          {
+            "frames": 24000,
+            "peak": 9775,
+            "rms": 5244.036345813054,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.40496326255456416
+          },
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.495353538023,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.9999999684858677
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6363.049809279745,
+            "expectedHz": 1650,
+            "markerEnergyFraction": 0.9999999712604712
+          }
+        ]
+      ],
+      "oneActualPulseCapture": true,
+      "captureRequests": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "both-direction-real-clipboard-remains-functional-after-combined-audio-faults",
+      "status": "passed"
+    },
+    {
+      "name": "final-two-document-retirement-releases-mux-and-actual-capture",
+      "status": "passed"
+    }
+  ],
+  "freezeSpeakerOwner": {
+    "healthyDocumentBecameSpeakerOwner": false,
+    "explanation": "Original frozen-document direct Worklet playback remains usable in this actual control; fresh browser-output tones for both Apps pass while its document is frozen. No unproven handoff fix is selected merely from a code lead."
+  },
+  "pageErrors": [
+    [],
+    []
+  ],
+  "cleanup": {
+    "allOwnedAppsStoppedVerified": true,
+    "privateBrowserProfileRemoved": true
+  },
+  "privateEvidenceSHA256": {
+    "driver": "75fcfbacd99af34be20eae0d02224c8adfa040e7f04f8d2010f796a7b5a97944",
+    "results": "57ff2eafaf563c6e8615263c1ca27241e35f492b68aee5a7a53bcd727f388d45"
+  },
+  "limits": [
+    "Existing captured source continues through service/domain/WSS faults; actual freeze hands microphone ownership to the eligible second document and does not create overlapping Chrome captures.",
+    "Frozen playback has one transient bad readback window before fresh-tone success; this is recovery/fresh-data proof, not gap-free acoustic qualification.",
+    "No SDK implementation is changed during this attempt, and no private actor or runtime shim is needed.",
+    "Not complete24class/native50retirement/whole-process memory/natural8h/90min1000stress/platform/hardware/public-ingress/final-release acceptance."
+  ]
+}

@@ -12,7 +12,7 @@ import (
 	"github.com/woodegg/remotexapp/internal/sessionaudio"
 )
 
-var audioCookieName = regexp.MustCompile(`^rxa_audio_[a-f0-9]{12}$`)
+var audioCookieName = regexp.MustCompile(`^rxa_audio_[a-f0-9]{12}(_[a-f0-9]{32})?$`)
 var audioCookieValue = regexp.MustCompile(`^[a-f0-9]{64}$`)
 
 // Only the product audio epoch crosses this boundary. Cloudflare credentials,
@@ -36,8 +36,16 @@ func audioResponseCookies(r *http.Response) []string {
 	result := []string{}
 	for _, c := range r.Cookies() {
 		if audioCookieName.MatchString(c.Name) && (audioCookieValue.MatchString(c.Value) || c.MaxAge < 0) {
+			// Current SDKs partition scopes by their public Manager base. This
+			// reference edge mounts only /rx; preserve that cookie boundary.
+			if strings.Count(c.Name, "_") == 3 {
+				if c.Path != "/rx" && c.Path != "/rx/" {
+					continue
+				}
+			} else {
+				c.Path = "/" // Existing unnamespaced paired clients.
+			}
 			c.Domain = ""
-			c.Path = "/"
 			c.HttpOnly = true
 			c.Secure = true
 			c.SameSite = http.SameSiteStrictMode

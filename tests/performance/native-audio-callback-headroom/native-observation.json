@@ -1,0 +1,375 @@
+{
+  "experiment": "P33",
+  "outcome": "pending",
+  "status": "Default interactive fails microphone quality; two fresh40ms constructor-proxy controls pass12 strict windows and native retirement. Actual changed-source default artifact not yet qualified.",
+  "browser": "Chrome/158.0.8127.88",
+  "chromiumRevision": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+  "primaryVariable": "Request latencyHint0.04 rather than interactive in the same owned graph; same production89d0 native100ms elapsed-clock writer/SDK/Worklet/queues/sources/48k rate/capture output/authority. No native trace, Worker observer or Worklet override.",
+  "repeatHarnessDifference": "Fresh profile/native identities; only failure-cleanup sampler stop/join before intentional browser close and exception traceback, after all original fault/control measurements. No critical-window or gate changes.",
+  "runs": [
+    {
+      "label": "default-interactive",
+      "constructorProxy": false,
+      "productionCommit": "89d0a3aff761b55441b6cd43bd076b3b0c615d5d",
+      "completedRounds": 2,
+      "operations": 48,
+      "windows": [
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999723932874,
+          "microphoneEnergy": 0.9999999437226755,
+          "remoteSpeakerSourceEnergy": 0.9999999993708572,
+          "localMicrophoneSourceEnergy": 0.9999999993708565,
+          "speakerRMSRatio": 1.000000018230218,
+          "microphoneRMSRatio": 1.0000000141975265,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.999999972263453,
+          "microphoneEnergy": 0.9999999442218634,
+          "remoteSpeakerSourceEnergy": 0.9999999993708572,
+          "localMicrophoneSourceEnergy": 0.9999999993708572,
+          "speakerRMSRatio": 0.9999999932310256,
+          "microphoneRMSRatio": 1.000000230919564,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9936472638476279,
+          "microphoneEnergy": 0.931860490109385,
+          "remoteSpeakerSourceEnergy": 0.9999999993708565,
+          "localMicrophoneSourceEnergy": 0.9999999993854358,
+          "speakerRMSRatio": 0.9968405485421813,
+          "microphoneRMSRatio": 0.9999442054520346,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999724406499,
+          "microphoneEnergy": 0.9999999426919753,
+          "remoteSpeakerSourceEnergy": 0.9999999993708574,
+          "localMicrophoneSourceEnergy": 0.9999999993854358,
+          "speakerRMSRatio": 0.999999980907348,
+          "microphoneRMSRatio": 0.9999998124405584,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999723894815,
+          "microphoneEnergy": 0.6048959576033359,
+          "remoteSpeakerSourceEnergy": 0.9999999993708574,
+          "localMicrophoneSourceEnergy": 0.9999999993708567,
+          "speakerRMSRatio": 1.0000000048886948,
+          "microphoneRMSRatio": 0.9999998356913515,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        }
+      ],
+      "browserReportedBaseLatencySeconds": [
+        0.011625
+      ],
+      "browserReportedOutputLatencyRangeSeconds": [
+        0.031,
+        0.059000000000000004
+      ],
+      "terminalMainPIDZero": true,
+      "passedStrictFaultWindows": false,
+      "resourceErrorsCount": 1,
+      "resourceSamplerJoinedBeforeDeliberateBrowserClose": null,
+      "nativeClassesAfterDisposal": null,
+      "profileRemoved": true,
+      "originalProfileProcessMatches": 0,
+      "probeCleanupFailures": 0,
+      "remainingOriginalProbeIdentities": 0,
+      "rawReceiptSHA256": "d94c10df4b39e0e5cfbc3471f3ef5e305130886bb4528fdca213153b0d98ca4d"
+    },
+    {
+      "label": "numeric40ms-first",
+      "constructorProxy": true,
+      "productionCommit": "89d0a3aff761b55441b6cd43bd076b3b0c615d5d",
+      "completedRounds": 3,
+      "operations": 54,
+      "windows": [
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999727824007,
+          "microphoneEnergy": 0.9999999426276005,
+          "remoteSpeakerSourceEnergy": 0.9999999993708576,
+          "localMicrophoneSourceEnergy": 0.9999999993708572,
+          "speakerRMSRatio": 0.9999999930171011,
+          "microphoneRMSRatio": 1.000000434361972,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.99999997288447,
+          "microphoneEnergy": 0.9999999426248772,
+          "remoteSpeakerSourceEnergy": 0.9999999993708565,
+          "localMicrophoneSourceEnergy": 0.9999999993708565,
+          "speakerRMSRatio": 0.9999999749474614,
+          "microphoneRMSRatio": 0.9999999960293504,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999727790168,
+          "microphoneEnergy": 0.9999999422218212,
+          "remoteSpeakerSourceEnergy": 0.9999999993708572,
+          "localMicrophoneSourceEnergy": 0.9999999993854367,
+          "speakerRMSRatio": 1.0000000059548362,
+          "microphoneRMSRatio": 1.0000000037297716,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999727950798,
+          "microphoneEnergy": 0.9999999422141705,
+          "remoteSpeakerSourceEnergy": 0.9999999993708564,
+          "localMicrophoneSourceEnergy": 0.9999999993854367,
+          "speakerRMSRatio": 0.9999999946435861,
+          "microphoneRMSRatio": 0.9999999825944009,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999727770894,
+          "microphoneEnergy": 0.9999999414383497,
+          "remoteSpeakerSourceEnergy": 0.9999999993708567,
+          "localMicrophoneSourceEnergy": 0.9999999993708567,
+          "speakerRMSRatio": 1.0000000193993441,
+          "microphoneRMSRatio": 1.0000000064962709,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999728827151,
+          "microphoneEnergy": 0.9999999414356747,
+          "remoteSpeakerSourceEnergy": 0.9999999993708565,
+          "localMicrophoneSourceEnergy": 0.9999999993708572,
+          "speakerRMSRatio": 1.0000000020898985,
+          "microphoneRMSRatio": 1.0000000051255473,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        }
+      ],
+      "browserReportedBaseLatencySeconds": [
+        0.04
+      ],
+      "browserReportedOutputLatencyRangeSeconds": [
+        0.081,
+        0.127
+      ],
+      "terminalMainPIDZero": true,
+      "passedStrictFaultWindows": true,
+      "resourceErrorsCount": 0,
+      "resourceSamplerJoinedBeforeDeliberateBrowserClose": null,
+      "nativeClassesAfterDisposal": {
+        "document-a": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        },
+        "document-b": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        }
+      },
+      "profileRemoved": true,
+      "originalProfileProcessMatches": 0,
+      "probeCleanupFailures": 0,
+      "remainingOriginalProbeIdentities": 0,
+      "rawReceiptSHA256": "8e14bd316a71a28a8909a10ab655de7d6b716320f48c4bc4c6d040a1ebb5952a"
+    },
+    {
+      "label": "numeric40ms-fresh-repeat",
+      "constructorProxy": true,
+      "productionCommit": "89d0a3aff761b55441b6cd43bd076b3b0c615d5d",
+      "completedRounds": 3,
+      "operations": 54,
+      "windows": [
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999725948684,
+          "microphoneEnergy": 0.9999999441148705,
+          "remoteSpeakerSourceEnergy": 0.9999999993708565,
+          "localMicrophoneSourceEnergy": 0.9999999993708574,
+          "speakerRMSRatio": 0.999999988998898,
+          "microphoneRMSRatio": 1.0000000340181265,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999725183436,
+          "microphoneEnergy": 0.9999999441195466,
+          "remoteSpeakerSourceEnergy": 0.9999999993708567,
+          "localMicrophoneSourceEnergy": 0.9999999993708567,
+          "speakerRMSRatio": 1.0000000139013623,
+          "microphoneRMSRatio": 1.000000012003252,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9999999725977557,
+          "microphoneEnergy": 0.9999999441228686,
+          "remoteSpeakerSourceEnergy": 0.9999999993708576,
+          "localMicrophoneSourceEnergy": 0.9999999993854358,
+          "speakerRMSRatio": 0.9999999855262144,
+          "microphoneRMSRatio": 1.0,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999723773914,
+          "microphoneEnergy": 0.9999999441228686,
+          "remoteSpeakerSourceEnergy": 0.9999999993708572,
+          "localMicrophoneSourceEnergy": 0.9999999993854357,
+          "speakerRMSRatio": 1.0000000084294713,
+          "microphoneRMSRatio": 1.0,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "capture",
+          "speakerEnergy": 0.9799983524525595,
+          "microphoneEnergy": 0.9999999428868805,
+          "remoteSpeakerSourceEnergy": 0.9999999993708574,
+          "localMicrophoneSourceEnergy": 0.9999999993708569,
+          "speakerRMSRatio": 0.9899474866135681,
+          "microphoneRMSRatio": 0.9999999947745057,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        },
+        {
+          "actor": "playback",
+          "speakerEnergy": 0.9999999723820285,
+          "microphoneEnergy": 0.9999999428890353,
+          "remoteSpeakerSourceEnergy": 0.9999999993708564,
+          "localMicrophoneSourceEnergy": 0.9999999993708567,
+          "speakerRMSRatio": 0.9999999740423429,
+          "microphoneRMSRatio": 1.000000004445461,
+          "allFourCapturesEntirelyDuringFault": true,
+          "allBindingsValid": true,
+          "allNativeReceiverSpansValid": true
+        }
+      ],
+      "browserReportedBaseLatencySeconds": [
+        0.04
+      ],
+      "browserReportedOutputLatencyRangeSeconds": [
+        0.109,
+        0.151
+      ],
+      "terminalMainPIDZero": true,
+      "passedStrictFaultWindows": true,
+      "resourceErrorsCount": 0,
+      "resourceSamplerJoinedBeforeDeliberateBrowserClose": true,
+      "nativeClassesAfterDisposal": {
+        "document-a": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        },
+        "document-b": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        }
+      },
+      "profileRemoved": true,
+      "originalProfileProcessMatches": 0,
+      "probeCleanupFailures": 0,
+      "remainingOriginalProbeIdentities": 0,
+      "rawReceiptSHA256": "8229c01f5aac8a12c1b94f9b597f62de2e49fa4b4acffa03d62ec77901eabca8"
+    }
+  ],
+  "chromiumSourceAudit": {
+    "revision": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "files": [
+      {
+        "url": "https://chromium.googlesource.com/chromium/src/+/0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e/third_party/blink/renderer/modules/mediastream/webaudio_media_stream_audio_sink.cc?format=TEXT",
+        "sha256": "c18aa11188d8a27f0425e473a9cd2feef9e6ab456315a36c6a37a98e261c57d6",
+        "matchesPriorCached": true,
+        "bytes": 9794
+      },
+      {
+        "url": "https://chromium.googlesource.com/chromium/src/+/0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e/third_party/blink/renderer/platform/audio/audio_destination.cc?format=TEXT",
+        "sha256": "d3f2da97e69841cda9720ccf0a493236f098de8b9cf2cf06328ccb330a94c843",
+        "matchesPriorCached": true,
+        "bytes": 35253
+      }
+    ]
+  },
+  "limits": [
+    "Constructor-proxy evidence is not a changed-source product/default release qualification.",
+    "Browser native input FIFO capacity depends on device batch duration in the audited source. More latency may increase native buffering/memory; this is a source-supported mechanism inference, not a measured allocation bound.",
+    "Reported base/output latencies are API observations, not measured hardware or end-to-end A/V latency.",
+    "Earlier failed cases remain failed; no claim that every prior loss has this cause.",
+    "Complete rebuilt browser,full24,boundary/platform/privacy/retirement/resources,natural8h,separate90min1000ops and finalUAT remain pending."
+  ]
+}

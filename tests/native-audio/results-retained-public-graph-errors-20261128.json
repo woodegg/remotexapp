@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-retained-public-graph-error-native-retirement",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "116914cda890875964cba88cbe3a8a4a5599f50c",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9,
+    "programsSHA256": {
+      "remotexappd": "9dcc558d2dff4f8094cd9968e30674766568a88985a1e132e12e139896b4e34f",
+      "novnc-input": "b4181cb9b5b17702c4d7c0e81c085475efa614945218d04bd72c7896694cce6a",
+      "remotexapp-status": "feabc65931cf11df0088546c8094ad819669b089faa19ea553a2b92939519998",
+      "remotexapp-operator-helper": "f16c1fde7e9519120f54ef06164b0ee58faedf86e6a05231fcb94cc3ecb4fb96"
+    },
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "method": {
+    "defaultBundledSDK": true,
+    "actualWorkletHTTPStatus": 503,
+    "callerRetainsOriginalPublicPromiseAndError": true,
+    "sameLiveDocumentAfterAwaitedDispose": true,
+    "constructorObserver": false,
+    "positiveSDKSubstitution": false,
+    "diagnosticSnapshotAfterFiniteControl": true,
+    "naturalOrStressQualification": false
+  },
+  "baseline": {
+    "productCommit": "c516302fc129",
+    "nativeAfterDisposeHoldingOriginalError": {
+      "AudioContext": 1,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 1,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 1,
+      "AudioDestinationNode": 1,
+      "HTMLDocument": 3
+    },
+    "scalarOnlyCounterfactualNative": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "diagnosticParity": true,
+    "counterfactualIsProductPass": false
+  },
+  "nativeBeforeFailure": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 2,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "nativeAfterDisposeHoldingOriginalError": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "checks": [
+    {
+      "name": "actual-module-HTTP503-rejects-retained-public-speaker-operation",
+      "status": "passed",
+      "error": {
+        "name": "Error",
+        "message": "audio-context-module-failed",
+        "code": "audio-context-module-failed"
+      },
+      "captureCalls": 0
+    }
+  ],
+  "cleanup": {
+    "profileRemoved": true,
+    "allOwnedAppsStopped": true,
+    "sockets": 0
+  },
+  "privateEvidenceSHA256": {
+    "driver.py": "1f21e59d03942f808deb08a7a14271ae45c22a006496db559589a5e68a93c352",
+    "driver-fixed.py": "43ef9ef244fe72b0a4c3dd1352028382e0df0f2409964fa9891aa167a209a664",
+    "attempt-r1/results.json": "bc8b94a9666aeb2565946f6751e0b29dd277316eb7af8ac689225190f33602e9",
+    "attempt-fixed-r1/results.json": "ef5f0422f0bd50f6d215142afcc84def11b132a29c4c39ca7948b5b81daf1d62",
+    "public-api-red.log": "7584a4e81ecfe35586a25b57de898018d34444662c5e8bdb2abeca9c247896b8",
+    "public-api-green.log": "f6a762c3d818301562daa09c091a324d7c762b2f18c6047da6366a8352195fcb",
+    "fixed-cleanup-audit.json": "5acf88de29372e7b072933033a6cefbd361ffa90b55dda6c0b43d9cb5e1ec8e1"
+  },
+  "productSourceSHA256": {
+    "cmd/remotexappd/web/sdk/remotexapp-audio.js": "afe8e99a0f2d7beb62a095570dfba50443f7d6a717a529037889edc3afcf79c3"
+  },
+  "limits": [
+    "One real default-bundled speaker Worklet failure, not all graph-failure paths or complete24 qualification.",
+    "Foreign-realm model regressions additionally cover public speaker/microphone/release scalar boundaries.",
+    "Natural8h, independent90min/1000-operation stress, complete resource/fault review and one human UAT remain required."
+  ],
+  "laterNamespacePairControl": {
+    "productCommit": "35f77422fdb88ccfa0a04451f278b3701079cc84",
+    "coreSHA256": "6a57337b15f7e8e370c625b97e189b1e71624110ef04b68e244a3e3ccc2022f9",
+    "workerProtocol": 11,
+    "bootstrapRegistry": 10,
+    "status": "passed-scoped-retained-public-graph-error-native-retirement",
+    "nativeBeforeFailure": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "nativeAfterDisposeHoldingOriginalError": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "profileRemoved": true,
+    "privateResultSHA256": "346a8fe6c062b96bbed27d6498ff9f825174468b7011a5b3e31fe6e531682124",
+    "privateDriverSHA256": "f4561858d3a7a12bbe317b99990e8cdd78662c0224a0fd4a218f1d6742c8c087",
+    "releaseQualified": false
+  }
+}

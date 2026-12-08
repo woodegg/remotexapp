@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-retained-audio-failure-native-controls",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "c516302fc1293a139bd6b63c116d96756e56670b",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9,
+    "programsSHA256": {
+      "remotexappd": "140dc386592102c1cf516ca251cdb135e6cb6797242660af762663a788e6478a",
+      "novnc-input": "55d64fe173c634c71b1ce36a58ca896c12ec8d885695657b4f0dfd0d70b22798",
+      "remotexapp-status": "cda2e03ed661c6600cf98dcbdfd31e221756b6dcb352c5680addd41ba5748f4e",
+      "remotexapp-operator-helper": "0d5dead99dcb8dd4fbd1f623f3c192de57da20d3035f24629a9d0d15c9b570be"
+    },
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88",
+    "servedSourceSHA256": {
+      "remotexapp-audio.js": "85b046c6eecb749cf11642ced5264ab553e4bc1f75a7008ff9dcb194d1e06528",
+      "audio-worker.js": "cfdfbb1b992609e6b9bea2dce9f558bd2d56144fc0b92e17f1bd096859be22ce",
+      "audio-coordinator.js": "d2c7d52313acf417cd1dd2ad824f3bb52d582e24104264131963958b775bc505"
+    }
+  },
+  "scope": "Two independent actual immutable-Core headed sandboxed Chrome controls: eleven contract/no-ACK cases and five nine-real-App quota/audio cases. Retain public rejected promises/errors through same-live-page diagnostic native snapshots. These are separate complete attempts, not one concatenated run.",
+  "rootCause": {
+    "baselineStatus": "failed",
+    "baselineNativeAfterIncompatibleDispose": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 2,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "HTMLDocument": 2
+    },
+    "strongPath": "Retained public rejected Promise -> Error raw VM call-site frames -> initialization/native reply callback -> closed logical MessagePort.",
+    "mechanismControls": "Independent direct module, default minified bundle and actual nine-App quota controls reduce ports from two to one by replacing only the error with identical scalar diagnostics. Corrected product does not discard caller failure references.",
+    "fix": "Queued factory receives scalar name/message/code/status/stack string; initialize cache and reply/timeout rejection paths avoid native raw frames. Original common error types and diagnostic text remain.",
+    "focusedModelsPassed": 82
+  },
+  "checks": [
+    {
+      "name": "healthy-real-Viewer-independent-of-negative-Worker-assets",
+      "status": "passed",
+      "displayReady": true
+    },
+    {
+      "name": "no-ack-bundled-fails-with-bounded-native-construction-and-no-device",
+      "status": "passed",
+      "result": {
+        "state": "rejected",
+        "name": "Error",
+        "message": "audio-worker-capacity"
+      },
+      "connection": "failed",
+      "constructions": 4,
+      "names": 2,
+      "observationSeconds": 12,
+      "primaryViewerPreserved": true
+    },
+    {
+      "name": "no-ack-bundled-retirement-respects-native-client-budget",
+      "status": "passed",
+      "nativeAfterDispose": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 0,
+        "MessagePort": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "HTMLDocument": 1
+      }
+    },
+    {
+      "name": "no-ack-bundled-corrected-asset-and-fresh-document-acquire",
+      "status": "passed",
+      "result": {
+        "released": false,
+        "captureCalls": 0,
+        "bootstraps": 1,
+        "routeCount": 1,
+        "hasContext": false
+      }
+    },
+    {
+      "name": "bad-protocol-bundled-fails-with-bounded-native-construction-and-no-device",
+      "status": "passed",
+      "result": {
+        "state": "rejected",
+        "name": "Error",
+        "message": "Incompatible audio Worker assets",
+        "code": "audio-worker-contract"
+      },
+      "connection": "blocked",
+      "constructions": 1,
+      "names": 1,
+      "observationSeconds": 12,
+      "primaryViewerPreserved": true
+    },
+    {
+      "name": "bad-protocol-bundled-retirement-respects-native-client-budget",
+      "status": "passed",
+      "nativeAfterDispose": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "HTMLDocument": 2
+      }
+    },
+    {
+      "name": "bad-protocol-bundled-corrected-asset-and-fresh-document-acquire",
+      "status": "passed",
+      "result": {
+        "released": false,
+        "captureCalls": 0,
+        "bootstraps": 1,
+        "routeCount": 1,
+        "hasContext": false
+      }
+    },
+    {
+      "name": "bad-protocol-direct-fails-with-bounded-native-construction-and-no-device",
+      "status": "passed",
+      "result": {
+        "state": "rejected",
+        "name": "Error",
+        "message": "Incompatible audio Worker assets",
+        "code": "audio-worker-contract"
+      },
+      "connection": "blocked",
+      "constructions": 1,
+      "names": 1,
+      "observationSeconds": 12,
+      "primaryViewerPreserved": true
+    },
+    {
+      "name": "bad-protocol-direct-retirement-respects-native-client-budget",
+      "status": "passed",
+      "nativeAfterDispose": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "HTMLDocument": 2
+      }
+    },
+    {
+      "name": "bad-protocol-direct-corrected-asset-and-fresh-document-acquire",
+      "status": "passed",
+      "result": {
+        "released": false,
+        "captureCalls": 0,
+        "bootstraps": 1,
+        "routeCount": 1,
+        "hasContext": false
+      }
+    },
+    {
+      "name": "all-negative-and-corrected-owners-retire-with-Viewer-cleanup",
+      "status": "passed",
+      "profilesRemoved": {
+        "no-ack-bundled": true,
+        "bad-protocol-bundled": true,
+        "bad-protocol-direct": true
+      }
+    },
+    {
+      "name": "nine-real-prepared-Apps-eight-idle-audio-interests-no-media",
+      "status": "passed",
+      "preparedApps": 9,
+      "acceptedInterests": 8,
+      "captureRequests": 0
+    },
+    {
+      "name": "healthy-first-App-real-audio-before-quota",
+      "status": "passed",
+      "microphone": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.460389518502,
+          "expectedHz": 811,
+          "markerEnergyFraction": 0.9999999386089793
+        }
+      ],
+      "speaker": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6364.663210551678,
+          "expectedHz": 990,
+          "markerEnergyFraction": 0.9999999732034384
+        }
+      ],
+      "captureRequests": 1
+    },
+    {
+      "name": "twelve-real-ninth-interest-rejections-bound-work-and-preserve-healthy-audio",
+      "status": "passed",
+      "errors": [
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        },
+        {
+          "name": "Error",
+          "message": "Audio session capacity reached"
+        }
+      ],
+      "microphone": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6363.603421928753,
+          "expectedHz": 1117,
+          "markerEnergyFraction": 0.9999999353352907
+        }
+      ],
+      "speaker": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6364.029154945788,
+          "expectedHz": 1230,
+          "markerEnergyFraction": 0.9999999701394273
+        }
+      ],
+      "captureRequests": 1,
+      "routeCount": 8,
+      "oneNativeWorker": true,
+      "connectionPreserved": true
+    },
+    {
+      "name": "freeing-one-slot-allows-explicit-acquire-of-same-prepared-ninth-App",
+      "status": "passed",
+      "microphones": [
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.922137250175,
+            "expectedHz": 1379,
+            "markerEnergyFraction": 0.999999954435504
+          }
+        ],
+        [
+          {
+            "frames": 24000,
+            "peak": 8999,
+            "rms": 6362.922299377596,
+            "expectedHz": 1379,
+            "markerEnergyFraction": 0.9999999544278507
+          }
+        ]
+      ],
+      "routeCount": 8,
+      "captureRequests": 1,
+      "connectionPreserved": true
+    },
+    {
+      "name": "quota-retries-and-all-owner-retirement-release-native-audio",
+      "status": "passed",
+      "nativeAfterRetire": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "retainedRejectedPromises": 12,
+      "retainedErrorObjects": 12
+    }
+  ],
+  "nativeAfterContractDisposal": {
+    "no-ack-bundled": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 0,
+      "MessagePort": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "HTMLDocument": 1
+    },
+    "bad-protocol-bundled": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "HTMLDocument": 2
+    },
+    "bad-protocol-direct": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "HTMLDocument": 2
+    }
+  },
+  "nativeAfterQuotaDisposal": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "retainedAtQuotaEndpoint": {
+    "rejectedPublicPromises": 12,
+    "publicErrors": 12
+  },
+  "gates": {
+    "fullCheckPassed": true,
+    "coveragePassed": true,
+    "coverage": {
+      "lines": 92.54,
+      "branches": 86.24,
+      "functions": 88.26
+    }
+  },
+  "cleanup": {
+    "contractProfilesRemoved": {
+      "no-ack-bundled": true,
+      "bad-protocol-bundled": true,
+      "bad-protocol-direct": true
+    },
+    "baselineProfileRemoved": true,
+    "quotaProfileRemoved": true,
+    "allOwnedAppsStoppedVerified": true,
+    "ownedSocketsAfterCleanup": 0,
+    "faultOnlyEdgeRetired": true
+  },
+  "privateEvidenceSHA256": {
+    "contractDriver": "6e872101d58079c0497b6f02c6e531eeea896f7559706abf022b9957057d054a",
+    "contractResults": "b73fe53d1488fb763d3448ed421938e5dab833b5d58fa50a3b2d3be7083c3a7e",
+    "quotaDriver": "34cf0744632d3a3ed37e620fb00f514249a7002765974de416f5de17fcb48de6",
+    "quotaResults": "dc8c185689d2825b8682a18ee5e6b7971484bee8217d4af95846a17ffed3329d",
+    "originalFailedContract": "a836a44c446bcd41fbfc55efb91658bec50f3b87982b3e0e4a586df3dacba722",
+    "directCounterfactual": "04b9f9672f259eaf0cca0fb9ed561c784e007fa152023b3eaacc6782ccc3dc17",
+    "bundleCounterfactual": "18f0624e6309e1b4d392a84dc2b4811ac917a37c96028821d381d33120a625ce",
+    "quotaCounterfactual": "6b64eaa678c30d718e89640533ceadc4f0f51dee282f20d79df50086d7bdbc81"
+  },
+  "limits": [
+    "Native snapshots use diagnostic GC after owner disposal; there is no natural-duration/resource-slope acceptance here.",
+    "Constructor observer records scalar names/timestamps in negative contract controls only; real nine-App quota control has no constructor substitution. No positive SDK/Worker assets substituted.",
+    "Private synthetic Pulse speaker and microphone readback is real delivered PCM, not physical hardware or acoustic qualification.",
+    "Earlier counterfactual default-bundle raw profileRemoved=false is preserved, followed by independent exact ownership/process cleanup audit; do not rewrite it as a clean raw result.",
+    "Full24 finite audit, remaining clipboard boundaries, natural8h, independent90min/1000operation stress, full resource review and exact release candidate/adoption/UAT remain required."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-native-acquisition-cancellation-and-pending-off-controls",
+  "releaseQualified": false,
+  "artifacts": {
+    "moduleAndCancelledAcquisitionProduct": "908daf7e1d60",
+    "moduleAndCancelledCoreSHA256": "3d05b140a18e835ce96444026d0a89dc6a0eb2dc98d323bf1bbef8c036726340",
+    "pendingOffSnapshotProduct": "fa6fec9d0807",
+    "pendingOffCoreSHA256": "947dc8a4416b57c0385d03529dc472023b5ead083bf71ec3f95117a87a04049c",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerProtocol": 10,
+    "documentRegistry": 9
+  },
+  "moduleRevalidation": {
+    "productCommit": "908daf7e1d60db8f7da80ea4b0faba464f7aad94",
+    "checksPassed": 6,
+    "initialFailureRecoveredWithoutCallerRetry": true,
+    "activeOutageSeconds": 50.21152637607884,
+    "actualHTTP503": 6,
+    "automaticRecovery": true,
+    "secondsAfterRestoration": 28.562466931995004,
+    "sameSourceAndProcessor": true,
+    "deviceRequests": 1,
+    "freshMic": [
+      {
+        "frames": 24000,
+        "peak": 9000,
+        "rms": 6363.6069282777835,
+        "expectedHz": 1117,
+        "markerEnergyFraction": 0.9999999387429237
+      }
+    ],
+    "freshSpeaker": {
+      "freshWindows": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6363.516389871772,
+          "expectedHz": 1430,
+          "markerEnergyFraction": 0.9999999678660275
+        }
+      ],
+      "duringStall": null,
+      "actualStall": null
+    },
+    "nativeAfterDispose": {
+      "initial-once": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "active-outage": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    },
+    "profilesRemoved": {
+      "initial-once": false,
+      "active-outage": true
+    }
+  },
+  "cancelledAcquisition": {
+    "productCommit": "908daf7e1d60db8f7da80ea4b0faba464f7aad94",
+    "checksPassed": 2,
+    "actualHTTP503": 2,
+    "lateInterest": false,
+    "deviceRequests": 0,
+    "retryAndMediaWSSCancelled": true,
+    "retainedViewReleaseReasonAndFailedReady": true,
+    "nativeAfterDispose": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 0,
+      "MessagePort": 0,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 1
+    },
+    "profileRemoved": true
+  },
+  "pendingOffSnapshot": {
+    "originalProduct": "908daf7e1d60db8f7da80ea4b0faba464f7aad94",
+    "newProduct": "fa6fec9d080774c9c9500af0f0fee96e684e96d8",
+    "checksPassed": 3,
+    "fault": "Actually held worker script HTTP response; same-origin positive SDK bytes unchanged, live replacement port and init/replay still pending. No SDK override.",
+    "bothBeforeAndAfterHave": {
+      "portPresent": true,
+      "rebindPending": true,
+      "heldScriptRequests": 1
+    },
+    "beforeFixRequestedAfterOff": {
+      "speaker": true,
+      "microphone": true
+    },
+    "afterFixRequestedAfterOff": {
+      "speaker": false,
+      "microphone": false
+    },
+    "sourceStoppedInBoth": true,
+    "restorationDoesNotReenableMedia": true,
+    "deviceRequestsRemain": 1,
+    "nativeAfterDispose": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 1,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "profileRemoved": true
+  },
+  "gates": {
+    "latestFocusedModelsPassed": 189,
+    "latestFullCheckPassed": true,
+    "latestCoverage": {
+      "lines": 92.51,
+      "branches": 86.11,
+      "functions": 88.23
+    },
+    "latestHostedCI": {
+      "run": 46185765018,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "limits": [
+    "These are separate exact-artifact scoped controls, not one concatenated final qualification. The prior first503/permanent-capacity, transaction-port and ErrorStackData retention failures remain preserved.",
+    "No-SDK synchronous-versus-queued Error stack mechanism is causal evidence only; actual908 cancellation separately proves native retirement.",
+    "Pending-init off affects requested/effective snapshot cancellation, not healthy acknowledgement semantics or capture permission.",
+    "No natural8h,90min1000mixedstress, complete24class/repeated50-resource/platform/transport/finalpostmerge/adoption/workbench qualification or humanUAT claim."
+  ],
+  "privateEvidenceSHA256": {
+    "worker-load-fixed-native-r3/attempt-r1/results.json": "e67282de2eddcec21d05bb0847b283cac84091cb248ffa7e0cbfdc7d81541cff",
+    "worker-load-cancellation-native-r3/attempt-r1/results.json": "27662637e65cc489e74316edacfd62fcd8026969a7f5f776b9b406cdfec878e1",
+    "rebind-off-native-negative-r1/attempt-r1/results.json": "bca3b361f4317f15b3c7efb3f8a1d4ecfcdcf02402577b90e7c05b085006228a",
+    "rebind-off-native-fixed-r1/attempt-r1/results.json": "d7c3bc2c7d9ece234cb133f6d9d771159ae14c79c42d0169290cd2b25a2d14d3",
+    "native-self-recovery-20261128/worker-error-stack-mechanism-r1/results.json": "8b9e26fc9cef7b53d7220bf51eabd7af977d52616511a45e388a5ad4512f77d3"
+  }
+}

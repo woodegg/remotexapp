@@ -1,0 +1,690 @@
+{
+  "experiment": "P32",
+  "outcome": "pending",
+  "status": "Controlled native baseline/clock-only/buffer-only failures and combined positives. Not complete browser/fault/duration qualification.",
+  "environment": {
+    "kernelFamily": "Linux",
+    "architecture": "amd64",
+    "nativePulseProtocol": 35,
+    "syntheticSourceHz": 811,
+    "sampleRate": 48000,
+    "frameSamples": 960
+  },
+  "method": "Actual production sessionaudio package/private native domain. Four2s normal/paused/normal/paused windows per run; twelve identity-fenced30ms helper pauses in each fault window. Independent Pulse/parec/pacat/recorders keep running. Exact current-source positives have no phase observer or browser. Public runtime-only runner source claim is externally build/transfer pinned; it does not independently attest source from binary.",
+  "candidateSourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+  "runs": [
+    {
+      "label": "old-timer-60ms",
+      "phaseObserver": false,
+      "sourceSHA256": "d0f9fbd330ddb4ea0ea395d4e3312814c9f889dd0a67fd39da1cc81c899adcf7",
+      "helperSHA256": "d308cd76107600a72feb7b3b1d431b7727cd70309bb5e93f6f4a7205858fa39c",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708567,
+          "microphoneEnergy": 0.9999999993708564,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.981013298034668,
+            1.9887433052062988
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.23751933464448458,
+          "RMSRatio": 0.9670332987979962,
+          "queueDrops": 1,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.260562896728516,
+            30.324459075927734
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9810686111450195,
+            1.989351749420166
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9814293384552002,
+            1.9925072193145752
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.09911899565847335,
+          "RMSRatio": 0.964754970295123,
+          "queueDrops": 7,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.269861221313477,
+            30.41362762451172
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.981076955795288,
+            1.9894492626190186
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "5ee56c5a4a7367f23e0f3b80f7384023b316c7f06ca10f6f48a26103f2c3a244"
+    },
+    {
+      "label": "elapsed-clock-60ms",
+      "phaseObserver": false,
+      "sourceSHA256": "a9a0b3c796cef5856e954821644e469c8f8650dbbfbe8822062af028b1019b42",
+      "helperSHA256": "b0ce59fdda1d9aad47c24f7934c326d59e7829f6d92d11eef77a77b1c7d067ae",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9809463024139404,
+            1.9891397953033447
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.7591597926488826,
+          "RMSRatio": 0.9959301645442061,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.262231826782227,
+            30.42006492614746
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9812660217285156,
+            1.9899637699127197
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.9999999993708574,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.981170892715454,
+            1.9914493560791016
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708567,
+          "microphoneEnergy": 0.6805154228968521,
+          "RMSRatio": 0.999859721739849,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.258893966674805,
+            30.518770217895508
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9813873767852783,
+            1.9910502433776855
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "d776b83f99799fe9a87ea657225a65e9a18b4c32131bf4a6cd3a22f7ec6cbaa9"
+    },
+    {
+      "label": "old-timer-60ms-phase-observer",
+      "phaseObserver": true,
+      "sourceSHA256": "a0aeef9be50581a809bb6841dcf97faa0324180cff361617bfbf83f82e8a1100",
+      "helperSHA256": "6a2808e94343d379593e852cc179edcd2113689081a8d5528a4706dfc28ca451",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708567,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810702800750732,
+            1.9939486980438232
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.09339498978659828,
+          "RMSRatio": 0.9633228763582627,
+          "queueDrops": 3,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.26103973388672,
+            30.5020809173584
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9809720516204834,
+            1.9892890453338623
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.9999999993708565,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9808599948883057,
+            1.9919483661651611
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.20560547914876917,
+          "RMSRatio": 0.9698790721554227,
+          "queueDrops": 5,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.27057647705078,
+            30.471086502075195
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9810731410980225,
+            1.989830493927002
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "bd8605f4abc467a6e27b7a749f4789128378a451b5f7938d2486eafbf77c954d"
+    },
+    {
+      "label": "elapsed-clock-60ms-phase-observer",
+      "phaseObserver": true,
+      "sourceSHA256": "cdd1c858b586cd994e40088d69ed4bdfc1c3198e5494e88fff05b6789e28131c",
+      "helperSHA256": "50e4425b95b9246f19c53a9add11635e1c3ead6c3e30b1fd52d7ae2814239f9d",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810597896575928,
+            1.9915411472320557
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.8729093310204297,
+          "RMSRatio": 0.9981537057334476,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.26866912841797,
+            30.45344352722168
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9810945987701416,
+            1.990859031677246
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810829162597656,
+            1.992042064666748
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.7707304816508216,
+          "RMSRatio": 0.9987932215540863,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.237436294555664,
+            30.3494930267334
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.981125831604004,
+            1.9910612106323242
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "99833ec7d245eaffa12574128040b90bc87a9fd781b3223c72940bd9c499fdd6"
+    },
+    {
+      "label": "elapsed-clock-100ms-phase-observer",
+      "phaseObserver": true,
+      "sourceSHA256": "34dd0554bbf595d23464b150c83ab104c89c818f17d4eed5dc24ed3499be8f2e",
+      "helperSHA256": "deb5973b9cf468448bb1dcc5e864dcfbd597c0a69179b2d81c5ffb704055686a",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9812812805175781,
+            1.9809205532073975
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.26294708251953,
+            30.47966957092285
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9812865257263184,
+            1.979954481124878
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9809622764587402,
+            1.9800825119018555
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.260562896728516,
+            30.493497848510742
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9811177253723145,
+            1.978987455368042
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "66d4c72f7fee4eca9da24316da030532a26e87dcaa8b165b9e82871a7aa55ee7"
+    },
+    {
+      "label": "old-timer-100ms-phase-observer",
+      "phaseObserver": true,
+      "sourceSHA256": "c9de1821a7a8935b5de548144a16c01b8d56683f719ec286da956d03e9c3ad0f",
+      "helperSHA256": "db0ec059cdacd36e5cb5149f39d2c456d6ea35f851e2d4951056b6f9e0c64038",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708569,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810771942138672,
+            1.979935646057129
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.0424277762445572,
+          "RMSRatio": 0.979762329037382,
+          "queueDrops": 1,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.272483825683594,
+            30.498981475830078
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.981339454650879,
+            1.9796459674835205
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.981616497039795,
+            1.9799730777740479
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.4197305580575006,
+          "RMSRatio": 0.9590993671385889,
+          "queueDrops": 7,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.266761779785156,
+            30.49182891845703
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9809801578521729,
+            1.9800808429718018
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "c89da114b4dcbfb92bd31d3be28bba4296ee0f1cdbfbf5c7fc921f3ab8e9751e"
+    },
+    {
+      "label": "elapsed-clock-100ms-unobserved",
+      "phaseObserver": false,
+      "sourceSHA256": "baa92a8661835b78b3ee6a175dd89b8787266998eb2f992d93e6f5574d4e9edf",
+      "helperSHA256": "e69caad33d145ec2033b89a296cbebb4df5cc26f1c3faa5a60d5bd4c70fcbbce",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708565,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810409545898438,
+            1.9801080226898193
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708569,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.258655548095703,
+            30.462980270385742
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9810683727264404,
+            1.9878251552581787
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708567,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810447692871094,
+            1.9799575805664062
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.9999999993708574,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.270814895629883,
+            30.405521392822266
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9800565242767334,
+            1.980064868927002
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "d760e44809dd451ee3b9e33e6b92725764915a4e1e447eaaf3c0993e8747ff0a"
+    },
+    {
+      "label": "exact-current-source-unobserved",
+      "phaseObserver": false,
+      "sourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+      "helperSHA256": "457f86fc32e151e33c50a5f2f9c8b6fa1547f08820f1f869f9e079953b1aed78",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708572,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9812791347503662,
+            1.980198621749878
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.9999999993708565,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.266284942626953,
+            30.49635887145996
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9813432693481445,
+            1.9801273345947266
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708567,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810230731964111,
+            1.9801087379455566
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708564,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.269384384155273,
+            30.47776222229004
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.981112003326416,
+            1.9801068305969238
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "bdfcde83a5beb2a9cdd6352efbf66cabbeab14051d9b33ee98f9266fef7f8632"
+    },
+    {
+      "label": "public-runner-exact-source-prebuilt",
+      "phaseObserver": false,
+      "sourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+      "helperSHA256": "9d3e417d16b3cebeeac62ea02d9f4f66bf74a4d6a1a2087e2f07296d575d4573",
+      "cases": [
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708574,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9810099601745605,
+            1.979999303817749
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708565,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.259132385253906,
+            30.323505401611328
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9809741973876953,
+            1.9875998497009277
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": false,
+          "sourceEnergy": 0.9999999993708565,
+          "microphoneEnergy": 0.9999999993708567,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 0,
+          "pauseRangeMs": null,
+          "actualReceiverReadSpansSeconds": [
+            1.9816217422485352,
+            1.980180263519287
+          ],
+          "bindingsValid": true
+        },
+        {
+          "pauseInjected": true,
+          "sourceEnergy": 0.9999999993708572,
+          "microphoneEnergy": 0.9999999993708564,
+          "RMSRatio": 1.0,
+          "queueDrops": 0,
+          "pauseCount": 12,
+          "pauseRangeMs": [
+            30.267715454101562,
+            30.404329299926758
+          ],
+          "actualReceiverReadSpansSeconds": [
+            1.9810891151428223,
+            1.9801082611083984
+          ],
+          "bindingsValid": true
+        }
+      ],
+      "terminalMainPIDZero": true,
+      "helperAndProbeClosed": true,
+      "ownedDomainRemoved": true,
+      "rawReceiptSHA256": "926464d32c6211f5184187d70952eb505b335cd08af67c5b86420520224a2dc9"
+    }
+  ],
+  "limits": [
+    "Few-second synthetic native controls; no physical microphone or full browser/SDK/WSS path.",
+    "One-second spectral energy alone does not prove cross-segment phase continuity. Phase-observer controls also compare consecutive20ms phases.",
+    "Elapsed-clock60ms write data remains coherent, but native readback discontinuities remain. No direct Pulse underrun event was captured.",
+    "100ms is a native buffering request,40ms higher than60ms, not end-to-end hardware latency.",
+    "Full24 faults,privacy/retirement/resources,natural8h,separate90min1000ops and finalUAT remain pending."
+  ]
+}

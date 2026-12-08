@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-native-parent-statistics-control",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "9d51e577a21546e859d1641b16becd7c124ade84",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "coreBinarySHA256": "976219a65ea7fa2aaf695c22b64cc8aa61d71d19e57f2dd32d3207e3fe4de8a3",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9
+  },
+  "scope": "New immutable product, four actual HostAudio owner retirements and two Worker exits; retain released handles plus actual public audiochange playback receipts. Proves parent-statistics/native-Document boundary, not complete fifty-resource/24class/natural/stress or final release acceptance.",
+  "checks": [
+    {
+      "name": "owner-retirement-1",
+      "status": "passed",
+      "actualWorkerExit": false,
+      "captureRequests": 1,
+      "sourceAndProcessorPreservedDuringExit": true,
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.460023717645,
+          "expectedHz": 811,
+          "markerEnergyFraction": 0.99999993894906
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.829244019804,
+            "expectedHz": 1307,
+            "markerEnergyFraction": 0.9999999689633313
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "activeFrames": {
+        "workerFrames": 1,
+        "graphFrames": 1,
+        "requests": 1
+      },
+      "retiredFrames": {
+        "workerFrames": 1,
+        "graphFrames": 0,
+        "released": true,
+        "requests": 1
+      }
+    },
+    {
+      "name": "owner-retirement-2",
+      "status": "passed",
+      "actualWorkerExit": true,
+      "captureRequests": 2,
+      "sourceAndProcessorPreservedDuringExit": true,
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6364.423426549861,
+          "expectedHz": 822,
+          "markerEnergyFraction": 0.9999999383626187
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9965,
+            "rms": 6329.787058273235,
+            "expectedHz": 1314,
+            "markerEnergyFraction": 0.9893041592872714
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "activeFrames": {
+        "workerFrames": 1,
+        "graphFrames": 1,
+        "requests": 2
+      },
+      "retiredFrames": {
+        "workerFrames": 1,
+        "graphFrames": 0,
+        "released": true,
+        "requests": 2
+      }
+    },
+    {
+      "name": "owner-retirement-3",
+      "status": "passed",
+      "actualWorkerExit": false,
+      "captureRequests": 3,
+      "sourceAndProcessorPreservedDuringExit": true,
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.408081965806,
+          "expectedHz": 833,
+          "markerEnergyFraction": 0.9999999396647754
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9782,
+            "rms": 6355.977180624943,
+            "expectedHz": 1321,
+            "markerEnergyFraction": 0.9231558691122106
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "activeFrames": {
+        "workerFrames": 1,
+        "graphFrames": 1,
+        "requests": 3
+      },
+      "retiredFrames": {
+        "workerFrames": 1,
+        "graphFrames": 0,
+        "released": true,
+        "requests": 3
+      }
+    },
+    {
+      "name": "owner-retirement-4",
+      "status": "passed",
+      "actualWorkerExit": true,
+      "captureRequests": 4,
+      "sourceAndProcessorPreservedDuringExit": true,
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9002,
+          "rms": 6364.371127017709,
+          "expectedHz": 844,
+          "markerEnergyFraction": 0.9999999367591971
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9159,
+            "rms": 6354.576906300162,
+            "expectedHz": 1328,
+            "markerEnergyFraction": 0.8516267132691107
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "activeFrames": {
+        "workerFrames": 1,
+        "graphFrames": 1,
+        "requests": 4
+      },
+      "retiredFrames": {
+        "workerFrames": 1,
+        "graphFrames": 0,
+        "released": true,
+        "requests": 4
+      }
+    }
+  ],
+  "publicReceiptParentPrototypes": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "nativeAfterRetire": {
+    "AudioContext": 0,
+    "AudioWorkletNode": 0,
+    "blink::AudioWorkletMessagingProxy": 0,
+    "SharedWorker": 1,
+    "MessagePort": 1,
+    "MediaStreamAudioSourceNode": 0,
+    "MediaStream": 0,
+    "MediaStreamTrack": 0,
+    "GainNode": 0,
+    "AudioWorklet": 0,
+    "AudioDestinationNode": 0,
+    "HTMLDocument": 2
+  },
+  "postDiagnosticDOM": {
+    "documents": 2,
+    "nodes": 92,
+    "jsEventListeners": 35
+  },
+  "postDiagnosticHeap": {
+    "usedSize": 2650616,
+    "totalSize": 3670016,
+    "embedderHeapUsedSize": 515400,
+    "backingStorageSize": 829019
+  },
+  "postDiagnosticProcessMemoryKiB": {
+    "Rss": 1472776,
+    "Pss": 549438,
+    "Pss_Anon": 242828,
+    "Pss_File": 285290,
+    "Pss_Shmem": 21313,
+    "Private_Clean": 108656,
+    "Private_Dirty": 217560,
+    "Shared_Clean": 976196,
+    "Shared_Dirty": 170364,
+    "Anonymous": 350544,
+    "AnonHugePages": 0,
+    "LazyFree": 0,
+    "Swap": 0,
+    "SwapPss": 0,
+    "PssAnonPlusSwapPss": 242828
+  },
+  "postDiagnosticCompleteProcessFamily": true,
+  "postDiagnosticFDs": 546,
+  "postDiagnosticThreads": 153,
+  "pageErrors": [],
+  "gates": {
+    "focusedModelsPassed": 129,
+    "fullCheckPassed": true,
+    "coverage": {
+      "lines": 92.42,
+      "branches": 86.04,
+      "functions": 88.12
+    },
+    "hostedCI": {
+      "run": 46178047643,
+      "conclusion": "success"
+    }
+  },
+  "cleanup": {
+    "ownedAppStoppedVerified": true,
+    "privateBrowserProfileRemoved": true
+  },
+  "privateEvidenceSHA256": {
+    "driver": "fe77fb0894898be524bd99662c4d5e1ca2f52086d838cdb8ac0a0c67be8741a0",
+    "results": "c08f751d960e5f695492dc72ef0deda23368a8c5d47f6018c53a40491be2fa15",
+    "retiredHeap": "38362e938e3d27e4b3cd05dff4b33140ba5af8bea7f20648116efbacb1d61ada",
+    "samples": "1be89aeb624522b54c2b7bfb6150eccc518cfc805bbd5647502be46e00be8f0f"
+  },
+  "limits": [
+    "Earlier complete50/25 control on88 passes audio but FAILS Document retirement52; separate mechanism6to2 proof is not concatenated with this4/2 newproduct pass.",
+    "Public snapshots are copied before retention/publication, not just cleared during disposal; allfour retained receipts have parent prototypes. Capture-statistics parentcopy already existed.",
+    "No forcedGC during cycles/short natural idle; diagnosticGC only afterwards. This is not an8h natural or90min1000mixedstress sample.",
+    "Short process endpoints do not prove leak-free behavior or establish a long-term memory slope. Full repeated/resource/24class/platform/final-artifact/adoption/workbench/ONEhumanUAT gates remain."
+  ]
+}

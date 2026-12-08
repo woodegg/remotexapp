@@ -1,0 +1,30 @@
+{
+  "experiment": "P25",
+  "outcome": "pending",
+  "status": "Three-frame priming eliminates one interior gap in the controlled ordered-arrival replay. Rebuilt default native, long-run and resource qualification remain pending.",
+  "primaryVariable": "Immediate reading versus three complete frames of priming; both controls use the same eight-frame queue and arrival timeline.",
+  "scope": "Forty virtual20ms ticks, ordered two-frame bursts on ticks0 and3 of each four-tick cycle. Uses the production playout method, not physical scheduling or Pulse.",
+  "cases": {
+    "immediate": {
+      "dropped-frames/op": 0.0,
+      "interior-gaps/op": 1.0,
+      "output-frames/op": 39.0,
+      "startup-ms/op": 0.0
+    },
+    "three-frame-prime": {
+      "dropped-frames/op": 0.0,
+      "interior-gaps/op": 0.0,
+      "output-frames/op": 37.0,
+      "startup-ms/op": 60.0
+    }
+  },
+  "candidateSourceSHA256": "48b3ec70b402712284bbc05605e554955b0893f786a06d613bde7a9e622b4e62",
+  "benchmarkSourceSHA256": "ea6c7542d51416207f4854a8fe41806c94c8d2be550a0b633fd7cbb0434d0e66",
+  "harnessSHA256": "fe8bf75d36851d2cb706eedc4740a99722ce66b3379f8d57827bd3e0821d27b8",
+  "limits": [
+    "This replay starts at60ms rather than0ms; fewer frames leave within the same finite window because priming retains lookahead.",
+    "Queue capacity5-to8, native writer latency20-to60ms and SDK batch admission are separate changes, not isolated by this control.",
+    "An eight-frame queue is160ms of PCM; true overload still drops whole old packets.",
+    "No claim of lossless transport, total hardware latency or full native recovery qualification."
+  ]
+}

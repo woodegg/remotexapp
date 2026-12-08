@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-scoped-module-recovery-with-open-cancellation-resource-finding",
+  "releaseQualified": false,
+  "artifacts": {
+    "oldProduct": "9d51e577a21546e859d1641b16becd7c124ade84",
+    "oldCoreSHA256": "976219a65ea7fa2aaf695c22b64cc8aa61d71d19e57f2dd32d3207e3fe4de8a3",
+    "interimProduct": "3bfac1098bc5684284394db1f236808ba4a0e051",
+    "interimCoreSHA256": "ef1819a28e995596228c4ec6f14859a366e405675e99726ffe894127f7a7b3e4",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9,
+    "fixedProduct": "584bbc4dbb0bda20d0c5359ff3752210de44268f",
+    "fixedCoreSHA256": "44cf4f42263ff734c0ffe899a4c5e6b77e52e06485764e1f8aafa4af09c58f48",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0"
+  },
+  "oldReproduction": {
+    "initialSingleHTTP503": {
+      "initialActionSucceededWithoutCallerRetry": false,
+      "backendHealthyAfterFault": true,
+      "deviceRequests": 0
+    },
+    "activeOutage": {
+      "faultSeconds": 50.106457661953755,
+      "verifiedHTTP503": 3,
+      "automaticRecovery": false,
+      "secondsAfterRestoration": 45.1666314820759,
+      "workerExhausted": true
+    }
+  },
+  "interimResult": {
+    "initialAutomaticAcquisition": true,
+    "freshMicrophoneAndSpeaker": true,
+    "deviceRequests": 1,
+    "wholeAttempt": "failed-native-resource-gate",
+    "nativeAfterDispose": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "root": "retained returned interest -> setSpeaker closure -> acquisition transaction lexical context -> closed MessagePort",
+    "activeOutageReached": false
+  },
+  "repair": "Separate returned handle creation from uncertain-registration scope; known errors use owned cancellable bounded backoff without spending/resetting unknown probe budgets. Exact new product passes both native functional/resource controls; final full qualification remains pending.",
+  "rawEvidence": {
+    "oldResults": {
+      "sha256": "7174bc4f9ed68c480299100ff1ee6bc52974049b91b83e8daa13f41caa26828c",
+      "private": true
+    },
+    "interimResults": {
+      "sha256": "742d24644696f7b8de2986fcc65fa5dd788fd830c55fe2f804badc0cd355d748",
+      "private": true
+    },
+    "retiredHeap": {
+      "sha256": "c25e141430515e84ac6e224f34f9c8db2d64f1e09394b24836e53af88e20eb82",
+      "private": true
+    },
+    "portRetainers": {
+      "sha256": "245de1f591351da199309b66c15686bf0b1cb34cef0b518437576176b4251edf",
+      "private": true
+    },
+    "fixedResults": {
+      "private": true,
+      "sha256": "fdbf462dc81690a9af73e47a638cd8fdb15819358aa3a7668c46c4e70dcd7c00"
+    },
+    "cancelledResults": {
+      "private": true,
+      "sha256": "67e35a02c5ec5e16bc6043f5ea0474c929462c2f75e478d23c68acff5f3ed31c"
+    },
+    "cancelledRetainers": {
+      "private": true,
+      "sha256": "edc7721febf29f6059ee3715b876a5897927016dd6fda9042967bf299647d2e1"
+    },
+    "stackMechanism": {
+      "private": true,
+      "sha256": "8b9e26fc9cef7b53d7220bf51eabd7af977d52616511a45e388a5ad4512f77d3"
+    }
+  },
+  "fixedResult": {
+    "initialAutomaticAcquisition": true,
+    "initialFreshAudio": {
+      "name": "initial-failure-fresh-data-after-automatic-acquisition",
+      "status": "passed",
+      "mic": [
+        {
+          "frames": 24000,
+          "peak": 9001,
+          "rms": 6235.0440727525465,
+          "expectedHz": 813,
+          "markerEnergyFraction": 0.8793310695516806
+        }
+      ],
+      "speaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9001,
+            "rms": 6364.667078979858,
+            "expectedHz": 990,
+            "markerEnergyFraction": 0.9999999741886302
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "requests": 1
+    },
+    "activeOutage": {
+      "faultSeconds": 50.15709200000856,
+      "verifiedHTTP503Requests": 6,
+      "automaticRecovery": true,
+      "secondsAfterRestoration": 29.249445218010806,
+      "freshMicrophone": [
+        {
+          "frames": 24000,
+          "peak": 9000,
+          "rms": 6363.603464390282,
+          "expectedHz": 1117,
+          "markerEnergyFraction": 0.9999999368625104
+        }
+      ],
+      "freshSpeaker": {
+        "freshWindows": [
+          {
+            "frames": 24000,
+            "peak": 9000,
+            "rms": 6363.516001819801,
+            "expectedHz": 1430,
+            "markerEnergyFraction": 0.9999999681348244
+          }
+        ],
+        "duringStall": null,
+        "actualStall": null
+      },
+      "deviceRequests": 1,
+      "workerExhausted": false
+    },
+    "nativeAfterDispose": {
+      "initial-once": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      },
+      "active-outage": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "MediaStreamAudioSourceNode": 0,
+        "MediaStream": 0,
+        "MediaStreamTrack": 0,
+        "GainNode": 0,
+        "AudioWorklet": 0,
+        "AudioDestinationNode": 0,
+        "HTMLDocument": 2
+      }
+    },
+    "profileCleanup": {
+      "initial-once": true,
+      "active-outage": true
+    },
+    "scope": "Two independent real sandboxed Chrome profiles; native GC only after each completed fault interval. Synthetic devices/private owned fixture. Not complete24-class, repeated50-resource, natural8h/stress or release acceptance."
+  },
+  "additionalCancellationFinding": {
+    "productCommit": "584bbc4dbb0bda20d0c5359ff3752210de44268f",
+    "functionalPendingReleasePassed": true,
+    "actualScriptHTTP503": 2,
+    "captureRequests": 0,
+    "lateInterestCreated": false,
+    "wholeAttempt": "failed-native-resource-gate",
+    "nativeAfterDispose": {
+      "AudioContext": 0,
+      "AudioWorkletNode": 0,
+      "blink::AudioWorkletMessagingProxy": 0,
+      "SharedWorker": 1,
+      "MessagePort": 2,
+      "MediaStreamAudioSourceNode": 0,
+      "MediaStream": 0,
+      "MediaStreamTrack": 0,
+      "GainNode": 0,
+      "AudioWorklet": 0,
+      "AudioDestinationNode": 0,
+      "HTMLDocument": 2
+    },
+    "root": "retained Host release reason -> audio controller -> cached rejected ready -> ErrorStackData raw native callback receiver -> failed SharedWorker/logical MessagePorts",
+    "noSDKMechanism": {
+      "synchronousRejection": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 1,
+        "MessagePort": 1,
+        "HTMLDocument": 2
+      },
+      "queuedSeparateRejectionFactory": {
+        "AudioContext": 0,
+        "AudioWorkletNode": 0,
+        "blink::AudioWorkletMessagingProxy": 0,
+        "SharedWorker": 0,
+        "MessagePort": 0,
+        "HTMLDocument": 1
+      },
+      "scope": "Mechanism only; not repaired product acceptance."
+    },
+    "next": "Exact new product must pass cancelled acquisition retirement after queued rejection factory; final-owner unknown-probe regression separately red then186focused green."
+  }
+}

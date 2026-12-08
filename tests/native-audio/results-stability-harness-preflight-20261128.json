@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-two-independent-stability-harness-preflights",
+  "releaseQualified": false,
+  "artifact": {
+    "productCommit": "c516302fc1293a139bd6b63c116d96756e56670b",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "coreSHA256": "140dc386592102c1cf516ca251cdb135e6cb6797242660af762663a788e6478a",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88",
+    "workerProtocol": 10,
+    "bootstrapRegistry": 9
+  },
+  "scope": "Actual immutable Core/default bundled SDK/Kasm, two real browser documents and three Viewers using Mousepad, Microsoft Edge and KWrite; synthetic private Pulse. Two independent completed short attempts qualify long-harness instrumentation and actual application phases, not natural stability duration.",
+  "method": {
+    "headed": true,
+    "sandboxEnabled": true,
+    "actualAudioReadbackBothDirections": true,
+    "actualCanvasVarianceChecks": true,
+    "actualBidirectionalClipboard": true,
+    "browserFamilyQualifiedByPIDStartTimeAndProfile": true,
+    "backendAccounting": "Entire dedicated project-fixture Linux UID, including account services; privileged read-only sampler excludes itself.",
+    "resourceCounters": [
+      "PSS",
+      "PSS_Anon",
+      "SwapPss",
+      "RSS",
+      "JS heap",
+      "DOM",
+      "listeners",
+      "FDs",
+      "threads",
+      "capture count",
+      "socket count"
+    ],
+    "gcDuringDeclaredInterval": false,
+    "nativeDiagnosticGCOnlyAfterDeclaredInterval": true,
+    "plannedFaultInjection": false
+  },
+  "attempts": [
+    {
+      "attempt": "preflight-r1",
+      "status": "passed-scoped-long-harness-preflight",
+      "durationSeconds": 180.87256478797644,
+      "resourceSamples": 11,
+      "actualFunctionalProbes": 6,
+      "checks": [
+        {
+          "name": "three-real-templates-including-Edge-two-documents-share-one-mux-and-source",
+          "status": "passed",
+          "templates": [
+            "mousepad",
+            "edge",
+            "kwrite"
+          ],
+          "documents": 2,
+          "viewers": 3
+        },
+        {
+          "name": "declared-interval-completed-with-actual-data-and-readable-resources",
+          "status": "passed",
+          "elapsedSeconds": 180.87256478797644,
+          "samples": 11,
+          "functionalProbes": 6
+        },
+        {
+          "name": "post-interval-live-page-native-retirement",
+          "status": "passed",
+          "counts": {
+            "document-a": {
+              "AudioContext": 0,
+              "AudioWorkletNode": 0,
+              "blink::AudioWorkletMessagingProxy": 0,
+              "SharedWorker": 1,
+              "MessagePort": 1,
+              "MediaStreamAudioSourceNode": 0,
+              "MediaStream": 0,
+              "MediaStreamTrack": 0,
+              "GainNode": 0,
+              "AudioWorklet": 0,
+              "AudioDestinationNode": 0,
+              "HTMLDocument": 2
+            },
+            "document-b": {
+              "AudioContext": 0,
+              "AudioWorkletNode": 0,
+              "blink::AudioWorkletMessagingProxy": 0,
+              "SharedWorker": 1,
+              "MessagePort": 1,
+              "MediaStreamAudioSourceNode": 0,
+              "MediaStream": 0,
+              "MediaStreamTrack": 0,
+              "GainNode": 0,
+              "AudioWorklet": 0,
+              "AudioDestinationNode": 0,
+              "HTMLDocument": 2
+            }
+          }
+        }
+      ],
+      "speakerOnlySampled": false,
+      "allOffSampled": true,
+      "nativeAfterDeclaredIntervalAndDisposal": {
+        "document-a": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        },
+        "document-b": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        }
+      },
+      "cleanup": {
+        "removed": true,
+        "exactProfileProcessMatches": 0
+      },
+      "shortEndpointsNotSlope": [
+        {
+          "elapsedSeconds": 0,
+          "activeAudio": true,
+          "microphoneEnabled": true,
+          "hidden": false,
+          "browserTotalsKiB": {
+            "Rss": 2136180,
+            "Pss": 688344,
+            "Pss_Anon": 339829,
+            "SwapPss": 0,
+            "PssAnonPlusSwapPss": 339829
+          },
+          "backendTotalsKiB": {
+            "Rss": 1698316,
+            "Pss": 714490,
+            "Pss_Anon": 302063,
+            "SwapPss": 12020,
+            "PssAnonPlusSwapPss": 314083
+          },
+          "browserFDs": 806,
+          "backendFDs": 896
+        },
+        {
+          "elapsedSeconds": 180.87256478797644,
+          "activeAudio": true,
+          "microphoneEnabled": true,
+          "hidden": false,
+          "browserTotalsKiB": {
+            "Rss": 1873248,
+            "Pss": 671864,
+            "Pss_Anon": 323338,
+            "SwapPss": 0,
+            "PssAnonPlusSwapPss": 323338
+          },
+          "backendTotalsKiB": {
+            "Rss": 1658140,
+            "Pss": 716520,
+            "Pss_Anon": 299095,
+            "SwapPss": 12020,
+            "PssAnonPlusSwapPss": 311115
+          },
+          "browserFDs": 678,
+          "backendFDs": 868
+        }
+      ],
+      "privateResultsSHA256": "fab8205a078a8308f4c212bff1b08d3122cae525e60d4082e41b1f4d1eec623d",
+      "privateSamplesSHA256": "932341a40c3e1834d29d1b15c4e9bbeeba742560bad3f8f4f56371106f787bb4"
+    },
+    {
+      "attempt": "preflight-r2",
+      "status": "passed-scoped-long-harness-preflight",
+      "durationSeconds": 120.29755860299338,
+      "resourceSamples": 8,
+      "actualFunctionalProbes": 4,
+      "checks": [
+        {
+          "name": "three-real-templates-including-Edge-two-documents-share-one-mux-and-source",
+          "status": "passed",
+          "templates": [
+            "mousepad",
+            "edge",
+            "kwrite"
+          ],
+          "documents": 2,
+          "viewers": 3
+        },
+        {
+          "name": "declared-interval-completed-with-actual-data-and-readable-resources",
+          "status": "passed",
+          "elapsedSeconds": 120.29755860299338,
+          "samples": 8,
+          "functionalProbes": 4
+        },
+        {
+          "name": "post-interval-live-page-native-retirement",
+          "status": "passed",
+          "counts": {
+            "document-a": {
+              "AudioContext": 0,
+              "AudioWorkletNode": 0,
+              "blink::AudioWorkletMessagingProxy": 0,
+              "SharedWorker": 1,
+              "MessagePort": 1,
+              "MediaStreamAudioSourceNode": 0,
+              "MediaStream": 0,
+              "MediaStreamTrack": 0,
+              "GainNode": 0,
+              "AudioWorklet": 0,
+              "AudioDestinationNode": 0,
+              "HTMLDocument": 2
+            },
+            "document-b": {
+              "AudioContext": 0,
+              "AudioWorkletNode": 0,
+              "blink::AudioWorkletMessagingProxy": 0,
+              "SharedWorker": 1,
+              "MessagePort": 1,
+              "MediaStreamAudioSourceNode": 0,
+              "MediaStream": 0,
+              "MediaStreamTrack": 0,
+              "GainNode": 0,
+              "AudioWorklet": 0,
+              "AudioDestinationNode": 0,
+              "HTMLDocument": 2
+            }
+          }
+        }
+      ],
+      "speakerOnlySampled": true,
+      "allOffSampled": true,
+      "nativeAfterDeclaredIntervalAndDisposal": {
+        "document-a": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        },
+        "document-b": {
+          "AudioContext": 0,
+          "AudioWorkletNode": 0,
+          "blink::AudioWorkletMessagingProxy": 0,
+          "SharedWorker": 1,
+          "MessagePort": 1,
+          "MediaStreamAudioSourceNode": 0,
+          "MediaStream": 0,
+          "MediaStreamTrack": 0,
+          "GainNode": 0,
+          "AudioWorklet": 0,
+          "AudioDestinationNode": 0,
+          "HTMLDocument": 2
+        }
+      },
+      "cleanup": {
+        "removed": true,
+        "exactProfileProcessMatches": 0
+      },
+      "shortEndpointsNotSlope": [
+        {
+          "elapsedSeconds": 0,
+          "activeAudio": true,
+          "microphoneEnabled": true,
+          "hidden": false,
+          "browserTotalsKiB": {
+            "Rss": 2128588,
+            "Pss": 695603,
+            "Pss_Anon": 331353,
+            "SwapPss": 0,
+            "PssAnonPlusSwapPss": 331353
+          },
+          "backendTotalsKiB": {
+            "Rss": 1802780,
+            "Pss": 718555,
+            "Pss_Anon": 306251,
+            "SwapPss": 12020,
+            "PssAnonPlusSwapPss": 318271
+          },
+          "browserFDs": 807,
+          "backendFDs": 901
+        },
+        {
+          "elapsedSeconds": 120.29755860299338,
+          "activeAudio": true,
+          "microphoneEnabled": true,
+          "hidden": true,
+          "browserTotalsKiB": {
+            "Rss": 1854264,
+            "Pss": 657826,
+            "Pss_Anon": 315750,
+            "SwapPss": 0,
+            "PssAnonPlusSwapPss": 315750
+          },
+          "backendTotalsKiB": {
+            "Rss": 1766920,
+            "Pss": 722534,
+            "Pss_Anon": 304265,
+            "SwapPss": 12020,
+            "PssAnonPlusSwapPss": 316285
+          },
+          "browserFDs": 680,
+          "backendFDs": 871
+        }
+      ],
+      "privateResultsSHA256": "104f87f8e4faadaa9badf5d5fd5ea84f2dd95e7a57835aa567ad351481f18608",
+      "privateSamplesSHA256": "6a9fed2421a4c192eede423b6e28500074b074333d012b82305276e87b16304d"
+    }
+  ],
+  "limits": [
+    "Neither 180-second nor120-second completion constitutes natural8h or mixed90min/1000-operation acceptance. Attempts remain independent.",
+    "Short first/last proportional-memory endpoints are observations, not long-term leak-free proof or an extrapolated allocation slope.",
+    "Browser virtual audio readback does not qualify physical hardware/acoustics, other operating systems or WAN ingress.",
+    "Current exact product natural8h, independent mixed fault stress, resource review, remaining finite boundaries and final candidate/UAT gates remain."
+  ]
+}

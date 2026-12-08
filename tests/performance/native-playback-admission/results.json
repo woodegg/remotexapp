@@ -1,0 +1,101 @@
+{
+  "experiment": "P28",
+  "outcome": "pending",
+  "status": "Actual coordinator control reproduces one avoidable cross-route eviction; direct admission preserves all16 first-route frames without enlarging any queue. Default native/fault/resource/long qualification pending.",
+  "primaryVariable": "Enqueue and evict before checking current route credits versus direct delivery before allocating unsent FIFO space. Same eight unsent, eight per-route outstanding and24 aggregate credits.",
+  "baselineCommit": "3d26a20d72204f8e46a9a552a5a7903f17d8dee5",
+  "baselineSourceSHA256": "7a2144abc7f145f782fd38e079f7305bc445ba60fd3e8b0e7f2903f823151856",
+  "candidateSourceSHA256": "0b29d7ff80094b595ffcb81581eab6ee3acbfe553410a4c701b9b68d554be0d2",
+  "harnessSHA256": "a9b4d4d891ae46c739e88716c89eca7b7a05120207696aabd519bf3580c9a0bc",
+  "cases": {
+    "enqueue-before-admission": {
+      "pendingBefore": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "pendingAfter": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "droppedFrames": 1,
+      "firstRouteOrder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "otherRouteDeliveredFrames": 16,
+      "remainingPendingFrames": 0
+    },
+    "admit-before-enqueue": {
+      "pendingBefore": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "pendingAfter": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "droppedFrames": 0,
+      "firstRouteOrder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "otherRouteDeliveredFrames": 16,
+      "remainingPendingFrames": 0
+    }
+  },
+  "limits": [
+    "Deterministic production-code replay; no browser, Pulse, scheduler or network.",
+    "Does not attribute all observed native speaker/microphone impairments to this admission defect.",
+    "No larger buffers, age cap, protocol, host API, permission or heartbeat change. Sustained overload can still drop complete frames."
+  ]
+}

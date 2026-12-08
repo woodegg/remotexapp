@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "passed-module-controls-not-native-or-release-qualified",
+  "releaseQualified": false,
+  "baselineProductCommit": "b0f33e3f5b1c4aa870b79ce7bd1342fb3a9c1fb7",
+  "workerProtocol": 10,
+  "sourceSHA256": {
+    "cmd/remotexappd/web/sdk/audio-coordinator.js": "01108e0bf9ec077311c9b6aba9ee8a8297f533065c95334eb6970666dd800e8c",
+    "cmd/remotexappd/web/sdk/audio-worklet.js": "b822823e42a2d123e655c3092a941b3acbb15dd0ca611aac9928a083ce7f4bef",
+    "cmd/remotexappd/web/sdk/remotexapp-audio.js": "bcf20317584ab74c809ff706b81256f46d5105ed3a627687d9298678bbd805f5",
+    "cmd/remotexappd/web/sdk/audio-coordinator.test.mjs": "d9c31115d586d8c49a1ed15b957973135082f9809959be285e0404c022e5b554",
+    "cmd/remotexappd/web/sdk/audio-worklet.test.mjs": "680ee0151ddc43b41b3bfbf8608bd20a1a41b063686c9ae8bc68ebfb5e9e7a5d",
+    "cmd/remotexappd/web/sdk/audio-recovery.test.mjs": "60c8529c488a052db672fb247f3c83c2911a89639f479dcce097919a0042885a",
+    "cmd/remotexappd/web/sdk/remotexapp-audio.test.mjs": "4b216b521697ab0b5ad712a0a4de5f57407583b61b7821645af0323111b31dbc"
+  },
+  "focusedTests": 115,
+  "checks": [
+    "capture-data-and-current-delivery-credits-use-media-not-document-port",
+    "partial-old-PCM-and-old-delivery-rejected-after-rebind",
+    "actual-MessageChannels-send24freshframes-with-document-control-receiver-held",
+    "capture-channel-error-retains-source-processor-and-mux",
+    "silent-capture-endpoint-close-recovers-using-existing-starved-credit-statistics",
+    "silent-playback-endpoint-close-recovers-using-incomingPCM-and-consumed-credits",
+    "direct-media-cannot-refresh-an-unresponsive-document-capture-owner",
+    "wrong-peer-token-and-delivery-ACK-cannot-authorize-capture",
+    "rebind-publishes-pending-rather-than-stale-effective-mic",
+    "off-and-late-old-media-callback-cannot-restart-capture"
+  ],
+  "bounds": {
+    "captureCredits": 8,
+    "speakerFramesPerStream": 8,
+    "speakerAggregateCredits": 64,
+    "silentChannelStarvationMilliseconds": 3000,
+    "captureConsecutiveStarvedFrames": 150,
+    "unresponsiveDocumentAuthorityMilliseconds": 5000,
+    "newNetworkHeartbeatMessages": 0
+  },
+  "privateEvidenceSHA256": {
+    "capture-media-gates-r1/red.log": "c2d9db4b6db7c1e5ecf115aed5b4bd501ad87540e8de66b7a5abc79913e405e3",
+    "capture-media-gates-r1/silent-close-red.log": "800652ad349992c3b92c18d85dad574eab2eb2ac83a80e378225f09c53b023db",
+    "capture-media-gates-r1/owner-heartbeat-red.log": "952f2574e3288a84e430245b1160cf247cbb052ec99f5c3ec63b4bc34a700af3",
+    "capture-media-gates-r1/healthy-bootstrap-red.log": "2adbb883cf9b14cdd1d93998e28a6a17a96b8663d667a726801acc1e1d9fe07c",
+    "capture-media-gates-r1/green-r5.log": "78f2fa1048e0bae767c350eebbe1f13381da410bb27916854840c93750e4c0ab",
+    "capture-media-gates-r1/check.log": "809a6d4658252ff97f3352ae51fa7d68430f15789e60fd02e852a01388ab6183",
+    "capture-media-gates-r1/parallel-sdk-a.log": "165a325ff8579bd76bdfd4bab73ecb944d8eb8a06bc0aa7dd3478c8b9a5654a5",
+    "capture-media-gates-r1/parallel-sdk-b.log": "43a3ee26b6fb8115e20974136c2b2a54878381f70299b1f3d687b5caab97dd17",
+    "capture-media-gates-r2/check.log": "46abad2fb2ada4ab6569cff57e3b5a06720a24b96ac03dca0f0d9a4f1e7ce929",
+    "capture-media-gates-r2/check-result.json": "c59a878c44472d368c9c443836462eebbdbdaa7a652da05ac40d1e0065970899",
+    "capture-media-gates-r2/coverage.log": "f2185e2dea7b76528058b263ed0d1ab8ca83bd127c1f1151474b0a08d6410bb0",
+    "capture-media-gates-r2/coverage-result.json": "4ca566f1dff1ec43602135e8f3e0f9820cf26721c119b6b008a0229e8f772b19"
+  },
+  "verification": {
+    "fullCheck": "passed-privateTmp-nonroot",
+    "coverage": {
+      "passed": true,
+      "lines": 92.33,
+      "branches": 86.12,
+      "functions": 88.0
+    },
+    "nativeImmutableArtifact": "pending",
+    "natural8hours": "not-started",
+    "stress90min1000operations": "not-started"
+  },
+  "harnessCorrection": {
+    "invalidBehavior": "25ms acceleration applied to healthy initialization as well as known-dead fake bootstraps",
+    "deterministicFault": "60ms valid replacement response exhausts both model recovery names under invalid deadline",
+    "correctedBehavior": "Accelerate only attachment to a known terminated/hung model bootstrap; healthy initialization retains the actual7000ms production deadline",
+    "productionDeadlineChanged": false,
+    "firstFullCheck": "failed-one-multidocument-silent-exit-case; retained",
+    "originalFailureStateCaptured": false,
+    "originalFailureCauseDefinitivelyProved": false,
+    "independentlyProvenHarnessDefect": true
+  },
+  "limits": [
+    "Module and actual Node MessageChannel controls are not browser/Pulse qualification.",
+    "Most recent actual native artifact remains038e/Worker8; no Worker10 Core has yet been qualified.",
+    "Actual frozen-owner handoff, endpoint retirement/native heaps, full24class/clipboard boundaries, resources, natural/stress/platform/final artifact/adoption/workbench and one final human UAT remain open."
+  ]
+}

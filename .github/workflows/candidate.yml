@@ -12,7 +12,11 @@ concurrency:
 
 jobs:
   candidate:
-    runs-on: ubuntu-latest
+    # CGO links the builder's native startup objects. Keep the oldest supported
+    # Ubuntu/CPU baseline even when ubuntu-latest moves to a newer distribution.
+    runs-on: ubuntu-24.04
+    env:
+      GOAMD64: v1
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
@@ -22,7 +26,7 @@ jobs:
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27.4"
           cache: true
@@ -32,9 +36,30 @@ jobs:
           node-version: "22.x"
       - name: Install native and web build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes libx11-dev libxtst-dev libxdo-dev ripgrep rsync \
-            xvfb xclip dbus-x11 xfce4-clipman
+          # A regional mirror stalled downloads before any release check ran.
+          # Keep Ubuntu's signed packages and baseline; use its official HTTPS origin.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name, origin in [('apt-mirrors.txt', 'archive.ubuntu.com'),
+                               ('apt-security-mirrors.txt', 'security.ubuntu.com')]:
+              path = Path('/etc/apt') / name
+              if path.is_file():
+                  path.write_text('https://' + origin + '/ubuntu/\n')
+          for path in [Path('/etc/apt/sources.list'),
+                       *Path('/etc/apt/sources.list.d').glob('*.sources'),
+                       *Path('/etc/apt/sources.list.d').glob('*.list')]:
+              if path.is_file():
+                  original = path.read_text()
+                  updated = re.sub(r'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu/?',
+                                   'https://archive.ubuntu.com/ubuntu/', original)
+                  if updated != original:
+                      path.write_text(updated)
+          PY
+          apt_options=(-o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+          sudo apt-get "${apt_options[@]}" update
+          sudo apt-get "${apt_options[@]}" install --yes libx11-dev libxtst-dev libxdo-dev ripgrep rsync \
+            xvfb xclip dbus-x11 xfce4-clipman xfce4-settings libglib2.0-bin
           npm install --global esbuild@0.20.1
       - name: Mark candidate start
         run: printf 'CANDIDATE_STARTED_AT=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"

@@ -1,0 +1,32 @@
+{
+  "experiment": "P24",
+  "sourceCommit": "6ffec4adf8637b6406b4c6302a4ef5dc2e99fc7b",
+  "scope": "Owned loopback, nine stopped synthetic runtimes, warm pagecache. No audio active; unrelated media changes inactive. Read characters do not imply physical disk reads.",
+  "instanceCount": 9,
+  "componentPayloadBytes": 14524308,
+  "componentFiles": 86,
+  "cases": {
+    "/api/version": {
+      "samples": 3,
+      "medianWallSeconds": 0.008273899999949208,
+      "medianCPUSeconds": 0.0,
+      "medianReadCharacterBytes": 179,
+      "physicalReadBytes": 0
+    },
+    "instance": {
+      "samples": 3,
+      "medianWallSeconds": 0.13389530099993863,
+      "medianCPUSeconds": 0.14,
+      "medianReadCharacterBytes": 14538879,
+      "physicalReadBytes": 0
+    },
+    "/api/instances": {
+      "samples": 3,
+      "medianWallSeconds": 1.111183601000448,
+      "medianCPUSeconds": 1.2,
+      "medianReadCharacterBytes": 130848233,
+      "physicalReadBytes": 0
+    }
+  },
+  "nativeAfter": null
+}

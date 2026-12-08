@@ -1,0 +1,345 @@
+{
+  "experiment": "P34",
+  "outcome": "pending",
+  "scope": "Equivalent-bound short native controls, not exact new full-product or long qualification. Synthetic847Hz/48kHz/20ms frames; no browser or user microphone.",
+  "sourcePolicy": {
+    "original": {
+      "queue": 8,
+      "prime": 3
+    },
+    "q12p6": {
+      "queue": 12,
+      "prime": 6
+    },
+    "q16p10": {
+      "queue": 16,
+      "prime": 10
+    },
+    "all": {
+      "maximumCatchupFrames": 8,
+      "nativeLatencyRequestMs": 100
+    }
+  },
+  "method": "Three requested replay delays0/7/13ms, two repetitions, normal/captured timings. Two overlapping3s captures per trial with actual coverage>=5.7s; not concatenated into a claimed6s recording. Independent startup observation is relative to scheduled replay, not hardware delay.",
+  "runs": [
+    {
+      "platform": "linux-1",
+      "sourcePolicyBaseCommit": "6959016714e944fdd5d796d7c0ff87dbcc5a43a3",
+      "trials": 36,
+      "observations": {
+        "original-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.999999940634642,
+          "minimumStartup": 0.10500502586364746,
+          "maximumStartup": 0.12119412422180176
+        },
+        "q12p6-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406346496,
+          "minimumStartup": 0.16343116760253906,
+          "maximumStartup": 0.17984676361083984
+        },
+        "q16p10-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406347582,
+          "minimumStartup": 0.24187254905700684,
+          "maximumStartup": 0.25466108322143555
+        },
+        "original-captured": {
+          "count": 6,
+          "drops": 12,
+          "gaps": 9,
+          "minimumEnergy": 0.8828527746372077,
+          "minimumStartup": 0.14332365989685059,
+          "maximumStartup": 0.15641403198242188
+        },
+        "q12p6-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406347562,
+          "minimumStartup": 0.2196955680847168,
+          "maximumStartup": 0.23813867568969727
+        },
+        "q16p10-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.999999940634914,
+          "minimumStartup": 0.26075291633605957,
+          "maximumStartup": 0.2767317295074463
+        }
+      },
+      "originalProcessIdentitiesGone": 144,
+      "mediaProcessesRemaining": 0,
+      "privateIndependentProofSHA256": "cf55285cd87e6e0ec6f2df2c031679ec5bf845fd34ba3c5b626badd9273554da"
+    },
+    {
+      "platform": "linux-2",
+      "sourcePolicyBaseCommit": "6959016714e944fdd5d796d7c0ff87dbcc5a43a3",
+      "trials": 36,
+      "observations": {
+        "original-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406352118,
+          "minimumStartup": 0.08977103233337402,
+          "maximumStartup": 0.11086440086364746
+        },
+        "q12p6-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406346496,
+          "minimumStartup": 0.1568307876586914,
+          "maximumStartup": 0.1729891300201416
+        },
+        "q16p10-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406347562,
+          "minimumStartup": 0.2343132495880127,
+          "maximumStartup": 0.25333189964294434
+        },
+        "original-captured": {
+          "count": 6,
+          "drops": 12,
+          "gaps": 9,
+          "minimumEnergy": 0.8828527747468168,
+          "minimumStartup": 0.1383974552154541,
+          "maximumStartup": 0.15671443939208984
+        },
+        "q12p6-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406347558,
+          "minimumStartup": 0.21529769897460938,
+          "maximumStartup": 0.23767328262329102
+        },
+        "q16p10-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.999999940634757,
+          "minimumStartup": 0.2629661560058594,
+          "maximumStartup": 0.27690649032592773
+        }
+      },
+      "originalProcessIdentitiesGone": 144,
+      "mediaProcessesRemaining": 0,
+      "privateIndependentProofSHA256": "36672a08086c021037f20f9b52cca8d329ba20e7399a63fbeda9a1c3a68f8294"
+    },
+    {
+      "platform": "linux-3",
+      "sourcePolicyBaseCommit": "6959016714e944fdd5d796d7c0ff87dbcc5a43a3",
+      "trials": 36,
+      "observations": {
+        "original-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406352144,
+          "minimumStartup": 0.10132646560668945,
+          "maximumStartup": 0.12149357795715332
+        },
+        "q12p6-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406346496,
+          "minimumStartup": 0.14502239227294922,
+          "maximumStartup": 0.17645597457885742
+        },
+        "q16p10-normal": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.999999940634757,
+          "minimumStartup": 0.24617695808410645,
+          "maximumStartup": 0.264620304107666
+        },
+        "original-captured": {
+          "count": 6,
+          "drops": 13,
+          "gaps": 6,
+          "minimumEnergy": 0.7852930076542827,
+          "minimumStartup": 0.13319873809814453,
+          "maximumStartup": 0.1526191234588623
+        },
+        "q12p6-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.9999999406346042,
+          "minimumStartup": 0.20928120613098145,
+          "maximumStartup": 0.23232150077819824
+        },
+        "q16p10-captured": {
+          "count": 6,
+          "drops": 0,
+          "gaps": 0,
+          "minimumEnergy": 0.999999940634757,
+          "minimumStartup": 0.2521347999572754,
+          "maximumStartup": 0.2844393253326416
+        }
+      },
+      "originalProcessIdentitiesGone": 144,
+      "mediaProcessesRemaining": 0,
+      "privateIndependentProofSHA256": "cf6b863d6863f87ad07b53eb5c4b710b0341001a14228f86d06c8ac2bab3fd10"
+    }
+  ],
+  "remaining": [
+    "Further native faults and rebuilt complete-artifact privacy/retirement",
+    "Rebuilt immutable browser duplex and all24 fault qualification",
+    "Resource review, independent90min1000ops, natural8h and finalUAT"
+  ],
+  "exactCurrentSourcePauseControl": {
+    "sourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+    "helperSHA256": "4ce8275320dcdd2ab9333261abd41a89623e8066913a7bacc24725ed447d6d46",
+    "scope": "Exact current sessionaudio source in standalone helper, not immutable full product. Four2s source/microphone windows per platform; twelve30ms helper stops in each paused window. No browser or user microphone.",
+    "reviewLimit": "Runner retains audio summaries rather than PCM. Independent review validates source/helper/result hashes, capture bindings/cadence/summaries, pause timings and identities/domain cleanup; it does not separately recompute audio summaries.",
+    "runs": [
+      {
+        "platform": "linux-1",
+        "rows": [
+          {
+            "trial": 0,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708569,
+            "micEnergy": 0.9999999993708565,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 1,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708574,
+            "micEnergy": 0.9999999993708564,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          },
+          {
+            "trial": 2,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708569,
+            "micEnergy": 0.9999999993708564,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 3,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708564,
+            "micEnergy": 0.9999999993708567,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          }
+        ],
+        "recordedOriginalIdentitiesGone": 5,
+        "mediaProcessesRemaining": 0,
+        "privateIndependentProofSHA256": "fd55a8a125220b224c4f852d18ea6e63f809c068adcdc0f425ef69d2e56dbd9f"
+      },
+      {
+        "platform": "linux-2",
+        "rows": [
+          {
+            "trial": 0,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708572,
+            "micEnergy": 0.9999999993708565,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 1,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708567,
+            "micEnergy": 0.9999999993708565,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          },
+          {
+            "trial": 2,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708572,
+            "micEnergy": 0.9999999993708572,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 3,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708565,
+            "micEnergy": 0.9999999993708574,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          }
+        ],
+        "recordedOriginalIdentitiesGone": 5,
+        "mediaProcessesRemaining": 0,
+        "privateIndependentProofSHA256": "7feb9660c2b54d50d7c2aea3fc091455fe889d689093f61f1bf991c1c34d4c55"
+      },
+      {
+        "platform": "linux-3",
+        "rows": [
+          {
+            "trial": 0,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708564,
+            "micEnergy": 0.9999999993708572,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 1,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708567,
+            "micEnergy": 0.9999999993708567,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          },
+          {
+            "trial": 2,
+            "paused": false,
+            "sourceEnergy": 0.9999999993708572,
+            "micEnergy": 0.9999999993708567,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 0
+          },
+          {
+            "trial": 3,
+            "paused": true,
+            "sourceEnergy": 0.9999999993708567,
+            "micEnergy": 0.9999999993708564,
+            "RMSRatio": 1.0,
+            "drops": 0,
+            "pauseCount": 12
+          }
+        ],
+        "recordedOriginalIdentitiesGone": 5,
+        "mediaProcessesRemaining": 0,
+        "privateIndependentProofSHA256": "895864d37b6677c1c7b194c7944e1ca6122b61cddd5dc48b31c4ff49da720fe4"
+      }
+    ]
+  }
+}

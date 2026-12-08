@@ -87,28 +87,44 @@ func writeAppLaunchContract(runtime string, class classConfig, resources map[str
 	return writePrivateAtomic(resourcesPath(runtime), append(payload, '\n'))
 }
 
+// applicationSocketName is a Core-reserved, flat endpoint. Its ownership is
+// pinned per runtime, so adoption never claims an older runtime's unknown file.
+const applicationSocketName = "application.sock"
+
+func applicationSocketPath(item *instance) string {
+	if !item.Components.ApplicationSocket || item.SocketRuntime == "" {
+		return ""
+	}
+	return filepath.Join(item.SocketRuntime, applicationSocketName)
+}
+
 func appSystemdEnvironmentArgs(item *instance, class classConfig) []string {
 	if class.APIVersion == "" {
 		return nil
 	}
-	return []string{
+	args := []string{
 		"--setenv=REMOTEXAPP_API_VERSION=" + class.APIVersion,
 		"--setenv=REMOTEXAPP_DRIVER_CONFIG=" + driverConfigPath(item.Runtime),
 		"--setenv=REMOTEXAPP_RESOURCES=" + resourcesPath(item.Runtime),
 		"--setenv=REMOTEXAPP_CORE_DRIVER_DIR=" + item.Components.CoreDriverDir,
 	}
+	// Also clear inherited values for old pins; only this Core capability owns it.
+	args = append(args, "--setenv=REMOTEXAPP_APPLICATION_SOCKET="+applicationSocketPath(item))
+	return args
 }
 
 func appendAppProcessEnvironment(environment []string, item *instance, class classConfig) []string {
 	if class.APIVersion == "" {
 		return environment
 	}
-	return append(environment,
+	environment = append(environment,
 		"REMOTEXAPP_API_VERSION="+class.APIVersion,
 		"REMOTEXAPP_DRIVER_CONFIG="+driverConfigPath(item.Runtime),
 		"REMOTEXAPP_RESOURCES="+resourcesPath(item.Runtime),
 		"REMOTEXAPP_CORE_DRIVER_DIR="+item.Components.CoreDriverDir,
 	)
+	environment = append(environment, "REMOTEXAPP_APPLICATION_SOCKET="+applicationSocketPath(item))
+	return environment
 }
 
 func validateClassExtensions(class *classConfig) error {

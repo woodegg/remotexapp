@@ -1,0 +1,19 @@
+{
+  "experiment": "P35",
+  "status": "pending-rebuilt-complete-product-platform-and-long-qualification",
+  "primaryVariable": "Native writer total latency request100ms versus200ms, separate from Go FIFO/deadlines.",
+  "referenceSourceSHA256": "5f29870440815ee2d5ca4569142e3914c9aa9767a7c17f8973f3acc91afdde76",
+  "candidateSourceSHA256": "787f57e1839a009a11099d73820ea136f90ffa8ccbbaa4e3d912bc828c47cd0e",
+  "harnessSHA256": "5e1b0c9d15c20ebb7598a1562916ab4c1ed4eafa7a5221e3711cbd5ba5ab41b0",
+  "nativeHelperSHA256": "3da033de4e8eb3c6d49365b9d2e421fed44bbdd889cefa1706c4433688c9f26f",
+  "measurementRunnerSHA256": "acfa5c0010e9876db84628cb962e6e37557dab806ae8ca1d3a7301001e37f550",
+  "resultSHA256": "3040140b422ffd10266ed7f0e5b6471d256088f12cef60ac87e347ffcc2edbf1",
+  "nativeObservationSHA256": "0049eb36e4b6114454763eafdc479dd417de814a42b6afb57389635b7f88781b",
+  "qualifiedScope": "Local actual-source native reader-stall pair and supporting synthetic parameter/pipe controls only.",
+  "remaining": [
+    "Rebuilt immutable complete artifact and supported-platform/default browser duplex",
+    "All24 faults/privacy/off/retirement/resources",
+    "Natural8h and separate90min1000ops",
+    "FinalUAT"
+  ]
+}

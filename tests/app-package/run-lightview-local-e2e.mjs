@@ -229,11 +229,11 @@ try {
   const connections = await manager.getConnections(instance.id, { sessionGeneration:instance.sessionGeneration });
   assert.equal(connections.application.protocol, 'lightview-json-v1');
   assert.equal(connections.application.transport, 'unix');
-  assert.equal(connections.application.socketPath, join(instance.runtimePath, 'lightview/control.sock'));
+  assert.equal(connections.application.socketPath, join(instance.socketRuntimePath, 'application.sock'));
   const socketInfo = await lstat(connections.application.socketPath);
   assert(socketInfo.isSocket());
   assert.equal(socketInfo.uid, uid);
-  const directoryInfo = await stat(join(instance.runtimePath, 'lightview'));
+  const directoryInfo = await stat(instance.socketRuntimePath);
   assert.equal(directoryInfo.mode & 0o777, 0o700);
   let nativeStatus = await unixRequest(connections.application.socketPath, 'status');
   assert.equal(nativeStatus.low_memory, true);

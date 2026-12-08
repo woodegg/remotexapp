@@ -3,7 +3,39 @@
 Source identity is maintained in [current-state.md](current-state.md). Earlier
 candidate labels are historical. Deployment is owned by each target's operator.
 
-## Core 0.17.6 / SDK 0.36.0 — audio resource retirement
+## Selected Core 0.17.7 — clipboard reliability and qualification
+
+On 2026-12-05 the owner requested resolving the remaining work in a new release.
+[Issue #137](https://github.com/woodegg/remotexapp/issues/137) and
+[Milestone 0.17.7](https://github.com/woodegg/remotexapp/milestone/11) own the
+[scope and acceptance plan](clipboard-0.17.7-release.md). Investigate #111 and
+#64 using positive and negative controls, complete #28's measured comparison,
+and record #4's truthful superseded-release disposition. Completed #55 remains
+a regression baseline. Core 0.17.7 now implements a bounded legacy clipboard
+exit handoff; SDK 0.38.0 and the published native pair remain unchanged for
+this correction. This supersedes the provisional compatible SDK 0.38.1 target.
+Any subsequent browser API change requires its own recorded version decision.
+The [measured P37 comparison](../tests/performance/legacy-native-display/README.md)
+and [Wayland native-admission controls](../tests/kasm-native/WAYLAND-CLIPBOARD.md)
+now complete the scoped performance/environment investigations. The latter
+does not exclusively attribute the original host's failure or add a native
+clipboard writer. Real manager-order tests define the supported legacy handoff
+composition. Final PR review, exact post-merge artifact UAT and publication
+remain pending; those engineering records do not imply acceptance/deployment.
+
+## Published Core 0.17.6 / SDK 0.38.0 — integration recovery
+
+The owner accepted the assembled SDK 0.38 composition and requested formal
+publication on 2026-12-01. This includes #117/#119 automatic recovery and
+clipboard ordering, #120 LightView control sockets, #122 baseline-amd64 builds,
+#124 Firefox executable discovery, and the qualified reference Edge/Workbench
+fixes. See the [release/adoption guide](native-0.17.6-release.md) and
+[frozen engineering snapshot](../tests/native-audio/qualification-dc928fa.md).
+Qualification Issue #106 owns the exact final post-merge archive, its human
+acceptance and unchanged-byte publication; earlier candidate hashes cannot
+substitute for it. The entries below are the chronological origins of this train.
+
+## Earlier Core 0.17.6 / SDK 0.36.0 target — audio resource retirement
 
 The owner locked [Issue #104](https://github.com/woodegg/remotexapp/issues/104)
 for reproduction, implementation, regression and project-owned UAT on
@@ -118,6 +150,10 @@ is not a dependency; current static deployment-owned UDP configuration remains.
 
 ## Separate release train: Core 0.14.5, Go 1.27.3
 
+Historical selection, now superseded by the 2026-12-05 closeout decision above.
+The old branch has been retired; #4 will retain the unperformed qualification
+and publication boundary when its obsolete plan is formally closed.
+
 The protected release/0.14.5 branch retains the reviewed pre-lifecycle-change
 source for this train. Locked 2026-10-07 for implementation and local UAT. Upgrade the exact Go build
 toolchain from
@@ -174,3 +210,16 @@ Run focused checks and `make check`, then qualify the exact immutable candidate
 and record human UAT. [Release policy](release-policy.md) and
 [release process](release-process.md) govern publication. A feature proposal or
 publication does not authorize an operator's deployment or runtime restart.
+
+### #119 valid-grant and committed-off follow-up (2026-11-29)
+
+Lock retry lifetime to the last confirmed native grant deadline, retaining a
+healthy channel across temporary control-plane failure without extending its
+authority. Lock committed off against an obsolete Worker RPC failure while
+preserving newer intent, lifecycle and live-port error fences. Require the same
+real 45-second control-outage baseline/positive, Manager-stop plus Worker-exit
+plus mic-off baseline/positive, complete mixed fault preflight, independent
+90-minute/1000-operation stress and natural eight-hour resource review. A
+longer all-network fault must exceed the actual authorization and configured
+vacancy windows before asserting default App retirement. Do not change the
+lifecycle policy or count explicit fresh App launch as automatic recovery.

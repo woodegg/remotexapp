@@ -7,3 +7,9 @@ e7563c7ab24eb1817bda0a402fe55205024baf96:tests/kasm-native/results-udp-china-202
 # Literal synthetic launch-intent fixture; no account, credential or authority.
 # Scope the exception to this one committed test line, not launch-intent scanning.
 4af8343a5fff3ed09b657b087834e8a765927764:cmd/remotexappd/launch_intent_test.go:generic-api-key:18
+
+# Verified privateEvidenceSHA256 values for the public-API red/green log files.
+# These two historical content checksums match the retained logs, not API keys.
+# Scope to the exact committed lines; keep all other API-key findings active.
+35f77422fdb88ccfa0a04451f278b3701079cc84:tests/native-audio/results-retained-public-graph-errors-20261128.json:generic-api-key:114
+35f77422fdb88ccfa0a04451f278b3701079cc84:tests/native-audio/results-retained-public-graph-errors-20261128.json:generic-api-key:115

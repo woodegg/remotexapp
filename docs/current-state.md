@@ -7,8 +7,8 @@ live deployment state; use the latest approved alignment evidence for that.
 
 | Component | Current identity |
 |---|---|
-| RemoteXApp core | `0.17.6` |
-| Browser SDK | `0.37.0` |
+| RemoteXApp core | `0.17.8` |
+| Browser SDK | `0.38.1` |
 | App Package ABI | `remotexapp/v1` |
 | Go language/toolchain | `1.26.0` / `go1.27.4` |
 | Vendored noVNC | `v1.7.0` at `63107bd06d9e` |
@@ -18,11 +18,11 @@ live deployment state; use the latest approved alignment evidence for that.
 | ID | Name | Driver version | Run mode | Singleton |
 |---|---|---:|---|---|
 | `edge` | Microsoft Edge | `2.0.4` | shared | yes |
-| `firefox-esr` | Firefox ESR | `3.0.1` | shared | yes |
+| `firefox-esr` | Firefox ESR | `3.0.3` | shared | yes |
 | `kate` | Kate | `2.0.1` | isolated | no |
 | `kwrite` | KWrite | `2.0.1` | isolated | no |
 | `libreoffice` | LibreOffice | `4.0.0` | isolated | no |
-| `lightview` | LightView | `1.0.13` | shared | yes |
+| `lightview` | LightView | `1.0.15` | shared | yes |
 | `mousepad` | Matchbox + Mousepad | `4.0.1` | isolated | no |
 | `xfce-user-desktop` | Unix user XFCE desktop | `3.0.1` | user-home | yes |
 

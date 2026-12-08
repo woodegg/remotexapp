@@ -1,0 +1,16 @@
+{
+  "experiment": "P33",
+  "outcome": "pending",
+  "status": "Production factory regression requests40ms for initial and replacement owned contexts without getUserMedia; two fresh constructor-proxy native controls recorded separately. Exact default artifact and long qualification pending.",
+  "primaryVariable": "Owned AudioContext latencyHint interactive versus numeric0.04; no new SDK queue or capture authority.",
+  "candidateSourceSHA256": "c90b04c9f6bf59afffb76f3754e54061632f8df14977526a7907e63d4fdd91d4",
+  "testSourceSHA256": "e572eccdad55e614d1a19787c2d2fe47fcf700d0fdb5918e407a563ed678f42b",
+  "harnessSHA256": "e14818c1dce2eba96567c6e83f00e6a7a1ec3c9533db4699b312967ac1176596",
+  "factoryRegressionPassed": true,
+  "nativeObservationSHA256": "196f1010c4c130047fa54495465a6a6114a389ff758a59d981f211061a9ecf25",
+  "remaining": [
+    "Exact changed-source immutable default browser/native qualification",
+    "Full24,boundaries,platform,privacy/native retirement and resources",
+    "Natural8h,separate90min1000ops and finalUAT"
+  ]
+}

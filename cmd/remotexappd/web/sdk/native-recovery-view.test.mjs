@@ -11,10 +11,10 @@ function container() {
   const doc={createElement:()=>({ownerDocument:doc,style:{},dataset:{},setAttribute(){},append(){},replaceChildren(){},contains(){return false;},remove(){}})};
   return doc.createElement();
 }
-async function fixture(t,{target={instanceId:'editor'},openError}={}) {
+async function fixture(t,{target={instanceId:'editor'},openError,descriptor={}}={}) {
   const actual={id:'editor',createdAt:'2026-11-20T00:00:00Z',templateId:'mousepad',profileRef:'profile',
     displayProvider:'kasm',displayComponentDigest:'a'.repeat(64),sessionGeneration:3,sessionState:'running',state:'ready',
-    applicationStatus:{state:'ready'},versions:{current:{core:{sha256:'b'.repeat(64)}}}};
+    applicationStatus:{state:'ready'},versions:{current:{core:{sha256:'b'.repeat(64)}}},...descriptor};
   const calls=[],sessions=[],manager={
     getInstance:async()=>structuredClone(actual),
     getVersion:async()=>({capabilities:{runtimeRestart:true}}),
@@ -64,6 +64,30 @@ test('initial read-only failure preserves explicit retry without relaunch',async
 test('retry uses fresh same-generation identity without runtime restart',async t=>{
   const f=await fixture(t);f.fault();await f.view.run(f.action('retry'));
   assert.equal(f.view.getState().state,'ready');assert.deepEqual(f.calls.filter(c=>c[0]==='connect'),[['connect',3]]);
+  assert(!f.calls.some(c=>c[0]==='restart'));
+});
+for(const state of ['completed','failed','timed-out','blocked','requested'])test(`older ${state} shutdown retains readiness and same-generation retry`,async t=>{
+  const shutdown={generation:2,state},f=await fixture(t,{descriptor:{shutdown}});
+  assert.equal(f.view.getState().displayReady,true);
+  f.fault();await f.refresh();assert(f.action('retry'));
+  await f.view.run(f.action('retry'));
+  assert.equal(f.view.getState().displayReady,true);
+  assert.deepEqual(f.calls.filter(c=>c[0]==='connect'),[['connect',3]]);
+  assert(!f.calls.some(c=>c[0]==='restart'));assert.deepEqual(f.actual.shutdown,shutdown);
+});
+for(const generation of [3,4,undefined,null,'2',-1,1.5,Infinity,Number.MAX_SAFE_INTEGER+1])test(`shutdown generation ${String(generation)} cannot project ready or admit retry`,async t=>{
+  const f=await fixture(t,{descriptor:{shutdown:{generation,state:'blocked'}}});
+  assert.equal(f.view.getState().displayReady,false);
+  f.fault();await f.refresh();
+  assert(!f.view.getState().actions.some(a=>['retry','reattach','restart'].includes(a.kind)));
+  assert(!f.calls.some(c=>c[0]==='connect'));
+});
+test('shutdown history is compared with the fresh runtime generation before explicit reattach',async t=>{
+  const f=await fixture(t);f.actual.sessionGeneration=4;
+  f.actual.shutdown={generation:3,state:'completed'};f.invalidate();await f.refresh();
+  assert(f.action('reattach'));assert(!f.view.getState().actions.some(a=>a.kind==='retry'));
+  await f.view.run(f.action('reattach'));
+  assert.equal(f.view.session.generation,4);assert.equal(f.view.getState().displayReady,true);
   assert(!f.calls.some(c=>c[0]==='restart'));
 });
 test('automatic reconnect events project progress without another retry loop',async t=>{

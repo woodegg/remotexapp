@@ -1,0 +1,1010 @@
+{
+  "experiment": "P37",
+  "outcome": "accepted",
+  "status": "Matched released-product comparison measured on two independent hosts; conditional native adoption recommendation, not formal-release or equal-quality acceptance.",
+  "primaryVariable": "Released0.15 TigerVNC/noVNC/Core/SDK path versus exact0.17.7 Kasm-native/Core/SDK path; whole-product provider replacement, not an isolated codec optimization.",
+  "baseline": {
+    "core": "0.15.0",
+    "commit": "8c8c1385110bbe37381968340528dc4c0160fe86",
+    "archiveSHA256": "f7082814a9f7d797931705a5b8ca56fe7f7e00b2cdf276b7c44a11b53c52d13a",
+    "toolchain": "Go1.27.3",
+    "provider": "TigerVNC1.13.1+dfsg-2build2; released noVNC/SDK defaults"
+  },
+  "candidate": {
+    "core": "0.17.7",
+    "sdk": "0.38.0",
+    "commit": "a0f890281e34bc19f1a4e4291c55745608e81686",
+    "archiveSHA256": "2c423bfa4aa63e8824fe568ce6feb7a2ca54a51a02feb6151bfc434016bec215",
+    "toolchain": "Go1.27.4",
+    "nativeManifestSHA256": "6facfe465c5435fe0786aa122ff9663848bda4f7fd6caf97bea7e175683c645e"
+  },
+  "controls": {
+    "geometry": "1280x720",
+    "depth": 24,
+    "maximumFrameRate": 10,
+    "allowClientResize": false,
+    "audio": false,
+    "clipboard": false,
+    "UDP": false,
+    "foregroundViewers": 1,
+    "network": "loopback HTTP/WebSocket",
+    "repetitionsPerProviderPerHost": 3,
+    "order": [
+      "legacy",
+      "native",
+      "native",
+      "legacy",
+      "legacy",
+      "native"
+    ],
+    "warmupSeconds": 5,
+    "idleSeconds": 10,
+    "motionSeconds": 20,
+    "resourcePollSeconds": 0.2,
+    "latency": "ten synthetic CDP key-to-rAF-observed painted-marker probes per run, renderer monotonic clock; not physical input or WAN RTT",
+    "quality": "settled static sampled RGB over2747 pixels/8241 channels excluding top marker; deterministic reference, not full-image/motion PSNR",
+    "encoding": "each released provider/Viewer default retained; quality and compression are not equivalent across providers"
+  },
+  "hosts": [
+    {
+      "id": "host-A",
+      "hostType": "Linux",
+      "guestDistro": "Ubuntu24.04.5",
+      "guestCPUCount": 4,
+      "guestMemoryGiB": 4,
+      "browser": "Chrome158.0.8127.107",
+      "browserSHA256": "bc039eee5ef2b9e0314c9c3b04732d3aa8aef033869601542dceb96af71c87f5",
+      "measuredHarnessSHA256": "87995597cafb71974d59b2288b23ffc0f807cbe26939cf1dbad52560fc276885",
+      "browserHelperSHA256": "b8cb78f5c21789ec8870c4db12102ce1fb33df1009a45b8398a735c65bad8a61",
+      "rawPrivateResultSHA256": "53869d6d3cde7ec17aa866a47f94aa9cebda88214265e96358f6def600c2ced2",
+      "patternBinarySHA256": "f762de8165816cf103f2d7a4513f2206e5c747af58b1bfbec1e26c7942c98061",
+      "appArchiveSHA256": "89f4a5beafc2ad171022580e7a3ab41541494439c77a6a2bc3c49b972c6798f8",
+      "packages": [
+        "gcc 4:13.2.0-7ubuntu1",
+        "libx11-6 2:1.8.7-1ubuntu0.1",
+        "tigervnc-standalone-server 1.13.1+dfsg-2build2"
+      ],
+      "cleanup": {
+        "ownedUnitsInactive": 30,
+        "ownedProcessLeftovers": 0,
+        "controllerExitedSuccessfully": true,
+        "nativeFilesVerified": 86,
+        "OOMEvents": 0
+      },
+      "runs": [
+        {
+          "run": 1,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.3676738259919913,
+            "meanSquaredError": 0.39849532823686445,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.12657126560732,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            83,
+            97,
+            96.30000007152557,
+            96.70000004768372,
+            96.79999995231628,
+            96,
+            93.60000002384186,
+            96.30000007152557,
+            97.70000004768372,
+            95.89999997615814
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.069008366088383,
+            "productCPUOneCorePercent": 2.165108936985527,
+            "browserCPUOneCorePercent": 15.19514081598063,
+            "productPssKiBMedian": 93051.0,
+            "browserPssKiBMedian": 552605.0,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 50568.0,
+            "productRssKiBMedian": 165200.0,
+            "browserAnonPssKiBMedian": 234473.0,
+            "browserRssKiBMedian": 1635636.0,
+            "resourceSamples": 38
+          },
+          "motion": {
+            "elapsedSeconds": 20.030998092959635,
+            "productCPUOneCorePercent": 28.27648913805632,
+            "browserCPUOneCorePercent": 62.80266186247373,
+            "productPssKiBMedian": 97584,
+            "browserPssKiBMedian": 803162,
+            "rxBytes": 48954319,
+            "txBytes": 13170,
+            "webSocketConnections": 2,
+            "serverPaints": 199,
+            "observedDistinctMarkers": 72,
+            "productAnonPssKiBMedian": 55096,
+            "productRssKiBMedian": 169856,
+            "browserAnonPssKiBMedian": 254941,
+            "browserRssKiBMedian": 1704844,
+            "resourceSamples": 73
+          }
+        },
+        {
+          "run": 2,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            121.80000007152557,
+            140.60000002384186,
+            126.19999992847443,
+            82.59999990463257,
+            103.39999997615814,
+            93,
+            96.79999995231628,
+            118.80000007152557,
+            77.20000004768372,
+            88.20000004768372
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.17181142908521,
+            "productCPUOneCorePercent": 1.958599030162291,
+            "browserCPUOneCorePercent": 17.695963128583884,
+            "productPssKiBMedian": 84279,
+            "browserPssKiBMedian": 536613,
+            "rxBytes": 7163,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 42740,
+            "productRssKiBMedian": 135472,
+            "browserAnonPssKiBMedian": 221265,
+            "browserRssKiBMedian": 1615408,
+            "resourceSamples": 39
+          },
+          "motion": {
+            "elapsedSeconds": 20.226773738046177,
+            "productCPUOneCorePercent": 19.11169349132893,
+            "browserCPUOneCorePercent": 39.353779812286085,
+            "productPssKiBMedian": 88155,
+            "browserPssKiBMedian": 985887,
+            "rxBytes": 6857403,
+            "txBytes": 246,
+            "webSocketConnections": 1,
+            "serverPaints": 201,
+            "observedDistinctMarkers": 74,
+            "productAnonPssKiBMedian": 46552,
+            "productRssKiBMedian": 139348,
+            "browserAnonPssKiBMedian": 278485,
+            "browserRssKiBMedian": 1859736,
+            "resourceSamples": 75
+          }
+        },
+        {
+          "run": 3,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            110.69999992847443,
+            110,
+            97.5,
+            96.70000004768372,
+            98.90000009536743,
+            92,
+            97.40000009536743,
+            97.79999995231628,
+            94.10000002384186,
+            98.59999990463257
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.235548345022835,
+            "productCPUOneCorePercent": 2.1513649545417564,
+            "browserCPUOneCorePercent": 16.999577759271656,
+            "productPssKiBMedian": 83282.0,
+            "browserPssKiBMedian": 534708.0,
+            "rxBytes": 7162,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 41660.0,
+            "productRssKiBMedian": 134500.0,
+            "browserAnonPssKiBMedian": 220615.0,
+            "browserRssKiBMedian": 1614222.0,
+            "resourceSamples": 38
+          },
+          "motion": {
+            "elapsedSeconds": 20.2375626899302,
+            "productCPUOneCorePercent": 19.75187457721366,
+            "browserCPUOneCorePercent": 38.789256000209946,
+            "productPssKiBMedian": 87634,
+            "browserPssKiBMedian": 982503,
+            "rxBytes": 6862265,
+            "txBytes": 186,
+            "webSocketConnections": 1,
+            "serverPaints": 201,
+            "observedDistinctMarkers": 74,
+            "productAnonPssKiBMedian": 46012,
+            "productRssKiBMedian": 138852,
+            "browserAnonPssKiBMedian": 278433,
+            "browserRssKiBMedian": 1863060,
+            "resourceSamples": 75
+          }
+        },
+        {
+          "run": 4,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.3617279456376653,
+            "meanSquaredError": 0.38065768717388665,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.325457563103896,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            79.60000002384186,
+            93.29999995231628,
+            96.39999997615814,
+            96.69999992847443,
+            94.30000007152557,
+            95.10000002384186,
+            96.29999995231628,
+            96.19999992847443,
+            97.10000002384186,
+            95.89999997615814
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.201945409062319,
+            "productCPUOneCorePercent": 1.9961094853448853,
+            "browserCPUOneCorePercent": 15.781303814563133,
+            "productPssKiBMedian": 92418,
+            "browserPssKiBMedian": 552253,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 49880,
+            "productRssKiBMedian": 164652,
+            "browserAnonPssKiBMedian": 232269,
+            "browserRssKiBMedian": 1643392,
+            "resourceSamples": 39
+          },
+          "motion": {
+            "elapsedSeconds": 20.101568127050996,
+            "productCPUOneCorePercent": 30.189664615435625,
+            "browserCPUOneCorePercent": 68.75085522010697,
+            "productPssKiBMedian": 96728,
+            "browserPssKiBMedian": 755694,
+            "rxBytes": 52580956,
+            "txBytes": 16274,
+            "webSocketConnections": 2,
+            "serverPaints": 200,
+            "observedDistinctMarkers": 72,
+            "productAnonPssKiBMedian": 54184,
+            "productRssKiBMedian": 169084,
+            "browserAnonPssKiBMedian": 246040,
+            "browserRssKiBMedian": 1710236,
+            "resourceSamples": 73
+          }
+        },
+        {
+          "run": 5,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.3679165149860454,
+            "meanSquaredError": 0.3963111272903774,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.15044094607485,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            64.19999992847443,
+            97.10000002384186,
+            113.10000002384186,
+            94.80000007152557,
+            94.19999992847443,
+            80,
+            112.89999997615814,
+            95.39999997615814,
+            80.20000004768372,
+            109.20000004768372
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.08905605901964,
+            "productCPUOneCorePercent": 2.170857201295819,
+            "browserCPUOneCorePercent": 18.23758327078613,
+            "productPssKiBMedian": 92800,
+            "browserPssKiBMedian": 558127,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 50248,
+            "productRssKiBMedian": 165100,
+            "browserAnonPssKiBMedian": 234408,
+            "browserRssKiBMedian": 1648200,
+            "resourceSamples": 37
+          },
+          "motion": {
+            "elapsedSeconds": 20.222009971970692,
+            "productCPUOneCorePercent": 28.65740847735944,
+            "browserCPUOneCorePercent": 63.544623001428235,
+            "productPssKiBMedian": 96953,
+            "browserPssKiBMedian": 806752,
+            "rxBytes": 50074965,
+            "txBytes": 14706,
+            "webSocketConnections": 2,
+            "serverPaints": 201,
+            "observedDistinctMarkers": 72,
+            "productAnonPssKiBMedian": 54332,
+            "productRssKiBMedian": 169376,
+            "browserAnonPssKiBMedian": 254245,
+            "browserRssKiBMedian": 1690992,
+            "resourceSamples": 73
+          }
+        },
+        {
+          "run": 6,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            120.29999995231628,
+            98.40000009536743,
+            95.30000007152557,
+            94.20000004768372,
+            96.10000002384186,
+            96.5,
+            91.70000004768372,
+            98.29999995231628,
+            94.59999990463257,
+            99.90000009536743
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.120065159979276,
+            "productCPUOneCorePercent": 2.0746901989357345,
+            "browserCPUOneCorePercent": 16.995937998520972,
+            "productPssKiBMedian": 84197.0,
+            "browserPssKiBMedian": 535572.5,
+            "rxBytes": 7162,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 42476.0,
+            "productRssKiBMedian": 135520.0,
+            "browserAnonPssKiBMedian": 220642.0,
+            "browserRssKiBMedian": 1614482.0,
+            "resourceSamples": 38
+          },
+          "motion": {
+            "elapsedSeconds": 20.15107847005129,
+            "productCPUOneCorePercent": 18.0762335148146,
+            "browserCPUOneCorePercent": 38.310604623338314,
+            "productPssKiBMedian": 88125,
+            "browserPssKiBMedian": 982498,
+            "rxBytes": 6871210,
+            "txBytes": 186,
+            "webSocketConnections": 1,
+            "serverPaints": 200,
+            "observedDistinctMarkers": 74,
+            "productAnonPssKiBMedian": 46340,
+            "productRssKiBMedian": 139448,
+            "browserAnonPssKiBMedian": 279479,
+            "browserRssKiBMedian": 1854744,
+            "resourceSamples": 75
+          }
+        }
+      ],
+      "aggregates": {
+        "legacy": {
+          "idle": {
+            "productCPUOneCorePercentMedian": 2.165108936985527,
+            "browserCPUOneCorePercentMedian": 15.781303814563133,
+            "productPssMiBMedian": 90.625,
+            "browserPssMiBMedian": 539.6533203125,
+            "rxMbitPerSecondMedian": 0.00013638540532935712,
+            "txMbitPerSecondMedian": 3.647516654157226e-05
+          },
+          "motion": {
+            "productCPUOneCorePercentMedian": 28.65740847735944,
+            "browserCPUOneCorePercentMedian": 63.544623001428235,
+            "productPssMiBMedian": 94.6806640625,
+            "browserPssMiBMedian": 784.337890625,
+            "rxMbitPerSecondMedian": 19.81008418823168,
+            "txMbitPerSecondMedian": 0.005817819304958777
+          },
+          "inputLatencyMedianMilliseconds": 96.09999996423721,
+          "inputLatencyP95Milliseconds": 112.89999997615814,
+          "staticSampledPSNRdBMedian": 52.15044094607485,
+          "staticSampledRGBMAEMedian": 0.3676738259919913
+        },
+        "native": {
+          "idle": {
+            "productCPUOneCorePercentMedian": 2.0746901989357345,
+            "browserCPUOneCorePercentMedian": 16.999577759271656,
+            "productPssMiBMedian": 82.2236328125,
+            "browserPssMiBMedian": 523.02001953125,
+            "rxMbitPerSecondMedian": 0.005633608172890948,
+            "txMbitPerSecondMedian": 4.718923500955702e-05
+          },
+          "motion": {
+            "productCPUOneCorePercentMedian": 19.11169349132893,
+            "browserCPUOneCorePercentMedian": 38.789256000209946,
+            "productPssMiBMedian": 86.0595703125,
+            "browserPssMiBMedian": 959.4755859375,
+            "rxMbitPerSecondMedian": 2.7126843702041348,
+            "txMbitPerSecondMedian": 7.384220165741893e-05
+          },
+          "inputLatencyMedianMilliseconds": 97.45000004768372,
+          "inputLatencyP95Milliseconds": 126.19999992847443,
+          "staticSampledPSNRdBMedian": 33.77811044472037,
+          "staticSampledRGBMAEMedian": 4.241596893580876
+        }
+      }
+    },
+    {
+      "id": "host-B",
+      "hostType": "WSL2",
+      "guestDistro": "Ubuntu24.04.5",
+      "guestCPUCount": 4,
+      "guestMemoryGiB": 4,
+      "browser": "Chrome158.0.8127.107",
+      "browserSHA256": "bc039eee5ef2b9e0314c9c3b04732d3aa8aef033869601542dceb96af71c87f5",
+      "measuredHarnessSHA256": "87995597cafb71974d59b2288b23ffc0f807cbe26939cf1dbad52560fc276885",
+      "browserHelperSHA256": "46352e6276546d3421f49261fb57408975439af5b6676bf7962d7d38c7209132",
+      "rawPrivateResultSHA256": "813418827a3c6d7fa0eeaf38df632febc7eff1c59651ebdddf4351a6099fc606",
+      "patternBinarySHA256": "f762de8165816cf103f2d7a4513f2206e5c747af58b1bfbec1e26c7942c98061",
+      "appArchiveSHA256": "89f4a5beafc2ad171022580e7a3ab41541494439c77a6a2bc3c49b972c6798f8",
+      "packages": [
+        "gcc 4:13.2.0-7ubuntu1",
+        "libx11-6 2:1.8.7-1ubuntu0.1",
+        "tigervnc-standalone-server 1.13.1+dfsg-2build2"
+      ],
+      "cleanup": {
+        "ownedUnitsInactive": 30,
+        "ownedProcessLeftovers": 0,
+        "controllerExitedSuccessfully": true,
+        "nativeFilesVerified": 86,
+        "OOMEvents": 0
+      },
+      "runs": [
+        {
+          "run": 1,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.36257735711685474,
+            "meanSquaredError": 0.38393398859361727,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.28823800182496,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            67.69999992847443,
+            95.89999997615814,
+            95,
+            95.80000007152557,
+            95.10000002384186,
+            95.5,
+            95.39999997615814,
+            95.5,
+            95.39999997615814,
+            95.89999997615814
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.149577087024227,
+            "productCPUOneCorePercent": 2.2933073763001843,
+            "browserCPUOneCorePercent": 34.97682681319317,
+            "productPssKiBMedian": 92706.0,
+            "browserPssKiBMedian": 550694.0,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 50346.0,
+            "productRssKiBMedian": 164214.0,
+            "browserAnonPssKiBMedian": 231982.0,
+            "browserRssKiBMedian": 1642112.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 20.215036200010218,
+            "productCPUOneCorePercent": 38.94557952854925,
+            "browserCPUOneCorePercent": 80.38570813932941,
+            "productPssKiBMedian": 97185.0,
+            "browserPssKiBMedian": 764248.0,
+            "rxBytes": 46504589,
+            "txBytes": 10146,
+            "webSocketConnections": 2,
+            "serverPaints": 201,
+            "observedDistinctMarkers": 73,
+            "productAnonPssKiBMedian": 54804.0,
+            "productRssKiBMedian": 168672.0,
+            "browserAnonPssKiBMedian": 252300.0,
+            "browserRssKiBMedian": 1643402.0,
+            "resourceSamples": 74
+          }
+        },
+        {
+          "run": 2,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            114.59999990463257,
+            96.39999997615814,
+            95.70000004768372,
+            95,
+            97,
+            95.19999992847443,
+            95.89999997615814,
+            96.20000004768372,
+            96.39999997615814,
+            93.5
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.071025877958164,
+            "productCPUOneCorePercent": 2.1359393035698604,
+            "browserCPUOneCorePercent": 35.34893111327967,
+            "productPssKiBMedian": 85695.0,
+            "browserPssKiBMedian": 533648.5,
+            "rxBytes": 7137,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 42916.0,
+            "productRssKiBMedian": 136144.0,
+            "browserAnonPssKiBMedian": 220155.0,
+            "browserRssKiBMedian": 1624666.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 20.114572783000767,
+            "productCPUOneCorePercent": 22.312673743650095,
+            "browserCPUOneCorePercent": 51.70380754389798,
+            "productPssKiBMedian": 89572,
+            "browserPssKiBMedian": 986507,
+            "rxBytes": 6950446,
+            "txBytes": 186,
+            "webSocketConnections": 1,
+            "serverPaints": 200,
+            "observedDistinctMarkers": 76,
+            "productAnonPssKiBMedian": 46768,
+            "productRssKiBMedian": 139996,
+            "browserAnonPssKiBMedian": 281423,
+            "browserRssKiBMedian": 1875196,
+            "resourceSamples": 77
+          }
+        },
+        {
+          "run": 3,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            123.10000002384186,
+            94.29999995231628,
+            95.39999997615814,
+            95.5,
+            95.5,
+            96.30000007152557,
+            94.79999995231628,
+            95.5,
+            97.29999995231628,
+            94.5
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.062116106972098,
+            "productCPUOneCorePercent": 2.245939100657077,
+            "browserCPUOneCorePercent": 35.97652781497603,
+            "productPssKiBMedian": 85788.0,
+            "browserPssKiBMedian": 533700.0,
+            "rxBytes": 7162,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 43132.0,
+            "productRssKiBMedian": 136352.0,
+            "browserAnonPssKiBMedian": 219779.0,
+            "browserRssKiBMedian": 1624300.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 20.199543039081618,
+            "productCPUOneCorePercent": 21.377939053597178,
+            "browserCPUOneCorePercent": 49.159527919951756,
+            "productPssKiBMedian": 89682.0,
+            "browserPssKiBMedian": 983261.0,
+            "rxBytes": 7006182,
+            "txBytes": 246,
+            "webSocketConnections": 1,
+            "serverPaints": 201,
+            "observedDistinctMarkers": 77,
+            "productAnonPssKiBMedian": 46988.0,
+            "productRssKiBMedian": 140208.0,
+            "browserAnonPssKiBMedian": 279276.0,
+            "browserRssKiBMedian": 1865140.0,
+            "resourceSamples": 78
+          }
+        },
+        {
+          "run": 4,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.36985802693847836,
+            "meanSquaredError": 0.3938842373498362,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.17711759517922,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            65.79999995231628,
+            96.20000004768372,
+            95.39999997615814,
+            95.19999992847443,
+            95.70000004768372,
+            94.79999995231628,
+            95,
+            95.5,
+            95.10000002384186,
+            95.89999997615814
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.114755947957747,
+            "productCPUOneCorePercent": 2.19296442881339,
+            "browserCPUOneCorePercent": 34.8995073945678,
+            "productPssKiBMedian": 92687.0,
+            "browserPssKiBMedian": 551918.0,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 50538.0,
+            "productRssKiBMedian": 164122.0,
+            "browserAnonPssKiBMedian": 231915.0,
+            "browserRssKiBMedian": 1650006.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 19.982793129980564,
+            "productCPUOneCorePercent": 41.45980967780783,
+            "browserCPUOneCorePercent": 83.17155610776304,
+            "productPssKiBMedian": 97167,
+            "browserPssKiBMedian": 763151,
+            "rxBytes": 44694533,
+            "txBytes": 8674,
+            "webSocketConnections": 2,
+            "serverPaints": 198,
+            "observedDistinctMarkers": 70,
+            "productAnonPssKiBMedian": 54952,
+            "productRssKiBMedian": 168536,
+            "browserAnonPssKiBMedian": 251089,
+            "browserRssKiBMedian": 1600252,
+            "resourceSamples": 71
+          }
+        },
+        {
+          "run": 5,
+          "provider": "legacy",
+          "managerBinarySHA256": "a969ea32c49d582464c53af1b14c219f17dafe6d7a315d24b3d1c1e9f706d0d4",
+          "version": {
+            "version": "0.15.0",
+            "commit": "8c8c1385110b",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 0.35893702220604295,
+            "meanSquaredError": 0.37641062977793954,
+            "maxAbsoluteError": 3,
+            "psnrDb": 52.37418481530548,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            65,
+            95.69999992847443,
+            94.89999997615814,
+            95.70000004768372,
+            95.5,
+            95.60000002384186,
+            95.29999995231628,
+            95.10000002384186,
+            95.5,
+            95.39999997615814
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.166813720017672,
+            "productCPUOneCorePercent": 2.272098283311504,
+            "browserCPUOneCorePercent": 33.93393540010688,
+            "productPssKiBMedian": 92755.5,
+            "browserPssKiBMedian": 552755.0,
+            "rxBytes": 172,
+            "txBytes": 46,
+            "webSocketConnections": 2,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 50444.0,
+            "productRssKiBMedian": 164304.0,
+            "browserAnonPssKiBMedian": 233223.0,
+            "browserRssKiBMedian": 1649306.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 20.018100599991158,
+            "productCPUOneCorePercent": 39.44999656962204,
+            "browserCPUOneCorePercent": 79.87770827771273,
+            "productPssKiBMedian": 97166,
+            "browserPssKiBMedian": 763417,
+            "rxBytes": 46241246,
+            "txBytes": 9842,
+            "webSocketConnections": 2,
+            "serverPaints": 199,
+            "observedDistinctMarkers": 72,
+            "productAnonPssKiBMedian": 54788,
+            "productRssKiBMedian": 168648,
+            "browserAnonPssKiBMedian": 251958,
+            "browserRssKiBMedian": 1597828,
+            "resourceSamples": 73
+          }
+        },
+        {
+          "run": 6,
+          "provider": "native",
+          "managerBinarySHA256": "91d998443cb087b8dcbf2b18a0bc13cbb08a0df4864c3497b44c623f546daa0b",
+          "version": {
+            "version": "0.17.7",
+            "commit": "a0f890281e34",
+            "sdkVersion": null
+          },
+          "quality": {
+            "channelsSampled": 8241,
+            "meanAbsoluteError": 4.241596893580876,
+            "meanSquaredError": 27.24390243902439,
+            "maxAbsoluteError": 15,
+            "psnrDb": 33.77811044472037,
+            "lossless": false
+          },
+          "inputLatencyMilliseconds": [
+            118,
+            94.5,
+            95.5,
+            96.20000004768372,
+            95.70000004768372,
+            96.90000009536743,
+            93.89999997615814,
+            96.30000007152557,
+            93.5,
+            96.79999995231628
+          ],
+          "profileRemoved": true,
+          "browserExceptionCount": 0,
+          "idle": {
+            "elapsedSeconds": 10.082800221978687,
+            "productCPUOneCorePercent": 2.118359932733888,
+            "browserCPUOneCorePercent": 35.605188250923064,
+            "productPssKiBMedian": 86611.0,
+            "browserPssKiBMedian": 521381.0,
+            "rxBytes": 7785,
+            "txBytes": 60,
+            "webSocketConnections": 1,
+            "serverPaints": 0,
+            "observedDistinctMarkers": 1,
+            "productAnonPssKiBMedian": 43736.0,
+            "productRssKiBMedian": 137180.0,
+            "browserAnonPssKiBMedian": 208135.0,
+            "browserRssKiBMedian": 1602600.0,
+            "resourceSamples": 40
+          },
+          "motion": {
+            "elapsedSeconds": 20.219087861012667,
+            "productCPUOneCorePercent": 21.86491809318732,
+            "browserCPUOneCorePercent": 49.85388099250856,
+            "productPssKiBMedian": 90486.0,
+            "browserPssKiBMedian": 957152.0,
+            "rxBytes": 7021760,
+            "txBytes": 246,
+            "webSocketConnections": 1,
+            "serverPaints": 202,
+            "observedDistinctMarkers": 77,
+            "productAnonPssKiBMedian": 47580.0,
+            "productRssKiBMedian": 141024.0,
+            "browserAnonPssKiBMedian": 256479.0,
+            "browserRssKiBMedian": 1838202.0,
+            "resourceSamples": 78
+          }
+        }
+      ],
+      "aggregates": {
+        "legacy": {
+          "idle": {
+            "productCPUOneCorePercentMedian": 2.272098283311504,
+            "browserCPUOneCorePercentMedian": 34.8995073945678,
+            "productPssMiBMedian": 90.533203125,
+            "browserPssMiBMedian": 538.982421875,
+            "rxMbitPerSecondMedian": 0.00013557215125339098,
+            "txMbitPerSecondMedian": 3.625766835846503e-05
+          },
+          "motion": {
+            "productCPUOneCorePercentMedian": 39.44999656962204,
+            "browserCPUOneCorePercentMedian": 80.38570813932941,
+            "productPssMiBMedian": 94.8896484375,
+            "browserPssMiBMedian": 745.5244140625,
+            "rxMbitPerSecondMedian": 18.403959721813997,
+            "txMbitPerSecondMedian": 0.003933240299533452
+          },
+          "inputLatencyMedianMilliseconds": 95.39999997615814,
+          "inputLatencyP95Milliseconds": 95.89999997615814,
+          "staticSampledPSNRdBMedian": 52.28823800182496,
+          "staticSampledRGBMAEMedian": 0.36257735711685474
+        },
+        "native": {
+          "idle": {
+            "productCPUOneCorePercentMedian": 2.1359393035698604,
+            "browserCPUOneCorePercentMedian": 35.605188250923064,
+            "productPssMiBMedian": 83.77734375,
+            "browserPssMiBMedian": 521.14111328125,
+            "rxMbitPerSecondMedian": 0.005694229662118416,
+            "txMbitPerSecondMedian": 4.766148015273663e-05
+          },
+          "motion": {
+            "productCPUOneCorePercentMedian": 21.86491809318732,
+            "browserCPUOneCorePercentMedian": 49.85388099250856,
+            "productPssMiBMedian": 87.580078125,
+            "browserPssMiBMedian": 960.2158203125,
+            "rxMbitPerSecondMedian": 2.77478831533747,
+            "txMbitPerSecondMedian": 9.733376765204052e-05
+          },
+          "inputLatencyMedianMilliseconds": 95.70000004768372,
+          "inputLatencyP95Milliseconds": 118,
+          "staticSampledPSNRdBMedian": 33.77811044472037,
+          "staticSampledRGBMAEMedian": 4.241596893580876
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Two Ubuntu24.04 Linux amd64 guests,4vCPU/4GiB, same image and dependencies; one Linux host and one WSL2 host. No exclusive host ownership claim.",
+    "Whole-product releases differ in provider, SDK, Go version and session services. Not a one-codec causal experiment or equal-quality comparison.",
+    "WebSocket byte counts include display and separate legacy input/control frames; exclude handshake, HTTP assets, TLS/IP and WAN overhead.",
+    "Product cgroup sums include Manager, VNC, gateway, server and session descendants; browser process tree is reported separately. Shared account services, counter/controller and compositor are excluded.",
+    "Browser child process accounting is a sampled live tree; exited children and separately reparented crash reporting are not a complete lifetime browser CPU account.",
+    "CPU100percent means one logical core; guest budget is400percent. PSS is preferred; summed RSS double-counts shared pages.",
+    "Resource phases are short, foreground, software-display trials, not capacity, background/sleep, resource-retention slope or long-soak qualification.",
+    "Sampled markers prove changing paint but do not measure every rendered frame or a loss ratio.",
+    "Native saves measured server CPU/bandwidth at lower sampled static fidelity and higher browser PSS; synthetic input latency is similar. No blanket faster/less-memory claim.",
+    "Exact post-merge candidate, platform E2E, human UAT and unchanged-byte publication are separate gates."
+  ],
+  "decision": {
+    "recommendation": "adopt native architecture with explicit fidelity/client-memory tradeoffs; retain opt-in legacy compatibility",
+    "scope": "Complete retrospective #28 performance/adoption record; no new provider-default switch in this PR.",
+    "reason": "Existing independently qualified native IME, rich clipboard, intent recovery, audio and host APIs plus lower measured server CPU and bandwidth. Do not infer equal-quality codec superiority or lower total memory.",
+    "migration": "Use current native host/SDK adapter and immutable component pins. Old and native SDK shapes need not match. Do not silently change existing runtime provider or generation.",
+    "rollback": "Retain compatible prior Core/App/component pins and operator-owned state snapshots; current Manager may adopt supported pinned legacy runtimes. Cross-provider runtime conversion is not an ordinary restart.",
+    "licenses": "Pinned native and noVNC provenance/license/source obligations remain as documented in THIRD_PARTY_NOTICES.md and third_party/kasm/README.md; no new upstream component is introduced."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "P33",
+  "primaryVariable": "Owned AudioContext latencyHint interactive versus numeric0.04; no new SDK queue or capture authority.",
+  "candidateSourceSHA256": "c90b04c9f6bf59afffb76f3754e54061632f8df14977526a7907e63d4fdd91d4",
+  "testSourceSHA256": "e572eccdad55e614d1a19787c2d2fe47fcf700d0fdb5918e407a563ed678f42b",
+  "harnessSHA256": "e14818c1dce2eba96567c6e83f00e6a7a1ec3c9533db4699b312967ac1176596",
+  "nativeObservationSHA256": "196f1010c4c130047fa54495465a6a6114a389ff758a59d981f211061a9ecf25",
+  "status": "pending-rebuilt-default-and-long-qualification",
+  "resultSHA256": "6ad10cff9b19b7fac3af8e00307ef418b999abb1730bf0d91c8cd3bffd841509",
+  "qualifiedScope": "initial/replacement production factory regression and two scoped diagnostic native controls only",
+  "remaining": [
+    "Exact changed-source immutable default browser/native qualification",
+    "Full24,boundaries,platform,privacy/native retirement and resources",
+    "Natural8h,separate90min1000ops and finalUAT"
+  ]
+}

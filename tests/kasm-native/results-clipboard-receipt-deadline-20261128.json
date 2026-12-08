@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T03:10:22.195412+00:00",
+  "status": "passed-scoped-production-receipt-deadline-and-fresh-copy-recovery",
+  "releaseQualified": false,
+  "scope": "One complete five-check actual headed Chrome/default SDK/Kasm/X11 control. Fault-only exactly one selected standard Fence receipt is suppressed and the stock sender immediately restored; every other call/argument is forwarded. Real production120s deadline, not a shortened fixture timer. Two Viewers/one Mousepad, synthetic content only.",
+  "artifact": {
+    "sourceCommit": "a1197d654da64b4ec6b0a046f1e43343d1f40960",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "workerContract": 11,
+    "coreSHA256": "b4db4f3431e278689c66a0de428e15a3eb80c367ec0b0084710999306b99454e",
+    "programSHA256": {
+      "remotexappd": "b4db4f3431e278689c66a0de428e15a3eb80c367ec0b0084710999306b99454e",
+      "novnc-input": "67be6ac4125cd24bc22ef81b8eaa4f221ccec43d09a1cfae13fccf8994aa662e",
+      "remotexapp-status": "4757580d898cb419152701780001ad9a5029e04d681fcc3fd824e8fe4a481794",
+      "remotexapp-operator-helper": "92caf7727f07025c2618f42b6dba5e491545f88ab60d06b1ccbf089b52c26336"
+    },
+    "componentManifestSHA256": "727f25d9260dc3750ac3fa76702d1b73cf2aa19bff322636c8f57fbbfc8f4de4",
+    "componentFilesVerified": 86,
+    "protocol": "kasm-routed-udp-clipboard-v4",
+    "actualTransport": "wss",
+    "browser": "Chrome/158.0.8127.88"
+  },
+  "baseline": {
+    "sourceCommit": "e907494217444892517f54ef5eff06c32964b45c",
+    "componentManifestSHA256": "7e7266e2480b5670ec41f888c509626a855f51a15635041fedf6f63adcdabb38",
+    "status": "reproduced-ready-but-clipboard-stalled",
+    "observationSeconds": 10,
+    "observations": 22,
+    "sourceHasNoReceiptDeadline": true,
+    "selectedStaleHealthyPeerFresh": true,
+    "source": "results-clipboard-output-20261128.json"
+  },
+  "checks": [
+    {
+      "name": "immutable-default-bundle-two-Viewer-and-negative-selector-preflight",
+      "status": "passed"
+    },
+    {
+      "name": "unthrottled-10MiB-INCR-positive-control-exact-browser-readback",
+      "status": "passed"
+    },
+    {
+      "name": "production-120s-missing-receipt-deadline-recovers-only-selected-Viewer-and-preserves-latest-source",
+      "status": "passed",
+      "elapsedSeconds": 121.39100074768066,
+      "pendingChanges": 5
+    },
+    {
+      "name": "fresh-automatic-copy-and-both-requested-directions-survive-without-host-reenable",
+      "status": "passed"
+    },
+    {
+      "name": "owners-retired-and-all-sockets-closed",
+      "status": "passed"
+    }
+  ],
+  "actualRecoverySecondsAfterDroppedReceipt": 121.39100074768066,
+  "pendingSelectionChangesDuringWait": 5,
+  "nativeComponentBuild": {
+    "freshImmutableRecipe": true,
+    "testsPassed": 91,
+    "testsFailed": 0,
+    "testsSkipped": 0
+  },
+  "independentAudit": {
+    "coreProgramsVerified": 4,
+    "componentFilesVerified": 86,
+    "servedSDKModulesVerified": 4,
+    "allOwnedAppsStopped": true,
+    "viewerAudioSockets": 0,
+    "ownedHelpersRemaining": 0,
+    "ownedChromeProfilesRemaining": 0,
+    "profileRemoved": true
+  },
+  "remaining": [
+    "Old-component/combined fault/platform/security/transport gates",
+    "Natural8h and independent>=90min/>=1000operation stress with resource/native/cleanup review",
+    "Exact final candidate and final human UAT"
+  ],
+  "relatedRepeatedBacklogReport": "results-clipboard-output-deadline-20261128.json"
+}

@@ -59,15 +59,19 @@ and [0.14.5 #4](https://github.com/woodegg/remotexapp/issues/4).
 
 For the selected managed-recovery work, [implementation Issue #2](https://github.com/woodegg/remotexapp/issues/2)
 belongs to [Milestone 0.15.0](https://github.com/woodegg/remotexapp/milestone/1).
-The existing [0.14.5 toolchain train](go-toolchain-0.14.5-release.md) remains
-separate and retains its pending human UAT/publication state.
+The historical [0.14.5 toolchain train](go-toolchain-0.14.5-release.md) was
+superseded under #4; its compiler objective shipped in later 0.17.6 and the old
+branch was retired. Do not treat it as a pending publication or claim an
+unperformed 0.14.5 acceptance/release.
 
 ## Parallel release trains
 
 When an older release still awaits qualification and main is about to take a
 new version's behavior, retain a protected release branch at the reviewed
-pre-change main commit. The current toolchain train uses release/0.14.5; the managed recovery train completed as 0.15.0. Future transport evaluation
-is tracked separately under the proposed 0.16.0 milestone. Keep required PR/check rules
+pre-change main commit. The retired 0.14.5 train previously used
+release/0.14.5; managed recovery completed as 0.15.0 and the later native
+architecture shipped separately. These are historical examples, not
+instructions to recreate an obsolete branch. Keep required PR/check rules
 on the release branch, accept only its scoped fixes there, and qualify the
 exact selected commit through the same candidate workflow. Branch creation
 alone does not create a candidate, approve UAT or publish a release. Merge new

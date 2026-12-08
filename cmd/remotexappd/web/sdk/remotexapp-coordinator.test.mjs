@@ -56,6 +56,21 @@ async function until(predicate) {
   for (let n = 0; n < 100; n++) { if (predicate()) return; await sleep(20); }
   assert.ok(predicate(), 'condition timed out');
 }
+
+test('unavailable application observation preserves current runtime ownership and recovers',async t=>{
+ const {coordinator,instance,calls}=fixture(t);
+ const handle=coordinator.track('app-123',{sessionGeneration:1,keepAlive:true});await handle.ready;
+ const observed=calls.get;instance.applicationStatus={state:'unavailable',summary:'private observer details',error:'private/path'};
+ coordinator._resume();await until(()=>calls.get>observed&&![...coordinator.jobs.values()].some(job=>job.busy));
+ assert.equal(handle.state,'tracking');assert.equal(handle.instance.applicationStatus?.state,'unavailable');
+ assert.doesNotMatch(JSON.stringify(coordinator.getDiagnostics()),/private observer|private\/path/);
+ const pending=calls.get;instance.applicationStatus={state:'ready'};coordinator._resume();
+ await until(()=>calls.get>pending&&handle.instance.applicationStatus?.state==='ready');
+ assert.equal(handle.state,'tracking');
+ // An actual current driver failure still terminates the existing owner.
+ instance.applicationStatus={state:'error'};coordinator._resume();await until(()=>handle.state==='invalidated');
+});
+
 function fixture(t, { scope = crypto.randomUUID(), crossTabs = false, baseURL = 'http://manager.test/sub' } = {}) {
   const calls = { get:0, renew:0 };
   const instance = { id:'app-123', sessionGeneration:1, state:'server-ready', sessionState:'running', attachedClients:0,

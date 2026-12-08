@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "issue": 119,
+  "status": "failed-audio-quality-diagnostic-first-loss-controls",
+  "releaseQualified": false,
+  "productSourceCommit": "72af491f9db28831ae4fa050b6892c0a158849b7",
+  "sdkVersion": "0.38.0",
+  "workerProtocol": 12,
+  "method": {
+    "browser": "Chrome/158.0.8127.88",
+    "headed": true,
+    "sandboxEnabled": true,
+    "syntheticSourcesOnly": true,
+    "templates": 3,
+    "documents": 2,
+    "viewers": 3,
+    "originalWorkletSHA256": "8026f1be6c4b9fec6164acf35dd3e7a392d9a53f8d17b21eb979a81ea86426a4",
+    "diagnosticModuleSHA256": "1549edf824ed31b81758b3eb2e0cf5a30a16db4935cc2b930f5981ba7c3861bd",
+    "observation": "Bounded192000-sample scalar spectrum around exact original process; no added node or rawPCM storage; Worker intake/delivery spectra and native trace retained. Private moduleURL substitution.",
+    "offlineObserverParity": "1900blocks each continuous/overflow-starvation: exact samples,credits,stats,return/disposal parity; not native timing equivalence",
+    "nativeTimingMayBeAffectedByInstrumentation": true,
+    "originalAudioAndAuthorityGatesUnchanged": true
+  },
+  "cases": [
+    {
+      "ownerStalled": "capture",
+      "durationMilliseconds": 3500,
+      "sourceReferencesPure": true,
+      "criticalNativeWindowsInsideStall": true,
+      "speakerIntakeFrames": 182,
+      "speakerDeliveredFrames": 182,
+      "workerErrors": [],
+      "activeSpeakerDropEvents": 0,
+      "wholeSoundEvictions": 0,
+      "maximumPendingFrames": 1,
+      "intakeOneSecondEnergy": [
+        0.9999999993708845,
+        0.9999999993708845,
+        0.9999999993708845
+      ],
+      "deliveredOneSecondEnergy": [
+        0.9999999993708845,
+        0.9999999993708845,
+        0.9999999993708845
+      ],
+      "actualRenderedOneSecondEnergy": [
+        0.9999999993708472,
+        0.9999999993708472,
+        0.9999999993708472
+      ],
+      "renderClockGaps": [],
+      "maximumRenderCallbackWallGapMilliseconds": 29,
+      "workletUnderrunCounter": 0,
+      "workletDropCounter": 0,
+      "nativeSpeakerEnergy": 0.9999999723589417,
+      "nativeMicrophoneEnergy": 0.9925651359230566
+    },
+    {
+      "ownerStalled": "playback",
+      "durationMilliseconds": 3503,
+      "sourceReferencesPure": true,
+      "criticalNativeWindowsInsideStall": true,
+      "speakerIntakeFrames": 177,
+      "speakerDeliveredFrames": 167,
+      "workerErrors": [],
+      "activeSpeakerDropEvents": 13,
+      "wholeSoundEvictions": 10,
+      "maximumPendingFrames": 8,
+      "intakeOneSecondEnergy": [
+        0.9999999993707379,
+        0.9999999993707379,
+        0.9999999993707379
+      ],
+      "deliveredOneSecondEnergy": [
+        0.08373941940779231,
+        0.28186201358014024,
+        0.14428855012162742
+      ],
+      "actualRenderedOneSecondEnergy": [
+        0.2729812830192534,
+        0.45410093402382745,
+        0.11779247157246434
+      ],
+      "renderClockGaps": [],
+      "maximumRenderCallbackWallGapMilliseconds": 37,
+      "workletUnderrunCounter": 0,
+      "workletDropCounter": 0,
+      "nativeSpeakerEnergy": 0.19235830580081145,
+      "nativeMicrophoneEnergy": 0.3112257528363288
+    }
+  ],
+  "cleanup": {
+    "profileRemoved": true,
+    "originalNativeProbeIdentitiesExited": true,
+    "resourceReadErrors": [],
+    "privateDiagnosticAssetRestoredAndHTTPVerified": true
+  },
+  "limits": [
+    "The second owner stall loses sound in the bounded Worker FIFO before rendered output. This does not assign every prior speaker/native mic impairment to that same boundary.",
+    "Earlier default-diagnostic R36 has no Worker loss but impaired native output, with actual render then unmeasured.",
+    "Worklet underrun/drop counters at zero are insufficient signal-quality evidence.",
+    "P30 structural optimization targets avoidable rendering work; it is not proven to remove this native pressure or microphone FIFO failures.",
+    "No continuous24-class, natural8h, separate90min1000operation or final UAT qualification."
+  ],
+  "privateReceiptSHA256": {
+    "sdk-render-spectrum-r37-status-r2.json": "e0d01ec05bdc5089b5c1ff953d2c37be15715d6a131de253870ca4a4cca48f0a",
+    "sdk-render-spectrum-r37-scalar-data-r1.json": "ac82c6271e1fe7d308be98588f265aa666d085a7d6bc79354b397aa6ce1f47cc",
+    "sdk-render-spectrum-r37-worker-data-r1.json": "6e2bbf75a3b197c5e2c8437ca7231fd32908a513ba198fc147a6ab28ed82b638",
+    "sdk-render-spectrum-r37-root-restoration-r1.json": "6f9d7e0e88dd810b9136e7d87808c114788793cf7df433598b2a0c747da876e8"
+  }
+}

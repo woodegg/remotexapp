@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ const control = readFileSync('apps/lightview/control.py', 'utf8');
 const action = readFileSync('apps/lightview/open-url.py', 'utf8');
 
 test('LightView owns the locked low-memory shared-browser contract', () => {
-  assert.deepEqual([manifest.id, manifest.name, manifest.driverVersion], ['lightview', 'LightView', '1.0.13']);
+  assert.deepEqual([manifest.id, manifest.name, manifest.driverVersion], ['lightview', 'LightView', '1.0.15']);
   assert.deepEqual([manifest.runMode, manifest.singleton, manifest.profileRef], ['shared', true, 'default']);
   assert.deepEqual(
     [manifest.server.displayMode, manifest.server.geometry, manifest.server.depth, manifest.server.frameRate, manifest.server.allowClientResize],
@@ -48,7 +48,7 @@ test('real session launcher does not gate on executable version banners', async 
         const result = await new Promise((resolveExit, reject) => {
           const child = spawn('/bin/sh', [resolve('apps/lightview/session.sh')], {
             env:{ ...process.env, PATH:`${bin}:/usr/bin:/bin`, HOME:directory,
-              REMOTEXAPP_RUNTIME:directory, REMOTEXAPP_PARAMETERS:join(directory, 'parameters.json'),
+              REMOTEXAPP_RUNTIME:directory, REMOTEXAPP_SOCKET_RUNTIME:directory, REMOTEXAPP_APPLICATION_SOCKET:join(directory, 'application.sock'), REMOTEXAPP_PARAMETERS:join(directory, 'parameters.json'),
               REMOTEXAPP_DRIVER_CONFIG:join(directory, 'config.json'), REMOTEXAPP_SESSION_SERVICES:'core-v1',
               REMOTEXAPP_CORE_DRIVER_DIR:resolve('drivers/common'), REMOTEXAPP_SESSION_GENERATION:'1',
               REMOTEXAPP_STATUS_PATH:join(directory, 'status.json'), REMOTEXAPP_STATUS_SCHEMA:join(directory, 'schema.json'),
@@ -62,7 +62,7 @@ test('real session launcher does not gate on executable version banners', async 
         });
         const args = readFileSync(join(directory, 'args'), 'utf8').trim().split('\n');
         assert.deepEqual(args, ['--low-memory', '--profile', join(directory, '.local/share/remotexapp/lightview/default'),
-          '--socket', join(directory, 'lightview/control.sock'), 'about:blank']);
+          '--socket', join(directory, 'application.sock'), 'about:blank']);
         assert.notEqual(result.code, 0, 'a version-independent launch must still reject a failed process/readiness');
         assert.match(result.stderr, /exited before its window and control socket became ready/);
       } finally {
@@ -73,7 +73,7 @@ test('real session launcher does not gate on executable version banners', async 
 });
 
 test('LightView publishes only a bounded private Unix descriptor', () => {
-  assert.deepEqual(manifest.driver.config, { protocol:'lightview-json-v1', socketRelativePath:'lightview/control.sock' });
+  assert.deepEqual(manifest.driver.config, { protocol:'lightview-json-v1', socketRelativePath:'application.sock' });
   assert.deepEqual(manifest.session.status.privateDetails.application, { type:'json', maxBytes:4096, maxDepth:4, maxItems:32 });
   assert.match(session, /--connection-application "\$descriptor"/);
   assert.match(control, /S_ISSOCK/);
@@ -151,5 +151,56 @@ test('LightView control client fails closed on identity and readiness mismatches
     assert.match(result.stderr, /directory is not private/);
   } finally {
     rmSync(directory, { recursive:true, force:true });
+  }
+});
+
+test('session binds its Core-reserved socket independently of a long state path', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'lv-short-'));
+  const runtime = join(root, 'state-'.repeat(25));
+  const sockets = join(root, 'ipc');
+  const bin = join(root, 'bin');
+  mkdirSync(runtime);
+  mkdirSync(sockets, { mode:0o700 });
+  mkdirSync(bin);
+  writeFileSync(join(root, 'parameters.json'), JSON.stringify({ startUrl:'about:blank' }));
+  writeFileSync(join(root, 'config.json'), JSON.stringify(manifest.driver.config));
+  writeFileSync(join(bin, 'lightview'), `#!/usr/bin/python3
+import os, socket, sys
+from pathlib import Path
+path = sys.argv[sys.argv.index('--socket') + 1]
+with socket.socket(socket.AF_UNIX) as control:
+    control.bind(path)
+    Path(os.environ['TEST_BOUND_SOCKET']).write_text(path)
+sys.exit(23)
+`, { mode:0o755 });
+  writeFileSync(join(bin, 'matchbox-window-manager'), '#!/bin/sh\nexit 0\n', { mode:0o755 });
+  writeFileSync(join(bin, 'xdotool'), '#!/bin/sh\nexit 1\n', { mode:0o755 });
+  try {
+    const result = await new Promise((done, reject) => {
+      const child = spawn('/bin/sh', [resolve('apps/lightview/session.sh')], {
+        env:{ ...process.env, PATH:`${bin}:/usr/bin:/bin`, HOME:root,
+          REMOTEXAPP_RUNTIME:runtime, REMOTEXAPP_SOCKET_RUNTIME:sockets,
+          REMOTEXAPP_APPLICATION_SOCKET:join(sockets, 'application.sock'),
+          REMOTEXAPP_PARAMETERS:join(root, 'parameters.json'),
+          REMOTEXAPP_DRIVER_CONFIG:join(root, 'config.json'), REMOTEXAPP_SESSION_SERVICES:'core-v1',
+          REMOTEXAPP_CORE_DRIVER_DIR:resolve('drivers/common'), REMOTEXAPP_SESSION_GENERATION:'1',
+          REMOTEXAPP_STATUS_PATH:join(runtime, 'status.json'), REMOTEXAPP_STATUS_SCHEMA:join(runtime, 'schema.json'),
+          REMOTEXAPP_STATUS_HELPER:'/bin/true', TEST_BOUND_SOCKET:join(root, 'bound') },
+        stdio:['ignore', 'ignore', 'pipe'], timeout:5000,
+      });
+      let stderr = '';
+      child.stderr.on('data', chunk => { stderr += chunk; });
+      child.once('error', reject);
+      child.once('close', code => done({ code, stderr }));
+    });
+    assert.notEqual(result.code, 0, 'the fixture deliberately fails readiness after binding');
+    assert.equal(readFileSync(join(root, 'bound'), 'utf8'), join(sockets, 'application.sock'));
+    const policy = spawnSync('/usr/bin/python3', ['-c',
+      'import importlib.util,sys;sys.path.insert(0,sys.argv[1]);s=importlib.util.spec_from_file_location("viewer_hook",sys.argv[1]+"/viewer-hook.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print(m.private_state_path(sys.argv[2]))',
+      resolve('apps/lightview'), runtime], { encoding:'utf8' });
+    assert.equal(policy.status, 0, policy.stderr);
+    assert.equal(policy.stdout.trim(), join(runtime, 'lightview/viewer-hibernate-policy.json'));
+  } finally {
+    rmSync(root, { recursive:true, force:true });
   }
 });

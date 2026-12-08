@@ -2,6 +2,7 @@
 set -eu
 
 : "${REMOTEXAPP_RUNTIME:?}"
+: "${REMOTEXAPP_APPLICATION_SOCKET:?Core application socket capability is required}"
 : "${REMOTEXAPP_SHUTDOWN_GRACE_SECONDS:?}"
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -12,7 +13,7 @@ esac
 if ! kill -0 "$pid" 2>/dev/null; then
   exit 0
 fi
-socket="$REMOTEXAPP_RUNTIME/lightview/control.sock"
+socket="$REMOTEXAPP_APPLICATION_SOCKET"
 if ! /usr/bin/python3 "$script_dir/control.py" "$socket" "$pid" quit >/dev/null; then
   printf '%s\n' 'LightView native quit could not be delivered safely' >&2
   exit 10

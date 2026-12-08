@@ -2,7 +2,7 @@
   "apiVersion": "remotexapp/v1",
   "id": "firefox-esr",
   "name": "Firefox ESR",
-  "driverVersion": "3.0.1",
+  "driverVersion": "3.0.3",
   "singleton": true,
   "profileRef": "default",
   "runMode": "shared",

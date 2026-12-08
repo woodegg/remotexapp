@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T01:37:22.309876+00:00",
+  "status": "baseline-reproduced-portable-repair-passed",
+  "releaseQualified": false,
+  "scope": "Matched actual X11 INCR source controls on the unchanged immutable product; independent X11 readback and focused applied-function sanitizer repair. Rebuilt native product qualification remains pending.",
+  "issue": 119,
+  "baseline": {
+    "sourceCommit": "36c3c7ba1f6df213d79be6ac403d90a24efa9a01",
+    "coreVersion": "0.17.6",
+    "sdkVersion": "0.38.0",
+    "componentManifestSHA256": "8e2c5874368e25286e15b0a73403c0fb30f81c2aa45b65c000a865294e07e84f",
+    "browser": "Chrome/158.0.8127.88",
+    "payloadBytes": 524288,
+    "replaceTransferred": true,
+    "appendTransferred": false,
+    "appendSourceAvailableToIndependentX11Reader": true,
+    "freshReplaceRestoredAutomaticSyncWithoutReconnect": true,
+    "browserRetainedPreviousValue": true,
+    "checks": [
+      "immutable-default-bundle-two-Viewer-and-negative-selector-preflight",
+      "real-X11-INCR-replace-chunks-positive-control",
+      "remote-X11-reader-accepts-the-same-append-owner",
+      "replace-owner-after-append-restores-automatic-copy-without-reconnect",
+      "owners-retired-and-all-sockets-closed"
+    ],
+    "profileRemoved": true
+  },
+  "repair": {
+    "path": "third_party/kasm/patches/0031-server-clipboard-append.patch",
+    "sha256": "be38840527c6c448e775d5c04c4d5594fc2c66f270c9af5e30e169ff8fe6aa87",
+    "description": "Allow legitimate Replace or Append; bound complete resulting property including prior units before Xorg allocation; retain owner/requestor/target/format/snapshot and destination guards.",
+    "appliedFunctionTest": "third_party/kasm/tests/clipboard-property.test.mjs",
+    "baselineExpectedAssertionFailed": true,
+    "repairedSanitizersPassed": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "Replace chunk",
+      "Append after deletion",
+      "Append empty terminal chunk",
+      "bounded accumulated Append",
+      "accumulated Append overflow",
+      "TARGETS overflow",
+      "exact TARGETS bound",
+      "prior-unit integer extreme",
+      "incoming-unit integer extreme",
+      "incompatible prior format",
+      "oversized input",
+      "unsupported mode",
+      "invalid format",
+      "stale source",
+      "wrong client",
+      "unrelated property passthrough"
+    ],
+    "fullMakeCheckPassed": true,
+    "newNativeArtifact": "not-yet-built-or-qualified"
+  },
+  "limitations": [
+    "No attribution to a historical WeChat incident.",
+    "Baseline native reproduction and portable repair are separate from repaired immutable-component E2E.",
+    "Remaining nonreader/backlog recovery, old-component compatibility, complete24 faults, resources, natural8h, separate90min1000-operation stress and final candidate/UAT remain pending."
+  ]
+}

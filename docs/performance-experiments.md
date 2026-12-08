@@ -1,5 +1,28 @@
 # Performance experiments
 
+P21 [native clipboard destination ordering](../tests/performance/native-clipboard-ordering/README.md)
+is planned under #119. It defines native concurrent-copy, frozen-receiver,
+slow-link and resource acceptance before measurement. Its pending records are
+separate from the completed register below; portable regression counts and a
+compiled component are not native/performance acceptance.
+
+P22 [per-speaker audio jitter priming](../tests/performance/native-audio-jitter/README.md)
+is pending repaired immutable browser proof under #119. Frozen actual packet
+arrival times reproduce processor-inserted gaps; three-frame priming passes the
+deterministic replay with about 40 ms lookahead. Its pending measurements do not
+enter the completed register or qualify downstream output and long-run behavior.
+
+P23 [whole-packet playback overflow](../tests/performance/native-audio-overflow/README.md)
+is pending repaired immutable native proof under #119. Its separate single-variable
+control preserves the unfinished current packet within the same eight-frame
+bound. This is a bounded-loss policy, not lossless playback or long-run acceptance.
+
+P24 [metadata-fenced version descriptions](../tests/performance/native-version-description/README.md)
+has portable and rebuilt native query-cost controls under #119. Full
+fault/resource/long-run qualification remains pending. The warm control avoids
+repeated Kasm payload reads while retaining filesystem invalidation and strict
+activation boundaries. It does not establish an audio or long-run acceptance.
+
 ## Rules
 
 Performance hypotheses are tested one at a time. An experiment must:
@@ -64,6 +87,7 @@ The current production-candidate URLs remain:
 | P18 | Retiring native channels and global listeners releases detached Viewer DOM | Native client retirement | **Accepted:** baseline +300 nodes/+240 listeners becomes zero growth over forty cycles; short diagnostic observation only |
 | P19 | Terminal Worklet rendering and awaited owner cleanup retire native audio objects | Audio processor/Context lifetime only | **Accepted:** exact Edge 157 control 6/6/6 becomes 0/0/0; suspended cleanup requires a muted drain; three-hour implementation, fifty-cycle and live-idle retirement pass; exact candidate/UAT remain separate |
 | P20 | Native audio Worker clients | **Accepted:** controlled native client indirection stays at one document bootstrap over fifty retirements; full SDK and release qualification separate | [Experiment](../tests/performance/native-audio-worker-clients/README.md) |
+| P37 | Released legacy/native comparison | **Accepted:** two-host paired product measurements; native saves server CPU/bandwidth with higher browser PSS and lower default static fidelity; latency similar | [Experiment](../tests/performance/legacy-native-display/README.md) |
 
 P01 through P19 have recorded experiment outcomes. Start the next experiment only after defining a
 new isolated primary variable.
@@ -1076,6 +1100,12 @@ final detach. It does not alter P14's resource comparison.
 
 ## P17: bounded playback credits per speaker
 
+The [2026-11-28 scheduling follow-up](../tests/performance/native-audio-burst/README.md#2026-11-28-scheduling-follow-up-development)
+records a distinct UI relay limit and development direct-port repair. It retains
+the accepted allocation result; new native/resource/long-duration and microphone
+media qualification remain incomplete.
+
+
 The deterministic [native audio burst experiment](../tests/performance/native-audio-burst/README.md)
 compares commit `299e0d4a1901ec0003efc3f15055c2372e34b024` with the selected
 per-speaker allowance. The primary variable is aggregate credits; packet format,
@@ -1146,3 +1176,205 @@ compares fifty direct native clients with disposable logical MessageChannels
 on one document bootstrap. Another peer remains usable. Chrome 149 and a
 supplied Chrome 158 control keep native client counts bounded; full served
 SDK/Pulse, immutable candidate and human UAT remain separate.
+
+Worker 8's additional P20 control performs fifty actual silent exits and
+incarnation-qualified same-name bootstrap probes in Chrome 158.0.8127.88.
+Native clients remain one after live owner retirement/idle; this minimal
+headless diagnostic-GC control has no audio and does not qualify the complete
+SDK/Pulse recovery or production resource envelope. The linked experiment
+retains source/report hashes and the earlier measurements.
+
+A separate current-pair headed SDK/Kasm/Pulse busy-loop control restores fresh
+data after the first real Worker hang. Both hung names retain four native
+SharedWorker clients/six ports and explicit off still stops capture; final
+live-page retirement has zero of the nine sampled audio classes. A separate
+two-document/two-App run verifies shared audio and authorized owner handoff.
+These fault diagnostics extend the linked P20 evidence, not its minimal
+baseline or the unresolved whole-browser anonymous-PSS/natural/stress gates.
+
+P19's SDK 0.38 graph follow-up separately passes ten actual processor throws
+with one Context/source, positive native baseline1/2/1 and retired0/0/0 in a live
+page. The earlier Context-only rebuild control retains12/14/12 despite fresh
+sound. The linked P19 records retain both scoped outcomes as measured.
+
+A minimal matched follow-up isolates the graph in an owned same-origin iframe:
+six direct closed-Context cycles retain6/6/6, while six owned-frame retirements
+reach0/0/0 with unchanged Worklet processing. This is a measured ownership
+mechanism rather than SDK integration or a completed release gate.
+
+The subsequent integrated SDK-owned realm control passes 23 checks including
+ten whole-Context replacements and ten processor throws, with one parent capture
+and all nine sampled native audio classes zero after disposal. A separate
+eight-check policy/late-operation lane reaches the same zero endpoint after
+eighty seconds of live idle. Its immediate stopped Stream/Track retention matches
+a no-SDK capture control, which releases both after ten seconds. These scoped
+diagnostic-GC results do not replace the new-backend, complete fault matrix,
+long-duration allocation or exact-candidate qualification. See P19 for hashes,
+scope and the preserved earlier failures.
+
+The 2026-11-28 full-SDK P20 follow-up additionally reproduces a logical port
+retained by a caller's terminal audio handle: one bootstrap plus that logical
+port remains after disposal. Six red model regressions cover its detachment
+and late-result fences. The repaired live-page native endpoint follows one actual Worker exit and
+returns to one client/one port with nine audio classes zero; whole-process,
+repeated-exit and natural qualification remain pending. The accepted minimal
+no-audio baseline is unchanged. See the linked P20 follow-up evidence and scope.
+
+The later P20 retained-failure controls prove that raw Error call-site frames
+can independently retain a logical port through a public rejected Promise.
+The corrected immutable SDK passes eleven direct/bundled contract checks and
+five real nine-App quota/audio checks, retaining twelve public failed Promises
+and Errors through final native retirement (one bootstrap/port, two Documents,
+nine audio classes zero). These independent attempts qualify the demonstrated
+ownership repair; long-duration/process-resource and final-candidate gates
+remain open. See P20's additive result and manifest; earlier failures remain.
+
+
+Development [P25 microphone jitter](../tests/performance/native-microphone-jitter/README.md)
+compares eager reading with three-frame priming at the same eight-frame capacity.
+The replay removes one interior gap with 60 ms initial delay; native writer and
+browser byte-budget changes require separate rebuilt default qualification.
+This pending measurement is not an accepted long-run or resource baseline.
+
+
+Development [P26 playback credits](../tests/performance/native-playback-credit/README.md)
+isolates immediate drop versus bounded unsent PCM under the same delayed-ACK
+timeline and eight in-flight credits. One otherwise dropped frame is retained
+with20ms deferral in the virtual replay. Existing Worklet bounds remain; eight
+additional unsent frames/30,720 PCM bytes and a200ms delivery age cap add bounded
+buffering. Real default native/device, resource and long qualification remain
+pending; this is not an accepted baseline.
+
+
+Development [P27 route credits](../tests/performance/native-audio-route-credit/README.md)
+pairs actual coordinator and Worklet source. Three enabled routes formerly let
+one twelve-frame burst overflow its eight-frame receiver by four frames.
+Per-route admission retains four unsent and renders all twelve in order.
+Outstanding IDs are bounded8 per route/64 aggregate; unsent8/200ms stays bounded.
+Native, privacy/retirement, resources and natural/stress acceptance are pending.
+
+
+Development [P28 playback admission](../tests/performance/native-playback-admission/README.md)
+isolates enqueue-before-admission from direct delivery under the same bounds.
+With8 outstanding/8 unsent A frames, immediately deliverable B/C traffic used
+to evict one A frame unnecessarily. The paired actual-source control preserves
+all16 A frames instead of15 and all16 B/C frames without larger queues. Native,
+fault, privacy/retirement, resource and long qualification remain pending.
+
+## P29: Protect sound before explicit silence
+
+Development [P29 silence admission](../tests/performance/native-playback-silence/README.md)
+supersedes oldest-only unsent overload selection: discard declared compact
+silence before waiting sound, while preserving eight unsent frames/200ms,
+per-route credits, retained order and epoch/off/privacy fences. Paired actual
+source replay preserves one otherwise-lost sound frame in each of two cases;
+it is not rebuilt default/native, resource or long qualification. All-sound
+pressure still drops whole frames. Microphone quality remains separate.
+
+## P30: Packet spans and declared silence rendering
+
+Development [P30 render cost](../tests/performance/native-playback-render-cost/README.md)
+compares actual production Worklet sources. Stereo samples and all credit,
+statistics and terminal replies remain identical in declared quiet, legacy
+quiet, all-sound and starvation/re-priming cases. In the three-route declared
+quiet case, structural quiet sample reads fall307,200 to0, queue-head reads
+230,640 to2,160 and queued quiet PCM references30,720 bytes to0. These proxy
+counts are not native CPU/latency or browser reclamation measurements. All
+buffer/age/credit/epoch/capture fences remain; rebuilt default native and long
+qualification are pending, outside the completed register above.
+
+
+## P31: Indexed microphone channel mixing
+
+
+Development [P31 capture cost](../tests/performance/native-capture-channel-cost/README.md)
+uses indexed channel access inside the per-sample microphone loop. Preserve
+summation/rounding, exact PCM, silent local output, frames, credits, delivery
+resets and disposal. Paired production-source replay removes96,000 structural
+iterator requests per two seconds with identical replies; it is not proof of
+native CPU/GC or audio-quality improvement. Capture graph/ownership, Context
+latency, source/sample rate, buffers, authority and Worker12 remain unchanged.
+Rebuilt default native and all final qualification remain pending.
+
+
+## P32: Bounded native microphone deadline recovery
+
+Development [P32 native microphone clock](../tests/performance/native-microphone-clock/README.md)
+uses actual elapsed20ms deadlines instead of one frame per coalesced timer
+receive. A virtual six-second control emits300 rather than250frames and drops0
+rather than46 at the same FIFO bound. Separate actual-source native controls
+retain clock-only and buffer-only failures; the combined clock/100ms request
+passes short private native pause controls, including an uninstrumented exact
+source repeat. Native buffering remains a latency request, not a physical
+latency guarantee. No SDK/Worker, wire, capture or off/retirement contract
+changes. Complete-product and long qualification remain pending, outside the
+completed register above.
+
+
+## P33: Owned graph callback headroom
+Development [P33 callback headroom](../tests/performance/native-audio-callback-headroom/README.md)
+requests 40 ms native latency for creation/replacement of SDK-owned 48 kHz
+contexts, with healthy-context reuse and unchanged capture/queue/epoch fences.
+Browsers select buffering; native delay and memory can increase. Two fresh
+constructor-proxy controls and the factory regression pass, but exact rebuilt
+default, fault/resource/long and final UAT qualification remain pending. This
+is not a new host API, published tuple or completed performance experiment.
+
+
+## P34: Bounded microphone delivery reservoir
+
+Development [P34](../tests/performance/native-microphone-reservoir/README.md)
+separates input delivery-jitter capacity12/prime6 from the unchanged catch-up8
+and100ms native latency request. The prior8/3 source fails80clock phases in a
+content-free400-frame ordered-delivery replay; the current production policy
+emits every frame with no interior gap/drop. Matching buffer-policy native
+controls on three Linux environments support the chosen startup/storage
+tradeoff. These helpers are not the rebuilt complete product. Payload storage
+and startup latency increase; browser input loss, exact default/fault/resource/
+long/UAT gates remain pending. This is outside the completed register above.
+
+## P35: Effective native microphone scheduling reserve
+
+Development [P35](../tests/performance/native-microphone-prebuffer/README.md)
+supersedes only the earlier 100ms native latency request with200ms. A native
+reader-stall control reproduces silence after continuous actual Go output;
+the native target is split across stream/sink buffering, rather than being
+guaranteed prebuffer. Keep Go capacity/prime/deadlines, SDK/capture authority,
+media and immediate off/retirement unchanged. Greater native delay is a
+tradeoff, not a hardware promise. Scoped actual-source tests and native
+parameter controls do not qualify the rebuilt complete product or establish
+every historical audio gap. Platform, fault, resources, independent natural/
+stress and final UAT remain pending, outside the completed register above.
+
+## P36: Speaker reserve for native render batches
+
+Development [P36](../tests/performance/native-playback-render-batches/README.md)
+supersedes three-frame priming with the full existing eight-frame credit
+window. Recorded native render batches with actual coordinator credits fail
+before repair and preserve complete ordered PCM after it, without enlarging
+queues or changing microphone/off/epoch authority. Additional100ms nominal
+lookahead and native resource/latency effects are explicit. Browser-only
+controls still retain a downstream gap and are not default-product proof.
+All immutable native/fault/resource/long/UAT gates remain pending; this is
+outside the completed experiment register.
+
+
+## P37: Released legacy versus Kasm-native display
+
+The [matched experiment](../tests/performance/legacy-native-display/README.md)
+compares published0.15.0 against exact candidate a0f8902/Core0.17.7/SDK0.38
+on two independent Ubuntu24.04 guests. Three paired repetitions per host retain
+geometry, depth, frame cap, workload, foreground Viewer and browser settings.
+The primary variable is the whole product/provider path; encoders retain their
+own defaults, and toolchain/SDK/session-service differences remain disclosed.
+
+Accept the measured adoption record with tradeoffs, not a blanket optimization
+claim: native uses less server CPU/PSS and bandwidth and sampled browser CPU,
+but more browser PSS and lower sampled static RGB fidelity. Synthetic key-to-
+paint latency is similar. The record includes actual per-run CPU/PSS/anonymous
+PSS/RSS, both legacy channels' bytes,120 input probes and sampled reference
+quality. It does not qualify equal-quality encoding, WAN, background/sleep,
+physical input, all workloads or long-term memory. Independent unit/process
+review confirmed owned cleanup and no OOM on both hosts. Existing UAT/services
+and routes were unchanged. Source/artifact hashes and failure/fixture corrections
+are explicit; final release/UAT qualification remains a separate exact commit.

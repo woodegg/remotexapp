@@ -111,6 +111,23 @@ States have the following meanings:
 | `ready` | Driver: its declared readiness condition is satisfied |
 | `error` | Driver or manager: initialization/runtime failed |
 | `exited` | Driver: application exited normally |
+| `unavailable` | Manager API projection: application status cannot currently be observed or validated; not evidence that the application failed or exited |
+
+`unavailable` is generated only when projecting an unreadable/malformed status,
+invalid declared details, or a status from another session generation. It is not
+a writable driver state and is never persisted into `application-status.json`.
+The API retains the current runtime generation and uses bounded diagnostic
+codes (`status-read-failed`, `status-invalid`, `status-generation-mismatch`)
+instead of exposing failed filesystem paths or invalid detail payloads. Existing
+stopped legacy-session and cached same-generation missing-file handling remain.
+
+SDK observation carries this state across Tabs without invalidating live runtime
+handles or deleting clipboard/speaker/microphone intent. A later valid snapshot
+restores observation without a new session, host enable call or capture request.
+This does not assert application readiness or grant new access. Actual current
+driver `error`/`exited`, runtime termination, generation change and access rejection
+retain their existing fences. A temporary observer failure must not be converted
+into one of those authoritative events.
 
 The configured readiness PID remains the startup gate. After readiness, P10's
 default manager watches the transient session unit's cgroup and reacts when

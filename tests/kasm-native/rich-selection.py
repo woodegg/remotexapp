@@ -18,6 +18,9 @@ parser.add_argument('--result', required=True)
 args = parser.parse_args()
 spec = json.loads(Path(args.spec).read_text())
 assert spec.get('purpose') == 'synthetic-remotexapp-rich-clipboard'
+chunk_mode = spec.get('chunkMode', 'replace')
+assert chunk_mode in ('replace', 'append')
+property_mode = X.PropModeAppend if chunk_mode == 'append' else X.PropModeReplace
 d = display.Display()
 window = d.screen().root.create_window(0, 0, 1, 1, 0, X.CopyFromParent, X.InputOnly, X.CopyFromParent)
 clipboard, targets, incr = [d.intern_atom(x) for x in ['CLIPBOARD', 'TARGETS', 'INCR']]
@@ -26,8 +29,17 @@ assert len(values) <= 8 and sum(len(v) for v in values.values()) <= 11 * 1024 * 
 requests, chunks, pending = [], {}, []
 window.set_selection_owner(clipboard, X.CurrentTime)
 d.sync()
-result = {'ready': True, 'requests': [], 'completed': 0}
-Path(args.result).write_text(json.dumps(result))
+result = {'ready': True, 'requests': [], 'completed': 0, 'chunkMode': chunk_mode}
+
+def save():
+    # The controller polls while transfers update metadata. Publish a complete
+    # snapshot rather than exposing the truncate/write interval to readers.
+    destination = Path(args.result)
+    pending = destination.with_name(destination.name + '.pending')
+    pending.write_text(json.dumps(result))
+    pending.replace(destination)
+
+save()
 end = time.monotonic() + min(120, spec.get('seconds', 30))
 
 def respond(event):
@@ -75,13 +87,13 @@ try:
             if transfer:
                 requestor, target, data, offset, step = transfer
                 piece = data[offset:offset+step]
-                requestor.change_property(event.atom, target, 8, piece)
+                requestor.change_property(event.atom, target, 8, piece, mode=property_mode)
                 transfer[3] += len(piece)
                 if not piece:
                     del chunks[key]
                     result['completed'] += 1
                 d.flush()
         result['requests'] = requests
-        Path(args.result).write_text(json.dumps(result))
+        save()
 finally:
     d.close()

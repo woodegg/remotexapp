@@ -1,0 +1,22 @@
+{
+  "experiment": "P24",
+  "primaryVariable": "Strict verification for every advisory description versus a bounded metadata-fenced description cache; activation validation remains strict.",
+  "baselineSourceCommit": "603eb9afb8fe52a50c8415a3c336ec605055727c",
+  "candidateSourcesSHA256": {
+    "cmd/remotexappd/version_description.go": "61dce28d5035ccfc1c122a0ef4c1ae51b99cd7fca6667c5e4e6fd61810975f4a",
+    "cmd/remotexappd/upgrade.go": "f3f9e3537977bacf29e93abc838ea02bbeb4577d7b8c7f77e22b9def7a99cd11",
+    "cmd/remotexappd/managed.go": "8ecc286a5990e2b6cedd1fc9fd7926348dc962572989584495266074c1a7ed5e",
+    "cmd/remotexappd/model.go": "bba1d5833b4e6da83c002b45790fda77385cb0577633370072afdb278cb30aa1"
+  },
+  "harnessSHA256": "e1677321d5d82d44c6107ea0ac92417d7d3930ba8a020603b7f1d543c9067a81",
+  "benchmarkSourceSHA256": "3a4529fb808e5a8089f67a6d77200262d88d5a3e30f224fb09d2c108818df7f9",
+  "status": "pending-native-audio-and-long-qualification",
+  "resultSHA256": "e3813c4bac57e5771fcbb12e06aa076304e3cd9e45549c3400f5fb7a05dffe82",
+  "qualifiedScope": "portable and native warm description read-cost controls and filesystem invalidation regressions only",
+  "remaining": [
+    "Default native audio/fault recovery",
+    "Natural/stress/resource and exact-candidate UAT"
+  ],
+  "nativeBeforeSHA256": "6a5da9be88aaa38c2839d9277fa78bb548c94b9b29ff58cf4f5226aac114e554",
+  "nativeAfterSHA256": "3f10dcb505c2552907e73f0dbcc617a27f14dec4ffa0b213d1e7fc8d1bbd8c3d"
+}

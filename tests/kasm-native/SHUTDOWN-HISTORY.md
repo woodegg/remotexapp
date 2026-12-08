@@ -5,6 +5,12 @@ a real managed on-attach App and an owned TLS loopback socket-fault adapter.
 It closes one observed Viewer WSS; it does not change SDK code, forge Core
 history, restart a session or reload the page to obtain a positive result.
 
+Independent Managers can still collide on container-wide X11 display numbers
+and TCP ports even under different UIDs. Run them in separate containers or
+assign non-overlapping test display/port ranges before running suites in
+parallel. Relocate a private fixture through a new immutable test App version;
+never change the shipped or already sealed App in place.
+
 The lab controller provisions a disposable account/Manager/native bundle and a
 private test App copied from `tests/app-package/synthetic` with shared run mode,
 on-attach activation and a 10-second vacancy stop-session policy. Install it

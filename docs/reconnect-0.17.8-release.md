@@ -2,7 +2,14 @@
 
 Target: Core **0.17.8 / SDK 0.38.1**, implementation [#140](https://github.com/woodegg/remotexapp/issues/140),
 qualification [#141](https://github.com/woodegg/remotexapp/issues/141).
-This is a maintenance candidate contract, not a claim of publication or downstream deployment.
+The owner accepted and published the exact candidate at
+`76bba35b3c19ab6daba6b9d163c21feede003e37` on 2026-12-08:
+[formal release](https://github.com/woodegg/remotexapp/releases/tag/v0.17.8).
+Core archive SHA-256:
+`3673b2722b2d2f5b309f87acfdb33cc2a3aa8ce7f91a60615d925f19f4e841be`.
+Published archive, checksum and evidence match the accepted candidate unchanged.
+This documentation follow-up does not change that tag/artifact identity or
+assert downstream deployment. #141 retains the qualification and scope record.
 
 A managed runtime can stop normally at generation N and later run at N+1 while
 retaining shutdown history. SDK 0.38.0 interpreted that history as a current

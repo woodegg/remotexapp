@@ -11,7 +11,16 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+No additional changes recorded.
+
+## 0.17.8 — 2026-12-08
+
 Target: `0.17.8`. SDK `0.38.1`; unchanged Core API, Apps and native bundle.
+
+- Publish the owner-accepted exact candidate at `76bba35b3c19` without
+  rebuilding. Published files match the accepted archive. See
+  [v0.17.8](https://github.com/woodegg/remotexapp/releases/tag/v0.17.8) and
+  [qualification #141](https://github.com/woodegg/remotexapp/issues/141).
 
 - Use official Ubuntu HTTPS mirrors and bounded APT transport retries in the
   hosted candidate builder after regional-mirror download stalls. Preserve the

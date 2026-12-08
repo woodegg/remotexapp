@@ -264,6 +264,10 @@ cannot promise server-enforced read-only attachment. There is no silent downgrad
 
 ## Adopt generation-scoped recovery (Core 0.17.8 / SDK 0.38.1)
 
+This maintenance pair is [published and owner-accepted](reconnect-0.17.8-release.md).
+Adopt its matching Core/SDK archive; retain the published 0.17.6 native bundle.
+
+
 [Issue #140](https://github.com/woodegg/remotexapp/issues/140) corrects native
 reconnect and the high-level recovery view after an idle-stop/start cycle.
 A healthy current generation may retain a prior generation's shutdown record.

@@ -11,7 +11,17 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No additional changes recorded.
+Target: `0.17.8`. SDK `0.38.1`; unchanged Core API, Apps and native bundle.
+
+- Scope retained shutdown history to the fresh runtime generation in native
+  reconnect and recovery presentation (#140). Proven older history no longer
+  blocks same-generation reconnect, hides retry or misreports display readiness.
+  Current/future/unknown or malformed non-cancelled shutdown still blocks;
+  authorization, identity, cancellation and explicit replacement fences remain.
+- Preserve Core shutdown history and existing host APIs. Hosts adopt the served
+  SDK with its paired assets; no extra retry loop or state cleanup is needed.
+  See the [0.17.8 adoption and qualification contract](docs/reconnect-0.17.8-release.md).
+
 
 ## 0.17.7 — 2026-12-06
 

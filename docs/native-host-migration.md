@@ -262,6 +262,28 @@ All new Core native connections use generation/component-qualified, renewable
 grants, including WSS-only components. Old Core builds lacking this capability
 cannot promise server-enforced read-only attachment. There is no silent downgrade.
 
+## Adopt generation-scoped recovery (Core 0.17.8 / SDK 0.38.1)
+
+[Issue #140](https://github.com/woodegg/remotexapp/issues/140) corrects native
+reconnect and the high-level recovery view after an idle-stop/start cycle.
+A healthy current generation may retain a prior generation's shutdown record.
+SDK 0.38.1 ignores only proven older history when checking reconnect eligibility,
+readiness and offered actions. Current/future/unknown or malformed non-cancelled
+shutdown still vetoes recovery. Explicit cancellation retains its prior meaning.
+
+Adopt the new served SDK and its matching generated assets as one release.
+Existing `RemoteXAppHost.mount()`, low-level Viewer options and public types do
+not change. Do not delete shutdown history, restart Apps to clear it, or add
+host-side retry loops. Automatic reconnect remains on the same original
+runtime/generation/component; a different generation requires the existing
+explicit reattach flow. A rejected grant, logout, disconnect or disposal still
+stops recovery. The native bundle and App versions remain unchanged.
+
+Qualify an actual idle stop/start followed by a display disconnect, verify a
+new frame without reload, and verify current-generation shutdown and revoked
+authority remain blocked. See the [release contract](reconnect-0.17.8-release.md)
+for exact-candidate acceptance; source version alone is not a deployment record.
+
 ## Connection recovery
 
 Core 0.17.5 / SDK 0.35.0 changes automatic reconnect and integration intent as defined

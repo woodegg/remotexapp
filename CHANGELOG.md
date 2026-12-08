@@ -13,6 +13,9 @@ implementation; move them to a version section when publishing a release.
 
 Target: `0.17.8`. SDK `0.38.1`; unchanged Core API, Apps and native bundle.
 
+- Use official Ubuntu HTTPS mirrors and bounded APT transport retries in the
+  hosted candidate builder after regional-mirror download stalls. Preserve the
+  signed dependencies, baseline CPU/OS, complete gates and build-once promotion.
 - Scope retained shutdown history to the fresh runtime generation in native
   reconnect and recovery presentation (#140). Proven older history no longer
   blocks same-generation reconnect, hides retry or misreports display readiness.

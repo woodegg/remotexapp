@@ -16,6 +16,13 @@ hosts. It does not certify unmarked instructions, every dependency ABI, or
 hardware that has not been tested. A failed portability candidate requires a
 new immutable build and fresh qualification, never a binary replaced in place.
 
+The hosted candidate uses Ubuntu's official HTTPS archive/security mirrors
+instead of an image-selected regional EC2 mirror, with 15-second transport
+timeouts and two APT retries. Package signatures, package selection, the
+Ubuntu 24.04 baseline and every release gate remain unchanged. Dependency
+download failure is not product-test evidence; retain the failed run and
+qualify a successful candidate built from the selected exact commit.
+
 ## Prepare
 
 1. Update `VERSION`, the `Unreleased` target in `CHANGELOG.md`, and SDK or

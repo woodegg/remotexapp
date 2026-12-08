@@ -1,11 +1,12 @@
 import {RemoteXAppNativeError} from './remotexapp-native-client.js';
 import {recoveryPanel} from './native-recovery-panel.js';
+import {shutdownVeto} from './native-shutdown.js';
 
 const fail = code => new RemoteXAppNativeError(code, code);
 const containers = new WeakMap();
 const emit = (target, name, detail) => target.dispatchEvent(new CustomEvent(name, {detail:structuredClone(detail)}));
 const running = x => x?.sessionState === 'running' && ['ready','server-ready'].includes(x.state) &&
-  !['error','exited','stopped'].includes(x.applicationStatus?.state) && (!x.shutdown || x.shutdown.state === 'cancelled');
+  !['error','exited','stopped'].includes(x.applicationStatus?.state) && !shutdownVeto(x);
 const identity = x => JSON.stringify([x.id,x.createdAt,x.templateId,x.profileRef,x.managedInstanceId,
   x.displayProvider,x.displayComponentDigest,x.versions?.current]);
 const unfinishedUpgrade = x => !!x?.upgrade && x.upgrade.phase !== 'completed';

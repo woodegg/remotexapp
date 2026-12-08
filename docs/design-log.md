@@ -7443,3 +7443,26 @@ supersedes only the missing measured-decision record, not prior accepted safety,
 provider-pin, generation or rollback decisions. There is no new provider switch,
 new App template or SDK API in this experiment. Final exact-post-merge archive,
 human UAT and immutable publication remain separate from research acceptance.
+
+## 2026-12-08 — Scope native recovery shutdown veto to its generation
+
+Issue [#140](https://github.com/woodegg/remotexapp/issues/140) reproduces an
+ordinary WSS disconnect becoming terminal after an actual idle stop/start.
+Core correctly retains the older shutdown record, but SDK reconnect and view
+readiness treated all non-cancelled history as active. A reload could paint the
+same App while the view still incorrectly projected display readiness.
+
+Supersede only that unscoped SDK predicate: use one internal pure helper in both
+reconnect and the recovery view. Ignore history only if both generations are
+nonnegative safe integers and shutdown.generation is strictly less than the
+fresh descriptor sessionGeneration. Current/future/unknown or malformed
+non-cancelled history stays a veto; explicit cancelled history stays non-veto.
+Automatic reconnect retains its original identity/generation/component checks;
+manual reattach compares history against the fresh runtime, not the old Viewer.
+Keep authorization, disposal, asynchronous epochs and lifecycle policy intact.
+
+Do not erase Core history, introduce a redundant activeShutdown API or move
+retry ownership to the embedding host. No new Core trust boundary, native
+component or App revision is needed. [0.17.8 qualification](reconnect-0.17.8-release.md)
+separates the reproduced old failure, committed regressions, real browser
+faults, exact post-merge artifact acceptance and publication.

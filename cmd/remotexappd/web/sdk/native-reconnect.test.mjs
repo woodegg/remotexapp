@@ -51,6 +51,38 @@ test('authentication refusal does not retry or conceal a rejected grant', async 
   assert.equal(f.connections.length,0);
   assert.equal(f.r.begin(record(),{code:'grant-expired'}),false);
 });
+for (const state of ['completed','failed','timed-out','blocked','requested']) {
+  test(`older ${state} shutdown history permits only the original running generation`, async t => {
+    const actual = {...record(),shutdown:{generation:2,state}}, before = structuredClone(actual);
+    const f=fixture({read:async()=>actual});t.after(()=>f.r.cancel());
+    f.r.begin(record(),new Error('socket closed'));
+    await until(()=>f.events.some(e=>e.name==='reconnected'));
+    assert.deepEqual(f.connections,[before]);assert.deepEqual(actual,before);
+    // Old history is no authority to follow a replacement generation.
+    actual.sessionGeneration++;
+    f.r.begin(record(),new Error('socket closed'));
+    await until(()=>f.events.some(e=>e.name==='reconnectstopped'));
+    assert.equal(f.connections.length,1);assert.equal(f.events.at(-1).code,'stale-generation');
+  });
+}
+for (const generation of [3,4,undefined,null,'2',-1,1.5,Infinity,Number.MAX_SAFE_INTEGER+1]) {
+  test(`unproven historical shutdown generation ${String(generation)} vetoes reconnect`, async t => {
+    const f=fixture({read:async()=>({...record(),shutdown:{generation,state:'failed'}})});t.after(()=>f.r.cancel());
+    f.r.begin(record(),new Error('socket closed'));
+    await until(()=>f.events.some(e=>e.name==='reconnectstopped'));
+    assert.equal(f.connections.length,0);assert.equal(f.events.at(-1).code,'stale-generation');
+  });
+}
+test('older history does not bypass authorization or cancellation during a status read',async t=>{
+  const pending=Promise.withResolvers();
+  const f=fixture({read:()=>pending.promise});t.after(()=>f.r.cancel());
+  f.r.begin(record(),new Error('closed'));await until(()=>f.r.timer===null);
+  f.r.cancel();pending.resolve({...record(),shutdown:{generation:2,state:'completed'}});await tick();
+  assert.equal(f.connections.length,0);
+  const denied=fixture({read:async()=>{throw Object.assign(Error('denied'),{status:401});}});t.after(()=>denied.r.cancel());
+  denied.r.begin({...record(),shutdown:{generation:2,state:'completed'}},Error('closed'));
+  await until(()=>denied.events.some(e=>e.name==='reconnectstopped'));assert.equal(denied.connections.length,0);
+});
 test('cancel during an outstanding status read fences its late response', async t => {
   let resolve;
   const f=fixture({read:()=>new Promise(r=>{resolve=r;})});t.after(()=>f.r.cancel());

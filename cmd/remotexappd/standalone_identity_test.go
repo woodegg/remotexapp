@@ -59,14 +59,27 @@ func TestStandaloneIdentityPinsCgroupInodeAndBoot(t *testing.T) {
 		t.Fatal("accepted identity from a prior boot")
 	}
 	m.bootID = "boot-one"
-	if err := os.Remove(filepath.Join(group, unit)); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Mkdir(filepath.Join(group, "inode-occupier"), 0o700); err != nil {
+	// Keep the original inode allocated. Deleting/recreating an ordinary
+	// directory (even after creating an "occupier") permits inode reuse and
+	// does not reliably construct a replacement cgroup identity.
+	retired := filepath.Join(group, "retired-component")
+	if err := os.Rename(filepath.Join(group, unit), retired); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Mkdir(filepath.Join(group, unit), 0o700); err != nil {
 		t.Fatal(err)
+	}
+	original, err := os.Stat(retired)
+	if err != nil {
+		t.Fatal(err)
+	}
+	replacement, err := os.Stat(filepath.Join(group, unit))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if original.Sys().(*syscall.Stat_t).Ino != identity.CgroupInode ||
+		replacement.Sys().(*syscall.Stat_t).Ino == identity.CgroupInode {
+		t.Fatal("fixture did not preserve the original and create a distinct inode")
 	}
 	if _, err := m.readStandaloneIdentity(unit); err == nil {
 		t.Fatal("accepted replaced component cgroup")

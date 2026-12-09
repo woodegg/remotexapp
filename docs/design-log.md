@@ -7486,3 +7486,20 @@ or evidence of a repaired product hang. Configuration tests use private trees
 and recording peers, leaving the development machine's package configuration
 unchanged. This changes build/test infrastructure only; no SDK/Core contract,
 release identity, deployment or downstream host operation is included.
+
+
+## 2026-12-09 — Bind distributed dependency notices to selected module versions (#147)
+
+A maintenance-release review found that the informational third-party notice
+versions lagged the actual compiled Go module selections. Keep the dependency
+and runtime contracts unchanged; correct the notices and reject future
+notice/go.mod drift in the existing release metadata gate. Compare the four
+distributed license texts with their exact verified modules. XGB's prior
+reflowed notice has the same normalized terms; retain upstream's exact text
+instead. No license terms, permissions or component distribution boundary are
+changed. The Kasm notice describes its separately distributed, verified default
+provider rather than the obsolete experimental label.
+
+The first 0.17.9 version-only candidate remains superseded before acceptance.
+Qualify a fresh exact post-merge candidate that includes this metadata; never
+modify its archive or reuse the older artifact after a source change.

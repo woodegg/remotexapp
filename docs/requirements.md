@@ -1578,12 +1578,12 @@ downstream output, supported-platform resources or final natural/stress/UAT.
 | --- | --- | --- | --- |
 | QCI-001 | Replacement-identity fixtures retain the original filesystem object and explicitly establish a distinct replacement before asserting rejection. Preserve production boot, UID, inode and process fences; do not treat temporary-directory tests as cgroup-v2 E2E. | implemented; hosted qualification tracked in #145 | Repeated/race tests and an inode-check removal negative control |
 | QCI-002 | Hosted verification, Nightly, candidate and publication share explicit dependency profiles with bounded signed Ubuntu/npm downloads, unchanged package/toolchain/OS/CPU baselines and fail-fast setup. Never retry failed test gates into success or lower coverage/repeat/fuzz requirements. | implemented; hosted qualification tracked in #145 | Isolated mirror/command/failure tests, workflow checks and final-source hosted runs |
-
+| QCI-003 | Release metadata must identify the exact selected versions of compiled third-party Go modules in the distributed notices. Reject notice/go.mod version drift without fetching dependencies or changing license terms. | implemented; final archive qualification in #147 | Positive metadata gate, stale-notice/future-module negative controls and exact-module license verification |
 
 ## Core 0.17.9 maintenance qualification — selected 2026-12-09
 
 [Issue #147](https://github.com/woodegg/remotexapp/issues/147) owns exact-candidate
-qualification and publication of the dependency and QCI-001/002 changes in
+qualification and publication of the dependency and QCI-001–003 changes in
 [the maintenance scope](maintenance-0.17.9-release.md). Source checks are input
 evidence, not acceptance of another version's archive. SDK0.38.1/Worker12,
 Apps/ABI, default Kasm provider, native0.17.6 pins and recovery authority remain

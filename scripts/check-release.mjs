@@ -89,6 +89,16 @@ if (manifest.novncVersion !== upstream.version || manifest.novncCommit !== upstr
   fail('generated noVNC provenance does not match UPSTREAM.json');
 }
 
+const notices = read('THIRD_PARTY_NOTICES.md');
+const moduleLines = read('go.mod').split(/\r?\n/).map((line) => line.trim().replace(/^require\s+/, '').split(/\s+/));
+for (const name of ['github.com/gorilla/websocket', 'golang.org/x/mod',
+  'golang.org/x/sys', 'github.com/jezek/xgb']) {
+  const moduleVersion = moduleLines.find(([module]) => module === name)?.[1];
+  if (!moduleVersion || !notices.includes('`' + name + '` ' + moduleVersion + ' ')) {
+    fail(`THIRD_PARTY_NOTICES.md does not match ${name} ${moduleVersion || '(missing dependency)'}`);
+  }
+}
+
 const releaseTag = process.env.RELEASE_TAG || '';
 if (releaseTag && releaseTag !== `v${version}`) {
   fail(`tag ${releaseTag} does not match VERSION v${version}`);

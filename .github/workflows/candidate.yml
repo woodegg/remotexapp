@@ -35,32 +35,7 @@ jobs:
         with:
           node-version: "22.x"
       - name: Install native and web build dependencies
-        run: |
-          # A regional mirror stalled downloads before any release check ran.
-          # Keep Ubuntu's signed packages and baseline; use its official HTTPS origin.
-          sudo python3 - <<'PY'
-          from pathlib import Path
-          import re
-          for name, origin in [('apt-mirrors.txt', 'archive.ubuntu.com'),
-                               ('apt-security-mirrors.txt', 'security.ubuntu.com')]:
-              path = Path('/etc/apt') / name
-              if path.is_file():
-                  path.write_text('https://' + origin + '/ubuntu/\n')
-          for path in [Path('/etc/apt/sources.list'),
-                       *Path('/etc/apt/sources.list.d').glob('*.sources'),
-                       *Path('/etc/apt/sources.list.d').glob('*.list')]:
-              if path.is_file():
-                  original = path.read_text()
-                  updated = re.sub(r'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu/?',
-                                   'https://archive.ubuntu.com/ubuntu/', original)
-                  if updated != original:
-                      path.write_text(updated)
-          PY
-          apt_options=(-o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
-          sudo apt-get "${apt_options[@]}" update
-          sudo apt-get "${apt_options[@]}" install --yes libx11-dev libxtst-dev libxdo-dev ripgrep rsync \
-            xvfb xclip dbus-x11 xfce4-clipman xfce4-settings libglib2.0-bin
-          npm install --global esbuild@0.20.1
+        run: bash scripts/ci/install-dependencies.sh candidate
       - name: Mark candidate start
         run: printf 'CANDIDATE_STARTED_AT=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - name: Build and validate candidate

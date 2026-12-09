@@ -64,6 +64,7 @@ current-state-check:
 
 workflow-check:
 	node scripts/check-workflows.mjs
+	python3 -m unittest discover -s tests/ci -p 'test_*.py'
 
 test: web-assets performance-docs-check
 	go test ./...

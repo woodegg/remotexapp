@@ -1570,3 +1570,11 @@ claim pipeline overflow. Preserve complete PCM order, timed silence/credits,
 independent speakers and clipping. About100ms extra lookahead versus P22 is a
 tradeoff, not a hardware-delay guarantee. P36 does not qualify native input or
 downstream output, supported-platform resources or final natural/stress/UAT.
+
+
+## CI reliability — selected 2026-12-08
+
+| ID | Requirement | State | Verification |
+| --- | --- | --- | --- |
+| QCI-001 | Replacement-identity fixtures retain the original filesystem object and explicitly establish a distinct replacement before asserting rejection. Preserve production boot, UID, inode and process fences; do not treat temporary-directory tests as cgroup-v2 E2E. | implemented; hosted qualification tracked in #145 | Repeated/race tests and an inode-check removal negative control |
+| QCI-002 | Hosted verification, Nightly, candidate and publication share explicit dependency profiles with bounded signed Ubuntu/npm downloads, unchanged package/toolchain/OS/CPU baselines and fail-fast setup. Never retry failed test gates into success or lower coverage/repeat/fuzz requirements. | implemented; hosted qualification tracked in #145 | Isolated mirror/command/failure tests, workflow checks and final-source hosted runs |

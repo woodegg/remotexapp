@@ -77,9 +77,11 @@ func TestStandaloneIdentityPinsCgroupInodeAndBoot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if original.Sys().(*syscall.Stat_t).Ino != identity.CgroupInode ||
-		replacement.Sys().(*syscall.Stat_t).Ino == identity.CgroupInode {
-		t.Fatal("fixture did not preserve the original and create a distinct inode")
+	originalInode := original.Sys().(*syscall.Stat_t).Ino
+	replacementInode := replacement.Sys().(*syscall.Stat_t).Ino
+	if originalInode != identity.CgroupInode || replacementInode == identity.CgroupInode {
+		t.Fatalf("invalid replacement fixture: recorded=%d original=%d replacement=%d",
+			identity.CgroupInode, originalInode, replacementInode)
 	}
 	if _, err := m.readStandaloneIdentity(unit); err == nil {
 		t.Fatal("accepted replaced component cgroup")

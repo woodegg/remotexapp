@@ -16,7 +16,9 @@ hosts. It does not certify unmarked instructions, every dependency ABI, or
 hardware that has not been tested. A failed portability candidate requires a
 new immutable build and fresh qualification, never a binary replaced in place.
 
-The hosted candidate uses Ubuntu's official HTTPS archive/security mirrors
+The hosted workflows share explicit dependency profiles in
+`scripts/ci/install-dependencies.sh`. The candidate profile retains its
+existing package set and uses Ubuntu's official HTTPS archive/security mirrors
 instead of an image-selected regional EC2 mirror, with 15-second transport
 timeouts and two APT retries. Package signatures, package selection, the
 Ubuntu 24.04 baseline and every release gate remain unchanged. Dependency

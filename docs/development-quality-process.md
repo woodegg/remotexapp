@@ -60,6 +60,41 @@ do not treat a timeout increase as evidence that a hang is fixed. Retain the
 shuffle seed and completed test results, and require the subsequent Node and
 fuzz gates to finish before claiming Nightly success.
 
+## Filesystem identity fixtures and hosted setup
+
+A replacement-identity fixture must construct two distinct objects, rather
+than infer replacement from remove/create calls. Ordinary filesystems may
+reuse an inode after deletion; creating an unrelated "occupier" does not
+provide an allocator guarantee. The standalone fixture now renames and keeps
+its original directory, creates the replacement at the original path, and
+checks both inode values before testing rejection. Production boot/UID/inode
+and process identity checks remain unchanged. This is a temporary-directory
+unit fixture, not an actual cgroup-v2 replacement or adoption acceptance test.
+
+The historical Nightly failure in [#145](https://github.com/woodegg/remotexapp/issues/145)
+recorded acceptance but not the two inode values. Later green runs do not
+prove the original scheduling/allocator details. Retain that boundary when
+reporting the fixture correction and its repeated/race/negative controls.
+The earlier xclip empty-image false failure has a separate fix: inspect the
+actual offered formats and returned bytes, as documented in the
+[Clipman experiment](../tests/clipman-replay/README.md).
+
+Verify, Nightly, candidate and publication use
+`scripts/ci/install-dependencies.sh` with explicit `check`, `candidate` and
+`release` profiles. It preserves each workflow's package set, signed Ubuntu
+repositories, OS/CPU and compiler baseline. Official Ubuntu mirrors and APT's
+15-second HTTP/HTTPS transport timeout with two retries prevent indefinite
+individual download stalls. npm retains pinned esbuild with two fetch retries,
+a 30-second fetch timeout and a ten-second maximum retry delay. These are
+transport bounds, not a whole-job duration guarantee; job limits remain.
+Errors stop preparation and are not retried as passing test runs.
+
+`make workflow-check` checks the shared profile calls and runs isolated
+configuration/subprocess tests. Those tests use a temporary APT tree and
+recording command peers; they never update the developer host's packages.
+Real hosted preparation and the complete Nightly gates still require their
+own successful run on the final source commit.
+
 ## Build Once and Promote
 
 Dispatch the `Release candidate` workflow for the reviewed commit. It produces

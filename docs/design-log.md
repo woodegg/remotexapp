@@ -7466,3 +7466,23 @@ retry ownership to the embedding host. No new Core trust boundary, native
 component or App revision is needed. [0.17.8 qualification](reconnect-0.17.8-release.md)
 separates the reproduced old failure, committed regressions, real browser
 faults, exact post-merge artifact acceptance and publication.
+
+
+## 2026-12-08 — Construct replacement identity and bound hosted preparation (#145)
+
+The ordinary-directory standalone fixture previously inferred a different
+inode from remove/create plus an unrelated allocator "occupier". Supersede
+that fixture policy with rename-and-retain: keep the original object allocated,
+create a distinct replacement and verify the setup before asserting rejection.
+Do not change the runtime identity record, cgroup lifecycle or adoption fences.
+The historical runner did not record both inode values, so this correction
+does not claim an exact reconstruction of that runner's allocator history.
+
+Extract #143's bounded official Ubuntu preparation into shared CI profiles,
+including Verify, Nightly and publication. Preserve each package set and all
+compiler, architecture, OS, coverage, race, repeat, fuzz and immutable-release
+checks. Bound npm fetches separately; a transport timeout is not a test retry
+or evidence of a repaired product hang. Configuration tests use private trees
+and recording peers, leaving the development machine's package configuration
+unchanged. This changes build/test infrastructure only; no SDK/Core contract,
+release identity, deployment or downstream host operation is included.

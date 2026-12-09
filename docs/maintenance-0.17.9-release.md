@@ -21,6 +21,12 @@ runner or a cgroup-v2 product fault. Full source checks, repeated/race controls,
 Nightly and a builder check passed for #146; they do not qualify a different
 version's final archive.
 
+The distributed notices identify the exact selected versions of the four
+compiled third-party Go modules. Their license texts were compared with those
+modules (the XGB text retains upstream formatting with unchanged terms), and
+release metadata checks reject version drift. This metadata correction changes
+no runtime dependency or host API.
+
 ## Adoption
 
 SDK 0.38.1, Worker/worklet, public API, App Package ABI and all eight App

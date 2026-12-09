@@ -5,17 +5,17 @@ This file is informational; the referenced license texts are controlling.
 
 ## Gorilla WebSocket
 
-The Go binaries include `github.com/gorilla/websocket` v1.5.3 under the
+The Go binaries include `github.com/gorilla/websocket` v1.5.4-0.20240701034025-d67f41855da4 under the
 BSD 2-Clause license. See
 [`third_party/licenses/gorilla-websocket-LICENSE.txt`](third_party/licenses/gorilla-websocket-LICENSE.txt).
 
 ## Go module utilities
 
-The Manager includes `golang.org/x/mod` v0.41.0 for semantic version comparison
+The Manager includes `golang.org/x/mod` v0.43.0 for semantic version comparison
 under the BSD 3-Clause license. See
 [`third_party/licenses/golang-x-mod-LICENSE.txt`](third_party/licenses/golang-x-mod-LICENSE.txt).
 
-The Go binaries include `golang.org/x/sys` v0.48.0 for operating-system
+The Go binaries include `golang.org/x/sys` v0.50.0 for operating-system
 interfaces under the BSD 3-Clause license. See
 [`third_party/licenses/golang-x-sys-LICENSE.txt`](third_party/licenses/golang-x-sys-LICENSE.txt).
 
@@ -42,11 +42,15 @@ configured browser are host-installed runtime dependencies and are not copied
 into RemoteXApp release artifacts. Operators remain responsible for their
 package and application license obligations.
 
-## Optional experimental Kasm component
+## Separately distributed Kasm component
 
 The Kasm server/client pair is built and installed separately; it is not
 included in the ordinary Core archive. Source pins, ordered modifications,
 source reconstruction and dependency notices are described in
 [`third_party/kasm/README.md`](third_party/kasm/README.md). Each component includes
 its source archives, patches, integration sources and upstream/bundled-library
-notices. Distribution qualification is tracked separately in Issue #26.
+notices. New runtimes default to KasmVNC, which requires an explicitly
+provisioned verified component. Core 0.17.9 reuses the exact published 0.17.6
+native component; its release identity and source/license obligations remain
+separate from the Core archive. See the
+[maintenance release scope](docs/maintenance-0.17.9-release.md).

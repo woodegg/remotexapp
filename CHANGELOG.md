@@ -11,6 +11,11 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Align distributed third-party notices with the selected Go module versions
+  and check that alignment before packaging/publication. Verify license texts
+  against those exact modules and retain upstream XGB formatting with unchanged
+  terms. This metadata correction changes no runtime dependency (#147).
+
 Target: `0.17.9`. SDK `0.38.1`, Worker 12; unchanged Core API, Apps,
 default provider and published 0.17.6 native component. Maintenance scope and
 exact post-merge qualification are tracked in

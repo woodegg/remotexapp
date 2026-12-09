@@ -34,7 +34,7 @@ for (const forbidden of ['make release-ci', 'make build', 'go build']) {
   if (release.includes(forbidden)) throw new Error(`release.yml rebuilds the candidate via ${forbidden}`);
 }
 for (const required of [
-  'apt-get install --yes ripgrep',
+  'bash scripts/ci/install-dependencies.sh release',
   'git cat-file -t',
   'candidate.yml',
   'gh run download',
@@ -47,6 +47,14 @@ for (const name of ['ci.yml', 'candidate.yml', 'nightly.yml', 'release.yml']) {
   const source = readFileSync(`${workflowDir}/${name}`, 'utf8');
   if (!source.includes('go-version: "1.27.4"')) {
     throw new Error(`${name} does not pin Go 1.27.4`);
+  }
+}
+
+for (const [name, profile] of [['ci.yml', 'check'], ['nightly.yml', 'check'],
+  ['candidate.yml', 'candidate'], ['release.yml', 'release']]) {
+  const source = readFileSync(`${workflowDir}/${name}`, 'utf8');
+  if (!source.includes(`run: bash scripts/ci/install-dependencies.sh ${profile}\n`)) {
+    throw new Error(`${name} must use the bounded ${profile} dependency profile`);
   }
 }
 

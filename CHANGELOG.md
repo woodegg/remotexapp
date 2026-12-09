@@ -11,6 +11,12 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Make the standalone replacement-identity test retain the original directory
+  while creating its replacement, avoiding assumptions about filesystem inode
+  reuse. Share bounded Ubuntu dependency setup across hosted verification,
+  nightly, candidate and publication jobs without changing runtime identity
+  checks, package sets or release gates (#145).
+
 - Maintain dependencies on main after 0.17.8: pin `actions/setup-go` 7.1.0
   (#127), update `golang.org/x/sys` to 0.50.0 (#128), and update
   `golang.org/x/mod` to 0.43.0 with its matching tools/sync/telemetry graph

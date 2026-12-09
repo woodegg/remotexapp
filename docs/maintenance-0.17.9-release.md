@@ -49,7 +49,7 @@ artifacts. See the [migration guide](native-host-migration.md).
 5. Only then create an annotated `v0.17.9` tag on that commit and promote its
    unchanged candidate. Download the published files again and verify them.
 
-No sandbox/WAOS deployment, new TURN/UDP endpoint management, natural OS-sleep
+No downstream host deployment, new TURN/UDP endpoint management, natural OS-sleep
 qualification, physical-device acceptance or all-browser/platform guarantee
 is included. Private environment identities and deployment records stay
 outside Git. The prior v0.17.8 release remains immutable.

@@ -11,6 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+Target: `0.17.9`. SDK `0.38.1`, Worker 12; unchanged Core API, Apps,
+default provider and published 0.17.6 native component. Maintenance scope and
+exact post-merge qualification are tracked in
+[#147](https://github.com/woodegg/remotexapp/issues/147) and the
+[release plan](docs/maintenance-0.17.9-release.md). Candidate/UAT/publication
+remain separate; this section does not claim acceptance or publication.
+
 - Make the standalone replacement-identity test retain the original directory
   while creating its replacement, avoiding assumptions about filesystem inode
   reuse. Share bounded Ubuntu dependency setup across hosted verification,
@@ -21,8 +28,8 @@ implementation; move them to a version section when publishing a release.
   (#127), update `golang.org/x/sys` to 0.50.0 (#128), and update
   `golang.org/x/mod` to 0.43.0 with its matching tools/sync/telemetry graph
   (#129). Keep the Go 1.26 language baseline and Go 1.27.4 compiler pin.
-  These changes require the next release's own immutable qualification;
-  the published 0.17.8 tag, artifacts and deployed candidate remain fixed.
+  These changes require 0.17.9's own immutable qualification;
+  the published 0.17.8 tag and artifacts remain fixed.
 
 ## 0.17.8 — 2026-12-08
 

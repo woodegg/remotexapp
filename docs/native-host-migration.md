@@ -1,5 +1,30 @@
 # Embedding-host migration to RemoteXApp 0.17
 
+## Current release selection
+
+The published baseline is **Core 0.17.8 / SDK 0.38.1 / Worker 12**; see
+[the generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381).
+The selected next maintenance target is **Core 0.17.9 / the same SDK 0.38.1**,
+tracked in [the maintenance plan](maintenance-0.17.9-release.md) and
+[#147](https://github.com/woodegg/remotexapp/issues/147). It changes dependencies
+and test/build reliability, with no host API, App Package or native-component
+upgrade. Exact-candidate UAT and publication remain pending; do not infer
+that a source version is an accepted release.
+
+For 0.17.9, keep your existing view, desired-state, clipboard and audio
+integration. Install the accepted immutable Core archive and serve its matching
+SDK/Worker/worklet assets together. Reuse the verified published 0.17.6 native
+bundle unchanged. Manager restart preserves compatible runtime pins; select
+new runtime components only through an explicit supported upgrade/new runtime.
+Actual downstream host qualification and deployment remain separately owned.
+
+## Historical recovery composition context
+
+The following recovery-composition and development notes describe their original
+selection. Published 0.17.7 and 0.17.8 status is recorded in their release
+records and the current selection above; chronological mechanism notes retain
+their original qualification boundaries.
+
 The selected recovery release is **Core 0.17.6 / SDK 0.38.0 / Worker 12**.
 Start with the [0.17.6 release and adoption boundary](native-0.17.6-release.md).
 It supersedes the older development-readiness labels below for that selected

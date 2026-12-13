@@ -11,17 +11,24 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+No changes yet.
+
+## 0.17.9 — 2026-12-13
+
+Target: `0.17.9`.
+
 - Align distributed third-party notices with the selected Go module versions
   and check that alignment before packaging/publication. Verify license texts
   against those exact modules and retain upstream XGB formatting with unchanged
   terms. This metadata correction changes no runtime dependency (#147).
 
-Target: `0.17.9`. SDK `0.38.1`, Worker 12; unchanged Core API, Apps,
-default provider and published 0.17.6 native component. Maintenance scope and
-exact post-merge qualification are tracked in
-[#147](https://github.com/woodegg/remotexapp/issues/147) and the
-[release plan](docs/maintenance-0.17.9-release.md). Candidate/UAT/publication
-remain separate; this section does not claim acceptance or publication.
+Publish the owner-accepted exact candidate at `629e781c6b1f` without
+rebuilding. Core `0.17.9` / SDK `0.38.1` / Worker 12 retain the public API,
+App versions, default KasmVNC provider and published 0.17.6 native component.
+The three published files were downloaded again and match the accepted
+candidate byte for byte. See [v0.17.9](https://github.com/woodegg/remotexapp/releases/tag/v0.17.9),
+[qualification #147](https://github.com/woodegg/remotexapp/issues/147) and the
+[maintenance/adoption record](docs/maintenance-0.17.9-release.md).
 
 - Make the standalone replacement-identity test retain the original directory
   while creating its replacement, avoiding assumptions about filesystem inode

@@ -2,14 +2,19 @@
 
 ## Current release selection
 
-The published baseline is **Core 0.17.8 / SDK 0.38.1 / Worker 12**; see
-[the generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381).
-The selected next maintenance target is **Core 0.17.9 / the same SDK 0.38.1**,
-tracked in [the maintenance plan](maintenance-0.17.9-release.md) and
-[#147](https://github.com/woodegg/remotexapp/issues/147). It changes dependencies
-and test/build reliability, with no host API, App Package or native-component
-upgrade. Exact-candidate UAT and publication remain pending; do not infer
-that a source version is an accepted release.
+The published baseline is **Core 0.17.9 / SDK 0.38.1 / Worker 12**:
+[formal v0.17.9](https://github.com/woodegg/remotexapp/releases/tag/v0.17.9),
+[maintenance and adoption record](maintenance-0.17.9-release.md) and
+[qualification #147](https://github.com/woodegg/remotexapp/issues/147).
+The owner accepted the exact candidate at
+`629e781c6b1f414fd9181067ebd71dc6c64aaed0`; publication promotes the same
+archive (SHA-256
+`db7c64ec60c408cce796eb99e1df7e8b02f8de147fd02814ce1a09d8ef0a6cca`).
+This maintenance release changes dependencies, test/build reliability and
+third-party notices. It introduces no host API, App Package or native-component
+upgrade. The earlier
+[generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381)
+remains applicable to the unchanged SDK.
 
 For 0.17.9, keep your existing view, desired-state, clipboard and audio
 integration. Install the accepted immutable Core archive and serve its matching

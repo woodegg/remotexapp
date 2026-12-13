@@ -87,7 +87,7 @@ if (name == 'apt-get' and os.environ.get('CI_PEER_FAIL') in args) or name == os.
         base = ["libx11-dev", "libxtst-dev", "libxdo-dev", "ripgrep"]
         x11 = ["xvfb", "xclip", "dbus-x11", "xfce4-clipman", "xfce4-settings", "libglib2.0-bin"]
         for profile, packages in [("check", base + x11), ("candidate", base + ["rsync"] + x11),
-                                  ("release", ["ripgrep"])]:
+                                  ("release", base)]:
             with self.subTest(profile=profile):
                 result, calls = self.run_installer(profile)
                 self.assertEqual(result.returncode, 0, result.stderr)

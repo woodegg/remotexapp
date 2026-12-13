@@ -125,7 +125,7 @@ template even though other templates do not need a clipboard manager.
 
 ## Build/test only—not required on release runtime hosts
 
-Source builds require pinned Go 1.27.4, Node 22, esbuild 0.20.1 and native build
+Source builds require pinned Go 1.27.5, Node 22, esbuild 0.20.1 and native build
 headers/toolchain. On Debian/Ubuntu the dynamic gateway build needs
 `libx11-dev`, `libxtst-dev` and `libxdo-dev` for standard linker names accepted
 by cgo. Runtime hosts still need only the corresponding runtime libraries.

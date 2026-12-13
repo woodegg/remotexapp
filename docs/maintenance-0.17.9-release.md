@@ -1,9 +1,33 @@
 # Core 0.17.9 maintenance release
 
-Selected scope: **Core 0.17.9 / SDK 0.38.1 / Worker 12**.
-Qualification and publication are tracked in
-[Issue #147](https://github.com/woodegg/remotexapp/issues/147).
-This is a release plan, not accepted UAT, publication or deployment evidence.
+Published **2026-12-13: Core 0.17.9 / SDK 0.38.1 / Worker 12**.
+The owner accepted the exact candidate; [formal v0.17.9](https://github.com/woodegg/remotexapp/releases/tag/v0.17.9)
+promotes its unchanged archive. Qualification and release completion are tracked
+in [Issue #147](https://github.com/woodegg/remotexapp/issues/147).
+
+- Accepted source: `629e781c6b1f414fd9181067ebd71dc6c64aaed0`.
+- Core archive SHA-256:
+  `db7c64ec60c408cce796eb99e1df7e8b02f8de147fd02814ce1a09d8ef0a6cca`.
+- [Candidate build](https://github.com/woodegg/remotexapp/actions/runs/48412649389)
+  and [unchanged-byte publication](https://github.com/woodegg/remotexapp/actions/runs/49069071424)
+  succeeded. All three published files were downloaded again and matched the
+  accepted inputs; binary VCS/compiler/ISA and archive privacy checks passed.
+- Native remains the published 0.17.6 archive,
+  SHA-256 `3c2dbb0eeeb40f307390a1e259599fab201b43afca54b66fd42b303b061b28f0`;
+  manifest `6facfe465c5435fe0786aa122ff9663848bda4f7fd6caf97bea7e175683c645e`.
+  Its fresh published download and all 86 manifest files were verified.
+
+Publication is not downstream deployment or a change to existing runtime pins.
+
+**Post-publication security follow-up:** the current source vulnerability gate
+reports five Go 1.27.4 advisories; scans of the published binaries report six
+linked-symbol findings. These results have different precision and do not
+demonstrate exploitability in every deployment. The official advisories predate
+publication; the old candidate scan pass is historical evidence, not current
+security clearance. Release notes disclose the finding. Defer new rollout
+until the [0.17.10 security candidate](security-0.17.10-release.md) is qualified;
+[#151](https://github.com/woodegg/remotexapp/issues/151) tracks correction.
+The 0.17.9 tag and assets remain unchanged.
 
 ## Included changes
 
@@ -26,6 +50,19 @@ compiled third-party Go modules. Their license texts were compared with those
 modules (the XGB text retains upstream formatting with unchanged terms), and
 release metadata checks reject version drift. This metadata correction changes
 no runtime dependency or host API.
+
+## Qualification evidence
+
+The exact archive passed canonical E2E on Ubuntu 24.04 and 26.04, eight actual
+native reconnect/history phases and four authority/shutdown/cancellation
+negative controls. Sixteen isolated reference-workbench checks exercised
+bidirectional text/HTML/PNG clipboard, PNG bytes/pixels, A-to-B-to-A remote
+preservation, actual virtual-device speaker/microphone data, display changes,
+explicit off/logout and resource cleanup. A separately authenticated public
+browser verified exact versions and dual-Viewer painting; it did not enable
+media/clipboard for that public-path probe. Human UAT accepted the exact final
+candidate. These data checks are not a new natural long-soak or physical-device
+qualification.
 
 ## Adoption
 

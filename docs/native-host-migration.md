@@ -2,14 +2,19 @@
 
 ## Current release selection
 
-The published baseline is **Core 0.17.8 / SDK 0.38.1 / Worker 12**; see
-[the generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381).
-The selected next maintenance target is **Core 0.17.9 / the same SDK 0.38.1**,
-tracked in [the maintenance plan](maintenance-0.17.9-release.md) and
-[#147](https://github.com/woodegg/remotexapp/issues/147). It changes dependencies
-and test/build reliability, with no host API, App Package or native-component
-upgrade. Exact-candidate UAT and publication remain pending; do not infer
-that a source version is an accepted release.
+The published baseline is **Core 0.17.9 / SDK 0.38.1 / Worker 12**:
+[formal v0.17.9](https://github.com/woodegg/remotexapp/releases/tag/v0.17.9),
+[maintenance and adoption record](maintenance-0.17.9-release.md) and
+[qualification #147](https://github.com/woodegg/remotexapp/issues/147).
+The owner accepted the exact candidate at
+`629e781c6b1f414fd9181067ebd71dc6c64aaed0`; publication promotes the same
+archive (SHA-256
+`db7c64ec60c408cce796eb99e1df7e8b02f8de147fd02814ce1a09d8ef0a6cca`).
+This maintenance release changes dependencies, test/build reliability and
+third-party notices. It introduces no host API, App Package or native-component
+upgrade. The earlier
+[generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381)
+remains applicable to the unchanged SDK.
 
 For 0.17.9, keep your existing view, desired-state, clipboard and audio
 integration. Install the accepted immutable Core archive and serve its matching
@@ -17,6 +22,24 @@ SDK/Worker/worklet assets together. Reuse the verified published 0.17.6 native
 bundle unchanged. Manager restart preserves compatible runtime pins; select
 new runtime components only through an explicit supported upgrade/new runtime.
 Actual downstream host qualification and deployment remain separately owned.
+
+## Security maintenance adoption — Core 0.17.10
+
+Published 0.17.9 has a known Go 1.27.4 security follow-up; its functional UAT
+does not qualify it against the current advisory database. Defer new rollout
+until the [0.17.10 security maintenance candidate](security-0.17.10-release.md)
+has its own exact-candidate acceptance and publication. The selected compiler
+is Go 1.27.5 with x/net 0.64.0; SDK0.38.1/Worker12, Apps/ABI and native0.17.6
+remain unchanged. This selected target is not yet an accepted release.
+
+Hosts keep the same APIs and integration intent. Verify the actual published
+Core archive and all four binaries, serve its matching assets and reuse the
+verified native bundle. Existing runtimes retain their old pinned Core/gateway;
+a Manager-only restart does not replace them with the patched executables.
+After saving work, use the supported explicit runtime upgrade or a new runtime
+to select the patched components, retaining the documented generation,
+ownership, shutdown and rollback fences. Do not overwrite a pinned release or
+force process replacement to align a version label.
 
 ## Historical recovery composition context
 

@@ -43,6 +43,15 @@ qualify a successful candidate built from the selected exact commit.
    rollback paths in scope.
 5. Review source status, candidate evidence, and artifact contents. The source
    tree must contain no generated diff or secret. Do not rebuild after UAT.
+6. Immediately before pushing the release tag, run
+   `python3 scripts/check-publication-security.py ARCHIVE SHA256SUMS EVIDENCE FULL_COMMIT OUTPUT_DIR`
+   from that clean accepted source. Use a fresh private output directory outside
+   the checkout. It revalidates identity and scans current source plus all four
+   archived binaries against the official database without rebuilding. Retain
+   the receipt and logs. Findings, database/command failure or changing
+   source/inputs/database metadata block promotion; historical candidate scans
+   and human functional UAT do not waive this gate. A failing old candidate
+   requires a distinct corrected version and fresh exact qualification.
 
 ## Publish
 
@@ -58,8 +67,11 @@ The tag workflow does not rebuild. It rejects a lightweight or mismatched tag,
 a tag previously observed at another commit, or a commit without a successful
 candidate workflow. It downloads that same commit's artifact, verifies the
 checksum, v1 evidence, Go toolchain, all four binaries' embedded VCS identity,
-and clean-build bit, then publishes the unchanged archive, checksum, and
-candidate evidence. Versions containing a suffix such as `-rc.10` are marked
+and clean-build bit, then repeats the current source/archived-binary security
+gate before publishing the unchanged archive, checksum and candidate evidence.
+Security receipts/logs are retained as a separate workflow artifact, including
+failures; they do not modify the three accepted candidate files.
+Versions containing a suffix such as `-rc.10` are marked
 prerelease. Candidate artifacts are retained for 30 days. Never move or reuse
 a tag or version.
 

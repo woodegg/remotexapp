@@ -24,9 +24,11 @@ reports five Go 1.27.4 advisories; scans of the published binaries report six
 linked-symbol findings. These results have different precision and do not
 demonstrate exploitability in every deployment. The official advisories predate
 publication; the old candidate scan pass is historical evidence, not current
-security clearance. Release notes disclose the finding. Defer new rollout
-until the [0.17.10 security candidate](security-0.17.10-release.md) is qualified;
-[#151](https://github.com/woodegg/remotexapp/issues/151) tracks correction.
+security clearance. Release notes disclose the finding. The separately
+qualified and published [0.17.10 security release](security-0.17.10-release.md)
+provides the patched Core and fresh publication checks; select it for new
+rollout and explicitly upgrade old runtime pins as described in the migration
+guide. [#151](https://github.com/woodegg/remotexapp/issues/151) records correction.
 The 0.17.9 tag and assets remain unchanged.
 
 ## Included changes

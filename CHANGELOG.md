@@ -11,9 +11,19 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-Target: `0.17.10`. SDK `0.38.1` / Worker 12; unchanged public API,
-App versions and native component. Qualification and publication remain pending
-under [#151](https://github.com/woodegg/remotexapp/issues/151).
+No additional changes recorded.
+
+## 0.17.10 — 2026-12-13
+
+Target: `0.17.10`.
+
+Core `0.17.10` / SDK `0.38.1` / Worker 12; unchanged public API,
+App versions and native component. Published from the exact confirmed candidate
+`5b5fdfd751f8346e0406641157fe4dab43fd04e1` without rebuilding. Current source
+and all four archived executable scans passed before tagging and in the
+publication workflow. The three downloaded public files match the candidate
+byte for byte. See [v0.17.10](https://github.com/woodegg/remotexapp/releases/tag/v0.17.10)
+and [security qualification #151](https://github.com/woodegg/remotexapp/issues/151).
 
 - Pin Go 1.27.5 and x/net 0.64.0 for the current standard-library/dependency
   security findings. Keep the Go 1.26 language baseline, native 0.17.6 component

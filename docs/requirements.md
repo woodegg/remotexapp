@@ -1579,6 +1579,7 @@ downstream output, supported-platform resources or final natural/stress/UAT.
 | QCI-001 | Replacement-identity fixtures retain the original filesystem object and explicitly establish a distinct replacement before asserting rejection. Preserve production boot, UID, inode and process fences; do not treat temporary-directory tests as cgroup-v2 E2E. | implemented; hosted qualification tracked in #145 | Repeated/race tests and an inode-check removal negative control |
 | QCI-002 | Hosted verification, Nightly, candidate and publication share explicit dependency profiles with bounded signed Ubuntu/npm downloads, unchanged package/toolchain/OS/CPU baselines and fail-fast setup. Never retry failed test gates into success or lower coverage/repeat/fuzz requirements. | implemented; hosted qualification tracked in #145 | Isolated mirror/command/failure tests, workflow checks and final-source hosted runs |
 | QCI-003 | Release metadata must identify the exact selected versions of compiled third-party Go modules in the distributed notices. Reject notice/go.mod version drift without fetching dependencies or changing license terms. | implemented; final archive qualification in #147 | Positive metadata gate, stale-notice/future-module negative controls and exact-module license verification |
+| QCI-004 | Immediately before publication, revalidate the exact accepted candidate and scan current source plus all four archived executables against the official Go vulnerability database without rebuilding. Bind receipts to unchanged inputs, source commit, pinned scanner/toolchain and stable before/after database metadata. Findings, unavailable/malformed/changing database data, source/byte drift and bounded command failure prevent publication; preserve evidence without weakening required CI. | selected in #151; qualification pending | Original published-binary failures, pass/finding/transport/drift/timeout controls and exact-candidate hosted publication gate |
 
 ## Core 0.17.9 maintenance qualification — selected 2026-12-09
 
@@ -1590,3 +1591,15 @@ Apps/ABI, default Kasm provider, native0.17.6 pins and recovery authority remain
 unchanged. Require exact post-merge checksums, target-like archive E2E,
 consolidated human UAT and unchanged-byte promotion. No downstream deployment
 is inferred from this plan or from a successful build.
+
+## Core 0.17.10 security qualification — selected 2026-12-13
+
+The owner authorized immediate correction and a distinct new release under
+[#151](https://github.com/woodegg/remotexapp/issues/151). Pin Go1.27.5 and
+x/net0.64.0, retaining the Go1.26 language baseline, SDK0.38.1/Worker12,
+Apps/ABI, default Kasm provider and published native0.17.6 identities.
+Qualify QCI-004 on the exact post-merge artifact, including canonical
+Ubuntu24.04/26.04 E2E, real native integration, human UAT and unchanged-byte
+publication. Existing runtime pins require supported explicit replacement to
+select newly compiled gateways; no implicit host/deployment upgrade is included.
+See [the selected scope](security-0.17.10-release.md).

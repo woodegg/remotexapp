@@ -2,7 +2,7 @@ module github.com/woodegg/remotexapp
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 
@@ -13,7 +13,7 @@ require (
 )
 
 require (
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.24.0 // indirect
 	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
 	golang.org/x/tools v0.52.0 // indirect

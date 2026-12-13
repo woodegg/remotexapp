@@ -7503,3 +7503,29 @@ provider rather than the obsolete experimental label.
 The first 0.17.9 version-only candidate remains superseded before acceptance.
 Qualify a fresh exact post-merge candidate that includes this metadata; never
 modify its archive or reuse the older artifact after a source change.
+
+## 2026-12-13 — Requalify current vulnerabilities at immutable promotion (#151)
+
+The accepted0.17.9 candidate recorded passing vulnerability scans, but the
+post-publication documentation CI reported five source-call advisories and the
+fresh released binaries reported six linked-symbol findings. The official
+advisory dates predate publication; do not infer a late disclosure or claim
+exploitability of every deployment from scanner output. Historical candidate
+evidence is not current vulnerability qualification.
+
+Supersede only the promotion-time reliance on that historical scan: run the
+pinned scanner against current source and each of the four archived executables,
+using the official database and recording its metadata before and after.
+Retain source/input hashes and bounded command logs; reject any finding,
+transport/metadata failure, changing database or source/byte drift. Repeat at
+the publication workflow after pre-tag qualification. Do not rebuild accepted
+bytes, reuse a prior receipt or bypass required CI. Evidence is a separate
+workflow artifact, not a mutation of the accepted archive or its evidence.
+
+Pin Go1.27.5 and x/net0.64.0 for the new0.17.10 train, preserving the language,
+SDK/App/native and deployment contracts. Extend QCI-002's release preparation
+profile with the existing native development headers needed for source
+analysis; this is not a production build or a change to the candidate OS/CPU
+baseline. Existing runtime Core/gateway pins still require explicit supported
+replacement; a Manager restart cannot silently patch them. 0.17.9 remains
+immutable, with its known follow-up disclosed separately.

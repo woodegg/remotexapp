@@ -8,7 +8,7 @@ case "${1:-}" in
     if [[ "$1" == candidate ]]; then packages+=(rsync); fi
     packages+=(xvfb xclip dbus-x11 xfce4-clipman xfce4-settings libglib2.0-bin)
     ;;
-  release) packages=(ripgrep) ;;
+  release) packages=(libx11-dev libxtst-dev libxdo-dev ripgrep) ;;
   *) echo "usage: $0 {check|candidate|release}" >&2; exit 2 ;;
 esac
 [[ $# == 1 ]] || { echo "expected one dependency profile" >&2; exit 2; }

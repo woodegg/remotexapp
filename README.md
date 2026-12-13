@@ -248,7 +248,7 @@ make release-check
 
 `make check` runs confidentiality, metadata/evidence, Go and JavaScript,
 generated-asset, vendored noVNC, tracked-shell, workflow, and `go vet` checks.
-The build host needs exact Go 1.27.4, Node 22, `esbuild`, and X11/XTEST/libxdo
+The build host needs exact Go 1.27.5, Node 22, `esbuild`, and X11/XTEST/libxdo
 development libraries (`libx11-dev libxtst-dev libxdo-dev` on Debian/Ubuntu);
 no system noVNC package is required. Pull-request CI adds coverage and vulnerability gates.
 `make release-check` also runs race, immutable staging, synthetic ABI, and real

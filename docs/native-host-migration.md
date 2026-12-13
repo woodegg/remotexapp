@@ -23,6 +23,24 @@ bundle unchanged. Manager restart preserves compatible runtime pins; select
 new runtime components only through an explicit supported upgrade/new runtime.
 Actual downstream host qualification and deployment remain separately owned.
 
+## Security maintenance adoption — Core 0.17.10
+
+Published 0.17.9 has a known Go 1.27.4 security follow-up; its functional UAT
+does not qualify it against the current advisory database. Defer new rollout
+until the [0.17.10 security maintenance candidate](security-0.17.10-release.md)
+has its own exact-candidate acceptance and publication. The selected compiler
+is Go 1.27.5 with x/net 0.64.0; SDK0.38.1/Worker12, Apps/ABI and native0.17.6
+remain unchanged. This selected target is not yet an accepted release.
+
+Hosts keep the same APIs and integration intent. Verify the actual published
+Core archive and all four binaries, serve its matching assets and reuse the
+verified native bundle. Existing runtimes retain their old pinned Core/gateway;
+a Manager-only restart does not replace them with the patched executables.
+After saving work, use the supported explicit runtime upgrade or a new runtime
+to select the patched components, retaining the documented generation,
+ownership, shutdown and rollback fences. Do not overwrite a pinned release or
+force process replacement to align a version label.
+
 ## Historical recovery composition context
 
 The following recovery-composition and development notes describe their original

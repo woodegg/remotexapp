@@ -11,7 +11,20 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No changes yet.
+Target: `0.17.10`. SDK `0.38.1` / Worker 12; unchanged public API,
+App versions and native component. Qualification and publication remain pending
+under [#151](https://github.com/woodegg/remotexapp/issues/151).
+
+- Pin Go 1.27.5 and x/net 0.64.0 for the current standard-library/dependency
+  security findings. Keep the Go 1.26 language baseline, native 0.17.6 component
+  and runtime-pinning semantics.
+- Requalify the exact accepted candidate immediately before publication:
+  current source and all four archived binaries must pass the official Go
+  vulnerability database. Retain bounded-failure logs, tool/database metadata
+  and unchanged-byte checks separately from the immutable candidate.
+- Record the known security follow-up for published 0.17.9 without retagging,
+  replacing its assets or treating functional UAT as current security clearance.
+  See [security maintenance and adoption](docs/security-0.17.10-release.md).
 
 ## 0.17.9 — 2026-12-13
 

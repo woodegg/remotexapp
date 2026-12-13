@@ -39,14 +39,20 @@ for (const required of [
   'candidate.yml',
   'gh run download',
   'verify-release-candidate.sh',
+  'check-publication-security.py',
+  'Retain publication security evidence',
 ]) {
   if (!release.includes(required)) throw new Error(`release.yml is missing ${required}`);
+}
+if (release.indexOf('check-publication-security.py') > release.indexOf('gh release create') ||
+    release.includes('continue-on-error: true')) {
+  throw new Error('publication security must block publication of a failing candidate');
 }
 
 for (const name of ['ci.yml', 'candidate.yml', 'nightly.yml', 'release.yml']) {
   const source = readFileSync(`${workflowDir}/${name}`, 'utf8');
-  if (!source.includes('go-version: "1.27.4"')) {
-    throw new Error(`${name} does not pin Go 1.27.4`);
+  if (!source.includes('go-version: "1.27.5"')) {
+    throw new Error(`${name} does not pin Go 1.27.5`);
   }
 }
 

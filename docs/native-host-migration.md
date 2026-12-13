@@ -2,44 +2,44 @@
 
 ## Current release selection
 
-The published baseline is **Core 0.17.9 / SDK 0.38.1 / Worker 12**:
-[formal v0.17.9](https://github.com/woodegg/remotexapp/releases/tag/v0.17.9),
-[maintenance and adoption record](maintenance-0.17.9-release.md) and
-[qualification #147](https://github.com/woodegg/remotexapp/issues/147).
-The owner accepted the exact candidate at
-`629e781c6b1f414fd9181067ebd71dc6c64aaed0`; publication promotes the same
-archive (SHA-256
-`db7c64ec60c408cce796eb99e1df7e8b02f8de147fd02814ce1a09d8ef0a6cca`).
-This maintenance release changes dependencies, test/build reliability and
-third-party notices. It introduces no host API, App Package or native-component
-upgrade. The earlier
+The published baseline is **Core 0.17.10 / SDK 0.38.1 / Worker 12**:
+[formal v0.17.10](https://github.com/woodegg/remotexapp/releases/tag/v0.17.10),
+[security maintenance and adoption](security-0.17.10-release.md) and
+[qualification #151](https://github.com/woodegg/remotexapp/issues/151).
+The owner confirmed publication of the presented final candidate at
+`5b5fdfd751f8346e0406641157fe4dab43fd04e1`; the downloaded public archive
+matches that candidate (SHA-256
+`f3ea980045f9d1fb30e9869afce84e0f4c820b998f7ce473788a03b7673723d0`).
+This maintenance release uses Go 1.27.5 and x/net 0.64.0 and adds current
+source/archived-binary security qualification immediately before publication.
+SDK APIs, App versions/ABI, default KasmVNC and native 0.17.6 stay unchanged.
+The earlier
 [generation-scoped recovery adoption](#adopt-generation-scoped-recovery-core-0178--sdk-0381)
 remains applicable to the unchanged SDK.
 
-For 0.17.9, keep your existing view, desired-state, clipboard and audio
+For 0.17.10, keep your existing view, desired-state, clipboard and audio
 integration. Install the accepted immutable Core archive and serve its matching
 SDK/Worker/worklet assets together. Reuse the verified published 0.17.6 native
-bundle unchanged. Manager restart preserves compatible runtime pins; select
-new runtime components only through an explicit supported upgrade/new runtime.
-Actual downstream host qualification and deployment remain separately owned.
+bundle unchanged. Actual downstream host qualification and deployment remain
+separately owned.
 
 ## Security maintenance adoption — Core 0.17.10
 
-Published 0.17.9 has a known Go 1.27.4 security follow-up; its functional UAT
-does not qualify it against the current advisory database. Defer new rollout
-until the [0.17.10 security maintenance candidate](security-0.17.10-release.md)
-has its own exact-candidate acceptance and publication. The selected compiler
-is Go 1.27.5 with x/net 0.64.0; SDK0.38.1/Worker12, Apps/ABI and native0.17.6
-remain unchanged. This selected target is not yet an accepted release.
+Published 0.17.9 has known Go 1.27.4 findings; its functional UAT does not
+qualify it against the current advisory database. Select the published 0.17.10
+archive above. Its source and all four archived binaries passed fresh scans
+before tagging and in the publication workflow; retain those time-scoped
+receipts and recheck against current advisories when deploying.
 
-Hosts keep the same APIs and integration intent. Verify the actual published
-Core archive and all four binaries, serve its matching assets and reuse the
-verified native bundle. Existing runtimes retain their old pinned Core/gateway;
-a Manager-only restart does not replace them with the patched executables.
-After saving work, use the supported explicit runtime upgrade or a new runtime
-to select the patched components, retaining the documented generation,
-ownership, shutdown and rollback fences. Do not overwrite a pinned release or
-force process replacement to align a version label.
+Existing runtimes retain their old pinned Core/gateway; a Manager-only restart
+does not replace them with the patched executables. After saving work, use the
+supported explicit runtime upgrade or a new runtime to select the patched
+components, retaining the documented generation, ownership, shutdown and
+rollback fences. Verify the actual selected gateway/Core, matching assets and
+native manifest. Do not overwrite a pinned release or force process replacement
+to align a version label. Project qualification exercised this supported
+upgrade with runtime/managed identity, App/profile and HOME preserved, followed
+by actual native Viewer painting.
 
 ## Historical recovery composition context
 

@@ -1,9 +1,28 @@
 # Core 0.17.10 security maintenance
 
-Selected scope: **Core 0.17.10 / SDK 0.38.1 / Worker 12**.
-The owner authorized correction and a new release on 2026-12-13 under
-[#151](https://github.com/woodegg/remotexapp/issues/151). Exact-candidate human
-UAT and publication remain required; this plan is not release acceptance.
+Published **2026-12-13: Core 0.17.10 / SDK 0.38.1 / Worker 12** under
+[#151](https://github.com/woodegg/remotexapp/issues/151).
+The owner confirmed formal publication after the exact final candidate was
+presented for acceptance. [v0.17.10](https://github.com/woodegg/remotexapp/releases/tag/v0.17.10)
+promotes those bytes unchanged.
+
+- Commit: `5b5fdfd751f8346e0406641157fe4dab43fd04e1`.
+- Archive SHA-256:
+  `f3ea980045f9d1fb30e9869afce84e0f4c820b998f7ce473788a03b7673723d0`.
+- [Hosted candidate](https://github.com/woodegg/remotexapp/actions/runs/49071968826)
+  and [publication](https://github.com/woodegg/remotexapp/actions/runs/49077487798)
+  passed. Current source and all four archived binary scans passed before
+  tagging and again in publication, with unchanged official database metadata
+  and pinned tool identities. Publication retains its separate security artifact.
+- The archive, checksum and candidate evidence were downloaded again and
+  matched the accepted candidate byte for byte; VCS/Go/ISA/privacy gates passed.
+- Native 0.17.6 is reused unchanged: archive
+  `3c2dbb0eeeb40f307390a1e259599fab201b43afca54b66fd42b303b061b28f0`,
+  manifest `6facfe465c5435fe0786aa122ff9663848bda4f7fd6caf97bea7e175683c645e`.
+  A fresh public download verified all 86 manifest files.
+
+These are time-scoped security results, not a guarantee against future
+advisories. The old 0.17.9 tag/assets remain immutable.
 
 ## Problem and correction
 
@@ -47,3 +66,28 @@ checks. Obtain one consolidated human UAT result for those exact bytes, run
 fresh pre-tag qualification, publish a distinct annotated version and verify
 the downloaded public files and native reuse. Publication is not downstream
 deployment or physical-device/all-platform qualification.
+
+
+## Completed qualification and limits
+
+Both Ubuntu 24.04 and 26.04 passed the unchanged canonical downloaded-archive
+E2E, after full portable/race/coverage checks. Native managed browser and XFCE
+completed eight reconnect phases with retained shutdown history and stable
+current-generation App identities. Four real negative controls covered ingress
+authorization loss/restoration, driver-refused shutdown and release during
+backoff. Sixteen isolated real browser/X11/Pulse checks exercised bidirectional
+text/HTML/PNG, A-to-B-to-A preservation, actual speaker/mic data, shared audio
+continuity and explicit-off/logout cleanup. A separately authenticated public
+browser verified exact assets and actual dual-Viewer/upgraded-desktop frames.
+
+Owned temporary probes/media resources were retired and dedicated QA normally
+stopped. Original fixture/audit failures remain recorded. One monitor sample
+after positive tests in the negative-control interval returned HTTPError
+without a captured status; it is unavailable evidence, not a successful
+connection. The disposable TLS fixture later reached its configured maximum
+runtime; its timeout is retained separately from completed data-test results.
+
+No new natural one-hour/eight-hour WAN soak, physical audio-device/OS-IME,
+all-browser/platform, regional UDP/TURN or downstream host qualification is
+claimed. The owner's final publication confirmation does not manufacture
+separate physical-device measurements.

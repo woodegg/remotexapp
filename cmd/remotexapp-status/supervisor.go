@@ -310,7 +310,8 @@ func (s *sessionSupervisor) startServices(ctx context.Context) error {
 		}
 	}
 	s.env = append(s.env, "DBUS_SESSION_BUS_ADDRESS="+bus)
-	if s.record.InputProvider == "native" {
+	usesIME := s.record.InputProvider != "native" || os.Getenv("REMOTE_UNICODE_ENGINE") != ""
+	if !usesIME {
 		s.env = append(s.env, "GTK_IM_MODULE=xim", "QT_IM_MODULE=xim", "XMODIFIERS=@im=none")
 	} else {
 		s.env = append(s.env, "IBUS_ADDRESS=unix:path="+filepath.Join(s.socketRuntime, "ibus.sock"), "GTK_IM_MODULE=ibus", "QT_IM_MODULE=ibus", "XMODIFIERS=@im=ibus")
@@ -326,6 +327,11 @@ func (s *sessionSupervisor) startServices(ctx context.Context) error {
 	if err := writeAtomic(filepath.Join(s.runtime, "session-dbus-address"), []byte(bus+"\n")); err != nil {
 		return err
 	}
+	if usesIME {
+		if err := s.startUnicodeServices(ctx); err != nil {
+			return err
+		}
+	}
 	if s.record.InputProvider == "native" {
 		if os.Getenv("REMOTEXAPP_NATIVE_AUDIO") == sessionaudio.Protocol {
 			domain, err := sessionaudio.Prepare(s.socketRuntime, s.generation, s.env)
@@ -339,8 +345,11 @@ func (s *sessionSupervisor) startServices(ctx context.Context) error {
 			_ = domain.Start(ctx)
 			return s.publish("starting", "")
 		}
-		return nil
 	}
+	return nil
+}
+
+func (s *sessionSupervisor) startUnicodeServices(ctx context.Context) error {
 	if err := s.startupStage("IBus startup"); err != nil {
 		return err
 	}

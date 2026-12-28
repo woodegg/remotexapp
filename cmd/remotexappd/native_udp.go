@@ -28,6 +28,7 @@ type nativeTransportView struct {
 	Policy        string `json:"policy"`
 	Available     bool   `json:"available"`
 	Reason        string `json:"reason,omitempty"`
+	CommittedText bool   `json:"committedText,omitempty"`
 	GrantRequired bool   `json:"grantRequired"`
 	Mode          string `json:"mode,omitempty"`
 	ReadOnly      bool   `json:"readOnly"`
@@ -244,6 +245,7 @@ func nativeTransport(item *instance) *nativeTransportView {
 	}
 	v := &nativeTransportView{Policy: "wss-only", Reason: item.Components.UDPUnavailableReason, GrantRequired: true}
 	v.ReadOnly = true
+	v.CommittedText = item.Components.UnicodeEngine != ""
 	if item.Components.UDPEndpoint != nil {
 		v.Policy, v.Available = "prefer-udp", true
 		v.Mode = item.Components.UDPEndpoint.Mode

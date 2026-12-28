@@ -16,6 +16,10 @@ func (m *manager) serveNativeInstance(w http.ResponseWriter, r *http.Request, it
 		m.serveNativeGrant(w, r, item, strings.TrimPrefix(route, "native/"))
 		return
 	}
+	if route == "native/text" {
+		m.serveNativeText(w, r, item.ID)
+		return
+	}
 	if route == "native/prepare" {
 		m.prepareNativeViewer(w, r, item.ID)
 		return

@@ -104,6 +104,7 @@ def rebuild(parent, expected, work, output):
                  for name in ('node','npm')},
         'clientBuilder':'esbuild 0.20.1; locked npm dependency integrity'}
     (output / 'SOURCE.json').write_text(json.dumps(source, indent=2)+'\n')
+    manifest['protocol'] = recipe.component_protocol(transport)
     manifest['files'] = {str(p.relative_to(output)):recipe.digest(p)
                          for p in sorted(output.rglob('*')) if p.is_file()}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')

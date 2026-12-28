@@ -74,7 +74,7 @@ func (m *manager) readSessionServices(item *instance) (*sessionServicesRecord, e
 		seen[v.Driver.PID] = true
 	}
 	for name, id := range v.Services {
-		if isKasm(item) && name != "dbus" {
+		if isKasm(item) && item.Components.UnicodeEngine == "" && name != "dbus" {
 			return nil, errors.New("unexpected bridge in native session")
 		}
 		if (name != "dbus" && name != "ibus" && name != "engine") || (name == "dbus" && v.BorrowedBus) || seen[id.PID] {
@@ -111,7 +111,7 @@ func (m *manager) checkSessionServices(item *instance) error {
 		return errors.New("session input services are degraded")
 	}
 	for _, name := range []string{"ibus", "engine", "dbus"} {
-		if isKasm(item) && name != "dbus" {
+		if isKasm(item) && item.Components.UnicodeEngine == "" && name != "dbus" {
 			continue
 		}
 		if name == "dbus" && v.BorrowedBus {

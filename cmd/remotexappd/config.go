@@ -18,6 +18,7 @@ import (
 type config struct {
 	webRTC               webRTCConfig
 	nativeUDPCapable     bool
+	nativeCommittedText  bool
 	nativeClipboard      bool
 	nativeClipboardMode  string
 	nativeAudio          bool

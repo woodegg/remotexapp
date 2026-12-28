@@ -81,7 +81,7 @@ try {
     window.h=new sdk.RemoteXAppHost({baseURL:'/rx',scope:'fault-regression'});
     const d=document.createElement('div');d.style='position:fixed;inset:20px;z-index:300';document.body.append(d);
     window.s=await h.open({templateId:'mousepad',parameters:{filePath:${JSON.stringify(file)}},keepAlive:true});
-    window.v=await s.attach(d);v.sendText('saved before faults 中文');v.sendKey('s',{modifiers:['Control']});
+    window.v=await s.attach(d);await v.sendText('saved before faults 中文');v.sendKey('s',{modifiers:['Control']});
   })()`);
   owned = await b.evaluate('s.id');
   await wait(() => remote(['cat',file]) === 'saved before faults 中文');
@@ -138,7 +138,7 @@ try {
   assert.equal((await api('/api/instances/'+owned)).sessionGeneration, before.sessionGeneration);
   assert.equal(remote(['cat','/home/rxhost/state/instances/'+owned+'/session-services.json']), services);
   assert.equal(remote(['cat',file]), 'saved before faults 中文');
-  await b.evaluate("v.sendKey('End');v.sendText(' after recovery');v.sendKey('s',{modifiers:['Control']})");
+  await b.evaluate("(async()=>{v.sendKey('End');await v.sendText(' after recovery');v.sendKey('s',{modifiers:['Control']})})()");
   await wait(() => remote(['cat',file]) === 'saved before faults 中文 after recovery');
   const manual = ['lease-401','lease-403','lease-409','lease-exhausted','lease-cancelled'].includes(mode);
   assert(requests.grant >= 2, 'recovery requires a fresh authenticated grant');

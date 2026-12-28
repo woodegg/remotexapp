@@ -197,6 +197,17 @@ export class RemoteXAppNativeClient extends EventTarget {
         expiresAt = issuedAfter + grant.expiresInMs;
         this._grant = {base, request:{...request, token:grant.token}};
       }
+      const committedText = !!grant && features.committedText === true && prepared.nativeTransport?.committedText === true;
+      const grantRequest = this._grant?.request;
+      const commitText = committedText ? async (text, textSignal) => {
+        current();
+        const result = await this.manager.request(base+'/text', {
+          method:'POST', body:{...grantRequest,text},
+          signal:AbortSignal.any([signal,textSignal,AbortSignal.timeout(3000)]),
+        });
+        current();
+        return result;
+      } : undefined;
       const turn = prepared.nativeTransport?.mode === 'turn';
       const turnServer = turn && features.turn === true && validTurnServer(grant?.turn) ? grant.turn : null;
       const udp = features.udp === true && prepared.nativeTransport?.available === true && (!turn || !!turnServer);
@@ -206,7 +217,7 @@ export class RemoteXAppNativeClient extends EventTarget {
       const clipboard = !this.readOnly && (rich || prepared.nativeClipboard === 'text' && features.clipboardText === true && Number.isSafeInteger(features.clipboardMaxBytes) && features.clipboardMaxBytes > 0);
       this.capabilities = Object.freeze({...this.capabilities,
         pointer:!this.readOnly, keyboard:!this.readOnly, readOnly:this.readOnly,
-        programmaticText:!this.readOnly && features.programmaticInput === true && typeof NativeDisplay.prototype.sendText === 'function',
+        programmaticText:!this.readOnly && features.programmaticInput === true && typeof NativeDisplay.prototype.sendText === 'function' && (features.committedText !== true || committedText),
         programmaticKeys:!this.readOnly && features.programmaticInput === true && typeof NativeDisplay.prototype.sendKey === 'function',
         displayControls:features.displayControls === true,
         remoteResize:!this.readOnly && features.displayControls === true && prepared.effectivePolicy?.display?.allowClientResize === true,
@@ -218,8 +229,12 @@ export class RemoteXAppNativeClient extends EventTarget {
         udpLoss:udp && features.udpLoss === true});
       const display = this._display = new NativeDisplay(this.container, socketURL.href, {
         resize:!this.readOnly && prepared.effectivePolicy?.display?.allowClientResize === true, scale:this._displaySettings.scale, readOnly:this.readOnly, clipboard, keyboardPolicy:this._keyboardPolicy,
+        commitText,
         prepareClipboardPaste:() => { current(); return this._clipboardSync.paste(); },
         udp:udp && this.preferUDP, turnServers:turnServer ? [turnServer] : null, protocols:grant ? [`remotexapp-grant.${grant.token}`] : [] });
+      display.addEventListener('inputerror', event => {
+        if (epoch === this._epoch) this.dispatchEvent(new CustomEvent('inputerror', {detail:event.detail}));
+      });
       display.addEventListener('transportchange', () => {
         if (epoch === this._epoch) this.dispatchEvent(new CustomEvent('transportchange', {detail:this.getStats()}));
       });
@@ -392,13 +407,20 @@ export class RemoteXAppNativeClient extends EventTarget {
     if (requestId !== undefined && (typeof requestId !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(requestId))) throw new TypeError('Invalid requestId');
     const target={instanceId:this.instance.id,sessionGeneration:this.instance.sessionGeneration,connectionEpoch:this._epoch};
     try {
-      const result=this._display[method](value,options);
-      return {...result,...target,...(requestId ? {requestId} : {})};
+      const stamp = result => ({...result,...target,...(requestId ? {requestId} : {})});
+      const result=this._display[method](value,{...options,signal});
+      return method === 'sendText' ? Promise.resolve(result).then(stamp) : stamp(result);
     } catch(error) {
       throw new RemoteXAppNativeError(error.code || 'input-uncertain', 'Native input submission failed', {cause:error});
     }
   }
-  sendText(text, options) { return this._input('sendText',text,options); }
+  async sendText(text, options) {
+    try { return await this._input('sendText',text,options); }
+    catch (error) {
+      if (error instanceof RemoteXAppNativeError || error.name === 'AbortError' || error instanceof TypeError) throw error;
+      throw new RemoteXAppNativeError(error.code || 'input-uncertain', 'Native text submission failed', {cause:error});
+    }
+  }
   sendKey(key, options) { return this._input('sendKey',key,options); }
   configureDisplay({scale = true, resize = false} = {}) {
     if (this.state !== 'ready' || !this.capabilities.displayControls) throw new RemoteXAppNativeError('unsupported','Display controls are unavailable');

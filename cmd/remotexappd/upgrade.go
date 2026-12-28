@@ -140,7 +140,8 @@ func identifyCore(c runtimeComponents) (*coreIdentity, error) {
 		}
 		hashes["kasm-manifest"] = c.Kasm.SHA256
 		hashes["native-clipboard"] = c.NativeClipboard
-	} else {
+	}
+	if c.UnicodeEngine != "" {
 		paths["engine"] = c.UnicodeEngine
 	}
 	for name, path := range paths {

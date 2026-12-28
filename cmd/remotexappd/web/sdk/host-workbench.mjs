@@ -109,6 +109,7 @@ async function attach(w){
     w.udpToggle.checked=viewer.capabilities.udp===true;
     w.udpToggle.disabled=!viewer.capabilities.udp;
     viewer.addEventListener('statechange',()=>update(w));
+    viewer.addEventListener('inputerror',()=>notice('文字提交失败。请检查远端输入焦点后重试。',true));
     viewer.addEventListener('clipboardstatechange',()=>update(w));
     update(w);notice('应用已就绪：已确认应用状态与实际画面。');
   } catch(error){w.display.replaceChildren(node('div','连接未完成；可重试或关闭窗口。','display-message'));throw error;}
@@ -141,7 +142,7 @@ async function open(options){
   w.udpToggle=checkbox(display,'优先使用 UDP',enabled=>viewerCall(w,v=>v.configureTransport(enabled)));
   select(display,'输入法快捷键', [['unknown','选择本机平台'],['windows','Windows'],['mac','macOS'],['gnome','Linux GNOME'],['fcitx','Linux Fcitx']],profile=>viewerCall(w,v=>v.configureKeyboard({profile,mode:'local'})));
   const text=node('textarea');text.placeholder='原生文字输入；最大 4096 UTF-8 字节';text.setAttribute('aria-label','原生文字输入');display.append(text);
-  display.append(button('发送文字',()=>viewerCall(w,v=>{const receipt=v.sendText(text.value);notice(`已发送 ${receipt.count} 个字符；请检查应用内容。`);})),
+  display.append(button('发送文字',()=>viewerCall(w,async v=>{const receipt=await v.sendText(text.value);notice(`已发送 ${receipt.count} 个字符；请检查应用内容。`);})),
     button('发送 Ctrl+S',()=>viewerCall(w,v=>v.sendKey('s',{modifiers:['Control']}))),button('发送 ←',()=>viewerCall(w,v=>v.sendKey('ArrowLeft'))));
   const clip=section(inspector,'剪贴板 · Clipboard');const modes=[['off','关闭'],['manual','手动'],['auto','自动']];
   const applyClip=()=>viewerCall(w,v=>{

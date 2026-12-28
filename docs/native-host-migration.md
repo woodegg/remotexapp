@@ -2,8 +2,19 @@
 
 ## Current release selection
 
-The published baseline is **Core 0.17.10 / SDK 0.38.1 / Worker 12**:
-[formal v0.17.10](https://github.com/woodegg/remotexapp/releases/tag/v0.17.10),
+Use **Core 0.17.11 / SDK 0.38.2 / Worker 12** with the matching native Kasm
+component from [v0.17.11](https://github.com/woodegg/remotexapp/releases/tag/v0.17.11).
+The accepted release commit is `58e20d60f63d920c100b96c67247edc6581d073d`.
+Install the Core and native archives listed in the release and verify each
+against its published checksum. Serve the SDK, Worker and worklet from the
+same Core archive. Follow the
+[native committed text integration](#adopting-native-committed-text-in-01711).
+Downstream host qualification and deployment remain separately owned.
+
+## Security maintenance adoption — Core 0.17.10
+
+The prior published baseline paired Core 0.17.10, SDK 0.38.1 and Worker 12.
+See [formal v0.17.10](https://github.com/woodegg/remotexapp/releases/tag/v0.17.10),
 [security maintenance and adoption](security-0.17.10-release.md) and
 [qualification #151](https://github.com/woodegg/remotexapp/issues/151).
 The owner confirmed publication of the presented final candidate at
@@ -23,13 +34,12 @@ SDK/Worker/worklet assets together. Reuse the verified published 0.17.6 native
 bundle unchanged. Actual downstream host qualification and deployment remain
 separately owned.
 
-## Security maintenance adoption — Core 0.17.10
-
 Published 0.17.9 has known Go 1.27.4 findings; its functional UAT does not
-qualify it against the current advisory database. Select the published 0.17.10
-archive above. Its source and all four archived binaries passed fresh scans
-before tagging and in the publication workflow; retain those time-scoped
-receipts and recheck against current advisories when deploying.
+qualify it against the current advisory database. The published 0.17.10
+archive was the successor at the time. Its source and all four archived
+binaries passed fresh scans before tagging and in the publication workflow.
+Retain those time-scoped receipts and recheck against current advisories when
+deploying.
 
 Existing runtimes retain their old pinned Core/gateway; a Manager-only restart
 does not replace them with the patched executables. After saving work, use the
@@ -43,7 +53,7 @@ by actual native Viewer painting.
 
 ## Adopting native committed text in 0.17.11
 
-The 0.17.11 train pairs Core 0.17.11 with SDK 0.38.2 and a new native component.
+The 0.17.11 release pairs Core 0.17.11 with SDK 0.38.2 and a new native component.
 On this pair, await `viewer.sendText(text)` before saving or performing other
 dependent operations. The result confirms that the local input service
 accepted the text. Check the application for delivery when that matters.
@@ -55,9 +65,10 @@ Handle the `inputerror` event to surface manual IME commit failures.
 Provision the existing IBus/GTK input dependencies and select the verified new
 native component. A route allowlist must forward POST to
 /remotexapps/{id}/native/text under the existing authenticated Viewer prefix.
-Treat the request body as private input and retain the usual same-origin policy. Start a new runtime or explicitly upgrade an old native
-session to obtain the new pin. Application support depends on a focused
-IBus input context. Existing pinned components retain their original behavior.
+Treat the request body as private input and retain the usual same-origin
+policy. Start a new runtime or explicitly upgrade an old native session to
+obtain the new pin. Application support depends on a focused IBus input
+context. Existing pinned components retain their original behavior.
 See [Issue #154](https://github.com/woodegg/remotexapp/issues/154) for release
 qualification and scope.
 

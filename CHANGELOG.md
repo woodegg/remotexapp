@@ -11,13 +11,19 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+## 0.17.11 — 2026-12-28
+
 Target: `0.17.11`. SDK `0.38.2`.
+
+Published from the accepted candidate `58e20d60f63d920c100b96c67247edc6581d073d`
+with the matching native Kasm component. Audio Worker protocol remains 12.
+See the [release assets](https://github.com/woodegg/remotexapp/releases/tag/v0.17.11)
+and [host adoption guide](docs/native-host-migration.md#adopting-native-committed-text-in-01711).
 
 - Commit native IME text once through the current session's IBus engine. Late
   composition events do not rewrite remote text. Programmatic `sendText()`
   returns a Promise and uses the same bounded text path on the new component.
   Use `sendKey()` for keyboard controls. See [#154](https://github.com/woodegg/remotexapp/issues/154).
-
 
 ## 0.17.10 — 2026-12-13
 

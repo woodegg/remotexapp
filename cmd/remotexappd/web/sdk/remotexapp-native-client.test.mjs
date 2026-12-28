@@ -289,11 +289,11 @@ test('lease network failure reconnects with a new grant and unchanged App identi
   };
   await f.viewer.connect('app');
   const old = f.display, epoch = f.viewer.getStats().connectionEpoch;
-  f.viewer.sendText('do not replay');
+  await f.viewer.sendText('do not replay');
   await exhaustRenewal(t);
   assert.equal(old.closed, 1);
   assert.equal(f.viewer.state, 'reconnecting');
-  assert.throws(() => f.viewer.sendText('offline'), {code:'input-unavailable'});
+  await assert.rejects(f.viewer.sendText('offline'), {code:'input-unavailable'});
   t.mock.timers.tick(1);
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(f.viewer.state, 'ready');
@@ -552,7 +552,7 @@ test('one Viewer lease failure preserves clipboard intent and leaves a second Vi
   await exhaustRenewal(t);
   assert.equal(f.viewer.clipboardEnabled, false);
   assert.equal(other.viewer.state, 'ready'); assert.equal(other.display.closed, 0);
-  other.viewer.sendText('other remains usable');
+  await other.viewer.sendText('other remains usable');
   t.mock.timers.tick(1); await settleLease();
   assert.equal(f.viewer.state, 'ready'); assert.equal(f.viewer.clipboardEnabled, true);
   assert.deepEqual(f.display.sent, []);
@@ -811,15 +811,15 @@ test('rich native metadata contains size only and unsupported remote offers cann
 
 test('native input receipts identify the current target and reject cancellation and stale owners',async()=>{
   const f=fixture({controls:true});await f.viewer.connect('app');
-  const receipt=f.viewer.sendText('中文😀',{requestId:'input-1'});
+  const receipt=await f.viewer.sendText('中文😀',{requestId:'input-1'});
   assert.deepEqual(receipt,{status:'submitted',count:3,instanceId:'app',sessionGeneration:3,connectionEpoch:f.viewer.getStats().connectionEpoch,requestId:'input-1'});
   f.viewer.sendKey('ArrowLeft',{modifiers:['Control']});
   assert.equal(f.display.sent.length,2);
   const abort=new AbortController();abort.abort();
-  assert.throws(()=>f.viewer.sendText('cancel',{signal:abort.signal}),{name:'AbortError'});
-  assert.throws(()=>f.viewer.sendText('bad',{requestId:'contains spaces'}),TypeError);
+  await assert.rejects(f.viewer.sendText('cancel',{signal:abort.signal}),{name:'AbortError'});
+  await assert.rejects(f.viewer.sendText('bad',{requestId:'contains spaces'}),TypeError);
   assert.equal(f.display.sent.length,2);
-  f.viewer.disconnect();assert.throws(()=>f.viewer.sendText('late'),{code:'input-unavailable'});
+  f.viewer.disconnect();await assert.rejects(f.viewer.sendText('late'),{code:'input-unavailable'});
   f.viewer.dispose();
 });
 test('readonly is immutable and requires both the server grant and native capability',async()=>{

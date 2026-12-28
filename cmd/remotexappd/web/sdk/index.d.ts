@@ -1,4 +1,4 @@
-export const SDK_VERSION: '0.38.1';
+export const SDK_VERSION: '0.38.2';
 
 export interface RemoteXAppClipboardSkipped { skipped:true; reason:'empty-clipboard'; }
 
@@ -174,7 +174,7 @@ export class RemoteXAppNativeClient extends EventTarget {
   readonly clipboardEnabled:boolean;
   getStats():RemoteXAppNativeStats;
   measureLatency():boolean;
-  sendText(text:string,options?:NativeInputOptions):NativeInputReceipt;
+  sendText(text:string,options?:NativeInputOptions):Promise<NativeInputReceipt>;
   sendKey(key:string,options?:NativeInputOptions & {modifiers?:Array<'Control'|'Shift'|'Alt'|'Meta'>}):NativeInputReceipt;
   configureDisplay(options?:{scale?:boolean;resize?:boolean}):{scale:boolean;resize:boolean};
   flushResize():boolean;

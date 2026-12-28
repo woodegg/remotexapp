@@ -13,7 +13,7 @@ const b=await open(config.ingressURL+'/rx/sdk/host.html'),checks=[];let owned,fa
 const path='/home/rxhost/documents/host-rollback-'+Date.now()+'.txt';asUser(['python3','-c','from pathlib import Path;import sys;Path(sys.argv[1]).write_text("")',path]);
 try{
  await wait(()=>b.evaluate('document.querySelector("#template")?.options.length===8'));
- await b.evaluate(`(async()=>{const sdk=await import('./index.js');window.qHost=new sdk.RemoteXAppHost({baseURL:'/rx',scope:'host-rollback'});window.qDisplay=document.createElement('div');qDisplay.style='position:fixed;inset:20px;z-index:100';document.body.append(qDisplay);window.qS=await qHost.open({templateId:'mousepad',parameters:{filePath:${JSON.stringify(path)}},keepAlive:true});window.qV=await qS.attach(qDisplay);qV.sendText('Rollback 中文');qV.sendKey('s',{modifiers:['Control']});})()`);
+ await b.evaluate(`(async()=>{const sdk=await import('./index.js');window.qHost=new sdk.RemoteXAppHost({baseURL:'/rx',scope:'host-rollback'});window.qDisplay=document.createElement('div');qDisplay.style='position:fixed;inset:20px;z-index:100';document.body.append(qDisplay);window.qS=await qHost.open({templateId:'mousepad',parameters:{filePath:${JSON.stringify(path)}},keepAlive:true});window.qV=await qS.attach(qDisplay);await qV.sendText('Rollback 中文');qV.sendKey('s',{modifiers:['Control']});})()`);
  owned=await b.evaluate('qS.instance');await wait(()=>remote(['cat',path])==='Rollback 中文');
  const services=remote(['cat','/home/rxhost/state/instances/'+owned.id+'/session-services.json']);
  install(original.replaceAll(current+'/bin/',config.rollbackCore+'/bin/').replace(current+'/drivers/common',config.rollbackCore+'/drivers/common'));await health();
@@ -23,7 +23,7 @@ try{
  install(original);await health();
  await b.evaluate('(async()=>{await qHost.dispose();const sdk=await import("./index.js");qHost=new sdk.RemoteXAppHost({baseURL:"/rx",scope:"host-rollback-restored"});qS=await qHost.open({instanceId:'+JSON.stringify(owned.id)+'});qV=await qS.attach(qDisplay)})()');
  assert((await b.evaluate('qV.getStats()')).renderedFrames>0);assert.equal((await api('/api/instances/'+owned.id)).sessionGeneration,owned.sessionGeneration);
- await b.evaluate("qV.sendKey('End');qV.sendText(' restored');qV.sendKey('s',{modifiers:['Control']})");await wait(()=>remote(['cat',path])==='Rollback 中文 restored');
+ await b.evaluate("(async()=>{qV.sendKey('End');await qV.sendText(' restored');qV.sendKey('s',{modifiers:['Control']})})()");await wait(()=>remote(['cat',path])==='Rollback 中文 restored');
  checks.push({name:'restored candidate reattaches same pinned App and saves after scoped rollback',status:'passed'});
 }catch(error){failure=error.stack;console.error(failure);checks.push({name:'suite',status:'failed',error:error.name});}
 finally{

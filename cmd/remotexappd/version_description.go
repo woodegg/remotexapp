@@ -113,7 +113,7 @@ func coreDescriptionSignature(c runtimeComponents) (string, error) {
 		return nil
 	}
 	paths := []string{c.GatewayBinary, c.StatusBinary}
-	if displayProvider(c) != "kasm" {
+	if c.UnicodeEngine != "" {
 		paths = append(paths, c.UnicodeEngine)
 	}
 	for _, path := range paths {

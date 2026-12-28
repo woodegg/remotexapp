@@ -1,0 +1,164 @@
+--- a/core/input/keyboard.js
++++ b/core/input/keyboard.js
+@@ -31,11 +31,11 @@
+         this._rfbKeyQueue = [];
+         this._lastSendTime = 0;
+         this._keySendScheduled = false;
+-        this._compositionSegments = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+
+         this._submittedKeys = new Map();
+         this._inputEpoch = 0;
+         this.onkeycancel = () => {};
++        this.ontextcommit = () => {};
+         this.onpolicychange = () => {};
+         this.inputPolicy = new InputPolicy({
+             profile: detectProfile(navigator.platform),
+@@ -58,13 +58,13 @@
+         this._eventHandlers = {
+             'keyup': this._handleKeyUp.bind(this),
+             'keydown': this._handleKeyDown.bind(this),
+-            'blur': () => this._allKeysUp(true),
++            'blur': () => this._allKeysUp(),
+             'compositionstart': this._handleCompositionStart.bind(this),
+             'compositionend': this._handleCompositionEnd.bind(this),
+             'compositionupdate': this._handleCompositionUpdate.bind(this),
+             'input': this._handleInput.bind(this),
+             'beforeinput': e => { if (this.inputPolicy.consumeInput(e)) e.preventDefault(); },
+-            'visibilitychange': () => { if (document.hidden) this._allKeysUp(true); }
++            'visibilitychange': () => { if (document.hidden) this._allKeysUp(); }
+         };
+
+         // ===== EVENT HANDLERS =====
+@@ -72,9 +72,8 @@
+         this.onbeforepaste = () => {};
+
+         this._enableIME = false;
+-        this._imeStarted = false;
+-        this._lastKeyboardInput = null;
+-        this._keyboardInputReset();
++        this._compositionActive = false;
++        this._compositionCommit = null;
+         this._translateShortcuts = true;
+     }
+
+@@ -263,60 +262,44 @@
+         return 'Unidentified';
+     }
+
+-    _handleCompositionStart(e) {
++    _handleCompositionStart() {
++        this._compositionActive = true;
++        this._compositionCommit = null;
+         this.inputPolicy.composition(true);
+-        Log.Debug("Composition started: " + e.data);
+-        this._imeStarted = true;
+-        this._lastKeyboardInput = "";
+-    }
+-
+-    _handleCompositionUpdate(e) {
+-        const value = e.data || '';
+-        const split = text => this._compositionSegments
+-            ? Array.from(this._compositionSegments.segment(text), part => part.segment)
+-            : Array.from(text);
+-        const before = split(this._lastKeyboardInput || '');
+-        const after = split(value);
+-        let common = 0;
+-        while (common < before.length && common < after.length && before[common] === after[common]) common++;
+-        for (let index = common; index < before.length; index++) this._sendKeyStroke(KeyTable.XK_BackSpace, 'Backspace');
+-        for (const segment of after.slice(common)) {
+-            for (const character of segment) this._sendKeyStroke(keysyms.lookup(character.codePointAt(0)), 'Unidentified');
+-        }
+-        this._imeStarted = false;
+-        this._lastKeyboardInput = value;
+-    }
+-
+-    _handleCompositionEnd(e) {
+-        this._handleCompositionUpdate(e);
++    }
++
++    _handleCompositionUpdate() {
++        // Candidate selection affects only the browser's IME.
++    }
++
++    _handleCompositionEnd(event) {
++        const active = this._compositionActive;
++        const text = event.data || '';
++        this._compositionActive = false;
++        this.inputPolicy.composition(false);
+         this._touchInput.value = '';
+-        this._lastKeyboardInput = '';
+-        this.inputPolicy.composition(false);
+-    }
+-
+-    _handleInput(e) {
+-        if (this.inputPolicy.consumeInput(e)) { this._touchInput.value = ''; return; }
+-        //input event occurs only when keyup keydown events don't prevent default
+-        //IME events will make this happen, for example
+-        //IME changes can back out old characters and replace, thus send differential if IME
+-        //otherwise send new characters
+-        Log.Debug("Current buffer: " + this._touchInput.value + " Input: " + e.data + " isComposing: " + e.isComposing + " input.type: " + e.inputType);
+-        if (!e.isComposing && e.inputType !== "insertCompositionText") {
+-            Log.Debug("Non-IME input change, sending new characters");
+-            const newValue = e.data;
+-
+-            for (const character of newValue || '') {
+-                const point = character.codePointAt(0);
+-                this._sendKeyStroke(point === 10 || point === 13 ? KeyTable.XK_Return : point === 9 ? KeyTable.XK_Tab : keysyms.lookup(point), 'Unidentified');
+-            }
+-
+-            this._touchInput.value = '';
+-        }
+-    }
+-
+-    _keyboardInputReset() {
+-        this._touchInput.value = "";
+-        this._lastKeyboardInput = this._touchInput.value;
++        // Some browsers pair compositionend with a final input event.
++        const commit = {text};
++        this._compositionCommit = commit;
++        setTimeout(() => {
++            if (this._compositionCommit === commit) this._compositionCommit = null;
++        }, 0);
++        if (active && text && this._touchInput.getRootNode().activeElement === this._touchInput) {
++            this.ontextcommit(text);
++        }
++    }
++
++    _handleInput(event) {
++        if (this._compositionActive || event.isComposing ||
++            this._touchInput.getRootNode().activeElement !== this._touchInput) return;
++        const commit = this._compositionCommit;
++        this._compositionCommit = null;
++        this._touchInput.value = '';
++        if (this.inputPolicy.consumeInput(event) ||
++            event.inputType === 'insertCompositionText' ||
++            event.inputType === 'insertFromComposition' ||
++            (commit && event.data === commit.text)) return;
++        if (event.data && event.inputType === 'insertText') this.ontextcommit(event.data);
+     }
+
+     _handleNativeKeyDown(e) {
+@@ -510,10 +493,10 @@
+         this._sendKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
+     }
+
+-    _allKeysUp(preserveText = false) {
+-        // Committed native text remains paced on this connection when focus moves.
+-        // Destruction/disconnect uses false so no text enters a new generation.
+-        const text = preserveText ? this._rfbKeyQueue.filter(e => e.code === 'Unidentified') : [];
++    _allKeysUp() {
++        this._compositionActive = false;
++        this._compositionCommit = null;
++        this._touchInput.value = '';
+         this._inputEpoch++;
+         this._keySendScheduled = false;
+         this._rfbKeyQueue = [];
+@@ -523,8 +506,6 @@
+         this.inputPolicy.reset();
+         this._releaseInputCodes([...this._submittedKeys.keys()]);
+         this._keyDownList = {};
+-        this._rfbKeyQueue = text;
+-        this._scheduleRfbKeySend();
+     }
+
+     _isIMEInteraction(e) {

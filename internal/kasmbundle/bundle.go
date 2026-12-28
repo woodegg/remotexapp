@@ -25,8 +25,15 @@ const LargeRoutedUDPProtocol = "kasm-routed-udp-clipboard-v3"
 const OrderedRichProtocol = "kasm-wss-clipboard-v4"
 const OrderedRoutedUDPProtocol = "kasm-routed-udp-clipboard-v4"
 
+const CommittedTextProtocol = "kasm-wss-clipboard-v4-committed-text"
+const CommittedTextUDPProtocol = "kasm-routed-udp-clipboard-v4-committed-text"
+
+func SupportsCommittedText(protocol string) bool {
+	return protocol == CommittedTextProtocol || protocol == CommittedTextUDPProtocol
+}
+
 func SupportsOrderedClipboard(protocol string) bool {
-	return protocol == OrderedRichProtocol || protocol == OrderedRoutedUDPProtocol
+	return protocol == OrderedRichProtocol || protocol == OrderedRoutedUDPProtocol || SupportsCommittedText(protocol)
 }
 
 func SupportsLargeClipboard(protocol string) bool {
@@ -38,7 +45,7 @@ func SupportsRichClipboard(protocol string) bool {
 }
 
 func SupportsRoutedUDP(protocol string) bool {
-	return protocol == RoutedUDPProtocol || protocol == LargeRoutedUDPProtocol || protocol == OrderedRoutedUDPProtocol
+	return protocol == RoutedUDPProtocol || protocol == LargeRoutedUDPProtocol || protocol == OrderedRoutedUDPProtocol || protocol == CommittedTextUDPProtocol
 }
 
 func SupportsUDP(protocol string) bool {

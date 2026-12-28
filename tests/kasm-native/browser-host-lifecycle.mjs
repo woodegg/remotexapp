@@ -19,7 +19,7 @@ try{
   await b.call('Browser.grantPermissions',{origin:config.ingressURL,permissions:['clipboardReadWrite','clipboardSanitizedWrite','audioCapture']});
   await b.evaluate(`(async()=>{window.streams=[];const capture=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{const s=await capture(c);streams.push(s);return s};const sdk=await import('./index.js');window.qHost=new sdk.RemoteXAppHost({baseURL:'/rx',scope:'host-lifecycle'});window.qDisplay=document.createElement('div');qDisplay.style='position:fixed;inset:20px;z-index:100';document.body.append(qDisplay);window.qSession=await qHost.open({templateId:'mousepad',parameters:{filePath:${JSON.stringify(path)}},keepAlive:true});window.qViewer=await qSession.attach(qDisplay);window.qAudio=await qSession.audio();window.qEvents=[];for(const n of ['reconnecting','reconnected','reconnectstopped','reconnectexhausted'])qViewer.addEventListener(n,e=>qEvents.push({name:n,detail:e.detail}));})()`);
   const first=await b.evaluate('({id:qSession.id,generation:qSession.generation,epoch:qViewer.getStats().connectionEpoch})');owned.add(first.id);
-  await b.evaluate("qViewer.sendText('Lifecycle 中文 saved');qViewer.sendKey('s',{modifiers:['Control']})");await wait(()=>remote(['cat',path])==='Lifecycle 中文 saved');
+  await b.evaluate("(async()=>{await qViewer.sendText('Lifecycle 中文 saved');qViewer.sendKey('s',{modifiers:['Control']})})()");await wait(()=>remote(['cat',path])==='Lifecycle 中文 saved');
   await assert.rejects(api('/api/instances',{templateId:'mousepad',parameters:{filePath:'/root/disallowed.txt'}}),e=>e.status===409 && e.message.includes('filePath'));
   pass('native file save readback and independent document-root rejection');
   await b.evaluate("qViewer.configureClipboard({toRemote:'manual',toLocal:'manual'});qViewer.focus()",true);
@@ -47,7 +47,7 @@ try{
   await api('/api/instances/'+first.id+'/restart',{sessionGeneration:first.generation});
   await wait(async()=>(await api('/api/instances/'+first.id)).sessionGeneration>first.generation,45000);
   await wait(()=>b.evaluate("qSession.state==='invalidated'"));
-  assert.equal(await b.evaluate("(()=>{try{qViewer.sendText('stale');return ''}catch(e){return e.code}})()"),'input-unavailable');
+  assert.equal(await b.evaluate("(async()=>{try{await qViewer.sendText('stale');return ''}catch(e){return e.code}})()"),'input-unavailable');
   await assert.rejects(api('/api/instances/'+first.id+'/stop',{sessionGeneration:first.generation}),e=>e.status===409);
   assert.equal(remote(['cat',path]),'Lifecycle 中文 saved');
   await b.evaluate('qSession.release()');

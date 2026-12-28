@@ -109,7 +109,7 @@ try {
     window.w=h.mount(d,{templateId:'mousepad',parameters:{filePath:${JSON.stringify(file)}},keepAlive:true});
     Object.defineProperty(window,'s',{get:()=>w.session});Object.defineProperty(window,'v',{get:()=>w.viewer});
     await w.settled;if(${initialFault})return;if(!w.getState().displayReady)throw Error('mount did not become ready: '+JSON.stringify(w.getState()));
-    v.sendText('saved before faults 中文');v.sendKey('s',{modifiers:['Control']});
+    await v.sendText('saved before faults 中文');v.sendKey('s',{modifiers:['Control']});
   })()`);
   if(initialFault){
     owned=createdId;assert(owned);assert.equal((await state()).reason,'launch-uncertain');
@@ -245,7 +245,7 @@ try {
   if(replaced)assert(after.sessionGeneration>before.sessionGeneration);
   else {assert.equal(after.sessionGeneration,before.sessionGeneration);assert.equal(remote(['cat','/home/rxhost/state/instances/'+owned+'/session-services.json']), services);}
   assert.equal(remote(['cat',file]), 'saved before faults 中文');
-  await b.evaluate("v.sendKey('End');v.sendText(' after recovery');v.sendKey('s',{modifiers:['Control']})");
+  await b.evaluate("(async()=>{v.sendKey('End');await v.sendText(' after recovery');v.sendKey('s',{modifiers:['Control']})})()");
   await wait(() => remote(['cat',file]) === 'saved before faults 中文 after recovery');
   const manual = ['lease-401','lease-403','lease-409','lease-exhausted','lease-cancelled',
   'restart','restart-cancel','restart-refused','restart-response-loss','replacement','release-backoff','cycles','chained','initial-create-response-loss','initial-create-manager-crash'].includes(mode);

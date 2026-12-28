@@ -46,7 +46,10 @@ func clipboardProtocol(bundleProtocol string) string {
 func (m *manager) newRuntimeComponents() runtimeComponents {
 	c := runtimeComponents{ApplicationSocket: true, GatewayBinary: m.cfg.gatewayBinary, StatusBinary: m.cfg.statusBinary, UnicodeEngine: m.cfg.engine, CoreDriverDir: m.cfg.coreDriverDir}
 	if m.cfg.displayProvider == "kasm" {
-		c.DisplayProvider, c.Kasm, c.UnicodeEngine = "kasm", m.cfg.kasmPin, ""
+		c.DisplayProvider, c.Kasm = "kasm", m.cfg.kasmPin
+		if !m.cfg.nativeCommittedText {
+			c.UnicodeEngine = ""
+		}
 		c.NativeUDP = m.cfg.nativeUDPCapable
 		if m.cfg.nativeAudio {
 			c.NativeAudio = sessionaudio.Protocol
@@ -90,6 +93,7 @@ func (cfg *config) configureDisplayProvider() error {
 		}
 	}
 	cfg.kasmPin = &bundle.Pin
+	cfg.nativeCommittedText = kasmbundle.SupportsCommittedText(bundle.Manifest.Protocol)
 	cfg.nativeUDPCapable = kasmbundle.SupportsUDP(bundle.Manifest.Protocol)
 	cfg.nativeClipboardMode = clipboardProtocol(bundle.Manifest.Protocol)
 	return cfg.webRTC.validate(bundle.Manifest.Protocol)
@@ -117,7 +121,7 @@ func validateDisplayComponents(c runtimeComponents, verify bool) error {
 		default:
 			return errors.New("invalid native UDP snapshot")
 		}
-		if (c.NativeClipboard != "" && c.NativeClipboard != "text" && c.NativeClipboard != "rich-v1" && c.NativeClipboard != "rich-v2") || c.Kasm == nil || !kasmbundle.ValidDigest(c.Kasm.SHA256) || !filepath.IsAbs(c.Kasm.Directory) || filepath.Clean(c.Kasm.Directory) != c.Kasm.Directory || c.UnicodeEngine != "" {
+		if (c.NativeClipboard != "" && c.NativeClipboard != "text" && c.NativeClipboard != "rich-v1" && c.NativeClipboard != "rich-v2") || c.Kasm == nil || !kasmbundle.ValidDigest(c.Kasm.SHA256) || !filepath.IsAbs(c.Kasm.Directory) || filepath.Clean(c.Kasm.Directory) != c.Kasm.Directory || (c.UnicodeEngine != "" && (!filepath.IsAbs(c.UnicodeEngine) || filepath.Clean(c.UnicodeEngine) != c.UnicodeEngine)) {
 			return errors.New("invalid Kasm component snapshot")
 		}
 		if verify {
@@ -127,6 +131,9 @@ func validateDisplayComponents(c runtimeComponents, verify bool) error {
 			}
 			if c.UDPEndpoint != nil && !kasmbundle.SupportsRoutedUDP(bundle.Manifest.Protocol) {
 				return errors.New("routed UDP requires the pinned routed Kasm component")
+			}
+			if (c.UnicodeEngine != "") != kasmbundle.SupportsCommittedText(bundle.Manifest.Protocol) {
+				return errors.New("native committed text differs from pinned component")
 			}
 			if c.NativeUDP != kasmbundle.SupportsUDP(bundle.Manifest.Protocol) {
 				return errors.New("native UDP capability differs from pinned component")

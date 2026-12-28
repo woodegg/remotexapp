@@ -8,7 +8,12 @@ const modifiers = Object.freeze({Control:0xffe3,Shift:0xffe1,Alt:0xffe9,Meta:0xf
 const fail = code => Object.assign(new Error(code),{code});
 
 export class NativeInput {
-  constructor({current,lookup,busy = () => false}) { this.current=current; this.lookup=lookup; this.busy=busy; }
+  constructor({current,lookup,commit,busy = () => false}) {
+    this.current=current;
+    this.lookup=lookup;
+    this.commit=commit;
+    this.busy=busy;
+  }
   target() {
     const rfb=this.current();
     if (!rfb?.isConnected || rfb.viewOnly) throw fail('input-unavailable');
@@ -19,17 +24,12 @@ export class NativeInput {
     if ((rfb._sock?.trafficStats?.bufferedBytes || 0) > 65536) throw fail('input-backpressure');
     return rfb;
   }
-  text(value) {
+  async text(value, {signal} = {}) {
     if (typeof value !== 'string' || !value || new TextEncoder().encode(value).length > 4096 ||
-        /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value)) throw fail('invalid-text');
-    const symbols=[...value.replace(/\r\n?/g,'\n')].map(character => {
-      const point=character.codePointAt(0);
-      if (point >= 0xd800 && point <= 0xdfff) throw fail('invalid-text');
-      return point === 10 ? keys.Enter : point === 9 ? keys.Tab : this.lookup(point);
-    });
-    const rfb=this.target();
-    for (const symbol of symbols) rfb.sendKey(symbol,'Unidentified');
-    return {status:'submitted',count:symbols.length};
+        /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ud800-\udfff]/u.test(value)) throw fail('invalid-text');
+    this.target();
+    if (!this.commit) throw fail('input-unavailable');
+    return this.commit(value.replace(/\r\n?/g,'\n'), signal);
   }
   key(key,{modifiers:held=[]} = {}) {
     if (typeof key !== 'string' || !Array.isArray(held) || held.length > 4 ||

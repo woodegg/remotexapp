@@ -711,7 +711,7 @@ func (m *manager) checkRuntimeAdoption(item *instance) error {
 	if err := validateDisplayComponents(item.Components, true); err != nil {
 		return err
 	}
-	if !isKasm(item) {
+	if item.Components.UnicodeEngine != "" {
 		lockedPaths = append(lockedPaths, item.Components.UnicodeEngine)
 	}
 	if item.Spec.Session.Status.Mode == "driver" {
@@ -772,7 +772,7 @@ func (m *manager) checkRuntimeAdoption(item *instance) error {
 		if err := m.checkSessionServices(item); err != nil {
 			return err
 		}
-		if !isKasm(item) && !socketExists(filepath.Join(item.SocketRuntime, "unicode.sock")) {
+		if item.Components.UnicodeEngine != "" && !socketExists(filepath.Join(item.SocketRuntime, "unicode.sock")) {
 			return errors.New("session Unicode socket is unavailable")
 		}
 		if item.Spec.Control.Protocol != "" && !portBusy(item.ControlPort) {

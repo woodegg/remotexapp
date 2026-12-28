@@ -65,6 +65,15 @@ buffers through its lexical context. This is separate from patch 0025's global
 listeners/channels and the SDK's audio Worker lifetime. Build and select a new
 component; changing Core/SDK alone cannot repair an existing runtime pin.
 
+Patch 0033 keeps browser IME candidate changes local and submits the completed
+text through the authenticated Core Viewer. The paired client orders committed
+text after prior RFB keys and defers later physical keys while submission is
+pending. A failed commit retires those deferred keys. Core validates the live
+writable Viewer and sends the bounded text to its session-owned IBus engine.
+The Kasm server and clipboard protocol stay compatible with the verified
+0.17.6 parent. Select the new client/Core pair as an immutable component.
+See [#154](https://github.com/woodegg/remotexapp/issues/154).
+
 Source inputs:
 
 | Input | Immutable source |

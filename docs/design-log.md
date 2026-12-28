@@ -7529,3 +7529,21 @@ analysis; this is not a production build or a change to the candidate OS/CPU
 baseline. Existing runtime Core/gateway pins still require explicit supported
 replacement; a Manager restart cannot silently patch them. 0.17.9 remains
 immutable, with its known follow-up disclosed separately.
+
+
+## 2026-12-28 — Native committed text uses an owned input context
+
+[#154](https://github.com/woodegg/remotexapp/issues/154) separates text from
+physical keys on the new native component. A browser composition transaction
+commits once through the current writable Viewer grant and generation-owned
+IBus service. RFB still carries ordinary keys. This supersedes the
+composition-diff behavior on newer pins. The connection retires queued
+transactions on blur or detach. Once the service admits a commit, cancellation
+may leave the outcome uncertain and must not replay it.
+
+The keymap recycling prototype eliminated allocator errors but delivered only
+323 of 739 characters to a real GTK editor. The IBus feasibility control
+delivered all 746 code points and kept the entire X11 keymap unchanged at
+two empty keycodes. A verified parent component can supply the unchanged Kasm
+server as the paired client is rebuilt. The protocol label identifies the
+pinned client and Core contract.

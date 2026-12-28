@@ -41,7 +41,7 @@ type configuration struct {
 	TURN       *turnConfiguration `json:"turn,omitempty"`
 }
 
-var nativeRoute = regexp.MustCompile(`^/rx/remotexapps/[a-zA-Z0-9_-]+/(kiosk\.html|native/(client\.js|websockify|prepare|grant|lease|revoke))$`)
+var nativeRoute = regexp.MustCompile(`^/rx/remotexapps/[a-zA-Z0-9_-]+/(kiosk\.html|native/(client\.js|websockify|prepare|grant|lease|revoke|text))$`)
 var digestPattern = regexp.MustCompile(`^[a-f0-9]{64}$`)
 
 func loadConfig(name string) (configuration, error) {
@@ -176,6 +176,16 @@ func edgeHandler(c configuration) (http.Handler, error) {
 				return
 			}
 			bridge(w, r, target)
+			return
+		}
+		if match != nil && match[2] == "text" {
+			if r.Method != http.MethodPost {
+				w.Header().Set("Allow", http.MethodPost)
+				http.Error(w, "method unavailable", http.StatusMethodNotAllowed)
+				return
+			}
+			r.Body = http.MaxBytesReader(w, r.Body, 28<<10)
+			proxy.ServeHTTP(w, r)
 			return
 		}
 		if r.URL.Path == "/rx/api/audio/ws" {

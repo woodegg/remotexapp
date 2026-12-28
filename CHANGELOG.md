@@ -11,7 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-No additional changes recorded.
+Target: `0.17.11`. SDK `0.38.2`.
+
+- Commit native IME text once through the current session's IBus engine. Late
+  composition events do not rewrite remote text. Programmatic `sendText()`
+  returns a Promise and uses the same bounded text path on the new component.
+  Use `sendKey()` for keyboard controls. See [#154](https://github.com/woodegg/remotexapp/issues/154).
+
 
 ## 0.17.10 — 2026-12-13
 

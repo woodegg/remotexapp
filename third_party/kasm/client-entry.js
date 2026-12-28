@@ -10,7 +10,7 @@ import { NativeInput } from './core/remotexapp-native-input.mjs';
 import keysyms from './core/input/keysymdef.js';
 
 export default class NativeDisplay extends EventTarget {
-  static capabilities = Object.freeze({programmaticInput:true, displayControls:true, readOnly:true, keyboardPolicy:true, clipboardText:true, clipboardAutomatic:true, clipboardConditional:true, clipboardRich:true, clipboardMaxBytes:MAX_RICH_CLIPBOARD_BYTES, statistics:true, latency:true, udpLoss:true, turn:typeof REMOTEXAPP_UDP !== 'undefined' && REMOTEXAPP_UDP, udp:typeof REMOTEXAPP_UDP !== 'undefined' && REMOTEXAPP_UDP});
+  static capabilities = Object.freeze({programmaticInput:true, committedText:true, displayControls:true, readOnly:true, keyboardPolicy:true, clipboardText:true, clipboardAutomatic:true, clipboardConditional:true, clipboardRich:true, clipboardMaxBytes:MAX_RICH_CLIPBOARD_BYTES, statistics:true, latency:true, udpLoss:true, turn:typeof REMOTEXAPP_UDP !== 'undefined' && REMOTEXAPP_UDP, udp:typeof REMOTEXAPP_UDP !== 'undefined' && REMOTEXAPP_UDP});
   #rfb;
   #input;
   #inputBlur;
@@ -20,9 +20,16 @@ export default class NativeDisplay extends EventTarget {
   #clipboardInput;
   #clipboardOrder;
   #nativeInput;
+  #textLifetime = new AbortController();
+  #pendingText = 0;
+  #textQueue = Promise.resolve();
+  #deferredKeys = [];
+  #textFailed = false;
+  #textFence = null;
+  #textSequence = 0;
   #allowResize;
   #firstFrameTimer;
-  constructor(container, url, { resize = false, scale = true, readOnly = false, keyboardPolicy, clipboard = false, udp = false, turnServers = null, protocols = [], prepareClipboardPaste } = {}) {
+  constructor(container, url, { resize = false, scale = true, readOnly = false, keyboardPolicy, clipboard = false, udp = false, turnServers = null, protocols = [], prepareClipboardPaste, commitText } = {}) {
     super();
     if (keyboardPolicy) normalizePolicy(keyboardPolicy);
     this.#input = document.createElement('textarea');
@@ -53,19 +60,37 @@ export default class NativeDisplay extends EventTarget {
     });
     this.#clipboardInput = new ClipboardInputGate({send:(...args) => rfb._handleKeyEvent(...args), prepare:prepareClipboardPaste});
     this.#nativeInput = new NativeInput({current:() => this.#rfb, lookup:point => keysyms.lookup(point),
-      busy:() => !!this.#clipboardInput.queue});
+      busy:() => !!this.#clipboardInput.queue,
+      commit: typeof commitText === 'function' ? (text,signal) => this.#queueText(commitText,text,signal) : null});
+    rfb._keyboard.ontextcommit = text => {
+      this.sendText(text).catch(error => {
+        if (error.name !== 'AbortError') this.dispatchEvent(new CustomEvent('inputerror', {detail:{code:error.code || 'input-uncertain'}}));
+      });
+    };
     this.#allowResize = resize && !readOnly;
     rfb.viewOnly = readOnly;
-    rfb._keyboard.onkeyevent = (...args) => this.#clipboardInput.key(...args);
+    rfb._keyboard.onkeyevent = (...args) => {
+      if (!this.#pendingText) {
+        this.#clipboardInput.key(...args);
+      } else if (this.#deferredKeys.length < 128) {
+        this.#deferredKeys.push(args);
+      } else {
+        this.#clipboardInput.cancel();
+        this.#retireText();
+        this.dispatchEvent(new CustomEvent('inputerror', {detail:{code:'input-busy'}}));
+      }
+    };
     const cancelKeys = rfb._keyboard.onkeycancel;
     rfb._keyboard.onkeycancel = codes => {
       this.#clipboardInput.cancel();
+      if (codes === null) this.#retireText();
       cancelKeys?.(codes);
     };
     this.#inputBlur = () => this.#clipboardInput.cancel();
     this.#input.addEventListener('blur', this.#inputBlur);
-    rfb._remoteXAppFenceResponse = (payload, flags) => this.#clipboardOrder.fence(payload, flags) || this.#latency.fence(payload, flags);
-    rfb.addEventListener('disconnect', () => { this.#latency.dispose(); this.#clipboardOrder.dispose(); }, {once:true});
+    rfb._remoteXAppFenceResponse = (payload, flags) => this.#clipboardOrder.fence(payload, flags) ||
+      this.#latency.fence(payload, flags) || this.#resolveTextFence(payload, flags);
+    rfb.addEventListener('disconnect', () => { this.#retireText(); this.#latency.dispose(); this.#clipboardOrder.dispose(); }, {once:true});
     // Upstream initializes this in its full UI. The standalone adapter owns
     // the same required DOM-button -> X11-button mapping before input starts.
     rfb.mouseButtonMapper = new MouseButtonMapper();
@@ -135,8 +160,66 @@ export default class NativeDisplay extends EventTarget {
 
   measureLatency() { return this.#latency.measure(); }
 
-  sendText(text) { return this.#nativeInput.text(text); }
-  sendKey(key, options) { return this.#nativeInput.key(key, options); }
+  #retireText() {
+    this.#deferredKeys = [];
+    this.#textLifetime.abort();
+    this.#textLifetime = new AbortController();
+  }
+  #resolveTextFence(payload, flags) {
+    if (flags !== 1 || !/^rx-text:[1-9][0-9]*$/.test(payload)) return false;
+    if (payload === this.#textFence?.payload) this.#textFence.resolve();
+    return Number(payload.slice(8)) <= this.#textSequence;
+  }
+
+  async #orderAfterRemoteKeys(signal) {
+    const rfb = this.#rfb;
+    if (!rfb?._supportsFence) throw Object.assign(new Error('input-unavailable'),{code:'input-unavailable'});
+    const payload = 'rx-text:' + (++this.#textSequence);
+    const deadline = AbortSignal.any([signal, AbortSignal.timeout(2000)]);
+    let abort;
+    try {
+      await new Promise((resolve, reject) => {
+        abort = () => reject(deadline.reason);
+        deadline.throwIfAborted();
+        deadline.addEventListener('abort', abort, {once:true});
+        this.#textFence = {payload,resolve};
+        RFB.messages.clientFence(rfb._sock, 0x80000001, payload);
+      });
+    } finally {
+      this.#textFence = null;
+      if (abort) deadline.removeEventListener('abort', abort);
+    }
+  }
+
+  #queueText(commit, text, callerSignal) {
+    if (this.#pendingText >= 8) throw Object.assign(new Error('input-busy'),{code:'input-busy'});
+    const signal = callerSignal ? AbortSignal.any([callerSignal,this.#textLifetime.signal]) : this.#textLifetime.signal;
+    this.#pendingText++;
+    const result = this.#textQueue.then(async () => {
+      signal.throwIfAborted();
+      if (!this.#rfb?.isConnected || this.#rfb.viewOnly) throw Object.assign(new Error('input-unavailable'),{code:'input-unavailable'});
+      await this.#orderAfterRemoteKeys(signal);
+      signal.throwIfAborted();
+      return commit(text,signal);
+    }).catch(error => {
+      this.#textFailed = true;
+      throw error;
+    }).finally(() => {
+      if (--this.#pendingText > 0) return;
+      const keys = this.#deferredKeys;
+      this.#deferredKeys = [];
+      if (this.#textFailed) this.#clipboardInput.cancel();
+      else for (const key of keys) this.#clipboardInput.key(...key);
+      this.#textFailed = false;
+    });
+    this.#textQueue = result.catch(() => {});
+    return result;
+  }
+  sendText(text, options) { return this.#nativeInput.text(text, options); }
+  sendKey(key, options) {
+    if (this.#pendingText) throw Object.assign(new Error('input-busy'),{code:'input-busy'});
+    return this.#nativeInput.key(key, options);
+  }
   configureDisplay({scale = true, resize = false} = {}) {
     if (typeof scale !== 'boolean' || typeof resize !== 'boolean') throw new TypeError('Invalid display settings');
     if (resize && !this.#allowResize) throw new Error('Remote resize is unavailable');
@@ -185,6 +268,7 @@ export default class NativeDisplay extends EventTarget {
     RFB.messages.sendBinaryClipboard(rfb._sock, payload.items.map(item => item.data), payload.items.map(item => item.type));
   }
   disconnect() {
+    this.#retireText();
     clearTimeout(this.#firstFrameTimer);
     this.#clipboardInput.cancel();
     this.#clipboardOrder.dispose();

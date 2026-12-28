@@ -126,6 +126,11 @@ def build(inputs, work, platform='ubuntu', transport='wss'):
          '--outfile=' + str(work / 'client.js')], client, env=env)
 
 
+def component_protocol(transport):
+    prefix = 'kasm-routed-udp' if transport == 'udp' else 'kasm-wss'
+    return prefix + '-clipboard-v4-committed-text'
+
+
 def package(inputs, work, output, platform='ubuntu', transport='wss'):
     output.mkdir(parents=True, exist_ok=False)
     def copy(source, name):
@@ -182,7 +187,7 @@ def package(inputs, work, output, platform='ubuntu', transport='wss'):
                        for name in ['c++','cmake','node','npm']}}
     (output / 'SOURCE.json').write_text(json.dumps(source, indent=2)+'\n')
     files = {str(p.relative_to(output)):digest(p) for p in sorted(output.rglob('*')) if p.is_file()}
-    manifest = {'schemaVersion':1, 'protocol':'kasm-routed-udp-clipboard-v4' if transport == 'udp' else 'kasm-wss-clipboard-v4', 'serverCommit':SERVER,
+    manifest = {'schemaVersion':1, 'protocol':component_protocol(transport), 'serverCommit':SERVER,
                 'clientCommit':CLIENT, 'binary':'bin/Xkasmvnc', 'client':'web/client.js', 'files':files}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print('Kasm component manifest SHA256:', digest(output / 'manifest.json'))

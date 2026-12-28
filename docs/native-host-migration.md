@@ -41,6 +41,26 @@ to align a version label. Project qualification exercised this supported
 upgrade with runtime/managed identity, App/profile and HOME preserved, followed
 by actual native Viewer painting.
 
+## Adopting native committed text in 0.17.11
+
+The 0.17.11 train pairs Core 0.17.11 with SDK 0.38.2 and a new native component.
+On this pair, await `viewer.sendText(text)` before saving or performing other
+dependent operations. The result confirms that the local input service
+accepted the text. Check the application for delivery when that matters.
+A failure or disconnect can leave the outcome uncertain. Ask the user to
+check before retrying. Text includes literal newlines and tabs. Use
+`viewer.sendKey('Enter')` or `viewer.sendKey('Tab')` for keyboard actions.
+Handle the `inputerror` event to surface manual IME commit failures.
+
+Provision the existing IBus/GTK input dependencies and select the verified new
+native component. A route allowlist must forward POST to
+/remotexapps/{id}/native/text under the existing authenticated Viewer prefix.
+Treat the request body as private input and retain the usual same-origin policy. Start a new runtime or explicitly upgrade an old native
+session to obtain the new pin. Application support depends on a focused
+IBus input context. Existing pinned components retain their original behavior.
+See [Issue #154](https://github.com/woodegg/remotexapp/issues/154) for release
+qualification and scope.
+
 ## Historical recovery composition context
 
 The following recovery-composition and development notes describe their original
@@ -258,16 +278,16 @@ instance's actual provider when dispatching an attachment.
 | Background agent/task | A separate `host.open({instanceId, keepAlive:true})` handle | Closing a window cannot release the task's interest. Generation invalidation ends its authority |
 | Close window | `view.release()` | Releases this window's owned Session/Viewer/audio interests; does not stop a shared App or release a separate background task |
 | Close-and-stop editor | Explicit stop through the current `view.session`, then `view.release()` | Keep the separate user decision and pinned shutdown policy. A stale generation cannot stop its replacement. Do not force automatically |
-| Text/shortcut injection | `viewer.sendText(text)` / `viewer.sendKey(key, {modifiers})` | Native key path, no clipboard fallback; validate receipt target and perform App readback when required |
+| Text/shortcut injection | `viewer.sendText(text)` / `viewer.sendKey(key, {modifiers})` | Await text submission on SDK 0.38.2; key controls remain synchronous RFB. Validate the receipt target and check the App when delivery matters. |
 | Clipboard prompts | `configureClipboard`, `requestClipboardPermission`, manual directional actions | Replace legacy prompt/offer UI. Explain auto/manual/off, focus ownership, permissions and verified recovery |
 | Speaker/microphone | Prepare `session.audio()` when the current Session is ready. Call `setSpeaker()` or `setMicrophone()` from the user's click | The host can initialize in the background and expose a single click for either direction |
 | Agent control endpoints | `session.connections()` and a trusted local executor | CDP, BiDi, UNO and D-Bus stay distinct, loopback-only protocols. Revalidate generation before control |
 | Logout | `await host.logout()` | Release this host's windows/tasks and retire the authenticated audio login epoch |
 
-The old input socket, IBus/Unicode injection ACK interpretation, remote-caret
-positioning and old clipboard offer negotiation are removed from the Kasm
-Viewer integration. They remain in the legacy provider. Do not retain two
-clipboard or IME controllers for the same native Viewer.
+The Manager owns the current native text service. Embedding hosts call the
+served Viewer and use its submission result. Keep one clipboard and IME
+controller per Viewer. The legacy provider exposes its own input socket and
+remote-caret contracts.
 
 Closing a window only releases its references. Explicit App stop follows the
 pinned package shutdown contract: several shipped editor packages deliberately
@@ -277,9 +297,11 @@ reports a veto remains blocked unless an independently authorized force is used.
 
 ## Native input and display
 
-`sendText()` accepts non-empty UTF-8 text up to 4096 bytes per submission;
-newlines become Return and tabs become Tab. Unsupported control characters and
-unpaired surrogates are rejected before any write. `sendKey()` accepts a single
+`sendText()` accepts non-empty UTF-8 text up to 4096 bytes per submission.
+The committed-text component preserves newlines and tabs as text. Older
+components transmit those characters as Return and Tab. Unsupported control
+characters and unpaired surrogates are rejected before any write.
+`sendKey()` accepts a single
 printable Unicode character or Enter, Tab, Escape, Backspace, Delete, Insert,
 Home, End, PageUp, PageDown, Arrow keys, Space and F1–F12. Modifiers are Control,
 Shift, Alt and Meta. Chords release only their own modifiers in reverse order.

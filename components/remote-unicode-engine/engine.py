@@ -164,7 +164,14 @@ def main():
         connection = None
         try:
             connection, _ = server.accept()
-            data = connection.recv(MAX_TEXT_BYTES + 1024)
+            connection.settimeout(0.25)
+            # JSON may escape characters and a stream read may split a request.
+            # Bound framing independently from the committed UTF-8 byte limit.
+            max_frame = 6 * MAX_TEXT_BYTES + 1024
+            with connection.makefile("rb") as request_file:
+                data = request_file.readline(max_frame + 1)
+            if len(data) > max_frame or not data.endswith(b"\n"):
+                raise ValueError("invalid request frame")
             request = json.loads(data.decode("utf-8"))
             if isinstance(request, dict) and request.get("action") == "subscribe-cursor":
                 engine = RemoteUnicodeEngine.current
@@ -203,7 +210,7 @@ def main():
                     connection.close()
                 except OSError:
                     pass
-            write_log(args.log, f"socket error: {error}")
+            write_log(args.log, f"socket error: {type(error).__name__}")
         return True
 
     GLib.io_add_watch(server.fileno(), GLib.IO_IN, on_socket_ready)

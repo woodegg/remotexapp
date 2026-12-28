@@ -269,3 +269,50 @@ func TestEdgeFullClipboardUsesIndependentNativeFrames(t *testing.T) {
 		t.Fatal("native stream did not complete")
 	}
 }
+
+func TestCommittedTextRouteKeepsViewerIngressBoundary(t *testing.T) {
+	const origin = "https://uat.example"
+	const route = "/rx/remotexapps/runtime/native/text"
+	const text = "{\"text\":\"输入测试\"}"
+	calls := 0
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		data, err := io.ReadAll(r.Body)
+		if err != nil || string(data) != text || r.Method != http.MethodPost ||
+			r.URL.Path != route || r.Header.Get("Origin") != origin {
+			t.Error("committed-text request changed at the reference edge")
+		}
+		if r.Header.Get("CF-Access-Jwt-Assertion") != "" || r.Header.Get("Cookie") != "" {
+			t.Error("unrelated authentication material reached the backend")
+		}
+		w.WriteHeader(http.StatusConflict)
+	}))
+	defer backend.Close()
+	h, err := edgeHandler(configuration{Origin: origin, Backend: backend.URL})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		method, origin string
+		status         int
+	}{
+		{http.MethodPost, "https://different.example", http.StatusForbidden},
+		{http.MethodGet, origin, http.StatusMethodNotAllowed},
+		{http.MethodPost, origin, http.StatusConflict},
+	} {
+		req := httptest.NewRequest(tc.method, route, strings.NewReader(text))
+		req.Host = "uat.example"
+		req.RemoteAddr = "127.0.0.1:5000"
+		req.Header.Set("Origin", tc.origin)
+		req.Header.Set("CF-Access-Jwt-Assertion", "test-header")
+		req.Header.Set("Cookie", "test=header")
+		recorder := httptest.NewRecorder()
+		h.ServeHTTP(recorder, req)
+		if recorder.Code != tc.status {
+			t.Fatalf("%s %s: status %d, want %d", tc.method, tc.origin, recorder.Code, tc.status)
+		}
+	}
+	if calls != 1 {
+		t.Fatalf("forwarded %d requests, want one authorized request", calls)
+	}
+}

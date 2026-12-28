@@ -53,7 +53,9 @@ check before retrying. Text includes literal newlines and tabs. Use
 Handle the `inputerror` event to surface manual IME commit failures.
 
 Provision the existing IBus/GTK input dependencies and select the verified new
-native component. Start a new runtime or explicitly upgrade an old native
+native component. A route allowlist must forward POST to
+/remotexapps/{id}/native/text under the existing authenticated Viewer prefix.
+Treat the request body as private input and retain the usual same-origin policy. Start a new runtime or explicitly upgrade an old native
 session to obtain the new pin. Application support depends on a focused
 IBus input context. Existing pinned components retain their original behavior.
 See [Issue #154](https://github.com/woodegg/remotexapp/issues/154) for release

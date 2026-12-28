@@ -41,7 +41,7 @@
          this._translateShortcuts = true;
      }
 
-@@ -263,60 +262,43 @@
+@@ -263,60 +262,44 @@
          return 'Unidentified';
      }
 
@@ -114,18 +114,19 @@
 -        this._touchInput.value = "";
 -        this._lastKeyboardInput = this._touchInput.value;
 +        // Some browsers pair compositionend with a final input event.
-+        if (active) {
-+            const commit = {text};
-+            this._compositionCommit = commit;
-+            setTimeout(() => {
-+                if (this._compositionCommit === commit) this._compositionCommit = null;
-+            }, 0);
-+            if (text) this.ontextcommit(text);
++        const commit = {text};
++        this._compositionCommit = commit;
++        setTimeout(() => {
++            if (this._compositionCommit === commit) this._compositionCommit = null;
++        }, 0);
++        if (active && text && this._touchInput.getRootNode().activeElement === this._touchInput) {
++            this.ontextcommit(text);
 +        }
 +    }
 +
 +    _handleInput(event) {
-+        if (this._compositionActive || event.isComposing) return;
++        if (this._compositionActive || event.isComposing ||
++            this._touchInput.getRootNode().activeElement !== this._touchInput) return;
 +        const commit = this._compositionCommit;
 +        this._compositionCommit = null;
 +        this._touchInput.value = '';
@@ -137,7 +138,7 @@
      }
 
      _handleNativeKeyDown(e) {
-@@ -510,10 +492,10 @@
+@@ -510,10 +493,10 @@
          this._sendKeyEvent(KeyTable.XK_Control_L, "ControlLeft", true);
      }
 
@@ -152,7 +153,7 @@
          this._inputEpoch++;
          this._keySendScheduled = false;
          this._rfbKeyQueue = [];
-@@ -523,8 +505,6 @@
+@@ -523,8 +506,6 @@
          this.inputPolicy.reset();
          this._releaseInputCodes([...this._submittedKeys.keys()]);
          this._keyDownList = {};

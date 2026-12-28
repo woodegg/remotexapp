@@ -169,7 +169,12 @@ try:
         page.evaluate('()=>{const t=document.createElement("input");t.id="outside";document.body.append(t);}')
         composition('丢弃')
         page.evaluate('()=>document.querySelector("#outside").focus()')
-        page.evaluate('()=>v.focus()')
+        page.evaluate("""()=>{
+          v.focus();
+          const field=document.activeElement;
+          field.dispatchEvent(new CompositionEvent('compositionend',{data:'过期组合'}));
+          field.dispatchEvent(new InputEvent('input',{data:'过期组合',inputType:'insertText'}));
+        }""")
         time.sleep(.25)
         assert saved().endswith('a\n\t')
         check('blur retires unfinished composition')
@@ -181,6 +186,19 @@ try:
         assert saved().endswith('顺序\n'),repr(file.read_text()[-40:])
         check('immediate physical Enter follows the completed IME text')
         assert not page.evaluate('()=>inputErrors')
+        composition('断线前候选')
+        await_reconnect = '''async ()=>{
+          const previous=v.getStats().connectionEpoch;
+          await v.reconnect();
+          v.focus();
+          return v.getStats().connectionEpoch>previous;
+        }'''
+        assert page.evaluate(await_reconnect)
+        assert api(route)['sessionGeneration']==g
+        assert saved().endswith('顺序\n')
+        assert page.evaluate("()=>v.sendText('恢复中文')")['status']=='submitted'
+        assert saved().endswith('顺序\n恢复中文')
+        check('reconnect retires unfinished text and accepts new commits in the same generation')
         manifest=json.loads((state/'runtime-manifests'/(iid+'.json')).read_text())
         unit=manifest['runtime']['vncUnit']
         events=subprocess.check_output(['journalctl','--user','--user-unit',unit,'--no-pager'],env=env,text=True,timeout=5)

@@ -41,6 +41,12 @@ func TestNativeTextRefusesUnownedViewer(t *testing.T) {
 	if err := m.attachNativeGrant(key, channel); err != nil {
 		t.Fatal(err)
 	}
+	if received := call(grant, "alice", "握手未完成"); received != http.StatusForbidden {
+		t.Fatalf("unbound channel status = %d", received)
+	}
+	if err := m.bindViewerChannel(channel, &http.Response{StatusCode: http.StatusSwitchingProtocols, Body: http.NoBody}); err != nil {
+		t.Fatal(err)
+	}
 	if received := call(grant, "another-principal", "不应写入"); received != http.StatusForbidden {
 		t.Fatalf("foreign principal status = %d", received)
 	}

@@ -61,7 +61,7 @@ func (m *manager) serveNativeText(w http.ResponseWriter, r *http.Request, id str
 	m.mu.RLock()
 	g := m.nativeGrants[key]
 	now := time.Now()
-	grantOK := g != nil && !g.readOnly && g.claimed && g.channel != nil &&
+	grantOK := g != nil && !g.readOnly && g.claimed && g.channel != nil && g.channel.body != nil &&
 		g.principal == grantIdentity(r) && g.login == m.viewerLoginBinding(r) &&
 		g.runtime == id && g.generation == req.SessionGeneration &&
 		g.component == req.ComponentDigest && g.viewer == req.ViewerID &&

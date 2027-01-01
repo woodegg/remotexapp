@@ -11,7 +11,13 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
-Target: `0.17.12`. SDK `0.38.2`. Audio Worker protocol 12.
+## 0.17.12 — 2027-01-01
+
+Core `0.17.12` / SDK `0.38.2` / audio Worker protocol 12.
+Published from the accepted candidate `c04239b6450d1d9813b25021d16d97ab49dd185d`
+with its matching native Kasm component. See the
+[release assets](https://github.com/woodegg/remotexapp/releases/tag/v0.17.12)
+and [host adoption guide](docs/native-host-migration.md#current-release-selection).
 
 - Accept confirmed native input while the browser still holds keys consumed by
   the local IME. Forwarded keys and programmatic shortcuts retain their input

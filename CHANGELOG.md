@@ -16,6 +16,9 @@ Target: `0.17.12`. SDK `0.38.2`. Audio Worker protocol 12.
 - Accept confirmed native input while the browser still holds keys consumed by
   the local IME. Forwarded keys and programmatic shortcuts retain their input
   guards ([#161](https://github.com/woodegg/remotexapp/issues/161)).
+- Let the local IME replace the offered ASCII punctuation with its confirmed
+  full-width text before the Viewer forwards a key. The workbench reports an
+  input refusal separately from an unconfirmed submission.
 - Document the upgrade path for legacy native viewers that lose the first
   Unicode commit after an X11 keyboard-device switch. The committed-text
   component delivers text through IBus without changing X11 key mappings

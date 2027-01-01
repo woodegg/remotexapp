@@ -109,7 +109,15 @@ async function attach(w){
     w.udpToggle.checked=viewer.capabilities.udp===true;
     w.udpToggle.disabled=!viewer.capabilities.udp;
     viewer.addEventListener('statechange',()=>update(w));
-    viewer.addEventListener('inputerror',()=>notice('文字提交失败。请检查远端输入焦点后重试。',true));
+    viewer.addEventListener('inputerror',({detail})=>{
+      const message={
+        'input-busy':'文字输入正忙。请松开按键后再试。',
+        'input-unavailable':'当前窗口暂时无法接收文字。请检查连接和输入权限。',
+        'input-backpressure':'连接正在发送前一批输入。请稍后再试。',
+        'invalid-text':'文字超出输入限制或含不支持的控制字符。',
+      }[detail?.code];
+      notice(message || '文字提交结果未确认。请检查远端内容后再试。',true);
+    });
     viewer.addEventListener('clipboardstatechange',()=>update(w));
     update(w);notice('应用已就绪：已确认应用状态与实际画面。');
   } catch(error){w.display.replaceChildren(node('div','连接未完成；可重试或关闭窗口。','display-message'));throw error;}

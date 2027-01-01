@@ -471,7 +471,7 @@
  
 --- /dev/null
 +++ b/core/input/poc-input-policy.mjs
-@@ -0,0 +1,190 @@
+@@ -0,0 +1,221 @@
 +// PoC-owned routing before Kasm's native keyboard translation. No text transport.
 +export const profiles = Object.freeze({
 +  windows: ['Meta+Space', 'Meta+Shift+Space'],
@@ -511,11 +511,13 @@
 +const isIME = e => e.isComposing || e.keyCode === 229 || ['Process','Dead'].includes(e.key);
 +
 +export class InputPolicy {
-+  constructor({emit = ()=>{}, release = ()=>{}, changed = ()=>{}, ...settings} = {}) {
++  constructor({emit = ()=>{}, release = ()=>{}, changed = ()=>{}, deferTextKey = ()=>false, ...settings} = {}) {
 +    this.emit = emit; this.release = release; this.changed = changed;
++    this.deferTextKey = deferTextKey;
 +    this.config = normalizePolicy(settings);
 +    this.physical = new Map(); this.pending = new Map(); this.forwarded = new Map();
 +    this.consumed = new Set(); this.localGroups = new Set();
++    this.textKey = null;
 +    this.composing = false; this.buttons = 0; this.next = null; this.residual = null;
 +  }
 +  get neutral() { return !this.physical.size && !this.composing && !this.buttons; }
@@ -527,7 +529,7 @@
 +    }
 +    return true;
 +  }
-+  get state() { return this.localGroups.size || this.consumed.size ? 'local' : this.pending.size ? 'pending' : this.forwarded.size ? 'remote' : 'neutral'; }
++  get state() { return this.localGroups.size || this.consumed.size ? 'local' : this.pending.size || this.textKey ? 'pending' : this.forwarded.size ? 'remote' : 'neutral'; }
 +  configure(value) {
 +    const config = normalizePolicy(value);
 +    if (!this.neutral) { this.next = config; return false; }
@@ -574,6 +576,22 @@
 +    const pending = [...this.pending.values()]; this.pending.clear();
 +    for (const e of pending) if (this.physical.has(e.code) && !this.localGroups.has(modifierGroup(e.code))) this._forward(e,true);
 +  }
++  _flushTextKey() {
++    const key = this.textKey;
++    if (!key) return;
++    this.textKey = null;
++    this._flush();
++    this._forward(key,true);
++  }
++  resolveTextKey(text) {
++    if (!this.textKey) return false;
++    if (text === this.textKey.key) {
++      this._flushTextKey();
++      return true;
++    }
++    this.composition(false);
++    return false;
++  }
 +  _active(e) { return groups.filter(g=>e[flags[g]]); }
 +  _match(e, terminal) {
 +    const active = this._active(e);
@@ -599,6 +617,7 @@
 +  }
 +  down(event, code) {
 +    const e = this._snapshot(event,code);
++    if (!this.composing && !isIME(e)) this._flushTextKey();
 +    this._reconcile(e,code); this.residual=null;
 +    if (this.physical.size >= 64 && !this.physical.has(code)) { this.reset(); return; }
 +    if (!this.physical.has(code)) this.physical.set(code,e);
@@ -615,10 +634,16 @@
 +      if (!this.pending.has(code)) this.pending.set(code,e);
 +      this._stop(e); return;
 +    }
++    // Some IMEs offer an ordinary punctuation key before replacing its text.
++    if (this.deferTextKey(e) && !this.forwarded.has(code)) {
++      this.textKey=e;
++      this._stop(e); return;
++    }
 +    this._flush(); this._forward(e,true);
 +  }
 +  up(event, code) {
 +    const e = this._snapshot(event,code);
++    if (this.textKey?.code === code) this._flushTextKey();
 +    const wasPending = this.pending.delete(code);
 +    const consumed = this.consumed.delete(code);
 +    const group = modifierGroup(code);
@@ -635,6 +660,10 @@
 +  }
 +  composition(active) {
 +    this.composing=active; this.residual=null;
++    if (this.textKey) {
++      this.consumed.add(this.textKey.code);
++      this.textKey = null;
++    }
 +    for (const code of this.pending.keys()) {
 +      this.consumed.add(code); this.localGroups.add(modifierGroup(code));
 +    }
@@ -648,6 +677,7 @@
 +      e.inputType==='insertText' && e.data===this.residual.data);
 +  }
 +  pointer(event, intent = false) {
++    if (intent) this._flushTextKey();
 +    this._reconcile(event); this.residual=null;
 +    this.buttons=event.buttons ?? this.buttons;
 +    if (intent) this._flush();
@@ -657,6 +687,7 @@
 +  reset() {
 +    this._release([...this.forwarded.keys()]);
 +    this.physical.clear();this.pending.clear();this.consumed.clear();this.localGroups.clear();
++    this.textKey=null;
 +    this.residual=null;this.buttons=0;
 +    // Composition is owned by native handlers, not cancelled by a source chooser's blur.
 +    this._apply();

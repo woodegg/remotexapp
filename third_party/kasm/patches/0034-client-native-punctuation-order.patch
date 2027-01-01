@@ -1,0 +1,24 @@
+--- a/core/input/keyboard.js
++++ b/core/input/keyboard.js
+@@ -39,6 +39,10 @@
+         this.onpolicychange = () => {};
+         this.inputPolicy = new InputPolicy({
+             profile: detectProfile(navigator.platform),
++            deferTextKey: event => this._enableIME &&
++                this._touchInput.getRootNode().activeElement === this._touchInput &&
++                !event.ctrlKey && !event.altKey && !event.metaKey &&
++                /^[!-\/:-@\[-`{-~]$/.test(event.key),
+             emit: (event, down) => down ? this._handleNativeKeyDown(event) : this._handleNativeKeyUp(event),
+             release: codes => this._releaseInputCodes(codes),
+             changed: config => this.onpolicychange(config),
+@@ -299,7 +303,9 @@
+             event.inputType === 'insertCompositionText' ||
+             event.inputType === 'insertFromComposition' ||
+             (commit && event.data === commit.text)) return;
+-        if (event.data && event.inputType === 'insertText') this.ontextcommit(event.data);
++        if (event.data && event.inputType === 'insertText' && !this.inputPolicy.resolveTextKey(event.data)) {
++            this.ontextcommit(event.data);
++        }
+     }
+
+     _handleNativeKeyDown(e) {

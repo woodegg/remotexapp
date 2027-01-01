@@ -72,6 +72,15 @@ context. Existing pinned components retain their original behavior.
 See [Issue #154](https://github.com/woodegg/remotexapp/issues/154) for release
 qualification and scope.
 
+Legacy 0.17.10 native sessions can lose the first Unicode character when the
+first RFB text stroke coincides with an X11 keyboard-device switch. Select a
+committed-text component, then start a new runtime or explicitly upgrade the
+affected runtime. Verify the selected component pin and test the first
+confirmed character as well as punctuation confirmed before local keyup.
+The keyboard admission fix for the latter case requires the component that
+includes [#161](https://github.com/woodegg/remotexapp/issues/161).
+See the [legacy reproduction](https://github.com/woodegg/remotexapp/issues/162).
+
 ## Historical recovery composition context
 
 The following recovery-composition and development notes describe their original

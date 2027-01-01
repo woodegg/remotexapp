@@ -48,3 +48,28 @@ test('human composition, queued paste, held keys, backlog and readonly are fence
   f.rfb.viewOnly=true; await assert.rejects(f.input.text('safe'),{code:'input-unavailable'});
   f.rfb.viewOnly=false; f.rfb.isConnected=false; await assert.rejects(f.input.text('safe'),{code:'input-unavailable'});
 });
+test('browser commits admit local IME keys while programmatic input still requires neutral state',async()=>{
+  const f=fixture();
+  f.rfb._keyboard.inputPolicy={neutral:false,committedTextReady:true};
+  assert.deepEqual(await f.input.browserText('。'),{status:'submitted',count:1});
+  await assert.rejects(f.input.text('。'),{code:'input-busy'});
+  assert.throws(()=>f.input.key('Enter'),{code:'input-busy'});
+  assert.deepEqual(f.commits,['。']);
+});
+test('browser commits retain remote input, clipboard, connection and read-only guards',async()=>{
+  for (const change of [f=>f.rfb._keyboard.inputPolicy.committedTextReady=false,
+    f=>f.setBusy(), f=>f.rfb._keyboard._rfbKeyQueue.push({}),
+    f=>f.rfb._keyboard._submittedKeys.set('ShiftLeft',0xffe1),
+    f=>f.rfb._keyboard._keyDownList={ShiftLeft:0xffe1}]) {
+    const f=fixture();f.rfb._keyboard.inputPolicy.committedTextReady=true;change(f);
+    await assert.rejects(f.input.browserText('。'),{code:'input-busy'});
+    assert.deepEqual(f.commits,[]);
+  }
+  const f=fixture();f.rfb._keyboard.inputPolicy.committedTextReady=true;
+  f.rfb._sock.trafficStats.bufferedBytes=65537;
+  await assert.rejects(f.input.browserText('。'),{code:'input-backpressure'});
+  f.rfb.viewOnly=true;
+  await assert.rejects(f.input.browserText('。'),{code:'input-unavailable'});
+  f.rfb.viewOnly=false;f.rfb.isConnected=false;
+  await assert.rejects(f.input.browserText('。'),{code:'input-unavailable'});
+});

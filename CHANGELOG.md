@@ -11,6 +11,14 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+- Accept confirmed native input while the browser still holds keys consumed by
+  the local IME. Forwarded keys and programmatic shortcuts retain their input
+  guards ([#161](https://github.com/woodegg/remotexapp/issues/161)).
+- Document the upgrade path for legacy native viewers that lose the first
+  Unicode commit after an X11 keyboard-device switch. The committed-text
+  component delivers text through IBus without changing X11 key mappings
+  ([#162](https://github.com/woodegg/remotexapp/issues/162)).
+
 ## 0.17.11 — 2026-12-28
 
 Target: `0.17.11`. SDK `0.38.2`.

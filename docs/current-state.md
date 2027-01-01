@@ -7,7 +7,7 @@ live deployment state; use the latest approved alignment evidence for that.
 
 | Component | Current identity |
 |---|---|
-| RemoteXApp core | `0.17.11` |
+| RemoteXApp core | `0.17.12` |
 | Browser SDK | `0.38.2` |
 | App Package ABI | `remotexapp/v1` |
 | Go language/toolchain | `1.26.0` / `go1.27.5` |

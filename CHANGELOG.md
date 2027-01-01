@@ -11,6 +11,8 @@ implementation; move them to a version section when publishing a release.
 
 ## Unreleased
 
+Target: `0.17.12`. SDK `0.38.2`. Audio Worker protocol 12.
+
 - Accept confirmed native input while the browser still holds keys consumed by
   the local IME. Forwarded keys and programmatic shortcuts retain their input
   guards ([#161](https://github.com/woodegg/remotexapp/issues/161)).

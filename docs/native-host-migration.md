@@ -2,12 +2,13 @@
 
 ## Current release selection
 
-Use **Core 0.17.11 / SDK 0.38.2 / Worker 12** with the matching native Kasm
-component from [v0.17.11](https://github.com/woodegg/remotexapp/releases/tag/v0.17.11).
-The accepted release commit is `58e20d60f63d920c100b96c67247edc6581d073d`.
+Use **Core 0.17.12 / SDK 0.38.2 / Worker 12** with the matching native Kasm
+component from [v0.17.12](https://github.com/woodegg/remotexapp/releases/tag/v0.17.12).
+The accepted release commit is `c04239b6450d1d9813b25021d16d97ab49dd185d`.
 Install the Core and native archives listed in the release and verify each
 against its published checksum. Serve the SDK, Worker and worklet from the
-same Core archive. Follow the
+same Core archive. For an existing runtime, use the supported explicit
+upgrade to select the new Kasm component pin. Follow the
 [native committed text integration](#adopting-native-committed-text-in-01711).
 Downstream host qualification and deployment remain separately owned.
 
@@ -86,9 +87,9 @@ native Viewer preserves the browser default for Shift-only keydown in
 local IME mode while retaining the raw Shift used by remote shortcuts.
 See the [legacy reproduction](https://github.com/woodegg/remotexapp/issues/162).
 
-The 0.17.12 release train qualifies a new immutable native Kasm component for
-both cases. SDK 0.38.2 and audio Worker protocol 12 remain compatible. Use the
-paired component from the release and verify the pin on each upgraded runtime.
+The published 0.17.12 Kasm component covers both input cases. SDK 0.38.2
+and audio Worker protocol 12 remain compatible. Use the paired component
+from the release and verify the pin on each upgraded runtime.
 
 ## Historical recovery composition context
 

@@ -117,6 +117,35 @@ test('browser commits wait for any held raw key or unresolved shortcut prefix',(
   f.up('KeyA');
   assert.equal(f.policy.committedTextReady,true);
 });
+test('ordinary punctuation stays on RFB when browser text matches the key',()=>{
+  const f=fixture({profile:'unknown',deferTextKey:e=>e.code==='Period'});
+  const event=f.down('Period',{key:'.'});
+  assert.deepEqual(f.sent,[]);
+  assert.equal(f.policy.state,'pending');
+  assert.equal(event.defaultPrevented,false);
+  assert.equal(f.policy.resolveTextKey('.'),true);
+  f.up('Period',{key:'.'});
+  assert.deepEqual(f.sent,[['Period',true],['Period',false]]);
+});
+test('full-width browser punctuation owns the offered key and any Shift',()=>{
+  const f=fixture({profile:'unknown',deferTextKey:e=>e.code==='Slash'});
+  f.down('ShiftLeft',{shiftKey:true});
+  f.down('Slash',{key:'?',shiftKey:true});
+  assert.equal(f.policy.resolveTextKey('？'),false);
+  assert.equal(f.policy.committedTextReady,true);
+  f.up('ShiftLeft');f.up('Slash',{key:'/'});
+  assert.deepEqual(f.sent,[['ShiftLeft',true]]);
+  assert.deepEqual(f.released,['ShiftLeft']);
+  assert.equal(f.policy.neutral,true);
+});
+test('compose and blur retire offered punctuation, and plain keyup falls back to raw input',()=>{
+  const f=fixture({profile:'unknown',deferTextKey:e=>e.code==='Period'});
+  f.down('Period',{key:'.'});f.policy.composition(true);f.policy.composition(false);f.up('Period');
+  f.down('Period',{key:'.'});f.policy.reset();f.up('Period');
+  assert.deepEqual(f.sent,[]);
+  f.down('Period',{key:'.'});f.up('Period');
+  assert.deepEqual(f.sent,[['Period',true],['Period',false]]);
+});
 test('pointer motion does not flush prefix; modified click does and DOM getters survive',()=>{
   const f=fixture({profile:'mac'});f.down('ControlLeft',{ctrlKey:true});
   const event=Object.assign(Object.create({get clientX(){return 12;}}),{ctrlKey:true,buttons:0,preventDefault(){this.prevented=true;}});

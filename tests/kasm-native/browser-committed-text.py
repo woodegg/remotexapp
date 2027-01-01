@@ -128,7 +128,10 @@ try:
         selection.stdin.close()
         wait(lambda:x('xclip','-selection','clipboard','-o')==clip)
         def saved():
-            page.evaluate("()=>v.sendKey('s',{modifiers:['Control']})")
+            page.wait("""()=>{
+                try { v.sendKey('s',{modifiers:['Control']}); return true; }
+                catch (error) { if (error.code === 'input-busy') return false; throw error; }
+            }""",3)
             time.sleep(.4)
             return file.read_text()
         def composition(value):
@@ -180,6 +183,33 @@ try:
             assert result_after(previous)==dict(previous,requests=previous['requests']+1),page.evaluate('()=>inputErrors')
             assert saved()==prefix,(release_first,composed,shift,page.evaluate('()=>inputErrors'))
         check('punctuation and composition commit once on both sides of local IME keyup')
+        # X11 libpinyin can emit an ordinary ASCII keydown, then replace it
+        # with an insertText event for full-width punctuation before keyup.
+        for key, code, keycode, text, shift in (
+            ('.','Period',190,'。',False), (',','Comma',188,'，',False),
+            ('?','Slash',191,'？',True), ('!','Digit1',49,'！',True),
+        ):
+            previous=submissions()
+            modifiers=8 if shift else 0
+            if shift:
+                key_event('rawKeyDown','Shift','ShiftLeft',16,modifiers)
+            key_event('rawKeyDown',key,code,keycode,modifiers)
+            page.session.send('Input.insertText',{'text':text})
+            key_event('keyUp',key,code,keycode,modifiers)
+            if shift:
+                key_event('keyUp','Shift','ShiftLeft',16)
+            prefix+=text
+            assert result_after(previous)==dict(previous,requests=previous['requests']+1),page.evaluate('()=>inputErrors')
+            assert saved()==prefix,(code,file.read_text())
+        check('IME replacements send full-width punctuation without the offered ASCII key')
+        previous=submissions()
+        page.session.send('Input.dispatchKeyEvent',{'type':'keyDown','key':'.','code':'Period',
+            'windowsVirtualKeyCode':190,'text':'.'})
+        key_event('keyUp','.','Period',190)
+        time.sleep(.2)
+        prefix+='.'
+        assert saved()==prefix and submissions()==previous
+        check('plain ASCII punctuation still uses RFB once')
         previous=submissions()
         key_event('rawKeyDown','Shift','ShiftLeft',16,8)
         time.sleep(.15)

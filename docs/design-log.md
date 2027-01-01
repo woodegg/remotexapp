@@ -7573,3 +7573,14 @@ mapping dependency. Existing immutable
 legacy pins require an explicit runtime upgrade to adopt the repaired
 component. The originally reported downstream keyboard-device sequence
 remains unverified.
+
+## 2027-01-01 — Give local punctuation replacement one input path
+
+The 0.17.12 candidate's human UAT reproduced missing punctuation in both GTK
+and Qt editors. In Chromium/X11, libpinyin emitted an ordinary ASCII
+punctuation keydown followed by a full-width browser text commit. Treating the
+keydown as already-accepted raw input could send ASCII and refuse the final
+text before any Manager request. Hold that candidate only in the focused
+local-IME input. Matching ASCII, raw shortcuts and remote mode use raw RFB.
+An IME replacement owns the pending stroke and commits through the existing
+generation-qualified IBus path. Leaving focus retires an unresolved stroke.

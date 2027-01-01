@@ -78,7 +78,7 @@ iid=None
 selection=None
 try:
     report['version']=wait(lambda:api('/api/version'),20)
-    assert report['version']['version']=='0.17.11'
+    assert report['version']['version']==(repo/'VERSION').read_text().strip()
     assert not api('/api/instances')
     instance=api('/api/instances',{'templateId':'mousepad','parameters':{'filePath':str(file)}})
     iid=instance['id']

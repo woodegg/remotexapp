@@ -81,6 +81,10 @@ The keyboard admission fix for the latter case requires the component that
 includes [#161](https://github.com/woodegg/remotexapp/issues/161).
 See the [legacy reproduction](https://github.com/woodegg/remotexapp/issues/162).
 
+The 0.17.12 release train qualifies a new immutable native Kasm component for
+both cases. SDK 0.38.2 and audio Worker protocol 12 remain compatible. Use the
+paired component from the release and verify the pin on each upgraded runtime.
+
 ## Historical recovery composition context
 
 The following recovery-composition and development notes describe their original

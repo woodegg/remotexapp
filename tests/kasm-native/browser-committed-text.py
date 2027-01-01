@@ -210,11 +210,28 @@ try:
         prefix+='.'
         assert saved()==prefix and submissions()==previous
         check('plain ASCII punctuation still uses RFB once')
+        # Chrome may see only Slash release events from the OS IME. Replay
+        # the public UAT order with Shift already submitted to the server.
+        for side in ('Left','Right'):
+            previous=submissions()
+            key_event('rawKeyDown','Shift','Shift'+side,16,8)
+            time.sleep(.15)
+            key_event('keyUp','?','Slash',191,8)
+            for count in (1,2):
+                before_commit=submissions()
+                page.session.send('Input.insertText',{'text':'？'})
+                expected=dict(previous,requests=previous['requests']+count)
+                assert result_after(before_commit)==expected,page.evaluate('()=>inputErrors')
+                key_event('keyUp','?','Slash',191,8)
+            key_event('keyUp','Shift','Shift'+side,16)
+            prefix+='？？'
+            assert saved()==prefix
+        check('confirmed punctuation with orphan Slash releases arrives twice under held Shift')
         previous=submissions()
-        key_event('rawKeyDown','Shift','ShiftLeft',16,8)
+        key_event('rawKeyDown','Control','ControlLeft',17,2)
         time.sleep(.15)
         page.session.send('Input.insertText',{'text':'阻止'})
-        key_event('keyUp','Shift','ShiftLeft',16)
+        key_event('keyUp','Control','ControlLeft',17)
         assert result_after(previous)==dict(previous,errors=previous['errors']+1)
         assert saved()==prefix
         assert page.evaluate('()=>inputErrors.splice(0)')==['input-busy']

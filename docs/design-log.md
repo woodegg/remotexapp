@@ -7584,3 +7584,19 @@ text before any Manager request. Hold that candidate only in the focused
 local-IME input. Matching ASCII, raw shortcuts and remote mode use raw RFB.
 An IME replacement owns the pending stroke and commits through the existing
 generation-qualified IBus path. Leaving focus retires an unresolved stroke.
+
+## 2027-01-01 — Accept standalone confirmed text alongside raw Shift
+
+The next 0.17.12 candidate reproduced [#161](https://github.com/woodegg/remotexapp/issues/161)
+in Chromium/X11. Its local IME consumed Slash keydown. Chromium saw Shift
+down, an unmatched Slash keyup, and confirmed full-width text while Shift
+was still down. The browser refused the confirmed text before contacting
+the Manager. This order can repeat while Shift stays held.
+
+Treat Shift as compatible with a confirmed browser text commit. The ordered
+IBus operation submits a string and does not interpret raw modifiers.
+Preserve the Shift transition on the existing RFB path, so subsequent raw
+keys still receive it. Keep the input guards for other raw keys, shortcut
+prefixes, pointer actions, clipboard preparation and programmatic calls.
+Run the recorded event order against the served component and verify exact
+editor text alongside the earlier punctuation and keymap regressions.

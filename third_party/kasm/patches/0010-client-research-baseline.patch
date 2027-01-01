@@ -471,7 +471,7 @@
  
 --- /dev/null
 +++ b/core/input/poc-input-policy.mjs
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,224 @@
 +// PoC-owned routing before Kasm's native keyboard translation. No text transport.
 +export const profiles = Object.freeze({
 +  windows: ['Meta+Space', 'Meta+Shift+Space'],
@@ -522,10 +522,13 @@
 +  }
 +  get neutral() { return !this.physical.size && !this.composing && !this.buttons; }
 +  get committedTextReady() {
-+    if (this.composing || this.buttons || this.pending.size || this.forwarded.size) return false;
-+    // The local IME can confirm text before releasing its own physical keys.
++    if (this.composing || this.buttons || this.pending.size) return false;
++    // Some IMEs deliver text with no terminal keydown while Shift stays raw.
++    for (const code of this.forwarded.keys()) {
++      if (modifierGroup(code) !== 'Shift') return false;
++    }
 +    for (const code of this.physical.keys()) {
-+      if (!this.consumed.has(code)) return false;
++      if (!this.consumed.has(code) && modifierGroup(code) !== 'Shift') return false;
 +    }
 +    return true;
 +  }

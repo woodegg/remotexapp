@@ -63,7 +63,7 @@ export default class NativeDisplay extends EventTarget {
       busy:() => !!this.#clipboardInput.queue,
       commit: typeof commitText === 'function' ? (text,signal) => this.#queueText(commitText,text,signal) : null});
     rfb._keyboard.ontextcommit = text => {
-      this.sendText(text).catch(error => {
+      this.#nativeInput.browserText(text).catch(error => {
         if (error.name !== 'AbortError') this.dispatchEvent(new CustomEvent('inputerror', {detail:{code:error.code || 'input-uncertain'}}));
       });
     };

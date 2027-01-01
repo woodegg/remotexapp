@@ -7547,3 +7547,29 @@ delivered all 746 code points and kept the entire X11 keymap unchanged at
 two empty keycodes. A verified parent component can supply the unchanged Kasm
 server as the paired client is rebuilt. The protocol label identifies the
 pinned client and Core contract.
+
+## 2027-01-01 — Admit confirmed text while local IME keys are held
+
+[#161](https://github.com/woodegg/remotexapp/issues/161) showed that a browser
+can confirm text before it reports keyup for a locally consumed `Process`
+key. The programmatic neutral-state guard rejected the confirmed text before
+the request reached the Manager. Browser-confirmed text can now overlap held
+keys that the input policy consumed locally. Unresolved shortcut prefixes,
+active composition, held pointer buttons and submitted raw keys still block
+input.
+Programmatic calls still require a neutral keyboard. The committed-text
+transport retains its RFB ordering fence, writable grant, generation check
+and cancellation behavior.
+
+[#162](https://github.com/woodegg/remotexapp/issues/162) reproduced loss on
+legacy RFB-synthesized Unicode after switching the active X11 keyboard from
+XTEST to VNC. The browser sent the correct keysym in both attempts. Kasm added
+the dynamic mapping to the master keyboard and the first VNC event triggered
+Xorg to apply the VNC device's keymap to the master. An ordinary VNC key before
+the commit made the first Unicode attempt succeed in all eight control trials.
+In the same-character GTK control, the first event had no keysym and the
+second had the expected Unicode value. Use the owned IBus path to avoid this
+mapping dependency. Existing immutable
+legacy pins require an explicit runtime upgrade to adopt the repaired
+component. The originally reported downstream keyboard-device sequence
+remains unverified.

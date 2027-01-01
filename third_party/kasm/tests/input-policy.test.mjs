@@ -88,6 +88,35 @@ test('composition clears ambiguous modifiers without sending them or losing comm
   const f=fixture({profile:'mac'});f.down('ControlLeft',{ctrlKey:true});f.policy.composition(true);
   f.down('Space',{key:'Process',keyCode:229,isComposing:true,ctrlKey:true});f.up('Space',{ctrlKey:true});f.policy.composition(false);f.up('ControlLeft');assert.deepEqual(f.sent,[]);
 });
+test('a browser commit may overlap consumed IME keys and modifiers only',()=>{
+  const f=fixture({profile:'unknown'});
+  f.down('ShiftLeft',{shiftKey:true});
+  assert.equal(f.policy.committedTextReady,false);
+  f.down('Period',{key:'Process',keyCode:229,shiftKey:true});
+  assert.deepEqual(f.released,['ShiftLeft']);
+  assert.equal(f.policy.neutral,false);
+  assert.equal(f.policy.committedTextReady,true);
+  f.policy.composition(true);
+  assert.equal(f.policy.committedTextReady,false);
+  f.policy.composition(false);
+  assert.equal(f.policy.committedTextReady,true);
+  f.policy.pointer({buttons:1,shiftKey:true});
+  assert.equal(f.policy.committedTextReady,false);
+  f.policy.pointer({buttons:0,shiftKey:true});
+  assert.equal(f.policy.committedTextReady,true);
+  f.up('Period',{shiftKey:true});f.up('ShiftLeft');
+  assert.equal(f.policy.neutral,true);
+});
+test('browser commits wait for any held raw key or unresolved shortcut prefix',()=>{
+  const f=fixture({profile:'windows'});
+  f.down('MetaLeft',{metaKey:true});
+  assert.equal(f.policy.committedTextReady,false);
+  f.up('MetaLeft');
+  f.down('KeyA');f.down('Period',{key:'Process',keyCode:229});
+  assert.equal(f.policy.committedTextReady,false);
+  f.up('KeyA');
+  assert.equal(f.policy.committedTextReady,true);
+});
 test('pointer motion does not flush prefix; modified click does and DOM getters survive',()=>{
   const f=fixture({profile:'mac'});f.down('ControlLeft',{ctrlKey:true});
   const event=Object.assign(Object.create({get clientX(){return 12;}}),{ctrlKey:true,buttons:0,preventDefault(){this.prevented=true;}});

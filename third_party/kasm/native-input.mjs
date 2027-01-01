@@ -14,20 +14,24 @@ export class NativeInput {
     this.commit=commit;
     this.busy=busy;
   }
-  target() {
+  target(browserCommit = false) {
     const rfb=this.current();
     if (!rfb?.isConnected || rfb.viewOnly) throw fail('input-unavailable');
     const keyboard=rfb._keyboard;
-    if (this.busy() || keyboard.inputPolicy && !keyboard.inputPolicy.neutral ||
+    const policy=keyboard.inputPolicy;
+    const ready=policy && (browserCommit ? policy.committedTextReady : policy.neutral);
+    if (this.busy() || policy && !ready ||
         keyboard._rfbKeyQueue?.length || keyboard._submittedKeys?.size ||
         Object.keys(keyboard._keyDownList || {}).length) throw fail('input-busy');
     if ((rfb._sock?.trafficStats?.bufferedBytes || 0) > 65536) throw fail('input-backpressure');
     return rfb;
   }
-  async text(value, {signal} = {}) {
+  text(value, {signal} = {}) { return this.#submitText(value, signal, false); }
+  browserText(value) { return this.#submitText(value, undefined, true); }
+  async #submitText(value, signal, browserCommit) {
     if (typeof value !== 'string' || !value || new TextEncoder().encode(value).length > 4096 ||
         /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ud800-\udfff]/u.test(value)) throw fail('invalid-text');
-    this.target();
+    this.target(browserCommit);
     if (!this.commit) throw fail('input-unavailable');
     return this.commit(value.replace(/\r\n?/g,'\n'), signal);
   }

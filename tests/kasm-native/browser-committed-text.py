@@ -133,6 +133,17 @@ try:
             return file.read_text()
         def composition(value):
             page.session.send('Input.imeSetComposition',{'text':value,'selectionStart':len(value),'selectionEnd':len(value)})
+        def key_event(kind, key, code, keycode, modifiers=0):
+            page.session.send('Input.dispatchKeyEvent',{'type':kind,'key':key,'code':code,
+                'windowsVirtualKeyCode':keycode,'modifiers':modifiers})
+        def process_key(kind, modifiers=0):
+            key_event(kind,'Process','Period',229,modifiers)
+        def submissions():
+            return page.evaluate('''()=>({errors:inputErrors.length,
+                requests:performance.getEntriesByType('resource').filter(
+                  entry=>new URL(entry.name).pathname.endsWith('/native/text')).length})''')
+        def result_after(previous):
+            return wait(lambda:(current if (current:=submissions())!=previous else None))
         # Save via a separate X11 client while the browser still owns composition.
         # The browser keyboard's shortcut fencing intentionally disallows
         # programmatic raw keys during IBus composition.
@@ -145,17 +156,59 @@ try:
         time.sleep(.4)
         assert saved()=='最终中文',(file.read_text(),page.evaluate('()=>inputErrors'))
         check('manual composition remains local and Chinese commits once')
+        prefix='最终中文'
+        for text, release_first, composed, shift in (
+            ('。',True,False,False), ('，',False,False,False),
+            ('确认。',False,True,False), ('！',False,True,True),
+        ):
+            previous=submissions()
+            modifiers=8 if shift else 0
+            if shift:
+                key_event('rawKeyDown','Shift','ShiftLeft',16,modifiers)
+                time.sleep(.15)  # Exercise release of a Shift already sent over RFB.
+            process_key('rawKeyDown',modifiers)
+            if composed:
+                composition('本地候选')
+            if release_first:
+                process_key('keyUp',modifiers)
+            page.session.send('Input.insertText',{'text':text})
+            if not release_first:
+                process_key('keyUp',modifiers)
+            if shift:
+                key_event('keyUp','Shift','ShiftLeft',16)
+            prefix+=text
+            assert result_after(previous)==dict(previous,requests=previous['requests']+1),page.evaluate('()=>inputErrors')
+            assert saved()==prefix,(release_first,composed,shift,page.evaluate('()=>inputErrors'))
+        check('punctuation and composition commit once on both sides of local IME keyup')
+        previous=submissions()
+        key_event('rawKeyDown','Shift','ShiftLeft',16,8)
+        time.sleep(.15)
+        page.session.send('Input.insertText',{'text':'阻止'})
+        key_event('keyUp','Shift','ShiftLeft',16)
+        assert result_after(previous)==dict(previous,errors=previous['errors']+1)
+        assert saved()==prefix
+        assert page.evaluate('()=>inputErrors.splice(0)')==['input-busy']
+        check('a held forwarded modifier still blocks unrelated browser text')
+        # The old RFB text path lost the first character when the XTEST and
+        # VNC keyboard sources switched. XTEST Shift leaves the editor intact.
+        previous=submissions()
+        x('xdotool','key','Shift_L')
+        page.session.send('Input.insertText',{'text':'庒？'})
+        prefix+='庒？'
+        assert result_after(previous)==dict(previous,requests=previous['requests']+1)
+        assert saved()==prefix and keymap()==pressure
+        check('first commit after X11 keyboard-source change reaches the editor without remapping')
         sample=''.join(chr(0x4e10+i) for i in range(739))+'😀é\n第二行'
         receipt=page.evaluate('sample=>v.sendText(sample)',sample)
         assert receipt['status']=='submitted'and receipt['count']==len(sample)
-        assert saved()=='最终中文'+sample
+        assert saved()==prefix+sample
         assert keymap()==pressure
         assert x('xclip','-selection','clipboard','-o')==clip
         check('programmatic commit matches entire Unicode sample under pressure',codePoints=len(sample),emptyKeys=2,keymapUnchanged=True,remoteClipboardPreserved=True)
         page.session.send('Input.imeSetComposition',{'text':'未提交','selectionStart':3,'selectionEnd':3})
         page.session.send('Input.imeSetComposition',{'text':'','selectionStart':0,'selectionEnd':0})
         time.sleep(.2)
-        assert saved()=='最终中文'+sample
+        assert saved()==prefix+sample
         check('cancelled composition does not insert or delete text')
         page.evaluate("()=>v.sendKey('End')")
         page.session.send('Input.dispatchKeyEvent',{'type':'keyDown','key':'a','code':'KeyA','windowsVirtualKeyCode':65,'text':'a'})

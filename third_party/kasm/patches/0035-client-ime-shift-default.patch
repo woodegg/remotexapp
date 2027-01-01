@@ -1,0 +1,20 @@
+--- a/core/input/keyboard.js
++++ b/core/input/keyboard.js
+@@ -437,7 +437,16 @@
+             return;
+         }
+
+-        stopEvent(e);
++        // Preserve the local IME's modifier notification. Cancelling Shift
++        // here can swallow the next punctuation key before it reaches the DOM.
++        if ((code === 'ShiftLeft' || code === 'ShiftRight') &&
++            !e.ctrlKey && !e.altKey && !e.metaKey && this._enableIME &&
++            this.inputPolicy.config.mode === 'local' &&
++            this._touchInput.getRootNode().activeElement === this._touchInput) {
++            e.stopPropagation();
++        } else {
++            stopEvent(e);
++        }
+
+         // Possible start of AltGr sequence? (see above)
+         if ((code === "ControlLeft") && browser.isWindows() &&

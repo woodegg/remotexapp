@@ -80,7 +80,10 @@ confirmed character as well as punctuation confirmed before local keyup.
 The component that includes [#161](https://github.com/woodegg/remotexapp/issues/161)
 also handles an IME that consumes punctuation keydown and delivers confirmed
 text while Shift is held. For manual qualification, type two consecutive
-full-width question marks with Shift held and check both appear once.
+full-width question marks with Shift held, then release and press Shift
+again. Verify the first and second marks appear once in each cycle. The
+native Viewer preserves the browser default for Shift-only keydown in
+local IME mode while retaining the raw Shift used by remote shortcuts.
 See the [legacy reproduction](https://github.com/woodegg/remotexapp/issues/162).
 
 The 0.17.12 release train qualifies a new immutable native Kasm component for

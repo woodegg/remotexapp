@@ -7600,3 +7600,18 @@ keys still receive it. Keep the input guards for other raw keys, shortcut
 prefixes, pointer actions, clipboard preparation and programmatic calls.
 Run the recorded event order against the served component and verify exact
 editor text alongside the earlier punctuation and keymap regressions.
+
+## 2027-01-01 — Preserve the local IME default for Shift keydown
+
+Repeating Shift+Slash in the same Chromium Viewer showed a second boundary
+in [#161](https://github.com/woodegg/remotexapp/issues/161). The browser
+only reported a Slash release for the first stroke when the Viewer
+cancelled Shift keydown. A same-Viewer experiment toggled only that
+cancellation. The first mark arrived in both uncancelled rounds and was
+missing in both baseline rounds. Each confirmed mark still used IBus.
+
+In the focused local IME textarea, leave an unchorded Shift keydown's
+default action available to the browser while forwarding normal raw Shift.
+The explicit remote mode, chord handling and Shift release keep their
+existing behavior. The browser fixture checks the actual cancellation
+flag with both Shift keys and verifies editor readback.

@@ -91,7 +91,7 @@ test('composition clears ambiguous modifiers without sending them or losing comm
 test('a browser commit may overlap consumed IME keys and modifiers only',()=>{
   const f=fixture({profile:'unknown'});
   f.down('ShiftLeft',{shiftKey:true});
-  assert.equal(f.policy.committedTextReady,false);
+  assert.equal(f.policy.committedTextReady,true);
   f.down('Period',{key:'Process',keyCode:229,shiftKey:true});
   assert.deepEqual(f.released,['ShiftLeft']);
   assert.equal(f.policy.neutral,false);
@@ -106,6 +106,21 @@ test('a browser commit may overlap consumed IME keys and modifiers only',()=>{
   assert.equal(f.policy.committedTextReady,true);
   f.up('Period',{shiftKey:true});f.up('ShiftLeft');
   assert.equal(f.policy.neutral,true);
+});
+test('standalone browser text preserves raw Shift through orphan terminal releases',()=>{
+  const f=fixture({profile:'unknown'});
+  f.down('ShiftRight',{shiftKey:true});
+  f.up('Slash',{key:'?',shiftKey:true});
+  assert.equal(f.policy.committedTextReady,true);
+  assert.equal(f.policy.neutral,false);
+  f.down('ArrowLeft',{shiftKey:true});
+  assert.equal(f.policy.committedTextReady,false);
+  f.up('ArrowLeft',{shiftKey:true});
+  assert.equal(f.policy.committedTextReady,true);
+  f.up('ShiftRight');
+  assert.equal(f.policy.neutral,true);
+  assert.deepEqual(f.sent,[['ShiftRight',true],['ArrowLeft',true],['ArrowLeft',false],['ShiftRight',false]]);
+  assert.deepEqual(f.released,[]);
 });
 test('browser commits wait for any held raw key or unresolved shortcut prefix',()=>{
   const f=fixture({profile:'windows'});

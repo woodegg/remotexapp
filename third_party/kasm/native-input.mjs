@@ -6,6 +6,7 @@ const keys = Object.freeze({Enter:0xff0d,Tab:0xff09,Escape:0xff1b,Backspace:0xff
   ...Object.fromEntries(Array.from({length:12},(_,i)=>[`F${i+1}`,0xffbe+i]))});
 const modifiers = Object.freeze({Control:0xffe3,Shift:0xffe1,Alt:0xffe9,Meta:0xffeb});
 const fail = code => Object.assign(new Error(code),{code});
+const isShift = code => code === 'ShiftLeft' || code === 'ShiftRight';
 
 export class NativeInput {
   constructor({current,lookup,commit,busy = () => false}) {
@@ -20,9 +21,13 @@ export class NativeInput {
     const keyboard=rfb._keyboard;
     const policy=keyboard.inputPolicy;
     const ready=policy && (browserCommit ? policy.committedTextReady : policy.neutral);
+    // An IBus text commit ignores Shift. Keep its raw state for the next
+    // keyboard action, including when a Shift transition is queued for RFB.
+    const blocks = code => !browserCommit || !isShift(code);
     if (this.busy() || policy && !ready ||
-        keyboard._rfbKeyQueue?.length || keyboard._submittedKeys?.size ||
-        Object.keys(keyboard._keyDownList || {}).length) throw fail('input-busy');
+        keyboard._rfbKeyQueue?.some(event => blocks(event.code)) ||
+        [...(keyboard._submittedKeys?.keys() ?? [])].some(blocks) ||
+        Object.keys(keyboard._keyDownList || {}).some(blocks)) throw fail('input-busy');
     if ((rfb._sock?.trafficStats?.bufferedBytes || 0) > 65536) throw fail('input-backpressure');
     return rfb;
   }

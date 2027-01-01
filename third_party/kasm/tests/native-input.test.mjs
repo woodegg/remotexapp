@@ -56,11 +56,27 @@ test('browser commits admit local IME keys while programmatic input still requir
   assert.throws(()=>f.input.key('Enter'),{code:'input-busy'});
   assert.deepEqual(f.commits,['。']);
 });
+test('browser text accepts queued and delivered Shift without changing raw state',async()=>{
+  const f=fixture(), keyboard=f.rfb._keyboard;
+  keyboard.inputPolicy={neutral:false,committedTextReady:true};
+  keyboard._rfbKeyQueue.push({code:'ShiftRight',down:false});
+  keyboard._submittedKeys.set('ShiftRight',0xffe2);
+  keyboard._keyDownList={ShiftRight:0xffe2};
+  assert.deepEqual(await f.input.browserText('？'),{status:'submitted',count:1});
+  assert.deepEqual(f.commits,['？']);
+  assert.deepEqual(keyboard._rfbKeyQueue,[{code:'ShiftRight',down:false}]);
+  assert.deepEqual([...keyboard._submittedKeys],[['ShiftRight',0xffe2]]);
+  assert.deepEqual(keyboard._keyDownList,{ShiftRight:0xffe2});
+  assert.deepEqual(f.sent,[]);
+  await assert.rejects(f.input.text('？'),{code:'input-busy'});
+  assert.throws(()=>f.input.key('Enter'),{code:'input-busy'});
+});
 test('browser commits retain remote input, clipboard, connection and read-only guards',async()=>{
   for (const change of [f=>f.rfb._keyboard.inputPolicy.committedTextReady=false,
-    f=>f.setBusy(), f=>f.rfb._keyboard._rfbKeyQueue.push({}),
-    f=>f.rfb._keyboard._submittedKeys.set('ShiftLeft',0xffe1),
-    f=>f.rfb._keyboard._keyDownList={ShiftLeft:0xffe1}]) {
+    f=>f.setBusy(), f=>f.rfb._keyboard._rfbKeyQueue.push({pointer:()=>{}}),
+    f=>f.rfb._keyboard._rfbKeyQueue.push({code:'KeyA'}),
+    f=>f.rfb._keyboard._submittedKeys.set('ControlLeft',0xffe3),
+    f=>f.rfb._keyboard._keyDownList={AltLeft:0xffe9}]) {
     const f=fixture();f.rfb._keyboard.inputPolicy.committedTextReady=true;change(f);
     await assert.rejects(f.input.browserText('。'),{code:'input-busy'});
     assert.deepEqual(f.commits,[]);

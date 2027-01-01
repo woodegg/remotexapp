@@ -212,9 +212,25 @@ try:
         check('plain ASCII punctuation still uses RFB once')
         # Chrome may see only Slash release events from the OS IME. Replay
         # the public UAT order with Shift already submitted to the server.
+        page.evaluate("""()=>{
+            window.shiftDefaults=[];
+            window.addEventListener('keydown', event=>{
+                const field=event.composedPath()[0];
+                if ((event.code==='ShiftLeft'||event.code==='ShiftRight') &&
+                   field?.getAttribute('aria-label')==='Remote application keyboard input') {
+                    setTimeout(()=>shiftDefaults.push(event.defaultPrevented),0);
+                }
+            },true);
+        }""")
+        def shift_default(side, prevented):
+            page.evaluate('()=>shiftDefaults.splice(0)')
+            key_event('rawKeyDown','Shift','Shift'+side,16,8)
+            page.wait('()=>shiftDefaults.length===1',3)
+            assert page.evaluate('()=>shiftDefaults[0]') is prevented
+
         for side in ('Left','Right'):
             previous=submissions()
-            key_event('rawKeyDown','Shift','Shift'+side,16,8)
+            shift_default(side, False)
             time.sleep(.15)
             key_event('keyUp','?','Slash',191,8)
             for count in (1,2):
@@ -227,6 +243,12 @@ try:
             prefix+='？？'
             assert saved()==prefix
         check('confirmed punctuation with orphan Slash releases arrives twice under held Shift')
+        page.evaluate("()=>v.configureKeyboard({profile:'unknown',mode:'remote'})")
+        shift_default('Left', True)
+        key_event('keyUp','Shift','ShiftLeft',16)
+        page.evaluate("()=>v.configureKeyboard({profile:'unknown',mode:'local'})")
+        assert saved()==prefix
+        check('remote keyboard mode retains default suppression for Shift')
         previous=submissions()
         key_event('rawKeyDown','Control','ControlLeft',17,2)
         time.sleep(.15)
@@ -282,8 +304,8 @@ try:
         page.session.send('Input.insertText',{'text':'顺序'})
         for kind in ('rawKeyDown','keyUp'):
             page.session.send('Input.dispatchKeyEvent',{'type':kind,'key':'Enter','code':'Enter','windowsVirtualKeyCode':13})
-        time.sleep(.5)
-        assert saved().endswith('顺序\n'),repr(file.read_text()[-40:])
+        saved()
+        wait(lambda:file.read_text().endswith('顺序\n'))
         check('immediate physical Enter follows the completed IME text')
         assert not page.evaluate('()=>inputErrors')
         composition('断线前候选')

@@ -22,6 +22,9 @@ Target: `0.17.12`. SDK `0.38.2`. Audio Worker protocol 12.
 - Accept confirmed browser text while only Shift remains on the raw keyboard
   path, including when the IME consumes the punctuation keydown. Preserve Shift
   for subsequent shortcuts and keep the programmatic input guards.
+- Preserve the browser's Shift keydown default in the focused local IME input.
+  Affected input methods can then produce the first shifted punctuation mark
+  after each Shift press.
 - Document the upgrade path for legacy native viewers that lose the first
   Unicode commit after an X11 keyboard-device switch. The committed-text
   component delivers text through IBus without changing X11 key mappings
